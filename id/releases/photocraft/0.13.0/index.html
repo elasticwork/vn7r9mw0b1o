@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>photocraft v0.13.0 — STAGS NextStack</title><meta name="description" content="Fix lag when dragging a floating selection with the Move tool · Open GIMP XCF files: layers, groups, masks, blend modes, channels and selection · Layers Panel: flyout, options and thumbnail sizes (part 1/3)"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/photocraft/0.13.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="photocraft v0.13.0 — STAGS NextStack"><meta property="og:description" content="Fix lag when dragging a floating selection with the Move tool · Open GIMP XCF files: layers, groups, masks, blend modes, channels and selection · Layers Panel: flyout, options and thumbnail sizes (part 1/3)"><meta property="og:url" content="https://www.stags.cn/id/releases/photocraft/0.13.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/photocraft/0.13.0/#article","headline":"photocraft v0.13.0 release notes","datePublished":"2026-10-22","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/storytold/photocraft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/photocraft/0.13.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/photocraft/photocraft_v0.13.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/photocraft/0.13.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/photocraft/0.13.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/photocraft/0.13.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/photocraft/0.13.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/photocraft/0.13.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/photocraft/0.13.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/photocraft/0.13.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/photocraft/0.13.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/photocraft/0.13.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/photocraft/0.13.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/photocraft/0.13.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/photocraft/0.13.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/photocraft/0.13.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/photocraft/0.13.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/photocraft/0.13.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/photocraft/0.13.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/photocraft/0.13.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/photocraft/0.13.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/photocraft/0.13.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/photocraft/0.13.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/photocraft/0.13.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/photocraft/0.13.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/photocraft/0.13.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/photocraft/0.13.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/photocraft/0.13.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/photocraft/0.13.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/photocraft/0.13.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/photocraft/0.13.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/photocraft/0.13.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/photocraft/0.13.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/photocraft/0.13.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/photocraft/0.13.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/photocraft/0.13.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/photocraft">photocraft</a> </nav> <h1 class="detail-title"> <span class="p">photocraft</span> v0.13.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>6538 kata-kata · 30 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>22 Okt 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span class="k">Sumber</span>storytold/photocraft </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/photocraft/0.13.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/photocraft/0.13.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>kerajinan foto v0.13.0</h1>
+<blockquote>
+<p>[!CATATAN]
+<strong>FreeBSD aarch64 dihapus dari rilis ini.</strong> Kami harus menghentikan rilis, dan kami tidak dapat membangun target ini dalam batas CI 5 jam untuk aplikasi Craft mana pun, jadi kami membatalkannya untuk saat ini. Ini adalah pemblokir yang dikenal, ditandai untuk perbaikan di masa mendatang di storytold/craft-common-actions#39. FreeBSD x86_64 dan platform lainnya disertakan.</p>
+</blockquote>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>Perbaiki kelambatan saat menyeret pilihan mengambang dengan alat Pindah oleh @robertoffmoura di https://github.com/storytold/photocraft/pull/6318</li>
+<li>Buka file GIMP XCF: lapisan, grup, topeng, mode campuran, saluran, dan pilihan oleh @diegochagas di https://github.com/storytold/photocraft/pull/2945</li>
+<li>Panel Lapisan: flyout, opsi dan ukuran thumbnail (bagian 1/3) oleh @abc2cb di https://github.com/storytold/photocraft/pull/3289</li>
+<li>Panel Lapisan: Masker Filter Cerdas mengikuti ukuran thumbnail, sub-baris tetap kompak (bagian 2/3) oleh @abc2cb di https://github.com/storytold/photocraft/pull/3974</li>
+<li>Isi lapisan: cocokkan topeng dalam pembuatan dan pratinjau Isi Pola (bagian 3/3) oleh @abc2cb di https://github.com/storytold/photocraft/pull/3975</li>
+<li>Batch integrasi: #8229, tindak lanjut David dan 85 PR yang disetujui FredApps di main oleh @aiong di https://github.com/storytold/photocraft/pull/8355</li>
+<li>Titik Hilang: sampel kloning perspektif tanpa mengalokasikan per piksel (#7491) oleh @jlange91 di https://github.com/storytold/photocraft/pull/7772</li>
+<li>Tindakan: langkah filter latar belakang direkam hanya pada rekaman yang dimulai pada (#7289) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7784</li>
+<li>Kamera mentah: mentah yang dikembangkan menyimpan EXIF-nya (termasuk RW2), jadi Info File menunjukkan Data Kameranya (#6957) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7791</li>
+<li>Displace on a Smart Object: peta tertanam dalam filter cerdas, sehingga digantikan (#7423) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7799</li>
+<li>feat(ui): cari kolom masukan font yang lengket saat digulir (#7792) oleh @peppepol di https://github.com/storytold/photocraft/pull/7821</li>
+<li>Transformasi Bebas: hasil melebihi batas piksel mengatakan demikian, bukan &quot;memori tidak cukup&quot; (#7807) oleh @odgrim di https://github.com/storytold/photocraft/pull/7837</li>
+<li>Transformasi Bebas: hasilnya mungkin sesuai dengan apa yang diizinkan oleh Penggunaan Memori, bukan 2^30 px (#7807) oleh @odgrim di https://github.com/storytold/photocraft/pull/7838</li>
+<li>Skala kebisingan efek lapisan berdasarkan cakupan sehingga mengikuti cahaya oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7846</li>
+<li>Pintasan: Ctrl+F4 menutup dokumen di samping Ctrl+W (Windows/Linux) oleh @bommerts di https://github.com/storytold/photocraft/pull/7870</li>
+<li>Kunci Irisan: Pilihan Irisan tidak dapat memilih irisan yang terkunci, dan kedua alat irisan tersebut menjelaskan alasannya (#7865) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7898</li>
+<li>Pilihan Irisan: pegangan irisan yang dipilih diubah ukurannya (#7863) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7902</li>
+<li>Galeri Filter › Pola Halftone: layar pengatur nada pada 45° oleh @andeecollard di https://github.com/storytold/photocraft/pull/7904</li>
+<li>Smart Blur: 3.5× lebih cepat pada radius 12 dengan keluaran identik (#7921) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/7924</li>
+<li>Tenda Ukuran Tetap: Lebar dan Tinggi dalam satuan panjang apa pun (#7910) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7928</li>
+<li>Tema ringan menguraikan kenop penggeser (UI-217-11, #7927) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7941</li>
+<li>Alat catatan: catatan yang dipilih menunjukkan penulis dan warnanya di bilah opsi (#7940) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7951</li>
+<li>Tindakan: Emboss disimpan dan dimuat dari .atn sebagai langkah Embs Photoshop (#7946) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7959</li>
+<li>Perbaiki Info File yang menampilkan 1/1 detik untuk eksposur kurang dari satu detik oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7963</li>
+<li>Slice Select mendapatkan ikonnya sendiri: pisau Iris dengan penunjuk (#7859) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7966</li>
+<li>perf(raster): batas konten ubin membandingkan baris dalam blok (P32, #211) oleh @xsvm di https://github.com/storytold/photocraft/pull/7980</li>
+<li>Windows di ARM: otomatis memilih DirectX 12 untuk grafis Qualcomm (#7537) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/8004</li>
+<li>Buka: berkas tanpa tipe tidak perlu menunggu pemindaian font (#7332) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/8005</li>
+<li>otomatisasi: edit.installedProfiles tidak ada perintah jalur host oleh @Elvis33LE di https://github.com/storytold/photocraft/pull/8009</li>
+<li>fix(liquify): menjaga piksel beku tetap stabil di dekat batas mask (#7989) oleh @Sir-Starch di https://github.com/storytold/photocraft/pull/8012</li>
+<li>Codec: Memperbaiki ekspor CMYK JPEG yang rusak (#8008) oleh @Sir-Starch di https://github.com/storytold/photocraft/pull/8042</li>
+<li>Pensil: sejajarkan 1 px click dengan line walker (#4895) oleh @Sir-Starch di https://github.com/storytold/photocraft/pull/8053</li>
+<li>fix(psd): pad blok Gradient Map (#8070) oleh @Sir-Starch di https://github.com/storytold/photocraft/pull/8081</li>
+<li>Tindak lanjut CodeRabbit untuk batch #8095 oleh @davidmann4 di https://github.com/storytold/photocraft/pull/8096</li>
+<li>Lapisan PSD comps: entri tanpa enab mewarisi visibilitas sebelumnya, seperti di Photoshop (#8093) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8098</li>
+<li>Batch integrasi: 8 PR di main oleh @davidmann4 di https://github.com/storytold/photocraft/pull/8229</li>
+<li>Gerakan Sadar Konten: pratinjau langsung untuk banyak pilihan (TOOL-213-4, #6680) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6681</li>
+<li>Tindakan yang dimulai dengan Batalkan pilihan pemutaran saat tidak ada yang dipilih oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6801</li>
+<li>Lapisan yang tidak sesuai dengan memori GPU tidak lagi merusak gambar GPU: halaman lama dibebaskan dan lapisan tersebut dicoba ulang oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6813</li>
+<li>HEIF: hormati deskripsi warna nclx; HEIC HLG/PQ dibuka sebagai BT.2020 linier 32-bit (#6752) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6873</li>
+<li>test(ui): toolbar click tanpa hover sebelumnya, pilih alat tersebut (bagian dari #2603) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6907</li>
+<li>Penggambaran ulang latar belakang: pertahankan komposit yang terakhir selesai, jadi unggahan pemulihan solo alih-alih mengomposisi ulang (bagian dari #6528) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6908</li>
+<li>Web: sekali tekan per ketukan, sehingga menu terbuka kembali saat disentuh (#2095) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6910</li>
+<li>Jalan pintas: pengikatan khusus pada PageUp/PageDown (dan kunci multi-kata lainnya) diaktifkan lagi (#6827) oleh @00xJS di https://github.com/storytold/photocraft/pull/6912</li>
+<li>Pilihan tidak menandai dokumen yang diubah (#6865) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6919</li>
+<li>Tindakan: rekam File › Ekspor › Ekspor Sebagai dan putar ulang dengan pengaturannya (#7207) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7219</li>
+<li>Kuas: folder dengan kecocokan pencarian dapat diciutkan saat mencari dengan @nrq6993-a11y di https://github.com/storytold/photocraft/pull/7270</li>
+<li>macOS: pertahankan ikon Dock bundel setelah jendela dibuka oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/7271</li>
+<li>Pintasan Keyboard: Pergeseran direkam saat mengambil pintasan oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/7303</li>
+<li>Pena Bentuk Bebas: ⇧ membatasi goresan tangan bebas ke garis lurus 45° oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/7304</li>
+<li>Panel warna: Mode penggeser RGB (#7172) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/7317</li>
+<li>test(engine): membuat alokasi Define-Brush Mask gagal dengan sendirinya (fail-after-one) (#212) oleh @wwewtech di https://github.com/storytold/photocraft/pull/7353</li>
+<li>Ruang kerja Isi Sadar Konten: area pengambilan sampel yang terhapus dipratinjau sebagai kesalahan, dan OK yang gagal membuatnya tetap terbuka (#7384) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7385</li>
+<li>fix(atn): langkah Filter Foto yang telah ditetapkan sebelumnya mengekspor warna yang terselesaikan (#7235) oleh @wwewtech di https://github.com/storytold/photocraft/pull/7389</li>
+<li>Campuran Otomatis Lapisan: ubah Latar Belakang menjadi lapisan sebelum menutupinya dengan @Higgs32584 di https://github.com/storytold/photocraft/pull/7397</li>
+<li>Bilah menu: Alt yang ditahan melalui pintasan tidak lagi menggunakan keyboard, jadi Enter membuka dialog (#7481) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7572</li>
+<li>Preset: preset Ekspor Sebagai bertahan dari set saudara yang rusak (tes untuk #6906) oleh @00xJS di https://github.com/storytold/photocraft/pull/7576</li>
+<li>Pertahankan pratinjau PCraft yang disimpan ketika penggantian manifes gagal oleh @jonathanwxh-cell di https://github.com/storytold/photocraft/pull/7580</li>
+<li>Tindakan: berhenti ketika langkah Simpan dokumen ditutup oleh skrip Simpan Dokumen (#7367) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/7587</li>
+<li>Toolbar: kepingan warna tetap berada di tengah saat alat digulir (#7316) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7595</li>
+<li>Studio: kartu Properti mengambang memiliki tab Penyesuaian (#7265) oleh @HEOJUNFO di https://github.com/storytold/photocraft/pull/7617</li>
+<li>Flatpak: peluncuran kedua menyerahkan filenya ke PhotoCraft yang sedang berjalan melalui soket Unix (#1540) oleh @diegochagas di https://github.com/storytold/photocraft/pull/7626</li>
+<li>Tindakan: Minimum / Maksimum dengan Preserve: Roundness tidak lagi diekspor sebagai Squareness (#7233) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7627</li>
+<li>Tampilkan Teknik dan Jangkauan di halaman Layer Style yang bersinar (#6698) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7636</li>
+<li>Buka menu pilihan di kanan Quick Selection-click (#7268) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7640</li>
+<li>Lanjutkan jalan terbuka dari ujungnya dengan Pena (#6593) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7647</li>
+<li>Pindahkan teks yang diketik dengan drag dari luarnya (#5956) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7653</li>
+<li>Alat pindahkan: pilihan mengangkat hingga cakupan piksel itu sendiri (#7655) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7661</li>
+<li>perf(format): gunakan kembali penulis .pcraft di antara penyimpanan dokumen oleh @reneleonhardt di https://github.com/storytold/photocraft/pull/7694</li>
+<li>fix(actions): pertahankan lebar Stroke efektif dalam ekspor ATN dengan @PerchAnton di https://github.com/storytold/photocraft/pull/7696</li>
+<li>perbaikan (tindakan): tolak ekspor ATN Ripple pecahan yang hilang oleh @PerchAnton di https://github.com/storytold/photocraft/pull/7708</li>
+<li>Lukisan simetri: editan kanvas menggerakkan sumbu dengan piksel (#7732) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/7733</li>
+<li>Tindakan: langkah Warna Selektif mempertahankan nilai bentuk skalarnya dengan @Hamza0101 di https://github.com/storytold/photocraft/pull/7751</li>
+<li>Pemotongan Perspektif: Titik Sampler Warna bergerak bersama gambar (#7760) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/7762</li>
+<li>Lasso: segmen lurus pendek menempatkan titik sudut alih-alih menutup garis luar oleh @Hamza0101 di https://github.com/storytold/photocraft/pull/7769</li>
+<li>Simpan untuk Web: irisan selanjutnya menutupi irisan sebelumnya, irisan tertutup dipecah menjadi beberapa bagian (#7770) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/7771</li>
+<li>Salin: teks yang dipilih dalam pemberitahuan kesalahan disalin, bukan lapisannya (#7807) oleh @odgrim di https://github.com/storytold/photocraft/pull/7839</li>
+<li>feat(toolbar): pilih alat yang dikelompokkan menggunakan press-drag-release oleh @Ni-zav di https://github.com/storytold/photocraft/pull/2324</li>
+<li>kartu skor: lima baris mengejar pekerjaan yang sudah ada di main oleh @davidmann4 di https://github.com/storytold/photocraft/pull/3516</li>
+<li>.atn: korpus kumpulan tindakan nyata yang disematkan, dengan pengujian byte-exact dan muat/simpan/muat ulang (#219) oleh @FabioLissi di https://github.com/storytold/photocraft/pull/4496</li>
+<li>fix(screen-picker): membatalkan permintaan antrian tanpa balasan basi oleh @Ni-zav di https://github.com/storytold/photocraft/pull/4762</li>
+<li>Memperbaiki geometri tipe TIFF berlapis urutan campuran dan penggantian teks yang tidak aman oleh @TheSeanLavery di https://github.com/storytold/photocraft/pull/4771</li>
+<li>PSD Duotone: membaca dan menulis blok tinta (nama, warna, kurva) oleh @switch87 di https://github.com/storytold/photocraft/pull/4935</li>
+<li>Mendukung tabel warna .act ujung ke ujung (swatch + dialog Tabel Warna) oleh @abdul-karim-mia di https://github.com/storytold/photocraft/pull/5407</li>
+<li>IO: buka .psd melalui pembaca PSD, bukan codec (#5258) oleh @vbasky di https://github.com/storytold/photocraft/pull/5436</li>
+<li>Lapisan: Lapisan Grup membuat grup diciutkan (#5571) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/5581</li>
+<li>Warp: menerapkan warp layer besar di latar belakang, dengan kemajuan dan Esc untuk membatalkan (#1015) oleh @ianswope di https://github.com/storytold/photocraft/pull/5590</li>
+<li>Pindahkan alat: pembacaan ΔX/ΔY di samping penunjuk sambil menyeret (#5727) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/5729</li>
+<li>Ekspor Sebagai: Menu sampel ulang, termasuk. Tetangga Terdekat (#5838) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/5840</li>
+<li>Bentuk: Kepadatan dan Bulu pada lapisan bentuk (#5846) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/5847</li>
+<li>Displace: OK meminta peta perpindahan, seperti di Photoshop (#5806) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/5855</li>
+<li>Gambar: Dialog Bitmap dengan resolusi Output dan pengaturan per metode (#5559) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/5889</li>
+<li>Teks: terapkan mode anti-alias shaping saat melakukan rasterisasi jenis (#5902) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/5907</li>
+<li>Ekspor BMP: Dokumen Warna Terindeks disimpan sebagai BMP palet oleh @Sir-Starch di https://github.com/storytold/photocraft/pull/5928</li>
+<li>Bevel &amp; Emboss: pertahankan Anti-aliased Kontur Gloss (antialiasGloss) oleh @varanus-salvator di https://github.com/storytold/photocraft/pull/5990</li>
+<li>Stroke: simpan Overprint (overprint) oleh @varanus-salvator di https://github.com/storytold/photocraft/pull/6002</li>
+<li>Menu alat zoom: Zoom In dan Zoom Out terakhir, seperti di Photoshop (#6005) oleh @wstock di https://github.com/storytold/photocraft/pull/6028</li>
+<li>refactor: bagikan konversi hsb antara photocraft-color dan color picker oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6146</li>
+<li>feat(psd): filter pintar Render yang dapat diedit (Awan, Perbedaan Awan, Serat, Suar Lensa) oleh @the-unknown di https://github.com/storytold/photocraft/pull/6160</li>
+<li>Kinerja: pekerjaan Gaussian Blur yang dibatalkan berhenti sesuai anggaran (#6205) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6206</li>
+<li>Preferensi: Simpan di Latar Belakang dari penyimpanan di latar depan (#6207) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6208</li>
+<li>Alat zoom: tahan untuk memperbesar terus menerus dengan Zoom Animasi aktif (#6210) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6211</li>
+<li>Alat: setiap kuas alat lukis tetap ada di seluruh peluncuran; opsi alat yang dipulihkan dijepit (#6212) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6213</li>
+<li>GPU: sematkan pengurutan tetap tumpang tindih dengan uji regresi pertumbuhan ubin oleh @Elvis33LE di https://github.com/storytold/photocraft/pull/6243</li>
+<li>PSD: filter pintar tanpa parameter (Blur, Sharpen, Find Edges, Solarize…) buka dan simpan seperti Photoshop (#6296) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6297</li>
+<li>PSD: Filter cerdas Surface Blur, Smart Blur, dan Radial Blur terbuka dan disimpan seperti Photoshop (#6298) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6299</li>
+<li>PSD: Filter pintar Offset dan Kustom terbuka dan disimpan seperti Photoshop (#6304) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6305</li>
+<li>PSD: Filter pintar Mezzotint dan Color Halftone terbuka dan disimpan seperti Photoshop (#6316) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6317</li>
+<li>Dokumen Baru: Profil Warna, ruang kerja, atau profil mode lainnya (#321) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6363</li>
+<li>PSD: Filter pintar Perspective Warp terbuka dan disimpan seperti Photoshop (#6268) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/6397</li>
+<li>Artboards: lapisan di luar papan tetap terlihat di atas pasteboard (#5712) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6410</li>
+<li>Selamat dari perangkat GPU jendela yang hilang: jangan menggambar apa pun, simpan pekerjaan yang belum disimpan untuk pemulihan, tutup (#3438, #1215) oleh @00xJS di https://github.com/storytold/photocraft/pull/6464</li>
+<li>fix(ui): pertahankan pengaturan guratan bentuk pada lebar nol oleh @denstu473 di https://github.com/storytold/photocraft/pull/6472</li>
+<li>Ketik: melakukan pengeditan ketika layer atau dokumen lain menjadi aktif (#6483) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/6509</li>
+<li>Hamparan kanvas tetap terlihat saat menggeser (#6592) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/6629</li>
+<li>Tab dalam Mode Layar Penuh menampilkan bilah menu dan panel; meninggalkan Layar Penuh memulihkannya seperti sebelumnya (#6760) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/6830</li>
+<li>Tindakan: .atn Pilih Subjek, Pilih dan Mask, Rentang Warna, clipping dan layer mask, warna dipetakan ke perintah (bagian dari #6745) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6881</li>
+<li>Pengujian: menghasilkan perlengkapan file besar dan nomor P20 (#5107) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/5109</li>
+<li>keamanan: mencegah injeksi skrip dalam alur kerja fuzz (SonarCloud S7630) oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8370</li>
+<li>pengujian: tidur non-pemblokiran dalam loop pengujian async (SonarCloud rust:S7488) oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8373</li>
+<li>keamanan: menerapkan HTTPS pada unduhan curl (SonarCloud S6506) oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8369</li>
+<li>ci: sematkan GitHub Tindakan untuk melakukan komitmen penuh SHA (SonarCloud S7637) oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8368</li>
+<li>refactor(atn): buat masker clipping dan tiga peristiwa penyesuaian dengan makro (gerbang duplikasi SonarCloud) oleh @zuujiscom di https://github.com/storytold/photocraft/pull/8401</li>
+<li>Filter Cerdas: editor berbeda, pengungkapan bersama, dan alfa stabil oleh @abc2cb di https://github.com/storytold/photocraft/pull/3283</li>
+<li>README: ikon aplikasi di atas judul oleh @bflatastic di https://github.com/storytold/photocraft/pull/8514</li>
+<li>keamanan: membatasi konversi pola yang tidak di-cache oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8452</li>
+<li>keamanan: masker padat terikat yang disetel oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8450</li>
+<li>keamanan: metadata lapisan XCF yang disalin terikat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8448</li>
+<li>keamanan: salinan nama lapisan PDN terikat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8446</li>
+<li>keamanan: kumulatif terikat yang dipertahankan memori ubin RAW oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8445</li>
+<li>keamanan: cap lossless-tabel JPEG Huffman dibuat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8444</li>
+<li>keamanan: terapkan batas penelepon ke decoding pratinjau RAW oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8443</li>
+<li>keamanan: interpolasi peta perolehan RAW per piksel, bukan per baris penuh oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8442</li>
+<li>keamanan: posisikan kursor RW2 bit dalam waktu yang konstan oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8441</li>
+<li>keamanan: tolak referensi ubin Sony cRAW dan cap row oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8440</li>
+<li>keamanan: keluaran struktur-dump TIFF terikat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8439</li>
+<li>keamanan: mengakui ukuran gambar berkode HEIF, tidak hanya diubah oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8438</li>
+<li>keamanan: mengakui ukuran keluaran Deep-EXR dan memvalidasi potongan sebelum diindeks oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8437</li>
+<li>keamanan: anggaran kapasitas pasangan Cryptomatte per piksel oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8436</li>
+<li>keamanan: kurva terbalik terikat dan interpolasi CLUT dilakukan oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8435</li>
+<li>keamanan: hitung cakupan irisan otomatis per pita, bukan per sel oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8434</li>
+<li>keamanan: periksa panjang bantalan efek filter sebelum memindai oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8433</li>
+<li>keamanan: pekerjaan traversal slot anak mentah Afinitas terikat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8432</li>
+<li>keamanan: indeks jari-jari sudut langsung Affinity menurut catatan oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8431</li>
+<li>keamanan: indeks bidang objek Afinitas untuk pencarian O(1) oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8430</li>
+<li>keamanan: validasi jalur korpus dan traversal symlink terikat di xtask oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8428</li>
+<li>keamanan: hitung penundaan bingkai GIF dengan peta oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8427</li>
+<li>keamanan: ubah offset ejaan dalam sekali jalan melalui @dylanmtaylor di https://github.com/storytold/photocraft/pull/8426</li>
+<li>keamanan: hentikan pemindaian ulang kuadrat dalam pemindaian nilai XMP oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8425</li>
+<li>keamanan: menghapus kunci Cryptomatte dan daftar aliran cache oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8424</li>
+<li>keamanan: hapus duplikat nama tindakan ATN dalam waktu hampir linier oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8423</li>
+<li>keamanan: indeks kata kunci header FITS untuk pencarian O(1) oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8422</li>
+<li>keamanan: indeks nama parasit XCF untuk penggantian duplikat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8421</li>
+<li>keamanan: indeks ID comp di lapisan PSD yang diimpor oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8420</li>
+<li>keamanan: susunan metadata RAW terikat dibaca oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8409</li>
+<li>keamanan: pemutaran otomatisasi bersarang terikat oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8408</li>
+<li>keamanan: menyandikan nama printer dalam permintaan IPP oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8407</li>
+<li>ci(freebsd): jalankan tes photocraft-gpu satu per satu oleh @zuujiscom di https://github.com/storytold/photocraft/pull/8470</li>
+<li>Memperbaiki #8519 ekstensi kehormatan ekspor cepat oleh @benandez di https://github.com/storytold/photocraft/pull/8535</li>
+<li>Format tes ekspor cepat (#8535) oleh @aiong di https://github.com/storytold/photocraft/pull/8562</li>
+<li>Kumpulan backlog: 271 PR kontributor yang ditinjau oleh @aiong di https://github.com/storytold/photocraft/pull/8577</li>
+<li>Perbaiki posisi drag marquee Ukuran Tetap, yang dibangun di #6026 oleh @bsabiston di https://github.com/storytold/photocraft/pull/8309</li>
+<li>fix(ui): sematkan tombol tab dokumen' » ke ujung kanan strip (bagian dari #8290) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8315</li>
+<li>perbaikan(tindakan): Hue/Saturation menggunakan kunci rona Photoshop H dalam file .atn (#8302, #8308) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8324</li>
+<li>Dokumen Baru: label menunjukkan panah, bukan kursor teks (#8331) oleh @bommerts di https://github.com/storytold/photocraft/pull/8345</li>
+<li>Tulis: peta efek yang tidak sesuai dengan cache efek dibuat di atas render rect, tidak dibangun kembali secara keseluruhan pada setiap render (#8330) oleh @ianswope di https://github.com/storytold/photocraft/pull/8372</li>
+<li>i18n(pt-br): terjemahkan 131 label runtime yang masih ditampilkan dalam bahasa Inggris oleh @s17sh70x2jfl031ag di https://github.com/storytold/photocraft/pull/8097</li>
+<li>Simpan: tab yang filenya ditulisi oleh penyimpanan lain terlepas dan ditandai belum disimpan (#6597) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8105</li>
+<li>Buka/Simpan: tolak nama berkas yang bukan Unicode yang valid alih-alih menulis ulang berkas tersebut (#6601) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8107</li>
+<li>Alt yang ditahan selama drag tidak ada ketukan pada bilah menu, jadi Enter melakukan Free Transform (#8113) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8119</li>
+<li>Liquify: pertahankan goresan pendek tetap utuh sehingga undo hanya menghapus yang terakhir oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/8128</li>
+<li>Tulis: pencarian nada dan rentang rona terpotong alih-alih memanggil floor by @xsvm di https://github.com/storytold/photocraft/pull/8135</li>
+<li>Perbaiki teks tooltip di fungsi scrub_label oleh @coolvitto di https://github.com/storytold/photocraft/pull/8137</li>
+<li>Panel: dok dapat diseret selebar yang dimungkinkan oleh jendela, tidak hanya 520 titik (#7896) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8141</li>
+<li>Ekspor Cepat: pertahankan keluaran EXR floating-point (#7562) oleh @jonathanwxh-cell di https://github.com/storytold/photocraft/pull/8142</li>
+<li>Tulis: lapisan penyesuaian menyatu tanpa perlu panggilan per sampel oleh @xsvm di https://github.com/storytold/photocraft/pull/8143</li>
+<li>fix(psd): lapisan tipe yang diedit juga memperbarui objek Txt2 era Photoshop (#6971) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8146</li>
+<li>fix(ui): berwarna abu-abu Pilih dan Topeng di bilah opsi tanpa pilihan (#7520) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8152</li>
+<li>fix(ui): Telusuri… tombol untuk folder dialog dan bidang jalur plug-in (#7942, #7531) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8154</li>
+<li>fix(info): Panel info CMYK menggunakan konversi pengelolaan warna Color Picker (#8101) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8155</li>
+<li>fix(swatches): contoh CMYK mempertahankan tintanya sebagai latar depan (#7474) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8158</li>
+<li>fix(ui): judul menu aktifkan hover di tepi layar paling atas (#7702) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8159</li>
+<li>feat(ui): Penggeser ukuran pratinjau tab kuas untuk sel kisi dan baris daftar (#7256) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8162</li>
+<li>Panel lapisan: menandai lapisan penyesuaian yang disimpan sebagai diimpor namun tidak dirender (#6541) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8173</li>
+<li>fix(actions): .atn ekspor Ukuran Gambar dengan sampel ulang tidak ada lagi menambahkan pengubahan ukuran piksel (#7189) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8182</li>
+<li>fix(paths): Jalur Kerja digambar hanya ketika dipilih atau alat jalur aktif (#6551) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8186</li>
+<li>fix(ui): unit setelah rentang yang terikat dalam dokumen params tidak lagi menyetel ulang rentang dialog (bagian dari #7598) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8187</li>
+<li>dokumen(paritas): Pangkas baris di ui-parity.md cocok dengan kode dan kartu skor (#6562) oleh @VishnuByrraju di https://github.com/storytold/photocraft/pull/8188</li>
+<li>Preferensi: bintang contoh tema tidak lagi menambah baris saat diarahkan oleh @nikolainyegaard di https://github.com/storytold/photocraft/pull/8190</li>
+<li>Warp: tarikan permukaan dilakukan persis seperti yang dipratinjau, sekarang sedang diuji (#7885) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/8201</li>
+<li>Preferensi: daftar bahasa menurut abjad berdasarkan namanya sendiri oleh @nikolainyegaard di https://github.com/storytold/photocraft/pull/8203</li>
+<li>Pencarian Warna mencantumkan LUT dalam folder Preferensi (#6558) oleh @JuanAntonioRC di https://github.com/storytold/photocraft/pull/8219</li>
+<li>UI: Control-click membuka menu click kanan di macOS oleh @BrianMonks di https://github.com/storytold/photocraft/pull/8221</li>
+<li>Alt + roda memperbesar saat Alt ditahan, bahkan ketika status pengubah melewatkannya (#8049) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/8223</li>
+<li>Plug-in: pratinjau langsung yang diperkecil menskalakan pengaturan, tanda manifes &quot;unit&quot;: &quot;px&quot; (#7524) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/8232</li>
+<li>Tambahkan pemosisian seret interaktif ke pratinjau cetak oleh @FartmanAndBurps di https://github.com/storytold/photocraft/pull/8236</li>
+<li>Clipboard: kepanikan saat membaca clipboard dilaporkan, bukan crash (ref #7582) oleh @ Higgs32584 di https://github.com/storytold/photocraft/pull/8237</li>
+<li>Kanvas CPU: dokumen besar menunjukkan pikselnya sendiri pada 100% (#7568) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/8238</li>
+<li>Simpan hasil Batch saat tindakan disimpan dan kemudian menutup dokumen dengan @jonathanwxh-cell di https://github.com/storytold/photocraft/pull/8242</li>
+<li>Pena: ⌥/Alt-drag mengambil pegangan masuk jangkar terakhir juga (#6077) oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8243</li>
+<li>Pemilihan Objek: pertahankan Shift/Alt dari mouse-down oleh @Ebenezer-03 di https://github.com/storytold/photocraft/pull/8244</li>
+<li>fix(engine): Hapus Latar Belakang mencari subjek di lapisan, bukan kanvas (#8235) oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8245</li>
+<li>dokumen (arsitektur): letakkan referensi ke rust-framework-options.md yang dihapus oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8252</li>
+<li>test(codec): mencakup paket TGA yang tepat dan batas input encoder dengan @adi-1108 di https://github.com/storytold/photocraft/pull/8253</li>
+<li>test(io): mencakup batas palet PSD dan pengepakan baris bitmap oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8256</li>
+<li>test(algo): mencakup pilihan deinterlace dan batas sinyal NTSC oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8257</li>
+<li>test(algo): mencakup Batas konvolusi khusus, padding, dan semantik kedalaman oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8258</li>
+<li>Dialog: Judul preferensi tidak lagi bertentangan dengan garis besar (#8199) oleh @nathanZW di https://github.com/storytold/photocraft/pull/8265
+*kontributor: tambahkan adi-1108 oleh @adi-1108 di https://github.com/storytold/photocraft/pull/8269</li>
+<li>dokumen (dukungan): Ukuran Kanvas menambahkan batas putih di sekitar foto saya oleh @ reynold-hu di https://github.com/storytold/photocraft/pull/8270</li>
+<li>test(ui): menutupi persistensi memori alat oleh @ManiProjs di https://github.com/storytold/photocraft/pull/8284</li>
+<li>Pintasan Keyboard: dialog beralih diatur melalui mesin juga (#8286) oleh @davidmann4 di https://github.com/storytold/photocraft/pull/8287</li>
+<li>fix(ui): Sudut Free Transform menunjukkan panah pengubahan ukuran diagonal pada kotak lebar atau tinggi oleh @steinluiz di https://github.com/storytold/photocraft/pull/8296</li>
+<li>MCP stdio: baris yang bukan UTF-8 mendapat kesalahan penguraian alih-alih mengakhiri sesi dengan @xsvm di https://github.com/storytold/photocraft/pull/8318</li>
+<li>Lapisan: metadata XMP per lapisan (layer.xmpMetadata), disimpan saat Photoshop menyimpannya oleh @ingling di https://github.com/storytold/photocraft/pull/8367</li>
+<li>fix(atn): tolak mode select.rect non-ganti di ekspor .atn (#7194) oleh @seotarek di https://github.com/storytold/photocraft/pull/7249</li>
+<li>Perbaikan: tambahkan terjemahan bahasa Mandarin yang hilang untuk &quot;Naik&quot; dan &quot;Ke&quot; oleh @langgrain di https://github.com/storytold/photocraft/pull/7273</li>
+<li>Lapisan Campuran Otomatis: menutupi dan memadukan seluruh lapisan, melewati kanvas juga oleh @ Higgs32584 di https://github.com/storytold/photocraft/pull/7395</li>
+<li>Camera Raw: pilih metode demosaic saat raw dibuka oleh @Unemars di https://github.com/storytold/photocraft/pull/7417</li>
+<li>Camera Raw: pratinjau resolusi penuh dari raw open menunjukkan slider raw-stage oleh @Unemars di https://github.com/storytold/photocraft/pull/7421</li>
+<li>Konversi CLI: menolak untuk menulis file masukan kecuali --ditempatkan oleh @wanikhawar di https://github.com/storytold/photocraft/pull/7454</li>
+<li>Tolak ekspor .atn yang ketat pada Apply Image dengan blending mask oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7571</li>
+<li>Alat pindahkan: memindahkan piksel yang dipilih akan memperkecil pilihan, mengubah kontrol dan menjepretnya (#7538) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7574</li>
+<li>Menolak ekspor .atn yang ketat dari Free Transform bertarget topeng/saluran oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7585</li>
+<li>fix(atn): menyimpan interpolasi Transform Selection; tolak apa yang tidak dapat dibawa oleh deskriptor transformasi oleh @FinnNk di https://github.com/storytold/photocraft/pull/7590</li>
+<li>fix(atn): menolak ekspor ketat dari modifikasi pilihan terikat kanvas dan menempatkan keranjang pola oleh @FinnNk di https://github.com/storytold/photocraft/pull/7591</li>
+<li>Tolak ekspor tanaman .atn dengan ukuran atau resolusi keluaran oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7593</li>
+<li>Alat Lasso: garis besarnya solid hingga pemilihan dilakukan (#7495) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7605</li>
+<li>Tolak ekspor ATN yang ketat pada Select dan Mask dengan sapuan kuas oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7611</li>
+<li>Perintah Kuas Sebelumnya / Berikutnya / Pertama / Terakhir (, .⇧, ⇧.) oleh @Cl4VD3 di https://github.com/storytold/photocraft/pull/7614</li>
+<li>Memudarkan saluran alfa atau Quick Mask dan edit diubah (#7382) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7624</li>
+<li>Rekam satu panggilan tindakan saat pemutaran dijeda untuk dialog langkah oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7637</li>
+<li>Memetakan bayangan bevel melalui kontur kilapnya, bukan cahayanya (#7360) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7638</li>
+<li>Tolak ekspor .atn Ukuran Gambar hanya resolusi tanpa keepPrintSize oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7656</li>
+<li>Preferensi: Zoom Mengubah Ukuran Windows mengubah ukuran jendela dokumen mengambang, dan alat Zoom menampilkannya sebagai Ubah Ukuran Windows agar Sesuai (#204) oleh @KLBMinhLong di https://github.com/storytold/photocraft/pull/7662</li>
+<li>Info File: mencetak kecepatan rana lambat sesuai pecahan yang ditulis kamera… oleh @ashsajal1 di https://github.com/storytold/photocraft/pull/7665</li>
+<li>Ekspor Sebagai: tampilkan ukuran file (#6595) oleh @hectorviov di https://github.com/storytold/photocraft/pull/7677</li>
+<li>perbaikan (tindakan): menolak ekspor ATN kristalisasi pecahan yang hilang oleh @PerchAnton di https://github.com/storytold/photocraft/pull/7721</li>
+<li>Tindakan: pengaturan acara Photoshop tidak dapat ditahan menolak langkah oleh @ Hamza0101 di https://github.com/storytold/photocraft/pull/7759</li>
+<li>fix(ui): panduan menggambarkan pratinjau Puppet Warp, Perspective Warp dan Vanishing Point (#7781) oleh @switch87 di https://github.com/storytold/photocraft/pull/7798</li>
+<li>Panduan: tampilkan posisi X atau Y di samping pointer sambil di drag @hodd1444 di https://github.com/storytold/photocraft/pull/7800</li>
+<li>Tolak ekspor .atn yang ketat pada duplikat lapisan di tempat oleh @ksaxena149 di https://github.com/storytold/photocraft/pull/7801</li>
+<li>Tambahkan diagram pusat yang dapat diseret untuk Radial Blur Zoom oleh @brianblakely di https://github.com/storytold/photocraft/pull/7808</li>
+<li>Preferensi › Default Mentah › Resolusi: mentah yang dikembangkan dibuka di sana (#7789) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7811</li>
+<li>PNG: memperbaiki nama urutan mata STER tanpa mengubah byte yang disimpan oleh @danielcamposramos di https://github.com/storytold/photocraft/pull/7815</li>
+<li>Jangan melukis dari titik sampel ketika Alt dirilis saat ditekan oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/7825</li>
+<li>Cetak: server cetak IPv6 diuraikan sebagai host, tidak dipisahkan pada titik dua terakhirnya oleh @erikerikerik di https://github.com/storytold/photocraft/pull/7831</li>
+<li>Cetak: tes tanpa pendengar mengambil port yang menurut OS gratis, bukan port 1 oleh @erikerikerik di https://github.com/storytold/photocraft/pull/7835</li>
+<li>Brush: dengan airbrush build-up, tombol angka mengatur Flow dan Shift+number mengatur Opacity (#7785) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/7853</li>
+<li>perbaiki (sentuh) jitter ketuk dua kali oleh @RaincloudTheDragon di https://github.com/storytold/photocraft/pull/7871</li>
+<li>Simpan Sebagai JPEG: Dialog Opsi JPEG (kualitas 0–12, Baseline / Dioptimalkan / Progresif) (FILE-215-19) oleh @ Higgs32584 di https://github.com/storytold/photocraft/pull/7883</li>
+<li>Pilihan Irisan: Hapus menghapus irisan yang dipilih, bukan lapisan (#7862) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7894</li>
+<li>Liquify: Alt-drag pengubah ukuran kuas menjaga kuas tetap di tempatnya dan tidak lagi melukis setetes pun (#7884) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7919</li>
+<li>Buat dialog Persegi Panjang dan bentuk lainnya: kanan-click Lebar atau Tinggi untuk memilih unitnya (#7786) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7922</li>
+<li>perf(liquify): node dab paralel dan pembacaan sumber, P30 −13–15%, piksel yang sama oleh @xsvm di https://github.com/storytold/photocraft/pull/7930</li>
+<li>Lapisan: penunjuk di atas thumbnail menunjukkan apa yang ⌘-click dimuat, dengan lencana +/−/× (#7824) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7932</li>
+<li>fix(transform): simpan kertas artboard di bawah pratinjau anak oleh @chiharumurabayashi-stack di https://github.com/storytold/photocraft/pull/7943</li>
+<li>Ketik: mengarahkan font yang disajikan akan mengambilnya setelah istirahat sejenak, bukan saat penunjuk melewati @kuvshin888 di https://github.com/storytold/photocraft/pull/7947</li>
+<li>Align: satu-satunya lapisan di artboard sejajar dengan artboard tersebut oleh @NaufalDzz di https://github.com/storytold/photocraft/pull/7956</li>
+<li>Perbaiki menu tarik-turun yang terbuka di belakang dialog modal pada trackpad macOS, ketuk (#7113) oleh @beterhans di https://github.com/storytold/photocraft/pull/7957</li>
+<li>Decode referensi karakter numerik dalam teks File Info XMP oleh @ Silvertree2010 di https://github.com/storytold/photocraft/pull/7976</li>
+<li>Preferensi: katakanlah Mode Rendering berlaku pada peluncuran berikutnya, di sebelahnya oleh @NaufalDzz di https://github.com/storytold/photocraft/pull/7979</li>
+<li>fix(geom): menolak indeks pemisahan warp ekstrim tanpa meluap oleh @Lucenx9 di https://github.com/storytold/photocraft/pull/8010</li>
+<li>perf(raster): membaca baris 16 dan 32-bit ke dalam RGBA dengan model warna diselesaikan per baris oleh @xsvm di https://github.com/storytold/photocraft/pull/8013</li>
+<li>Pertahankan panjang pemotongan sebelumnya saat menormalkan putaran ke nol oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/8021</li>
+<li>Simpan '#' di dalam .cube TITLE yang dikutip saat diurai oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/8023</li>
+<li>Gertakan: tepi dan bagian tengah artboard adalah target jepret (#8016) oleh @tessillustrations-droid di https://github.com/storytold/photocraft/pull/8029</li>
+<li>Panel lapisan: lapisan grup menjorok melewati grup (#8017) oleh @tessillustrations-droid di https://github.com/storytold/photocraft/pull/8030</li>
+<li>fix(format): menjadikan publikasi penyimpanan asli Windows tahan lama oleh @denstu473 di https://github.com/storytold/photocraft/pull/8034</li>
+<li>Halaman Atas/Bawah, Beranda dan Akhir gulir kanvas, seperti di Photoshop (#8057) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8068</li>
+<li>Tulis DOMAIN_MIN/DOMAIN_MAX dalam .cube writer oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/8083</li>
+<li>Preferensi › Penanganan File: Jangan tambahkan &quot;salinan&quot; ke nama file saat menyimpan salinan (#8080) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8085</li>
+<li>fix(liquify): sertakan overshoot kubik dalam sumber yang dibaca oleh @yongjip di https://github.com/storytold/photocraft/pull/8087</li>
+<li>fix(type): selesaikan nama PostScript yang tepat di type.create oleh @Gabrieljr42 di https://github.com/storytold/photocraft/pull/8088</li>
+<li>Tolak tanda '+' di bidang hex pemilih warna oleh @ Silvertree2010 di https://github.com/storytold/photocraft/pull/8091</li>
+<li>Tulis: Keseimbangan Warna mengerjakan kurva setiap saluran satu kali, bukan per piksel dengan @xsvm di https://github.com/storytold/photocraft/pull/8109</li>
+<li>Panel lapisan: click pada ruang kosong di bawah lapisan membatalkan pilihannya (#8100) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/8114</li>
+<li>Temukan objek kecil dalam dokumen besar dengan Object Finder oleh @ Silvertree2010 di https://github.com/storytold/photocraft/pull/6692</li>
+<li>macOS: Bip Saat Selesai memutar suara peringatan sistem (NSBeep) alih-alih bel terminal (#6537) oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6726</li>
+<li>Puppet warp: Hapus dan Backspace hapus pin yang dipilih oleh @sarseev di https://github.com/storytold/photocraft/pull/6754</li>
+<li>Puppet warp: Memperbaiki perbedaan antara pratinjau dan keadaan akhir oleh @sarseev di https://github.com/storytold/photocraft/pull/6786</li>
+<li>Intel Iris Xe di DX12: tidak ada lagi blok merah di pratinjau kuas dan ikon alat (#6790) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/6791</li>
+<li>Ketik: tombol arah paragraf di panel Paragraf dan opsi… oleh @tareqziad1998 di https://github.com/storytold/photocraft/pull/6793</li>
+<li>feat(ui): Info Sistem menunjukkan memori kartu grafis itu sendiri oleh @FinnNk di https://github.com/storytold/photocraft/pull/6794</li>
+<li>dokumen (kontributor): tambahkan Gotix-eg ke people.toml oleh @Gotix-eg di https://github.com/storytold/photocraft/pull/6824</li>
+<li>Tindakan: Shift-click pemilihan lapisan di .atn impor sebagai pemilihan rentang dan ekspor kembali (#6784) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/6829</li>
+<li>Bilah judul: hanya tombol utama yang memulai tarikan jendela (#6729) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/6833</li>
+<li>Pencari Objek: melayang dengan lapisan aktif kosong menunjukkan petunjuk bilah status (#6549) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/6835</li>
+<li>fix(file): perlakukan lebar/tinggi nol atau negatif sebagai tidak dibatasi di fitImage oleh @rudrakshagarwal4200-ai di https://github.com/storytold/photocraft/pull/6841</li>
+<li>Nonaktifkan Konversi ke Smart Object untuk lapisan yang sudah menjadi objek pintar oleh @Silvertree2010 di https://github.com/storytold/photocraft/pull/6880</li>
+<li>Menyusun ulang Komposisi Lapisan melalui tindakan menyeret dan konteks (#6498) oleh @vbasky di https://github.com/storytold/photocraft/pull/6891</li>
+<li>perbaikan: deteksi latar depan dominan dengan Object Finder oleh @euishuh di https://github.com/storytold/photocraft/pull/6896</li>
+<li>Penggantian GPU: Coba lagi GPU setelah terjadi kesalahan, buat kembali kanvas GPU sekarang, tanpa restart (#6577) oleh @00xJS di https://github.com/storytold/photocraft/pull/6897</li>
+<li>perf(camera-raw): mengembangkan pratinjau dari thread UI (#5964) oleh @fjamesprice di https://github.com/storytold/photocraft/pull/6909</li>
+<li>fix(engine): pertahankan layer Background pada Merge Layers oleh @dangphuc2470 di https://github.com/storytold/photocraft/pull/6925</li>
+<li>Alat pangkas: alat peralihan menghilangkan bingkai dengan rasio yang tidak tersentuh alih-alih memotong oleh @mroxso di https://github.com/storytold/photocraft/pull/6936</li>
+<li>Pemilih Warna: perbarui warna saat dicetak, bukan saat dirilis (#6937) oleh @mroxso di https://github.com/storytold/photocraft/pull/6942</li>
+<li>docs(xtask): arahkan teks bantuan lapisan ke docs/architecture.md oleh @HyperionBurn di https://github.com/storytold/photocraft/pull/6946</li>
+<li>Panel warna: menjaga pembacaan hex/RGB tetap terlihat di dok pendek (#6885) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/6963</li>
+<li>feat(i18n): tambahkan katalog bahasa Hindi (hi) dan resolusi lokal oleh @theshubh77 di https://github.com/storytold/photocraft/pull/6974</li>
+<li>Tautan ulang ke File: minta file (bilah menu dan menu konteks lapisan) oleh @Tungtono di https://github.com/storytold/photocraft/pull/6994</li>
+<li>Simpan: tanyakan sebelum mengganti file yang ditambahkan atau dikurangi nama ekstensinya dengan @dotCooCoo di https://github.com/storytold/photocraft/pull/7051</li>
+<li>Layer Style: pertahankan warna hamparan gradien saat membuka kembali dialog (#7031) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/7072</li>
+<li>test(cli): pin penguraian argumen photocraft-cli sebelum port clap (#7071) oleh @1Git2Clone di https://github.com/storytold/photocraft/pull/7099</li>
+<li>Preset: pengujian set yang rusak juga mencakup preset Ekspor Sebagai oleh @dotCooCoo di https://github.com/storytold/photocraft/pull/7109</li>
+<li>dokumen: perbaiki perjanjian subjek-kata kerja di bagian unduhan oleh @ Jazz1-6 di https://github.com/storytold/photocraft/pull/7112</li>
+<li>fix(atn): map Terapkan langkah-langkah Layer Comp berdasarkan nama (#7101) oleh @denstu473 di https://github.com/storytold/photocraft/pull/7115</li>
+<li>perf(type): menyegarkan lapisan tipe tanpa mengkloning dokumen (#7092) oleh @nicolasfalesy di https://github.com/storytold/photocraft/pull/7142</li>
+<li>i18n(pl): terjemahkan 14 pesan status terhitung yang hilang dari bahasa Polandia oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7150</li>
+<li>Ketik: daftarkan font kerajinan setiap skrip, tidak hanya font Jepang oleh @dotCooCoo di https://github.com/storytold/photocraft/pull/7152</li>
+<li>i18n(id): terjemahkan 14 pesan status terhitung yang hilang dari bahasa Indonesia oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7159</li>
+<li>i18n(ko): terjemahkan 14 pesan status terhitung yang hilang dari bahasa Korea oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7160</li>
+<li>i18n(zh-hans): terjemahkan 14 pesan status terhitung yang hilang dari bahasa Mandarin Sederhana oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7161</li>
+<li>fix(ui): right-click batasan Adaptive Wide Angle untuk menu orientasinya, seperti di Photoshop oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7167</li>
+<li>Buka Bagian EXR: menu meminta file dan menampilkan dialog bagian (#7169) oleh @RehanKhatkar di https://github.com/storytold/photocraft/pull/7174</li>
+<li>Efek lapisan dalam mode Dissolve speckle, seperti di Photoshop (#6995) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7204</li>
+<li>Kamera Korektif Mentah - perbaikan (impor/kamera-mentah): pertahankan identitas dokumen di seluruh pembukaan asinkron dan kembangkan kembali oleh @ametadot di https://github.com/storytold/photocraft/pull/7215</li>
+<li>Liquify: memperbesar pratinjau dengan tombol zoom, penjepit trackpad, dan takik roda ×1.1 (#7210) oleh @Korg1ch di https://github.com/storytold/photocraft/pull/7227</li>
+<li>fix(atn): ekspor rekaman layer.pilih dengan parameter nama (#7185) oleh @seotarek di https://github.com/storytold/photocraft/pull/7232</li>
+<li>Save As di Linux: satu jenis file yang ditawarkan diberi nama ekstensinya dengan @erikerikerik di https://github.com/storytold/photocraft/pull/7240</li>
+<li>Ekspor Lapisan Sebagai: dialog terbuka dengan ukuran lapisan, bukan dokumen oleh @erikerikerik di https://github.com/storytold/photocraft/pull/7241</li>
+<li>Peluncuran kedua yang hanya menetapkan penggantian lingkungan akan mempertahankan prosesnya sendiri oleh @erikerikerik di https://github.com/storytold/photocraft/pull/7242</li>
+<li>fix(atn): tolak keburaman radial di luar pusat dalam ekspor .atn (#7234) oleh @seotarek di https://github.com/storytold/photocraft/pull/7258</li>
+<li>test(io): Tes transformasi teks SVG tidak dapat lulus tanpa font (#4806) oleh @ahmed0magdy di https://github.com/storytold/photocraft/pull/7260</li>
+<li>fix(atn): tolak referensi lapisan numerik di .atn ekspor (#7248) oleh @seotarek di https://github.com/storytold/photocraft/pull/7262</li>
+<li>Lapisan Campuran Otomatis: Nada dan Warna Mulus diaktifkan mendapatkan kompensasi oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/7396</li>
+<li>i18n(cs): memperbarui katalog Ceko oleh @Losminek di https://github.com/storytold/photocraft/pull/7511</li>
+<li>Semut berbaris dalam piksel perangkat, seperti Photoshop (#7489) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/7530</li>
+<li>fix(atn): tolak ekspor ketat opsi yang tidak dapat dibawa oleh deskriptor oleh @FinnNk di https://github.com/storytold/photocraft/pull/7588</li>
+<li>i18n(tr): tinjauan komprehensif, penyempurnaan terminologi, dan perombakan konsistensi UI standar industri oleh @yeniufuklar-com di https://github.com/storytold/photocraft/pull/5731</li>
+<li>fix(format): abaikan tanda tangan direktori ZIP yang tidak disengaja dalam komentar oleh @0x6Ason di https://github.com/storytold/photocraft/pull/5877</li>
+<li>Perbaiki langkah bidang nilai Eksposur ketika desimal disetel (#5914) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/5927</li>
+<li>fix(ui): pastikan mematikan View -&gt; Snap off menonaktifkan semua gertakan (#5782) oleh @seotarek di https://github.com/storytold/photocraft/pull/5936</li>
+<li>Panel riwayat: gulir ke keadaan saat ini pada perubahan dokumen (#5909) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/5940</li>
+<li>Ketik: Buat tombol teks melengkung di bilah opsi, seperti di Photoshop (#5911) oleh @Fazmin di https://github.com/storytold/photocraft/pull/5951</li>
+<li>Mentah: tingkat putih Nikon D4 mengikuti kedalaman sampel (#5978) oleh @odgrim di https://github.com/storytold/photocraft/pull/5980</li>
+<li>Mentah: ColorSpace catatan pembuat Nikon menyetel ruang warna pratinjau (#5987) oleh @odgrim di https://github.com/storytold/photocraft/pull/5988</li>
+<li>Teks: mengakui byte kerja puncak rasterizer (#4979) oleh @saad-mughal435 di https://github.com/storytold/photocraft/pull/6001</li>
+<li>fix(ui): menjaga pratinjau sumber Clone Stamp tetap tajam saat diperbesar oleh @vanvo di https://github.com/storytold/photocraft/pull/6042</li>
+<li>fix(compose): hentikan efek noise dari pengecatan ekor blur yang kosong oleh @jonathanwxh-cell di https://github.com/storytold/photocraft/pull/6112</li>
+<li>tugas: hapus deps yang tidak terpakai dan kode mati oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6136</li>
+<li>Info File: Urutan dan label bidang Photoshop (#6125, #6126) oleh @mroxso di https://github.com/storytold/photocraft/pull/6150</li>
+<li>Bilah judul: pemindahan jendela yang diselesaikan pengelola jendela tidak lagi menghalangi pemindahan berikutnya atau pengubahan ukuran (#5725) oleh @giang17 di https://github.com/storytold/photocraft/pull/6158</li>
+<li>Transformasi Bebas: memilih alat atau lapisan lain menerapkan penerapan latar belakang (#5665, #5667) oleh @dark13b di https://github.com/storytold/photocraft/pull/6186</li>
+<li>Transformasi Bebas: tepi lembut sprite yang diputar mempertahankan warnanya, bukan batas terang oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6224</li>
+<li>Pisahkan pemeriksaan pengambilan pintasan dari rendering snapshot asli oleh @IanHollow di https://github.com/storytold/photocraft/pull/6227</li>
+<li>Panel jalur: ganti nama jalur di tempatnya, dan beri nama Jalur Kerja saat menyimpannya dengan @marcoarnulfo di https://github.com/storytold/photocraft/pull/6252</li>
+<li>fix(compose): efek interior melihat latar belakang melalui pengisian lapisan Normal oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6253</li>
+<li>fix(ui): Footer panel jalur: cut-off hover highlight dan gulir jiggle (bagian dari #6238) oleh @ArchersIntel di https://github.com/storytold/photocraft/pull/6263</li>
+<li>Codec: simpan bingkai film Cineon (.cin) oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6265</li>
+<li>Ketik: ⌥ pada pegangan kotak paragraf mengubah ukuran blok secara simetris oleh @VladimirPozdnyakov di https://github.com/storytold/photocraft/pull/6269</li>
+<li>i18n(ru): terjemahkan label dinamis yang hilang dari katalog Rusia oleh @pavlenkosa di https://github.com/storytold/photocraft/pull/6283</li>
+<li>Filter Cerdas: Hapus/Backspace menghapus filter yang dipilih, bukan objek cerdasnya (#4751) oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6295</li>
+<li>Panduan: panduan yang melepaskan salah satu penggaris dihapus, tidak hanya dari kanvas (#6286) oleh @theoabw di https://github.com/storytold/photocraft/pull/6328</li>
+<li>Jadikan kursor kuas mengikuti orientasi dan proyeksi pena oleh @jonathanwxh-cell di https://github.com/storytold/photocraft/pull/6380</li>
+<li>Cetak: Fungsi › Bleed (tanda potong sudut pada garis trim) oleh @cortezsilvano-bot di https://github.com/storytold/photocraft/pull/6389</li>
+<li>Kontributor: tambahkan Marco Arnulfo oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6390</li>
+<li>fix(raw): ukuran entri bigtiff long8, slong8 dan ifd8 sebagai 8 byte oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6409</li>
+<li>Simpan untuk Web: Lebar, Tinggi, Persen dan Sampel Ulang dalam Ukuran Gambar, dihubungkan secara proporsional (#6388) oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6415</li>
+<li>fix(engine): pertahankan rendering filter pintar yang tidak dapat direproduksi oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6433</li>
+<li>fix(engine): mengonversi latar belakang dan mencocokkan kedalaman topeng yang terlewatkan oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6440</li>
+<li>Pengujian: setiap pengujian GPU berisi gpu_lock (memperbaiki STATUS_ACCESS_VIOLATION yang mogok di Windows) oleh @LochLogic di https://github.com/storytold/photocraft/pull/6445</li>
+<li>Perkakas tangan: tahan Ctrl/Cmd untuk memperbesar, Alt untuk memperkecil (#6434) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/6452</li>
+<li>Opsi jenis: seret ikon &quot;T&quot; untuk mengubah ukuran font, seperti di Photoshop (#6437) oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6453</li>
+<li>fix(engine): mencocokkan objek pintar yang dirender ulang dengan mode dan kedalaman dokumen oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6455</li>
+<li>perf(quantize): Palet Warna Terindeks dibuat 8× lebih cepat, sedikit demi sedikit sama oleh @nicolasfalesy di https://github.com/storytold/photocraft/pull/6456</li>
+<li>fix(engine): pertahankan komponen, irisan, dan variabel saat mengonversi ke objek pintar oleh @osaidahmed di https://github.com/storytold/photocraft/pull/6457</li>
+<li>fix(photocraft): <code>--control 0</code> mencatat port yang sebenarnya terikat (#6427) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/6468</li>
+<li>Ctrl+Spasi dan Alt+Spasi memperbesar gambar di bawah dialog terbuka oleh @marcoarnulfo di https://github.com/storytold/photocraft/pull/6480</li>
+<li>Bentuk: panel Warna, Swatch dan Gradien mengisi bentuk yang dipilih (#5568) oleh @jsnapoli1 di https://github.com/storytold/photocraft/pull/6484</li>
+<li>Layer Comps: double-clicking nama comp mengganti namanya dengan @marcoarnulfo di https://github.com/storytold/photocraft/pull/6508</li>
+<li>fix(print): pertahankan karakter WinAnsi dalam label PDF oleh @aqibmohd271 di https://github.com/storytold/photocraft/pull/6661</li>
+<li>Jangan menggeser kanvas ketika bilah judul dialog diseret (#6810) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/6826</li>
+<li>Rona/Saturasi: trek rona dan bilah spektrum menggunakan rona sRGB berkekuatan penuh, satu rona_warna yang dibagikan (#6540) oleh @MarekSpodBiedry di https://github.com/storytold/photocraft/pull/6837</li>
+<li>fix(compose): selesaikan Larutkan cakupan di seluruh penyesuaian, efek, dan… oleh @Ni-zav di https://github.com/storytold/photocraft/pull/3193</li>
+<li>Memindahkan bentuk mempertahankan renderingnya: Artboards to Files cocok dengan Photoshop oleh @fabianghe di https://github.com/storytold/photocraft/pull/3330</li>
+<li>Alat pindahkan: tampilkan keenam ikon Align dan menu ikon untuk Distribute (#3490) oleh @vangel76 di https://github.com/storytold/photocraft/pull/3532</li>
+<li>Ketik: masukkan Font Terbaru ke dalam menu font (#204) oleh @reynold-hu di https://github.com/storytold/photocraft/pull/3559</li>
+<li>M11: sepuluh tugas penerimaan lagi (21-30) dalam file kedua untuk FILE-216-6 oleh @reynold-hu di https://github.com/storytold/photocraft/pull/3565</li>
+<li>Protokol kontrol: document.pixel / document.sampleRentang balasan warna (#3666) oleh @dottedt di https://github.com/storytold/photocraft/pull/3775</li>
+<li>feat(ui): menyatukan tema terang dan gelap ke dalam submenu oleh @seotarek di https://github.com/storytold/photocraft/pull/3868</li>
+<li>prestasi (gaya lapisan): mengekspos highlight Bevel &amp; Emboss dan bayangan bayangan oleh @Ni-zav di https://github.com/storytold/photocraft/pull/3921</li>
+<li>feat(ui): Widget titik referensi Transformasi 3x3 Gratis dan pivot homografi proyektif yang diambil oleh @Gotix-misalnya di https://github.com/storytold/photocraft/pull/3926</li>
+<li>Impor SVG: mengatur teks dalam font yang diinstal ketika font yang disebutkan hilang oleh @przemyslvw di https://github.com/storytold/photocraft/pull/4219</li>
+<li>Codec: membuka gambar bingkai tunggal DICOM yang tidak terkompresi (#1048) oleh @vbasky di https://github.com/storytold/photocraft/pull/4315</li>
+<li>Gaya Lapisan: pustaka kontur pengguna dengan Baru…, Muat/Ganti/Simpan Kontur (#4391) oleh @vangel76 di https://github.com/storytold/photocraft/pull/4392</li>
+<li>i18n: selesaikan terjemahan UI Prancis (fr) (1.041 entri) oleh @Atalantis di https://github.com/storytold/photocraft/pull/4474</li>
+<li>Codec: Proses PCX dapat melintasi batas bidang dalam garis pindaian oleh @webdevtodayjason di https://github.com/storytold/photocraft/pull/4567</li>
+<li>Codec: buka bitmap Amiga IFF/ILBM hanya-baca oleh @vbasky di https://github.com/storytold/photocraft/pull/4713</li>
+<li>Batalkan pilihan lapisan saat cli menjepit karton dengan Move Auto-Select oleh @Ni-zav di https://github.com/storytold/photocraft/pull/4991</li>
+<li>fix(i18n): Mode campuran layar Italia adalah &quot;Scherma&quot;, bukan &quot;Schermo&quot; oleh @LorenzoFasolino di https://github.com/storytold/photocraft/pull/5062</li>
+<li>dokumen(perf): cara mengukur satu skenario dan membaca angkanya oleh @LorenzoFasolino di https://github.com/storytold/photocraft/pull/5064</li>
+<li>i18n: terjemahkan label alat berbahasa Mandarin Sederhana yang hilang oleh @linheyang di https://github.com/storytold/photocraft/pull/5131</li>
+<li>Ketik alat: click jalur untuk memulai ketik di atasnya (TYPE-218-1, #218) oleh @zolyy di https://github.com/storytold/photocraft/pull/5180</li>
+<li>Pengaturan Kuas: nonaktifkan kontrol Basah/Campuran di luar Kuas Mixer oleh @augrclk di https://github.com/storytold/photocraft/pull/5199</li>
+<li>Pose Kuas: pertahankan penggantian Tilt X/Y independen oleh @augrclk di https://github.com/storytold/photocraft/pull/5317</li>
+<li>Pengaturan Kuas: mengekspos nama kunci bagian, status dan fokus oleh @augrclk di https://github.com/storytold/photocraft/pull/5365
+*Kredit Abdul karim mia di kontributor oleh @abdul-karim-mia di https://github.com/storytold/photocraft/pull/5372</li>
+<li>fix(pena): jalur yang tidak ditutup tetap ada pada dokumennya (#5373) oleh @vanvo di https://github.com/storytold/photocraft/pull/5412</li>
+<li>fix(format): penyimpanan bundel direktori serial dengan kunci lebar bundel oleh @FinnNk di https://github.com/storytold/photocraft/pull/5421</li>
+<li>Menu panel tindakan: Muat Tindakan dan perintah lainnya (#5021) oleh @vbasky di https://github.com/storytold/photocraft/pull/5443</li>
+<li>feat(tiff): opsi tiffCompression untuk penyimpanan TIFF bernaskah oleh @FinnNk di https://github.com/storytold/photocraft/pull/5470</li>
+<li>Bidang nilai: roda mouse menggerakkannya, seperti di Photoshop (#5473) oleh @wanikhawar di https://github.com/storytold/photocraft/pull/5529</li>
+<li>Pertahankan konsistensi warna pratinjau Free Transform dengan kanvas karya @jonathanwxh-cell di https://github.com/storytold/photocraft/pull/5545</li>
+<li>fix(ui): pertahankan agar default Karakter dan Paragraf dapat diedit sebelum mengetik dengan @alloutflo di https://github.com/storytold/photocraft/pull/5566</li>
+<li>Ruang Kerja: daftar ruang kerja yang disimpan di Window › Ruang Kerja dan pengalih (storytold/photocraft#5610) oleh @nrq6993-a11y di https://github.com/storytold/photocraft/pull/5631</li>
+<li>WebP Animasi: setiap frame dimuat ke dalam lapisan video (#1198) oleh @LloydNicholson di https://github.com/storytold/photocraft/pull/5635</li>
+<li>Opsi Tampilan Layer Mask: atur warna dan opacity layer mask rubylith dengan @Trade-Mottoes di https://github.com/storytold/photocraft/pull/5644</li>
+<li>Impor afinitas: piksel yang didekode anggaran di seluruh dokumen oleh @midasmatterhorn di https://github.com/storytold/photocraft/pull/5738</li>
+<li>Lab: hasil penyesuaian adalah sampel utuh, karena Photoshop menyimpannya (melewati kurva lab8) oleh @timothydaly1 di https://github.com/storytold/photocraft/pull/5771</li>
+<li>Hue/Saturation 32-bit seperti yang dilakukan Photoshop: unclipped saturation dan Colorize (dua oracle rgb32 lewat) oleh @timothydaly1 di https://github.com/storytold/photocraft/pull/5781</li>
+<li>Auto-Blend Layers: padukan lapisan hasil potongan kanvas hingga semuanya tumpang tindih (#5745) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/5816</li>
+<li>Bentuk: sudut membulat pada segitiga hidup, poligon, dan bintang (TOOL-214-12) oleh @bazmarth di https://github.com/storytold/photocraft/pull/5834</li>
+<li>fix(codec): hormati pitch baris DDS yang tidak terkompresi oleh @0x6Ason di https://github.com/storytold/photocraft/pull/5864</li>
+<li>Menu: Label China, Jepang, dan Korea mendapatkan kunci akses, &quot;文件(F)&quot; (#5863) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/5882</li>
+<li>Bilah opsi pena: Buat Pilihan dalam mode Jalur (#5703) oleh @Higgs32584 di https://github.com/storytold/photocraft/pull/5888</li>
+<li>Tambahkan input warna hex ke bentuk popover Fill dan Stroke oleh @EuanTop di https://github.com/storytold/photocraft/pull/6201</li>
+<li>Mencegah luapan pemusatan clipboard dan penempatan tempel yang salah oleh @vbasky di https://github.com/storytold/photocraft/pull/4585</li>
+<li>Bangun pengujian integrasi setiap peti sebagai satu biner oleh @aiong di https://github.com/storytold/photocraft/pull/8644</li>
+<li>Gunakan krono alih-alih konversi UTC linting tangan oleh @dylanmtaylor di https://github.com/storytold/photocraft/pull/8234</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@robertoffmoura memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6318</li>
+<li>@andeecollard memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7904</li>
+<li>@varanus-salvator memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/5990</li>
+<li>@benandez memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/8535</li>
+<li>@bsabiston memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/8309</li>
+<li>@VishnuByrraju memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8105</li>
+<li>@nikolainyegaard memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8190</li>
+<li>@BrianMonks memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8221</li>
+<li>@FartmanAndBurps memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8236</li>
+<li>@adi-1108 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/8243</li>
+<li>@Ebenezer-03 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/8244</li>
+<li>@nathanZW memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8265</li>
+<li>@ManiProjs memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8284</li>
+<li>@steinluiz memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8296</li>
+<li>@langgrain memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7273</li>
+<li>@Cl4VD3 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7614</li>
+<li>@ashsajal1 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7665</li>
+<li>@ksaxena149 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/7801</li>
+<li>@brianblakely memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7808</li>
+<li>@danielcamposramos memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7815</li>
+<li>@erikerikerik memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7831</li>
+<li>@RaincloudTheDragon memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7871</li>
+<li>@chiharumurabayashi-stack memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7943</li>
+<li>@NaufalDzz memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7956</li>
+<li>@beterhans memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7957</li>
+<li>@ Lucenx9 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8010</li>
+<li>@tessillustrations-droid memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8029</li>
+<li>@yongjip memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/8087</li>
+<li>@Gabrieljr42 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/8088</li>
+<li>@sarseev memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6754</li>
+<li>@tareqziad1998 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6793</li>
+<li>@rudrakshagarwal4200-ai memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6841</li>
+<li>@euishuh memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6896</li>
+<li>@fjamesprice memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6909</li>
+<li>@dangphuc2470 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6925</li>
+<li>@HyperionBurn memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6946</li>
+<li>@theshubh77 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6974</li>
+<li>@Tungtono memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6994</li>
+<li>@Jazz1-6 memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7112</li>
+<li>@RehanKhatkar memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7174</li>
+<li>@ametadot memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/7215</li>
+<li>@Fazmin memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/5951</li>
+<li>@vanvo memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6042</li>
+<li>@giang17 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6158</li>
+<li>@dark13b memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6186</li>
+<li>@IanHollow memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6227</li>
+<li>@ArchersIntel memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6263</li>
+<li>@VladimirPozdnyakov memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6269</li>
+<li>@pavlenkosa memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6283</li>
+<li>@theoabw memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6328</li>
+<li>@cortezsilvano-bot memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6389</li>
+<li>@LochLogic memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6445</li>
+<li>@jsnapoli1 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6484</li>
+<li>@aqibmohd271 memberikan kontribusi pertamanya di https://github.com/storytold/photocraft/pull/6661</li>
+<li>@Atalantis memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/4474</li>
+<li>@linheyang memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/5131</li>
+<li>@zolyy memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/5180</li>
+<li>@alloutflo memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/5566</li>
+<li>@EuanTop memberikan kontribusi pertama mereka di https://github.com/storytold/photocraft/pull/6201
+<strong>Changelog Penuh</strong>: https://github.com/storytold/photocraft/compare/v0.12.0...v0.13.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/storytold/photocraft">cerita/karya foto</a> · <code>v0.13.0</code> · 22-10-2026 · <a href="https://github.com/storytold/photocraft/releases/tag/v0.13.0">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/photocraft/0.14.0"> <span class="k">← Berikutnya</span> <span class="t">v0.14.0</span> </a> <a href="/releases/photocraft/0.12.0"> <span class="k">Sebelumnya →</span> <span class="t">v0.12.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/storytold/photocraft/releases/tag/v0.13.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener"> <span>storytold/photocraft</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/photocraft/0.23.1"> <span class="v">v0.23.1</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/photocraft/0.23.0"> <span class="v">v0.23.0</span> <span class="d">26-11-11</span> </a> </li><li> <a href="/releases/photocraft/0.22.0"> <span class="v">v0.22.0</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/photocraft/0.21.0"> <span class="v">v0.21.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/photocraft/0.20.2"> <span class="v">v0.20.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/photocraft/0.20.1"> <span class="v">v0.20.1</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/photocraft/0.19.0"> <span class="v">v0.19.0</span> <span class="d">26-11-01</span> </a> </li><li> <a href="/releases/photocraft/0.18.0"> <span class="v">v0.18.0</span> <span class="d">26-10-31</span> </a> </li> </ul> <a href="/id/releases/photocraft" class="mono rail-all"> Lihat semua 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

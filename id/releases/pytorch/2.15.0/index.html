@@ -1,0 +1,1348 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.15.0 — STAGS NextStack</title><meta name="description" content="Highlights · Backwards Incompatible Changes · Deprecations · New Features"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/pytorch/2.15.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.15.0 — STAGS NextStack"><meta property="og:description" content="Highlights · Backwards Incompatible Changes · Deprecations · New Features"><meta property="og:url" content="https://www.stags.cn/id/releases/pytorch/2.15.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/pytorch/2.15.0/#article","headline":"pytorch v2.15.0 release notes","datePublished":"2026-10-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/pytorch/2.15.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.15.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/pytorch/2.15.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/pytorch/2.15.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/pytorch/2.15.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/pytorch/2.15.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/pytorch/2.15.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/pytorch/2.15.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/pytorch/2.15.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/pytorch/2.15.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/pytorch/2.15.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/pytorch/2.15.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/pytorch/2.15.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/pytorch/2.15.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/pytorch/2.15.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/pytorch/2.15.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/pytorch/2.15.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/pytorch/2.15.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/pytorch/2.15.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/pytorch/2.15.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/pytorch/2.15.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/pytorch/2.15.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/pytorch/2.15.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/pytorch/2.15.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/pytorch/2.15.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/pytorch/2.15.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/pytorch/2.15.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/pytorch/2.15.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/pytorch/2.15.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/pytorch/2.15.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/pytorch/2.15.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/pytorch/2.15.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/pytorch/2.15.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/pytorch/2.15.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/pytorch/2.15.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/pytorch">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.15.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>14002 kata-kata · 64 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>28 Okt 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span class="k">Sumber</span>pytorch/pytorch </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/pytorch/2.15.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/pytorch/2.15.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><p>#pytorch v2.15.0</p>
+<h1>PyTorch 2.15.0 Release Notes</h1>
+<ul>
+<li><a href="#sorotan">Sorotan</a></li>
+<li><a href="#perubahan-tidak-kompatibel-mundur">Perubahan-tidak-kompatibel-mundur</a></li>
+<li><a href="#penghentian">Penghentian</a></li>
+<li>[Fitur Baru](#fitur baru)</li>
+<li><a href="#peningkatan">Peningkatan</a></li>
+<li>[Perbaikan bug](#perbaikan bug)</li>
+<li><a href="#kinerja">Performa</a></li>
+<li><a href="#dokumentasi">Dokumentasi</a></li>
+<li><a href="#keamanan">Keamanan</a></li>
+<li><a href="#pengembang">Pengembang</a></li>
+</ul>
+<h1>Sorotan</h1>
+&lt;tabel&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Backend NCCL yang ditulis ulang menjadi default&lt;/strong&gt;, dengan perekam penerbangan yang dibuang saat hang dan &lt;code&gt;TORCH_DIST_USE_NCCL2=0&lt;/code&gt; atau &lt;code&gt;nccl-legacy&lt;/code&gt; sebagai jalur rollback&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Transportasi satu sisi untuk &lt;code&gt;torch.distributed&lt;/code&gt;&lt;/strong&gt;, dengan backend NIXL dan transfer yang dapat ditangkap grafik CUDA&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;FSDP2 dan pipeline mendapatkan memori dan kontrol komunikasi yang lebih baik&lt;/strong&gt;, dengan fp32 untuk parameter yang sensitif terhadap presisi, akumulasi gradien yang ditangkap grafik CUDA, dan pengurangan gradien yang tumpang tindih dengan komputasi&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Decoding LLM 4-bit (NVFP4) yang lebih cepat pada GPU NVIDIA Blackwell&lt;/strong&gt; melalui peluncuran kernel yang lebih sedikit dan tumpang tindih di NVGEMM&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Apple Silicon memperoleh FP8 dan decode lebih cepat&lt;/strong&gt;, dengan &lt;code&gt;float8_e4m3fn&lt;/code&gt; dan &lt;code&gt;_scaled_mm&lt;/code&gt;, &lt;code&gt;grouped_mm&lt;/code&gt; baru dengan jalur cepat decode (1.32–1,34x token/s pada decode MoE), dan &lt;code&gt;torch.mps.Stream&lt;/code&gt; publik API&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Dukungan platform yang lebih luas&lt;/strong&gt; dengan kernel FlyDSL pada AMD gfx950, dukungan Tensor Data Mover untuk gfx1250 (MI450), roda ROCm 10.0, pembuatan kernel SYCL yang lebih sederhana, dan pembuatan profil multi-GPU pada GPU Intel, CUDA 13.2 sebagai roda default dengan CUDA 13.4 di sampingnya, dan &lt;code&gt;torch.compile&lt;/code&gt; di Python 3.15&lt;/td&gt;&lt;/tr&gt;
+&lt;/tabel&gt;
+Untuk detail selengkapnya tentang fitur-fitur yang disorot ini, Anda dapat melihat postingan blog rilis. Di bawah ini adalah release note lengkap untuk rilis ini.
+# Perubahan Mundur yang Tidak Kompatibel
+## Python Bagian Depan
+### `import torch` tidak dapat lagi dijalankan kembali dalam proses yang sama, termasuk melalui `importlib.reload(torch)` (#194654)
+`importlib.reload(torch)` dan `del sys.modules[&quot;torch&quot;]` + impor ulang sekarang meningkat, begitu pula dengan mencoba ulang `import torch` setelah gagal. Menjalankan kembali isi modul sudah tidak aman dengan cara yang persis sama seperti percobaan ulang, jadi pemeriksaan baru tidak membedakan keduanya. Penggunaan normal tidak terpengaruh: impor yang berhasil meninggalkan `torch` di `sys.modules` sehingga isi tidak pernah dijalankan kembali, dan impor yang masuk kembali dari ekstensi backend selama pemuatan otomatis masih mengalami hubungan pendek pada `sys.modules` tanpa mencapai pemeriksaan.
+Versi 2.14:
+```python
+import importlib
+import torch
+<p>importlib.reload(torch)</p>
+<h1>RuntimeError: Only a single TORCH_LIBRARY can be used to register the namespace triton; ...</h1>
+<h1>(re-importing after a failed <code>import torch</code> failed with similarly misleading errors or could segfault)</h1>
+<pre><code>Versi 2.15:
+```python
+import importlib
+import torch
+
+importlib.reload(torch)
+# ImportError: `torch` can only be initialized once per process, so this module cannot
+# be imported again: neither via `importlib.reload(torch)`, nor by re-importing after
+# a failed `import torch`.
+</code></pre>
+<h3>Tensor bertumpuk tidak lagi diizinkan untuk <code>torch.load(..., weights_only=True)</code> (#194380)</h3>
+<p>Tensor bertingkat bergerigi dan bertingkat tidak lagi ada dalam daftar <code>weights_only</code> default yang diizinkan. Memuat pos pemeriksaan yang berisi pos pemeriksaan dengan <code>weights_only=True</code> (default) kini gagal dengan <code>Unsupported global: GLOBAL torch.nested._internal.nested_tensor._rebuild_njt was not an allowed global by default</code> (atau <code>GLOBAL torch._utils._rebuild_nested_tensor</code> untuk tensor bertingkat bertingkat). Untuk memuat pos pemeriksaan yang berisi tensor bertingkat, izinkan pos pemeriksaan tersebut secara eksplisit dengan <code>torch.serialization.safe_globals</code> (lihat di bawah), atau gunakan <code>weights_only=False</code> untuk file trusted.
+Versi 2.14:</p>
+<pre><code class="language-python">loaded = torch.load(&quot;njt.pt&quot;, weights_only=True)  # works
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">from torch.nested._internal.nested_tensor import _rebuild_njt, NestedTensor
+with torch.serialization.safe_globals([_rebuild_njt, NestedTensor]):
+    loaded = torch.load(&quot;njt.pt&quot;, weights_only=True)
+</code></pre>
+<h3>Operator yang dipanggil melalui <code>torch.ops.*</code> dan <code>torch._C._dispatch_call_boxed</code> sekarang menggunakan terjemahan peringatan dan pengecualian milik PyTorch dan bukannya pybind11 (#193451)</h3>
+<p>Kami membuat panggilan <code>torch.ops.*</code> melalui terjemahan pengecualian dan peringatan yang sama seperti perpustakaan lainnya. Artinya, beberapa terjemahan pengecualian yang dulunya ditangani oleh pybind kini ditangani secara asli. Terjemahan pengecualian pybind yang ditentukan pengguna hilang. Memulihkannya mungkin dilakukan pada rilis mendatang sebagai bagian dari peningkatan penanganan pengecualian yang lebih luas.
+Selain itu, peringatan <code>TORCH_WARN</code> dari operator ini kini mencapai modul <code>warnings</code> Python, sehingga peringatan tersebut muncul ketika peringatan diubah menjadi kesalahan (<code>-W error</code>). <code>std::out_of_range</code> masih menjadi <code>IndexError</code> (#195713).
+Versi 2.14:</p>
+<pre><code class="language-python"># C++ op: throw std::invalid_argument(&quot;bad size&quot;);
+try:
+    torch.ops.my_lib.my_op(x)
+except ValueError:  # pybind11 translation
+    ...
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python"># C++ op: TORCH_CHECK_VALUE(false, &quot;bad size&quot;);
+try:
+    torch.ops.my_lib.my_op(x)
+except ValueError:
+    ...
+
+# TORCH_WARN from the op is now a Python warning
+with warnings.catch_warnings():
+    warnings.simplefilter(&quot;ignore&quot;)
+    torch.ops.my_lib.my_op(x)
+</code></pre>
+<h2>Otomatis</h2>
+<h3>Pos pemeriksaan aktivasi selektif kini menyimpan, alih-alih menghitung ulang, keluaran operator dengan efek terurut kecuali kebijakan mengembalikan <code>CheckpointPolicy.MUST_RECOMPUTE</code> (#196956)</h3>
+<p>Dalam mode bersemangat, jika kebijakan <code>create_selective_checkpoint_contexts</code> mengembalikan <code>CheckpointPolicy.PREFER_RECOMPUTE</code> untuk operator non-aliasing dengan efek terurut (misalnya melalui <code>register_effect(torch.library.EffectType.ORDERED)</code>), pilihan tersebut sekarang ditimpa dan keluarannya disimpan, sehingga efek sampingnya tidak lagi terulang selama mundur. Hal ini dapat meningkatkan memori aktivasi. Untuk mempertahankan perilaku 2.14, kembalikan <code>CheckpointPolicy.MUST_RECOMPUTE</code> untuk operator tersebut. Operator di namespace <code>c10d</code> dikecualikan. Di bawah <code>torch.compile</code>, <code>CheckpointPolicy.MUST_RECOMPUTE</code> pada operator yang efektif sekarang muncul pada waktu kompilasi: <code>RuntimeError: AOTAutograd does not support MUST_RECOMPUTE for effectful operations because forward effects cannot join the backward effect-token chain.</code> Gunakan kebijakan penyimpanan sebagai gantinya.</p>
+<pre><code class="language-python">policy = lambda ctx, op, *args, **kwargs: CheckpointPolicy.PREFER_RECOMPUTE
+checkpoint(fn, x, use_reentrant=False, context_fn=lambda: create_selective_checkpoint_contexts(policy))
+# 2.14: an effectful op in fn runs twice; 2.15: once (use CheckpointPolicy.MUST_RECOMPUTE to replay)
+</code></pre>
+<h2>Didistribusikan (c10d)</h2>
+<h3>Backend <code>nccl</code> sekarang menggunakan implementasi NCCL yang ditulis ulang dan dibersihkan secara default (#192281, #192895, #193237, #193241)</h3>
+<p><code>backend=&quot;nccl&quot;</code> (juga merupakan backend CUDA default <code>init_process_group()</code>) kini membuat implementasi baru. Implementasi lama hanya tersedia sebagai <code>backend=&quot;nccl-legacy&quot;</code> untuk rilis ini: <strong><code>nccl-legacy</code> dan <code>TORCH_DIST_USE_NCCL2=0</code> akan dihapus pada rilis berikutnya</strong>, jadi migrasilah ke <code>nccl</code> atau <code>nccl-lazy</code>.
+Gunakan <code>nccl</code> (inisialisasi bersemangat) secara default. Gunakan <code>nccl-lazy</code> ketika Anda membutuhkan komunikator point-to-point yang independen: kolektif berjalan pada satu komunikator yang dibuat dengan penuh semangat, dan setiap pasangan rekan kirim/terima mendapatkan komunikator dan alirannya sendiri yang dibuat dengan malas, sehingga P2P secara bersamaan ke rekan yang berbeda dapat tumpang tindih (seperti pada backend lama).
+Perbedaan dari backend lama:</p>
+<ul>
+<li>Komunikator dibuat dengan penuh semangat di <code>init_process_group()</code>/<code>new_group()</code>, mengalokasikan memori GPU bahkan untuk grup yang tidak digunakan.</li>
+<li>Setiap grup terikat pada satu perangkat CUDA: <code>device_id</code>, jika tidak <code>LOCAL_RANK % torch.cuda.device_count()</code> (atau modulo peringkat global jumlah perangkat); <code>torch.cuda.set_device()</code> tidak digunakan. Tensor pada GPU lain gagal dengan <code>Expected tensor on cuda:X but found tensor on cuda:Y</code> atau <code>ProcessGroupNCCL is bound to device cuda:X but an operation was issued on cuda:Y</code>. Lulus <code>device_id</code> jika diperlukan; beberapa GPU per proses membutuhkan <code>nccl-legacy</code>.</li>
+<li><code>dist.get_backend_impl(...)</code> mengembalikan kelas backend baru, jadi <code>isinstance(..., ProcessGroupNCCL)</code> adalah <code>False</code> dan metode khusus warisan seperti <code>comm_split_count()</code> tidak ada.</li>
+<li>Nilai <code>work.get_future()</code> async <code>all_gather</code> adalah daftar keluaran per peringkat, bukan daftar satu elemen yang berisi tensor bertumpuk; baca daftar keluaran yang diteruskan ke <code>all_gather</code> (berfungsi di kedua backend).
+Untuk memulihkan sementara perilaku lama di 2.15, tetapkan <code>TORCH_DIST_USE_NCCL2=0</code> di setiap peringkat sebelum membuat grup proses, atau gunakan <code>nccl-legacy</code>:
+Versi 2.14:</li>
+</ul>
+<pre><code class="language-python">dist.init_process_group(&quot;nccl&quot;)  # ProcessGroupNCCL
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">dist.init_process_group(&quot;nccl&quot;, device_id=torch.device(&quot;cuda&quot;, local_rank))  # new implementation
+dist.init_process_group(&quot;nccl-lazy&quot;, device_id=torch.device(&quot;cuda&quot;, local_rank))  # independent P2P communicators
+dist.init_process_group(&quot;nccl-legacy&quot;)  # legacy implementation, removed in the next release
+</code></pre>
+<h2>Pos Pemeriksaan Terdistribusi</h2>
+<h3>Metadata pos pemeriksaan terdistribusi sekarang mencatat langkah tensor, sehingga pos pemeriksaan yang disimpan dengan PyTorch 2.15 tidak dapat dimuat oleh PyTorch 2.14 atau yang lebih lama (#194251)</h3>
+<p><code>TensorProperties</code> mendapatkan bidang <code>strides</code> opsional di file <code>.metadata</code> yang diasamkan. Dalam versi yang lebih lama <code>dcp.load</code> memunculkan <code>CheckpointException</code> yang melaporkan <code>too many values to unpack (expected 5)</code>. Tidak ada tanda untuk menulis format lama.
+Versi 2.14 (memuat pos pemeriksaan 2.15):</p>
+<pre><code class="language-python">dcp.load(state_dict, checkpoint_id=&quot;/ckpt/step_100&quot;)
+# CheckpointException: ... too many values to unpack (expected 5)
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">dcp.load(state_dict, checkpoint_id=&quot;/ckpt/step_100&quot;)  # loads 2.14 and 2.15 checkpoints
+</code></pre>
+<h2>FSDP2 yang didistribusikan</h2>
+<h3>Dengan <code>MixedPrecisionPolicy(reduce_dtype=None)</code>, <code>fully_shard</code> sekarang mengakumulasi dan mengurangi gradien dalam <code>grad_dtype</code> parameter (tipe d aslinya secara default) dan bukan di <code>param_dtype</code> (#194434)</h3>
+<p><strong>Ini melanggar BC</strong>: <code>mp_policy.reduce_dtype=None</code> tidak lagi default ke <code>mp_policy.param_dtype</code>.</p>
+<ul>
+<li>[kasus populer] parameter fp32, <code>MixedPrecisionPolicy(param_dtype=bf16)</code>
+<ul>
+<li>sebelumnya: akumulasi dan pengurangan lulusan terjadi di bf16</li>
+<li>setelah: akumulasi dan pengurangan lulusan terjadi di fp32 (2x byte pengurangan-penyebaran)</li>
+</ul>
+</li>
+<li>[kasus langka] params bf16, <code>MixedPrecisionPolicy(param_dtype=fp32)</code>
+<ul>
+<li>sebelumnya: akumulasi dan pengurangan lulusan terjadi di fp32</li>
+<li>setelah: akumulasi dan pengurangan lulusan terjadi di bf16
+Cara menangani BC: atur <code>mp_policy.reduce_dtype</code> secara eksplisit.
+Dalam akumulasi gradasi (tidak ada pengurangan-penyebaran), <code>.grad</code> param yang tidak dipecah selalu menyimpan nilai akumulasi, terlihat melalui <code>model.parameters()</code> saat tidak dipecah. Sebelum perubahan ini, <code>.grad</code> adalah <code>None</code> ketika <code>reduce_dtype</code> disetel dan berbeda dari <code>param_dtype</code> (FSDP menyimpan jumlahnya dalam buffer <code>reduce_dtype</code> yang tersembunyi).
+Versi 2.14:</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python"># fp32 parameters
+mp_policy = MixedPrecisionPolicy(param_dtype=torch.bfloat16)
+fully_shard(model, mp_policy=mp_policy)
+# gradients accumulate and reduce-scatter in bf16
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python"># fp32 parameters
+mp_policy = MixedPrecisionPolicy(param_dtype=torch.bfloat16)
+fully_shard(model, mp_policy=mp_policy)
+# gradients accumulate and reduce-scatter in fp32
+
+# to keep the 2.14 behavior, set reduce_dtype explicitly
+mp_policy = MixedPrecisionPolicy(param_dtype=torch.bfloat16, reduce_dtype=torch.bfloat16)
+fully_shard(model, mp_policy=mp_policy)
+</code></pre>
+<h2>Perpipaan Terdistribusi</h2>
+<h3><code>torch.distributed.config.pipeline_per_direction_p2p</code> diubah namanya menjadi <code>pipeline_per_edge_p2p</code> dan sekarang menggunakan satu komunikator per tepi peringkat-ke-peringkat yang diarahkan (#196666)</h3>
+<p>Nama-nama lama telah dihapus tanpa alias: pengaturan atribut memunculkan <code>AttributeError: torch.distributed.config.pipeline_per_direction_p2p does not exist</code>, dan <code>TORCH_DISTRIBUTED_PIPELINE_PER_DIRECTION_P2P</code> diabaikan secara diam-diam.
+Versi 2.14:</p>
+<pre><code class="language-python">dist_config.pipeline_per_direction_p2p = True
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">dist_config.pipeline_per_edge_p2p = True  # or TORCH_DISTRIBUTED_PIPELINE_PER_EDGE_P2P=1
+</code></pre>
+<h2>Profiler</h2>
+<h3>Jejak tumpukan C++ sekarang disimbolkan dengan <code>dladdr</code> dan bukannya <code>addr2line</code> secara default (#195462)</h3>
+<p><code>TORCH_DISABLE_ADDR2LINE</code> sekarang defaultnya aktif, karena <code>addr2line</code> lambat dan dapat hang. Bingkai C++ dalam kesalahan <code>TORCH_SHOW_CPP_STACKTRACES=1</code> dan snapshot memori CUDA sekarang menampilkan jalur perpustakaan dan offset, ditambah nama simbol hanya jika diekspor (jika tidak, <code>??</code>). Untuk memulihkan <code>addr2line</code>, atur <code>TORCH_DISABLE_ADDR2LINE=0</code> atau <code>TORCH_SYMBOLIZE_MODE=addr2line</code>.</p>
+<pre><code class="language-bash">TORCH_SHOW_CPP_STACKTRACES=1 TORCH_DISABLE_ADDR2LINE=0 python train.py
+</code></pre>
+<h3>Cuplikan memori CUDA merekam tag <code>mallocWithAddress</code> pengalokasi dalam bidang <code>internal_metadata</code> baru alih-alih menambahkannya ke <code>user_metadata</code> (#193432)</h3>
+<p><code>user_metadata</code> dalam entri jejak <code>torch.cuda.memory._snapshot()</code> sekarang persis seperti yang ditetapkan dengan <code>torch.cuda.memory._set_memory_metadata</code> (yang sekarang juga menerima dict). Alat yang menelusuri <code>user_metadata</code> untuk <code>mallocWithAddress</code> harus membaca <code>internal_metadata</code> sebagai gantinya.</p>
+<pre><code class="language-python"># 2.14
+tagged = [e for e in trace if &quot;mallocWithAddress&quot; in e[&quot;user_metadata&quot;]]
+# 2.15
+tagged = [e for e in trace if e.get(&quot;internal_metadata&quot;) == &quot;mallocWithAddress&quot;]
+</code></pre>
+<h3>Hapus properti <code>FunctionEvent.metadata_json</code> yang tidak digunakan lagi (#198265)</h3>
+<p>Mengaksesnya sekarang memunculkan <code>AttributeError: 'FunctionEvent' object has no attribute 'metadata_json'</code>, dan argumen konstruktor <code>metadata_json</code> dihapus. Gunakan <code>FunctionEvent.metadata</code>, dict yang diisi ketika <code>_ExperimentalConfig(expose_kineto_event_metadata=True)</code> disetel (bukan <code>event_metadata</code> yang tidak digunakan lagi).</p>
+<pre><code class="language-python">metadata = event.metadata_json  # 2.14: JSON string
+metadata = event.metadata  # 2.15: dict[str, Any] or None
+</code></pre>
+<h3>Ubah nama backend profiler monitor CUPTI eksperimental menjadi Cuspy, tanpa alias untuk nama lama (#195881)</h3>
+<p>Di <code>_ExperimentalConfig(custom_profiler_config=...)</code>, <code>&quot;cupti_monitor&quot;</code> sekarang menjadi <code>&quot;cuspy&quot;</code> dan <code>&quot;cupti_monitor_async_export&quot;</code> sekarang menjadi <code>&quot;cuspy_async_export&quot;</code>; nama-nama lama secara diam-diam kembali ke backend default Kineto. <code>prof.take_pending_cupti_export()</code> sekarang menjadi <code>take_pending_cuspy_export()</code> (nama lama memunculkan <code>AttributeError</code>). Lebih suka <code>torch.profiler.CuspyConfig</code> baru.</p>
+<pre><code class="language-python"># 2.14
+cfg = _ExperimentalConfig(custom_profiler_config='{&quot;backend&quot;:&quot;cupti_monitor&quot;}')
+# 2.15
+cfg = _ExperimentalConfig(custom_profiler_config='{&quot;backend&quot;:&quot;cuspy&quot;}')
+</code></pre>
+<h2>Dinamo</h2>
+<h3>Operasi tingkat tinggi sekarang menolak mutasi masukan dan aliasing di tubuhnya kecuali operasi tersebut ikut serta (#185738)</h3>
+<p>Sebelumnya, Dynamo membiarkan badan operasi tingkat tinggi bermutasi atau alias inputnya secara default. Operasi yang tidak menerapkan semantik tersebut dapat menghasilkan grafik yang tidak valid secara diam-diam. Mutasi dan aliasing kini dinonaktifkan secara default. Pembungkus bawaan yang mendukungnya (<code>wrap</code>, pos pemeriksaan, <code>autograd.Function</code>, pembungkus autocast/set-grad) ikut serta. <code>flex_attention</code> <code>mask_mod</code> dapat membaca tampilan yang diambil tetapi tidak boleh mengubah masukan atau mengembalikan alias. Pada <code>fullgraph=True</code>, mutasi atau aliasing yang tidak didukung memunculkan <code>Encountered input mutation during higher order op tracing</code> atau <code>Encountered aliasing during higher order op tracing</code>; jika tidak, grafik Dynamo rusak dan kembali ke eksekusi yang bersemangat. Tulis ulang badan operasi tingkat tinggi untuk menghindari mutasi atau aliasing.
+Misalnya, tulis ulang pengubah skor <code>flex_attention</code> di tempat sebagai operasi di luar tempat:
+Versi 2.14:</p>
+<pre><code class="language-python">def score_mod(score, b, h, q, k):
+    score.add_(1)
+    return score.clone()
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">def score_mod(score, b, h, q, k):
+    return score + 1
+</code></pre>
+<h2>Induktor</h2>
+<h3><code>torch.compiler.nested_compile_region(options=...)</code> sekarang hanya menerima daftar patch konfigurasi Induktor yang diizinkan (#195864, #195865)</h3>
+<p>Patch yang melewati <code>get_invoke_subgraph_compile_options(fw_inductor_config_patches=..., bw_inductor_config_patches=...)</code> biasanya menerima kunci <code>torch._inductor.config</code> apa pun, meskipun banyak yang diabaikan secara diam-diam. Hanya <code>fallback_by_default</code> dan <code>max_autotune</code> yang sekarang diterima; kunci lainnya menaikkan <code>ValueError: Inductor config key '&lt;key&gt;' is not supported in forward nested compile-region options</code> (atau <code>backward</code>). Terapkan opsi lain ke seluruh fungsi yang dikompilasi. Kamus patch sekarang diambil gambarnya saat opsi dibuat, sehingga mutasi selanjutnya tidak berpengaruh, dan defaultnya tidak lagi secara implisit menyetel <code>triton.autotune_at_compile_time=True</code>.
+Versi 2.14:</p>
+<pre><code class="language-python">opts = get_invoke_subgraph_compile_options(fw_inductor_config_patches={&quot;triton.multi_kernel&quot;: 1})
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">opts = get_invoke_subgraph_compile_options(fw_inductor_config_patches={&quot;max_autotune&quot;: True})
+compiled = torch.compile(fn, options={&quot;triton.multi_kernel&quot;: 1})
+</code></pre>
+<h3><code>torch.compiler.precompile</code> sekarang menjadi modul, bukan callable; tangkap dengan <code>torch.compiler.precompile.capture(...)</code> dan muat ulang dengan <code>torch.compiler.precompile.load(...)</code> (#197993, #198135, #198213)</h3>
+<p>Memanggil <code>torch.compiler.precompile(fn, *example_inputs)</code> sekarang memunculkan <code>TypeError: 'module' object is not callable</code>. <code>capture(fn, *, artifact_path, cache_path)</code> mengembalikan manajer konteks yang Anda panggil sekali di dalam blok <code>with</code>; ia menulis kedua file ketika blok keluar dengan bersih (atau pada <code>cap.save()</code>), dan <code>load</code> sekarang mengambil jalur tersebut. <code>decompositions=</code> berpindah ke <code>tracer=MakeFxTracer(decompositions=...)</code>.
+Versi 2.14:</p>
+<pre><code class="language-python">python_code, cache = torch.compiler.precompile(lambda m, x: m(x), model, x)
+f = torch.compiler.precompile.load(python_code, cache)
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">with torch.compiler.precompile.capture(lambda m, x: m(x), artifact_path=&quot;m.py&quot;, cache_path=&quot;m.cache&quot;) as cap:
+    cap(model, x)
+f = torch.compiler.precompile.load(&quot;m.py&quot;, &quot;m.cache&quot;)
+</code></pre>
+<h2>Komposabilitas</h2>
+<h3>Dalam fungsionalisasi, keluaran <code>split</code>, <code>split_with_sizes</code>, atau <code>unbind</code> yang dibuat ulang kini dibuat ulang sebagai <code>slice</code> atau <code>select</code> tunggal dari basisnya, sehingga <code>grad_fn</code>-nya adalah <code>SliceBackward0</code>/<code>SelectBackward0</code>, bukan <code>SelectBackward0</code> <code>SplitBackward0</code>/<code>SplitWithSizesBackward0</code>/<code>UnbindBackward0</code> (#194037)</h3>
+<p>Hal ini sangat mengurangi waktu kompilasi untuk kode yang mengubah banyak tampilan <code>split()</code> (misalnya 32 detik menjadi 15 detik dengan 128 tampilan). Gradien tidak berubah, tetapi kesalahan yang ada sekarang memberi nama operasi baru dengan indeks keluaran 0: Kode <code>RuntimeError: Output 0 of Select is a view and is being modified inplace.</code> yang memeriksa nama <code>grad_fn</code>, cocok dengan teks kesalahan lama, atau pencocokan pola node <code>split</code>/<code>unbind</code> dalam grafik yang difungsikan perlu diperbarui. Tidak ada pilihan untuk mengembalikan perilaku sebelumnya.
+Versi 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; out = torch.func.functionalize(f)(x)  # f returns base.unbind(0)[1] after base.add_(1)
+&gt;&gt;&gt; out.grad_fn
+&lt;UnbindBackward0 object at 0x...&gt;
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">&gt;&gt;&gt; out = torch.func.functionalize(f)(x)
+&gt;&gt;&gt; out.grad_fn
+&lt;SelectBackward0 object at 0x...&gt;
+</code></pre>
+<h2>Rekayasa Rilis</h2>
+<h3>Roda PyPI kini dikirimkan dengan CUDA 13.2, dan roda CUDA 12.6 dan CUDA 13.0 tidak lagi dipublikasikan (#196249, #198913)</h3>
+<p>Roda PyPI default berpindah dari CUDA 13.0 ke CUDA 13.2. Roda 2.15 adalah <code>cu132</code> dan <code>cu134</code>; <code>cu126</code> dan <code>cu130</code> tidak lagi dibuat. Roda CUDA 13 memerlukan driver NVIDIA 580 atau lebih baru dan GPU Turing (<code>sm_75</code>) atau lebih baru, jadi GPU Maxwell, Pascal, dan Volta serta host dengan driver CUDA 12.x harus tetap menggunakan 2.14.
+Versi 2.15:</p>
+<pre><code class="language-bash"># PyPI wheel now uses CUDA 13.2
+pip install torch
+
+# CUDA 13.4 wheels
+pip install torch --index-url https://download.pytorch.org/whl/cu134
+
+# To stay on CUDA 12.6 or CUDA 13.0, pin PyTorch 2.14:
+pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu126  # or cu130
+</code></pre>
+<h3>Roda Python 3.10 tidak lagi dipublikasikan (#198233, #199398)</h3>
+<p>PyTorch 2.15 meningkatkan versi Python minimum yang didukung untuk biner menjadi 3.11: tidak ada roda <code>cp310</code> yang dibuat untuk <code>torch</code> atau roda Triton, dan CI tidak lagi menguji Python 3.10. Pada Python 3.10, <code>pip</code> tidak dapat menemukan roda 2.15. Tingkatkan ke Python 3.11 atau lebih baru, atau tetap menggunakan PyTorch 2.14.
+Versi 2.14:</p>
+<pre><code class="language-bash">python3.10 -m pip install torch  # cp310 wheel available
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-bash">python3.11 -m pip install torch==2.15.0  # Python 3.11 through 3.15 (including 3.14t and 3.15t)
+</code></pre>
+<h3>Roda ROCm berpindah ke ROCm 7.14 dan 10.0; Roda ROCm 7.2 dan kernel gfx900/gfx906 dijatuhkan (#194919)</h3>
+<p>Pengguna gfx900 (MI25) dan gfx906 (MI50/MI60, Radeon VII) dapat tetap menggunakan 2.14 (<code>rocm7.2</code>) atau membangun dari sumber dengan target tersebut di <code>PYTORCH_ROCM_ARCH</code>.</p>
+<pre><code class="language-bash">pip install torch --index-url https://download.pytorch.org/whl/rocm7.14  # or rocm10.0
+</code></pre>
+<h3>Roda CUDA Linux tidak lagi bergantung pada pustaka cuRAND (#194850)</h3>
+<p>PyTorch hanya menggunakan perangkat cuRAND API, jadi <code>torch</code> tidak lagi menghubungkan <code>libcurand</code>, tidak lagi memuatnya di <code>import torch</code>, dan persyaratan CUDA roda tidak lagi menyertakan cuRAND. Ekstensi atau pustaka yang memanggil host cuRAND API (misalnya <code>curandCreateGenerator</code>) dan mengandalkan <code>pip install torch</code> yang membawa pustaka cuRAND bisa gagal memuat <code>libcurand.so</code> dan sekarang harus menginstalnya sendiri.
+Versi 2.15:</p>
+<pre><code class="language-bash">pip install torch
+pip install &quot;cuda-toolkit[curand]==13.2.2&quot;  # match the toolkit version of your wheel
+</code></pre>
+<h2>CUDA</h2>
+<h3><code>torch.histc(..., out=...)</code> di CUDA sekarang memunculkan kesalahan ketika <code>out</code> tidak memiliki tipe d yang sama dengan inputnya (#196100)</h3>
+<p>CUDA biasanya melakukan cast secara diam-diam ke tipe <code>out</code> apa pun. Sekarang ia mencocokkan CPU dan MPS dan menolak ketidakcocokan, bahkan ketidakcocokan yang melebar. Hitung tanpa <code>out</code> dan transmisikan sebagai gantinya.
+Versi 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.histc(x, bins=4, min=-2.0, max=2.0, out=int64_out)  # silently truncated
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">RuntimeError: torch.histogram: input tensor and hist tensor should have the same dtype, but got input float and hist long int
+&gt;&gt;&gt; int64_out.copy_(torch.histc(x, bins=4, min=-2.0, max=2.0))  # workaround
+</code></pre>
+<h3>Pada CUDA, ruang kerja cuBLAS dan cuBLASLt sekarang dialokasikan untuk setiap operasi alih-alih di-cache per pegangan dan aliran (#194311)</h3>
+<p>Grafik yang diambil secara terpisah pada satu aliran dapat berbagi ruang kerja cache dan gagal diputar ulang dengan <code>CUDA error: an illegal memory access was encountered</code>. Ruang kerja sekarang dikosongkan setelah setiap operasi, jadi <code>torch.cuda.memory_allocated()</code> mengecualikannya dan pegangan dari <code>torch.cuda.current_blas_handle()</code> tidak memiliki ruang kerja Aten yang terpasang. Setel <code>TORCH_CUBLAS_WORKSPACE_CACHE=1</code> untuk memulihkan caching (tidak aman dengan banyak grafik dalam satu aliran). <code>TORCH_CUBLASLT_UNIFIED_WORKSPACE</code> sekarang hanya berlaku jika caching diaktifkan. ROCm mempunyai perubahan yang cocok (#196920).
+Versi 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.mm(a, a, out=out)
+&gt;&gt;&gt; torch.cuda.memory_allocated() - before &gt; 0  # workspace stays allocated
+True
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.cuda.memory_allocated() - before  # freed after the op
+0
+</code></pre>
+<h2>CPU (Arch64)</h2>
+<h3>Float32 <code>torch.sin</code> dan <code>torch.cos</code> pada CPU Arm (NEON dan SVE) sekarang menggunakan kernel 3.5-ULP SLEEF dan bukan kernel 1.0-ULP, menyamai akurasi implementasi x86 AVX2 dan berjalan 1,7x-2,4x lebih cepat pada Neoverse V1/V2 (#196315)</h3>
+<p>Hasil Float32 <code>sin</code> dan <code>cos</code> di Arm sekarang dapat berbeda dari rilis sebelumnya di bit terakhir. Perbandingan bit demi bit terhadap keluaran emas yang disimpan, <code>torch.equal</code>, atau <code>torch.testing.assert_close</code> dengan <code>rtol=0, atol=0</code> mungkin gagal; toleransi <code>assert_close</code> default tidak terpengaruh. Tidak ada saklar untuk memulihkan kernel sebelumnya; jika Anda membutuhkan akurasi yang lebih ketat, hitung dalam float64 dan kembalikan.
+Versi 2.14:</p>
+<pre><code class="language-python">&gt;&gt;&gt; x.cos()  # float32 on Arm: within 1 ULP
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">&gt;&gt;&gt; x.cos()  # float32 on Arm: within 2 ULP
+&gt;&gt;&gt; x.double().cos().float()  # workaround: correctly rounded
+</code></pre>
+<h2>anggota parlemen</h2>
+<h3>Backend MPS sekarang memerlukan macOS 15 (Sequoia) atau lebih baru (#199261, #200290)</h3>
+<p>macOS 14 telah mencapai akhir masa pakainya, sehingga solusi MPS-nya telah dihapus. Di macOS 14, <code>torch.backends.mps.is_available()</code> mengembalikan <code>False</code> dan mengalokasikan pada <code>mps</code> memunculkan kesalahan di bawah ini. Untuk tetap menggunakan MPS, tetap menggunakan PyTorch 2.14 atau tingkatkan macOS; Pembuatan CPU masih berjalan di macOS lama. Ekstensi C++: <code>at::mps::MacOSVersion::MACOS_14_4</code> telah dihapus.</p>
+<pre><code class="language-python">&gt;&gt;&gt; torch.ones(2, device=&quot;mps&quot;)  # 2.15 on macOS 14
+RuntimeError: The MPS backend is supported on macOS 15.0+. Current OS version can be queried using `sw_vers`
+</code></pre>
+<p>##XPU</p>
+<h3>Hapus properti <code>allocator</code> dari <code>torch.xpu.MemPool</code>, sejajarkan dengan akselerator lainnya (#192041)</h3>
+<p><code>torch.xpu.MemPool</code> tidak lagi menampilkan pengalokasi yang digunakan untuk membuatnya, jadi <code>pool.allocator</code> kini memunculkan <code>AttributeError</code>. Simpan referensi Anda sendiri ke pengalokasi; meneruskan satu ke konstruktor <code>MemPool</code> tidak berubah.
+Sebelumnya:</p>
+<pre><code class="language-python">pool = torch.xpu.MemPool(allocator.allocator())
+my_allocator = pool.allocator
+</code></pre>
+<p>Setelah:</p>
+<pre><code class="language-python">my_allocator = allocator.allocator()
+pool = torch.xpu.MemPool(my_allocator)
+</code></pre>
+<h2>Bagian Depan Kompleks</h2>
+<h3>Operasi yang tidak ditentukan untuk masukan kompleks kini menaikkan <code>TypeError</code> dan bukannya <code>RuntimeError</code> (#192350)</h3>
+<p>Ini mencakup operasi yang bergantung pada pesanan (<code>sort</code>, <code>argsort</code>, <code>topk</code>, <code>argmax</code>/<code>argmin</code>, <code>max</code>/<code>min</code> dengan <code>dim</code>, <code>maximum</code>/<code>minimum</code>, <code>fmax</code>/<code>fmin</code>, <code>aminmax</code>), <code>isposinf</code>/<code>isneginf</code>, <code>view_as_real</code>/<code>imag</code> pada tensor nyata, dan <code>view_as_complex</code> pada tensor kompleks, cocok dengan Python (<code>1j &lt; 2j</code> adalah <code>TypeError</code>). <code>except RuntimeError:</code> tidak lagi menangkapnya; tangkap <code>(RuntimeError, TypeError)</code>. Operasi yang belum diimplementasikan untuk suatu dtype (misalnya <code>rad2deg</code>, <code>nansum</code>, <code>heaviside</code> di kompleks, <code>topk</code>/<code>argmax</code> di bool) sekarang menaikkan <code>NotImplementedError</code>, yang masih ditangkap oleh <code>except RuntimeError:</code>. <code>max()</code>/<code>min()</code>/<code>amax</code>/<code>amin</code> penuh tidak berubah.</p>
+<pre><code class="language-python">torch.sort(torch.randn(3, dtype=torch.cfloat))
+# 2.14: RuntimeError:  Sort does not support complex dtypes on CPU
+# 2.15: TypeError:  Sort does not support complex dtypes on CPU
+</code></pre>
+<h1>Penghentian</h1>
+<h2>Pengoptimal</h2>
+<h3>Meneruskan parameter <code>set</code> ke pengoptimal tidak digunakan lagi dan sekarang memancarkan <code>FutureWarning</code>; itu akan menjadi kesalahan pada rilis mendatang (#198710)</h3>
+<p>Urutan iterasi yang disetel dapat berubah antar proses, sehingga status pengoptimal dapat secara diam-diam tidak cocok dengan parameter saat memuat ulang. Peringatan itu berbunyi: <code>optimizer parameters need to be organized in ordered collections, but the ordering of tensors in sets will change between runs. Please use a list instead.</code></p>
+<pre><code class="language-python">opt = torch.optim.Adam(set(model.parameters()))  # 2.15: FutureWarning
+opt = torch.optim.Adam(list(model.parameters()))  # recommended
+</code></pre>
+<h2>Frontend Aljabar Linier</h2>
+<h3>MAGMA tidak digunakan lagi untuk faktorisasi LU dengan berputar pada CUDA: <code>torch.linalg.lu_factor</code>, <code>torch.linalg.lu</code>, dan operasi yang menggunakannya secara internal (<code>torch.linalg.solve</code>, <code>torch.linalg.inv</code>, <code>torch.linalg.det</code>, <code>torch.linalg.slogdet</code>) sekarang selalu menggunakan cuSOLVER (#190661)</h3>
+<p>Ini hanya memengaruhi kode yang menyetel <code>torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)</code>: LU yang diputar sekarang tetap menggunakan cuSOLVER; kernel LU batch bawaan yang baru menggantikan MAGMA untuk batch besar. Ketika MAGMA lebih disukai, panggilan pertama memperingatkan: <code>linalg.lu_factor: MAGMA, as a linear algebra backend, is deprecated and will be removed in future releases.</code> <code>pivot=False</code> masih menggunakan MAGMA ketika lebih disukai. Untuk menghindari peringatan, gunakan backend default atau cuSOLVER.</p>
+<pre><code class="language-python">torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)
+LU, pivots = torch.linalg.lu_factor(A)  # 2.14: MAGMA; 2.15: cuSOLVER + UserWarning
+torch.backends.cuda.preferred_linalg_library(&quot;default&quot;)  # recommended
+</code></pre>
+<h2>Profiler</h2>
+<h3><code>torch.autograd.profiler.load_nvprof</code>, <code>parse_nvprof_trace</code> dan <code>EnforceUnique</code> tidak digunakan lagi dan akan dihapus di PyTorch 2.17 (#198396)</h3>
+<p><code>nvprof</code> tidak mendukung GPU terbaru. Mereka sekarang memancarkan <code>FutureWarning</code> seperti <code>`torch.autograd.profiler.load_nvprof` is deprecated and will be removed in PyTorch 2.17.</code> Use <code>torch.profiler.profile</code> or Nsight Systems with <code>torch.autograd.profiler.emit_nvtx()</code>.</p>
+<pre><code class="language-python">events = torch.autograd.profiler.load_nvprof(&quot;trace.prof&quot;)  # 2.14
+with torch.profiler.profile() as prof:  # 2.15
+    run_workload()
+</code></pre>
+<h3><code>FunctionEvent.event_metadata</code> tidak digunakan lagi dan digantikan oleh <code>FunctionEvent.metadata</code> (#198405)</h3>
+<p><code>metadata</code> adalah <code>dict[str, Any]</code> yang diketik dengan semua yang dimiliki <code>event_metadata</code>. Mengakses <code>event_metadata</code> memancarkan <code>FutureWarning: </code>event_metadata<code>is deprecated. Use</code>metadata<code> instead.</code></p>
+<pre><code class="language-python">grid = event.event_metadata.grid  # 2.14
+grid = event.metadata[&quot;grid&quot;]  # 2.15
+</code></pre>
+<h2>Induktor</h2>
+<h3>Tidak lagi menggunakan <code>torch._inductor.config.triton.use_block_ptr</code> karena Triton menghapus penunjuk bloknya API (#191007)</h3>
+<p>Dengan Triton yang tidak lagi menyediakan penunjuk blok, <code>use_block_ptr=True</code> sekarang menjadi larangan operasi yang kembali ke jalur pengindeksan default dengan <code>FutureWarning: config.triton.use_block_ptr=True but the installed Triton no longer provides the block-pointer frontend API</code> satu kali, bukannya gagal dengan <code>CompilationError: ... Block pointers have been removed in favor of the tensor descriptor API</code>. Gunakan deskriptor tensor sebagai gantinya.
+Versi 2.14:</p>
+<pre><code class="language-python">torch._inductor.config.triton.use_block_ptr = True
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">torch._inductor.config.triton.use_tensor_descriptor = True
+</code></pre>
+<h3>Menghentikan pengaturan no-op <code>torch._inductor.config.use_mixed_mm</code> dan <code>torch._inductor.config.mixed_mm_choice</code> (#193721)</h3>
+<p>Pengaturan ini telah diabaikan sejak jalur <code>mixed_mm</code> yang disetel telah dihapus. Pembacaan atau pengaturan sekarang mengeluarkan <code>FutureWarning</code> satu kali seperti <code>torch._inductor.config.use_mixed_mm is deprecated and does not do anything</code>. <code>autoheuristic_collect.mixed_mm</code> dan <code>autoheuristic_use.mixed_mm</code> telah dihapus, dan <code>&quot;mixed_mm&quot;</code> tidak lagi menjadi default <code>TORCHINDUCTOR_AUTOHEURISTIC_USE</code>. Hapus pengaturan ini dari kode Anda.
+Versi 2.14:</p>
+<pre><code class="language-python">torch._inductor.config.use_mixed_mm = True  # silently ignored
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python"># FutureWarning; delete the line
+</code></pre>
+<h3>Ganti nama <code>torch._inductor.config.benchmark_epilogue_fusion</code> menjadi <code>benchmark_template_fusion</code> dan <code>max_epilogue_benchmarked_choices</code> menjadi <code>max_template_fusion_benchmarked_choices</code> (#198430)</h3>
+<p>Pengaturannya juga mencakup fusi prolog, jadi nama-nama lama menyesatkan. Nama-nama lama tetap menjadi alias yang tidak digunakan lagi dan mengeluarkan <code>FutureWarning</code> satu kali. Variabel lingkungan sekarang menjadi <code>TORCHINDUCTOR_BENCHMARK_TEMPLATE_FUSION</code>; <code>TORCHINDUCTOR_BENCHMARK_EPILOGUE_FUSION</code> masih dibaca sebagai cadangan.
+Versi 2.14:</p>
+<pre><code class="language-python">torch._inductor.config.benchmark_epilogue_fusion = False
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">torch._inductor.config.benchmark_template_fusion = False
+</code></pre>
+<h2>CUDA</h2>
+<h3><code>torch.cuda.graph_annotations.clear_kernel_annotations()</code> tidak digunakan lagi dan sekarang mengeluarkan <code>FutureWarning</code> (#195398)</h3>
+<p>Registri anotasi kernel grafik CUDA sekarang dibersihkan sendiri: anotasi dimasukkan kembali ke grafik yang dapat dieksekusi ketika dibuat instance-nya dan dihapus ketika grafik tersebut dimusnahkan. Global clear juga membuang anotasi untuk grafik yang masih aktif. Hapus panggilan tersebut, dan setel ulang atau hapus grafik untuk menghilangkan anotasinya.
+Versi 2.14:</p>
+<pre><code class="language-python">annotations = get_kernel_annotations()
+clear_kernel_annotations()
+</code></pre>
+<p>Versi 2.15:</p>
+<pre><code class="language-python">annotations = get_kernel_annotations()
+# No clear needed; g's annotations are dropped when g is reset or destroyed.
+</code></pre>
+<h1>Fitur Baru</h1>
+<h2>obor.nn</h2>
+<ul>
+<li>Tambahkan <code>torch.nn.functional.scaled_addmm</code> dan <code>scaled_addmm_</code> di tempat, yang menghitung <code>beta * input + alpha * scaled_mm(mat1, mat2)</code> dalam satu cuBLASLt GEMM di CUDA dengan resep penskalaan yang sama seperti <code>scaled_mm</code>; juga didukung pada <code>torch.compile</code> (#195409, #195410)</li>
+</ul>
+<h2>Pengoptimal</h2>
+<ul>
+<li>Tambahkan <code>torch.optim.functional</code>, sebuah modul publik dari pengoptimal fungsional (<code>adam</code>, <code>adamw</code>, <code>sgd</code>, <code>muon</code> dan lainnya) yang menjalankan implementasi yang sama seperti kelas pengoptimal sementara pemanggil mengelola parameter, gradien dan keadaan (#194986)</li>
+</ul>
+<h2>Otomatis</h2>
+<ul>
+<li>Tambahkan <code>ctx.input_grad_buffers</code> ke <code>torch.autograd.Function</code> kustom secara terbalik, memperlihatkan buffer akumulasi gradien mesin (atau <code>None</code> bila tidak tersedia) sehingga kernel yang menyatu dapat mengakumulasi gradien input di tempatnya dan mengembalikan <code>None</code> untuk itu. Ketersediaan bergantung pada urutan mundur, jadi simpanlah cadangan yang tidak pada tempatnya; buffer harus diperbarui secara sinkron dalam panggilan <code>backward</code> saat ini, dan properti tidak tersedia dengan <code>create_graph=True</code>, deteksi anomali, atau post-hook pada node penghasil (#196491)</li>
+<li>Tambahkan <code>torch.autograd.graph.queue_callback(callback)</code>, API publik untuk menjalankan panggilan balik ketika penerusan mundur saat ini selesai (#193958)</li>
+</ul>
+<h2>Didistribusikan (c10d)</h2>
+<ul>
+<li>Tambahkan transportasi satu sisi eksperimental API, <code>torch.distributed._transport</code>, dengan backend NIXL dan transfer urutan aliran yang dapat ditangkap grafik CUDA (#195643, #197032, #198889, #198918)</li>
+<li>Tambahkan pengawas Python murni eksperimental, <code>torch.distributed._watchdog</code>, yang mendeteksi operasi CPU dan GPU yang terhenti di backend terdistribusi Python dan membuang tumpukan thread pada batas waktu (#192075)</li>
+<li>Tambahkan <code>get_peer_cft_handle(peer)</code> dan <code>get_multimem_cft_handle()</code> ke memori simetris NCCL untuk NCCL Compute Fabric Transport (#191685)</li>
+<li>Tambahkan <code>ProcessGroupNCCL.Options.lazy_init</code> sehingga grup <code>nccl</code> dan <code>nccl-lazy</code> membuat komunikatornya pada penggunaan pertama alih-alih mengalokasikan ~200 MiB di <code>new_group</code> (#200020)</li>
+</ul>
+<h2>Pos Pemeriksaan Terdistribusi</h2>
+<ul>
+<li><code>FsspecReader</code> dan <code>FsspecWriter</code> kini bersifat publik di <code>torch.distributed.checkpoint</code>, dan <code>FsspecWriter</code> mendukung <code>dcp.async_save</code> melalui argumen <code>cache_staged_state_dict</code> baru yang ditempatkan sebelum <code>overwrite</code> (meneruskan <code>overwrite</code> dan argumen selanjutnya berdasarkan kata kunci); mengimpor modul <code>_fsspec_filesystem</code> pribadi lama memancarkan <code>DeprecationWarning</code> (#188698)</li>
+</ul>
+<h2>FSDP2 yang didistribusikan</h2>
+<ul>
+<li>Tambahkan <code>FSDPModule.set_manual_backward_finalization(True)</code> dan <code>FSDPModule.finalize_backward()</code> untuk menjalankan pengurangan gradien dan penataan ulang pada titik yang dipilih alih-alih dalam panggilan balik akhir autograd (#196640)</li>
+<li>Tambahkan <code>finalize_backward(async_op=True)</code>, yang mengembalikan <code>GradientReductionHandle</code> sehingga pengurangan gradien dapat tumpang tindih dengan komputasi lainnya (#196724)</li>
+<li>Tambahkan <code>FSDPModule.set_keep_unsharded_storage()</code> untuk menjaga penyimpanan parameter yang tidak terpecah dialokasikan di seluruh <code>reshard()</code> (#198417)</li>
+<li>Biarkan parameter subkelas tensor membebaskan buffer pengumpulan semua mentah tepat setelah <code>fsdp_post_all_gather</code> dengan menerapkan <code>fsdp_should_release_all_gather_outputs_after_post_all_gather()</code> (#194114)</li>
+</ul>
+<h2>Perpipaan Terdistribusi</h2>
+<ul>
+<li>Tambahkan <code>PipelineStage.register_forward_context(factory)</code> untuk membungkus setiap tahapan ke depan dalam manajer konteks yang menerima indeks tahapan dan microbatch (#196462)</li>
+<li>Tambahkan <code>torch.distributed.pipelining.analyze_pipeline_activation_liveness</code>, yang menghitung masa aktivasi dan slot penyimpanan yang dapat digunakan kembali dari jadwal (#196464)</li>
+</ul>
+<h2>PerangkatMesh</h2>
+<ul>
+<li>Tambahkan <code>DeviceMesh.abort()</code> eksperimental untuk membatalkan semua grup proses dari jaring akar, menghindari hang ketika rekan keluar lebih awal (#189655)</li>
+</ul>
+<h2>Profiler</h2>
+<ul>
+<li>Tambahkan <code>torch.profiler.ProfilerActivityConfig</code> dan <code>torch.profiler.PerformanceMetricsConfig</code> untuk mengonfigurasikan koleksi per grup aktivitas, seperti penghitung kinerja perangkat keras CUDA (#196065)</li>
+<li>Tambahkan <code>torch.profiler.CuspyConfig</code> untuk mengaktifkan backend koleksi Cuspy CUDA eksperimental tanpa <code>_ExperimentalConfig</code> (#196066)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Tambahkan <code>torch.compiler.config.static_sources</code> (<code>TORCH_COMPILE_STATIC_SOURCES</code>), kebalikan dari <code>dynamic_sources</code>, mencantumkan sumber yang tetap statis bahkan dalam bentuk dinamis otomatis, PGO, atau <code>dynamic=True</code>, namun tidak <code>mark_dynamic</code> eksplisit (#193626)</li>
+<li>Biarkan backend kustom menentukan callable <code>_dynamo_backend_init</code> yang berjalan ketika <code>torch.compile()</code> menyelesaikan backend, sehingga backend di luar pohon dapat memuat perpustakaan asli atau menyiapkan perangkat dan gagal dengan cepat (#192345)</li>
+</ul>
+<h2>Induktor</h2>
+<ul>
+<li>Tambahkan pekerja kompilasi Induktor berbasis thread untuk Python berulir bebas, dipilih dengan <code>TORCH_COMPILE_WORKER_MODE=thread</code> atau <code>auto</code> untuk menghindari overhead proses-spawn dan pickling (#179547, #179548)</li>
+<li>Tambahkan backend penyetelan otomatis FlyDSL GEMM eksperimental untuk ROCm gfx950, mencakup FP16/BF16 <code>mm</code>, <code>grouped_mm</code> dan MXFP4/MXFP8 <code>scaled_mm</code>, diaktifkan dengan menambahkan <code>FLYDSL</code> ke <code>torch._inductor.config.max_autotune_gemm_backends</code> (#190903, #192877, #194032, #194303, #194981, #196719)</li>
+</ul>
+<h2>Induktor Terdepan (AOTI)</h2>
+<ul>
+<li>Tambahkan argumen <code>num_runners</code> dan <code>use_stream_affinity</code> ke <code>torch._inductor.aoti_load_package</code>, yang menjaga setiap aliran CUDA atau XPU yang bukan nol pada contoh model yang sama di seluruh panggilan (#194783)</li>
+<li>Tambahkan pengamat siklus hidup opsional ke C++ <code>AOTIModelContainerRunner</code>: lampirkan <code>torch::inductor::AOTIModelContainerObserver</code> dengan <code>set_observer()</code> untuk mendapatkan callback awal/akhir seputar inferensi, pertukaran konstan dan pelipatan konstan (#193999)</li>
+</ul>
+<h2>Pencarian ke depan</h2>
+<ul>
+<li>Tambahkan modul <code>torch.foreach</code> publik (beta), yang mengekspos operasi multi-tensor <code>torch._foreach_*</code> di bawah nama yang stabil dan terdokumentasi (misalnya <code>torch.foreach.mul_(params, 3)</code>) dengan nama parameter yang mengikuti operasi biasa (#193607)</li>
+</ul>
+<h2>C++ Bagian Depan</h2>
+<ul>
+<li>Menambahkan <code>torch::stable::sort</code> ke ABI stabil (#198038)</li>
+<li>Membuat lebih banyak pembantu <code>c10/util</code> tersedia hanya header di bawah <code>torch/headeronly/util</code> (#194673, #194781)</li>
+<li>Tambahkan konversi ABI stabil untuk objek <code>torch.dtype</code>/<code>torch.device</code> Python dan cek <code>torch::stable::is_tensor_pyobject</code> (#192774)</li>
+</ul>
+<h2>Rekayasa Rilis</h2>
+<ul>
+<li>Aktifkan backend FlashAttention <code>scaled_dot_product_attention</code> di build dan wheel Windows CUDA untuk Ampere dan GPU yang lebih baru. Ini sebelumnya dinonaktifkan di Windows, jadi SDPA kembali ke backend matematika; dalam tolok ukur GQA (bf16, panjang urutan 2048) pada RTX 5090 forward pass turun dari 11.5 ms ke 0.49 ms (#186343)</li>
+<li><code>torch.compile</code> sekarang berfungsi pada Python 3.15 (sebelumnya menaikkan <code>RuntimeError: torch.compile is not supported on Python 3.15+</code>; pemeriksaan sekarang berlaku untuk Python 3.16 dan yang lebih baru), dan roda Python 3.15 dan 3,15t dibuat dengan menggunakan CPython 3.15.0rc2, setelah pembekuan ABI, sebagai pengganti rilis beta (#178393, #199356)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Tambahkan <code>GreenContext.split</code> dan <code>torch.cuda.green_contexts.SMPartition</code> untuk membuat konteks ramah lingkungan dengan alokasi SM yang terpisah, ditambah properti <code>GreenContext.sm_count</code> yang melaporkan SM yang sebenarnya dialokasikan; memerlukan driver CUDA dan <code>cuda.bindings</code> 13.1 atau lebih baru (#198278)</li>
+<li>Tambahkan <code>locality_domain_ids</code> ke <code>GreenContext.split</code> dan <code>SMPartition.split</code>, bersama dengan <code>get_num_locality_domains()</code> dan <code>is_localization_supported()</code>, untuk membatasi partisi SM ke domain lokalitas perangkat keras; memerlukan driver CUDA dan <code>cuda.bindings</code> 13.4 atau lebih baru (#198279)</li>
+<li>Tambahkan mode <code>&quot;bfx9&quot;</code> untuk <code>torch.backends.cuda.matmul.fp32_precision</code> yang mempertahankan input dan output FP32 tetapi memungkinkan cuBLAS menggunakan algoritme BF16x9 pada kemampuan komputasi GPU 10.0 dan 10.3; memerlukan CUDA 12.9 atau versi yang lebih baru (#195301)</li>
+<li>Catat tumpukan peluncuran Python dari setiap simpul grafik CUDA selama penangkapan dengan <code>annotation_config={&quot;record_py_stacks&quot;: True}</code>, baca melalui <code>torch.cuda.graph_annotations.get_kernel_py_stacks()</code> (membutuhkan CUPTI &gt;= 13.3) (#198419)</li>
+</ul>
+<h2>cuDNN</h2>
+<ul>
+<li>Mendukung perhatian kueri yang dikelompokkan secara kausal dengan cache KV berhalaman di backend cuDNN <code>torch.nn.attention.varlen</code> (<code>varlen_attn</code> dan <code>varlen_attn_out</code>), mengaktifkan dimensi head 256 dengan cache KV berhalaman pada GPU Blackwell; memerlukan cuDNN 9.24 atau lebih baru (#195650)</li>
+</ul>
+<h2>anggota parlemen</h2>
+<ul>
+<li>Tambahkan aliran MPS publik API (<code>torch.mps.Stream</code>, <code>current_stream()</code>, <code>default_stream()</code>, <code>set_stream()</code>, pengelola konteks <code>torch.mps.stream()</code>) dan <code>Tensor.record_stream</code> di MPS (#191415, #193464)</li>
+<li>Tambahkan dukungan <code>torch.float8_e4m3fn</code> di MPS (#194074, #196915, #196918, #196945, #196955, #197383, #197801)</li>
+<li>Mendukung input <code>float8_e4m3fn</code> di <code>torch.nn.functional.scaled_mm</code> pada MPS (#196916)
+##XPU</li>
+<li>Pemrograman Kernel SYCL yang Disederhanakan: Tambahkan dukungan kernel fungsi bebas SYCL ke backend XPU dan migrasikan sebagian besar kernel SYCL yang ada ke dalamnya, sehingga kode perangkat dapat ditulis sebagai fungsi bebas eksplisit dalam gaya yang lebih intuitif daripada fungsi verbose (#196387, #196932, #198200, #198720, #200289)</li>
+<li>Kemampuan Runtime XPU yang Ditingkatkan: Mendukung berbagi <code>torch.xpu.Event</code> di seluruh proses, melalui <code>torch.multiprocessing</code> atau <code>ipc_handle()</code> / <code>from_ipc_handle()</code> pada acara yang dibuat dengan <code>interprocess=True</code> (#191182, #192495, #193399, #192514)</li>
+<li>Peningkatan Pengalaman Pembuatan Profil XPU: Tambahkan visibilitas tingkat kernel ke pemutaran ulang Grafik XPU, korelasi lintas peringkat untuk kolektif XCCL, dan pengumpulan penghitung perangkat keras per kernel di seluruh GPU Intel dalam beban kerja multi-GPU ke profiler XPU (#195128, #198200)</li>
+</ul>
+<h1>Perbaikan</h1>
+<h2>Python Bagian Depan</h2>
+<ul>
+<li>Menjenuhkan batas skalar bilangan bulat di luar rentang dalam <code>clamp</code> dan <code>hardtanh</code> alih-alih membungkus atau menaikkan (misalnya <code>torch.clamp(uint8_tensor, min=-255)</code> adalah larangan pengoperasian) (#193169)</li>
+<li>Mendukung dimensi batch kosong dalam operasi FFT pada CPU, CUDA dan MPS (#190483)</li>
+<li>Tambahkan <code>skip_unsupported</code> ke <code>FlopCounterMode</code> untuk memperingatkan daripada gagal pada operator tingkat tinggi tanpa rumus FLOP, dan hitung <code>flex_attention</code> FLOP (#167224)</li>
+<li>Mendukung anotasi <code>Optional[list[Tensor]]</code> di <code>torch.library.infer_schema</code> dan <code>custom_op</code> (#187012)</li>
+<li>Jadikan <code>torch.iinfo</code> dan <code>torch.finfo</code> dapat di-hash (#193290)</li>
+<li>Beri nama pengelola konteks dalam penelusuran balik melalui dekorator gaya <code>torch.no_grad</code> (#186502)</li>
+<li>Meningkatkan jenis stub untuk ekspor ulang <code>Tensor @ scalar</code> dan <code>torch.utils</code> (#195220, #195289)</li>
+<li>Tambahkan dukungan <code>uint16</code>, <code>uint32</code> dan <code>uint64</code> ke <code>torch.clamp</code>, <code>torch.maximum</code> dan <code>torch.minimum</code> pada CPU dan CUDA (#189953)</li>
+</ul>
+<h2>obor.nn</h2>
+<ul>
+<li>Mendukung target label lunak dengan <code>reduction=&quot;none&quot;</code> pada jalur <code>linear_cross_entropy</code> yang terpotong (#188296)</li>
+<li>Izinkan FlashAttention-4 di <code>scaled_dot_product_attention</code> dengan dimensi kepala kueri/kunci dan nilai yang berbeda (#193039)</li>
+<li>Mendukung <code>bicubic</code> <code>F.interpolate</code> deterministik ke belakang (#193707)</li>
+<li>Mendukung mode <code>bicubic</code> untuk input 5-D di <code>F.grid_sample</code> (#194787)</li>
+<li>Izinkan <code>varlen_attn</code> mengirimkan perhatian kausal ke cuDNN (#193630)</li>
+<li>Tambahkan <code>weight</code> ke stub tipe <code>F.mse_loss</code> (#196126)</li>
+</ul>
+<h2>Pengoptimal</h2>
+<ul>
+<li>Validasi <code>lambd</code> dan <code>alpha</code> di <code>torch.optim.ASGD</code> (#193303)</li>
+<li>Jalankan pemeriksaan kesehatan pengambilan grafik pengoptimal pada semua akselerator (#194362)</li>
+</ul>
+<h2>Otomatis</h2>
+<ul>
+<li>Tambahkan AD mode mundur dan maju untuk fungsi Bessel <code>torch.special</code> (#189872)</li>
+<li>Tambahkan IKLAN mode maju untuk <code>F.grid_sample</code> (#195280)</li>
+<li>Tambahkan <code>torch._functorch.config.activation_memory_budget_require_full_coverage</code> agar <code>region_activation_memory_budget</code> berlaku pada keseluruhan grafik yang dikompilasi (#195932)</li>
+<li>Izinkan pembacaan <code>Tensor.grad_dtype</code> pada tensor non-daun (#190852)</li>
+</ul>
+<h2>Didistribusikan</h2>
+<ul>
+<li>Menjadikan penjaga Dynamo portabel di bawah <code>compile_on_one_rank</code> (#196150, #196938, #196939, #196940)</li>
+</ul>
+<h2>Didistribusikan (c10d)</h2>
+<ul>
+<li>Perluas backend NCCL baru: estimasi runtime kolektif, pengalokasi NCCL untuk tensor backend, jalur <code>reconfigure()</code> yang dapat menyusut/tumbuh, kesalahan pencocokan warisan, dan jendela serta konfigurasi ulang pada ROCm (#192854, #192855, #199240, #194953, #193282, #194774)</li>
+<li>Tambahkan properti <code>comm_ptr</code> yang mengembalikan <code>ncclComm_t</code> pada semua backend NCCL (#197558, #198865)</li>
+<li>Mendukung <code>ReduceOp.PREMUL_SUM</code> di <code>all_reduce</code> fungsional dan di bawah <code>LocalTensorMode</code>, dan mundur untuk <code>MIN</code>/<code>MAX</code> (#190942, #193868, #191947)</li>
+<li>Berhenti memancarkan <code>FutureWarning</code> dari <code>all_gather_into_tensor</code> dan <code>reduce_scatter_tensor</code> (#193874)</li>
+<li>Izinkan CPU <code>device_id</code> di <code>init_process_group</code> (#198340)</li>
+<li>Tambahkan <code>TORCH_NCCL_TEARDOWN_ON_TIMEOUT</code> untuk mengakhiri pada batas waktu NCCL lama dan bukannya hang (#196187)</li>
+<li>Rekam perekam penerbangan untuk backend tanpa dukungan bawaan (backend NCCL baru, MPI, UCC) dan buang pada kegagalan pemeriksaan kesehatan backend NCCL baru (#192233, #199092)</li>
+<li>Tambahkan tata letak penerimaan ahli-utama dan pengiriman/penggabungan tanpa salinan ke pengiriman MoE sakelar token eksperimental API (#187784, #187785)</li>
+<li>Berikan batas waktu dan <code>enable_reconfigure</code> ke komunikator TorchComms yang dibuat secara dinamis (#199099)</li>
+<li><code>is_symm_mem_enabled_for_group()</code> tidak lagi memerlukan panggilan <code>enable_symm_mem_for_group()</code> yang tidak digunakan lagi (#193115)</li>
+</ul>
+<h2>D Tensor</h2>
+<ul>
+<li>Mendukung <code>torch.compile</code> untuk operasi acak DTensor pada XPU (#187969)</li>
+</ul>
+<h2>Data TerdistribusiParalel (DDP)</h2>
+<ul>
+<li>Tambahkan finalisasi mundur manual ke <code>DistributedDataParallel</code>: setel <code>ddp.require_manual_backward_finalization = True</code> dan panggil <code>ddp.finalize_backward()</code>, sehingga pekerjaan lain dapat tumpang tindih dengan gradien dalam penerbangan all-reduce (#196651)</li>
+<li>Tambahkan opsi <code>lazy_bucket_allocation</code> ke <code>DistributedDataParallel</code> yang mengalokasikan keranjang gradien selama mundur dan membebaskannya setelahnya, menurunkan memori puncak (#199110)</li>
+</ul>
+<h2>FSDP2 yang didistribusikan</h2>
+<ul>
+<li>Tambahkan <code>param_dtype_override_fn</code> ke <code>MixedPrecisionPolicy</code> untuk presisi campuran per parameter di <code>fully_shard</code>, pertahankan satu pengumpulan semua per grup (#196626)</li>
+</ul>
+<h2>Perpipaan Terdistribusi</h2>
+<ul>
+<li>Tambahkan tindakan jadwal <code>WAIT_SEND_F</code>/<code>WAIT_SEND_B</code> dan batas opsional <code>max_outstanding_sends</code> pada pengiriman tertunda (#196726, #196727)</li>
+<li>Tambahkan argumen <code>max_active_stages</code> ke jadwal multi-tahap untuk mengontrol berapa banyak tahapan FSDP yang tetap tidak di-sharding sekaligus (#193972)</li>
+<li>Labeli tindakan jadwal saluran pipa dalam jejak grafik CUDA yang ditangkap dengan <code>enable_annotations=True</code> (#195072)</li>
+<li>Tambahkan <code>finalize_gradients</code> ke jadwal saluran pipa <code>step()</code> untuk akumulasi gradien di beberapa jadwal berjalan dengan tahapan FSDP (#196641)</li>
+</ul>
+<h2>OborElastis</h2>
+<ul>
+<li>Tambahkan opsi pertemuan <code>cas_backoff_max_seconds</code> yang menambahkan backoff acak setelah penulisan status pertemuan gagal (#185930)</li>
+<li>Biarkan <code>ErrorHandler</code> khusus melihat nama titik masuk <code>@record</code> dan mengamati keberhasilan melalui <code>record_success()</code> (#194269, #194746, #195034)</li>
+</ul>
+<h2>PerangkatMesh</h2>
+<ul>
+<li>Tambahkan opsi <code>preserve_rank_order</code> ke <code>DeviceMesh</code> sehingga subgrup menjaga urutan peringkat mesh (#193224)</li>
+</ul>
+<h2>Frontend Aljabar Linier</h2>
+<ul>
+<li>Tambahkan dukungan CUDA TunableOp untuk <code>torch._scaled_mm</code> (#186271)</li>
+<li>Menyatukan pesan kesalahan pemeriksaan bentuk matmul (#193583)</li>
+<li>Tambahkan tuning TunableOp GEMM bentuk dinamis dengan <code>torch.cuda.tunable.dynamic_dims_mask</code> dan wildcard fallback (<code>PYTORCH_TUNABLEOP_WILDCARD_FALLBACK=1</code>) (#191658)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Mendukung lebih banyak Python di wilayah yang dikompilasi: <code>bytearray</code>, <code>types.SimpleNamespace</code>, <code>bytes()</code>, memanggil <code>classmethod</code>/<code>staticmethod</code>, daftar subkelas yang menggantikan <code>__new__</code>, <code>del</code> variabel yang diambil, dan lebih banyak lagi <code>math</code>, <code>cmath</code>, <code>operator</code> dan <code>heapq</code> (#192205, #199252, #193719, #196103, #197499, #197781, #191512, #189216, #196867, #197498, #197222, #198685, #195999, #192942, #192834, #195765)</li>
+<li>Meningkatkan dukungan pengecualian dan model objek: pemeriksaan identitas pengecualian, <code>delattr</code> dan <code>super().__init__(msg)</code> pada pengecualian, pesan <code>assert</code> non-string, atribut <code>property</code>, <code>types.DynamicClassAttribute</code>, dan perbandingan sel penutup (#191404, #196722, #196051, #197798, #194642, #199260, #197189)</li>
+<li>Naikkan pengecualian Python yang sebenarnya (misalnya <code>TypeError</code>) untuk kesalahan pengguna yang terdeteksi saat penelusuran alih-alih pemecahan grafik (#196432)</li>
+<li>Lacak lebih banyak tanpa jeda grafik: menyetel <code>requires_grad = True</code> pada tensor dalam wilayah, <code>Tensor.storage_offset()</code> pada input, <code>Tensor.is_pinned()</code>, fungsi bawaan <code>__name__</code>, <code>hasattr</code>/<code>getattr</code> pada objek buram seperti <code>ProcessGroup</code>, pembacaan atribut pada subkelas <code>autograd.Function</code>, <code>setattr</code> aktif Keluaran <code>torch.split</code>, dan torchvision <code>roi_align</code> (#191129, #197224, #186494, #196049, #196050, #185316, #198514, #185528)</li>
+<li>Dengan <code>allow_rnn</code> dinonaktifkan, jeda grafik pada panggilan <code>nn.RNN</code>/<code>nn.GRU</code>/<code>nn.LSTM</code> sehingga sisa frame dikompilasi (#186614)</li>
+<li>Hindari kompilasi ulang ketika operasi pada input konstan menghasilkan hasil yang tidak digunakan (#191143, #191144, #191145)</li>
+<li>Meningkatkan dukungan akselerator di luar pohon: aliran dan peristiwa <code>DeviceInterface</code>, mengganti nama kelas tensor PrivateUse1, keamanan deallokasi lintas aliran, dan aliran <code>torch.mtia</code> (#194343, #195432, #197187, #195649)</li>
+<li>Teruskan <code>torch.compile(..., name=...)</code> ke backend khusus sebagai <code>kwargs[&quot;name&quot;]</code> (#196229)</li>
+<li>Meningkatkan diagnostik: lebih sedikit peringatan spam pada fallback backend, tanda sisipan dalam tumpukan pemecah grafik, dan alasan kompilasi ulang dan petunjuk kesalahan yang lebih jelas (#185155, #186249, #185466, #185419, #197464, #197450, #195691)</li>
+<li><code>aot_compile</code> membuat serial lebih banyak fungsi (pembantu <code>functools.wraps</code>, <code>types.MethodType</code>, sel penutup) dan memangkas nilai yang tidak dapat dipilih yang tidak dibaca oleh penjaga (#196472, #196473, #196474, #196476, #196478, #196479, #196481, #196684, #196685, #196686, #196687, #196691, #196692, #197750, #197752, #197754, #197755, #197833, #197762)</li>
+<li><code>load_compiled_function(..., f_globals=...)</code> dan modul <code>aot_compile</code> yang dimuat menyelesaikan global yang dilindungi terhadap cakupan langsung dan membacanya kembali pada setiap panggilan; global yang dijaga hilang dari <code>f_globals</code> gagal dengan <code>KeyError on G['NAME']</code> (#196815, #196817, #196818, #196908, #196897, #197218, #196904)</li>
+<li>Membuat pengiriman modul <code>aot_compile</code> lebih kuat dan meningkatkan pesan kesalahannya untuk ketidakcocokan penjaga, global yang hilang, nilai yang tidak dapat dipilih dan artefak yang tidak kompatibel (#197055, #196826, #197047, #196823, #197149, #197048, #197220, #197050, #197257, #197319, #196816, #196693, #196819, #197391, #198061, #196470, #197756)</li>
+<li><code>maybe_mark_dynamic</code> menerima <code>min</code>/<code>max</code> untuk rentang nilai awal, dan meneruskan hanya satu dari nilai tersebut ke <code>mark_dynamic</code> tidak lagi mogok (#194625)</li>
+<li>Jaga agar indeks perangkat <code>torch.cuda.synchronize()</code> tidak terselesaikan di bawah mode <code>torch.distributed.config.compile_on_one_rank</code> eksperimental, sehingga artefak tersebut tidak spesifik peringkat (#196937)</li>
+</ul>
+<h2>Induktor</h2>
+<ul>
+<li>Memperluas fusi epilog NVGEMM (epilog padat yang dihasilkan CuTeDSL, epilog reduksi yang dikelompokkan, konfigurasi <code>swap_ab</code>) dan mendukung <code>nvidia-cutlass-operators</code> 0.2.0 (#190820, #190821, #190822, #191514, #191515, #192298, #194792, #194793, #194873, #195231, #195538, #193940, #196984)</li>
+<li>Memperluas deskriptor TMA sisi host ke templat TMA GEMM Blackwell yang persisten, dan mendukung kernel Triton yang memerlukan memori awal global dalam peluncur statis (#191133, #193857, #194126, #196410, #196998)</li>
+<li>Tambahkan opsi Pohon Grafik CUDA <code>triton.cudagraph_managed_input_rerecord_limit</code>, <code>triton.cudagraph_initial_mempool_allocation_gb</code> dan <code>triton.cudagraph_dynamic_shape_rerecord_limit</code> untuk membatasi perekaman ulang dan fragmentasi kumpulan memori (#191369, #196378, #197433)</li>
+<li>Tambahkan <code>autotune_cudagraph_benchmarking_iters</code> dan tahan kunci benchmark pada perbandingan multi-kernel untuk mengurangi noise autotuning (#196413, #192876)</li>
+<li>Tambahkan B200, GB300, dan GPU ROCm lainnya ke tabel perangkat Induktor sehingga heuristik garis atap seperti <code>pad_mm</code> menggunakan nilai lembar data (#194297, #196398, #196506, #196944, #198220)</li>
+<li>Meningkatkan kernel kombo dengan penyetelan ukuran blok runtime per-subkernel dan pengelompokan di seluruh lapisan ketergantungan (#189003, #192622)</li>
+<li>Mendukung ROCm 7.14+ CK-Tile GEMM API dan menghindari ledakan waktu kompilasi dalam build Kernel Composable ROCm (#189646, #195023)</li>
+<li>Tambahkan <code>fusion_memory_timeline_peak_memory_increase_gb</code> dan <code>fusion_memory_timeline_peak_memory_pct_threshold</code> untuk menolak fusi yang meningkatkan memori puncak (#190344)</li>
+<li>Tambahkan templat Triton <code>bmm</code> keikutsertaan untuk operan kiri siaran batch (<code>bmm_shared_a</code>) (#193049)</li>
+<li>Tambahkan <code>alignment_asserts_inputs</code> untuk menegaskan, daripada mengkloning secara diam-diam, masukan grafik yang tidak selaras (#196379)</li>
+<li>Terima nilai konfigurasi backend luar pohon sebagai <code>&quot;&lt;device&gt;.&lt;key&gt;&quot;</code> di <code>torch.compile(options=...)</code> (#194998)</li>
+<li>Hormati <code>assume_32bit_indexing</code> untuk argumen ukuran dinamis (#194127)</li>
+<li>Tetap aktifkan fusi Triton FP sebagai templat untuk mempertahankan angka dengan Triton 3.9 (#199500)</li>
+<li>Terapkan optimasi split/cat ke <code>torch.concatenate</code> (#195174)</li>
+<li>Gunakan kembali generator kernel CUTLASS sm120 pada GPU sm121 (#197621)</li>
+<li>Tambahkan <code>bmm_skip_dynamic_shape_dim_check</code> keikutsertaan untuk menguraikan CPU <code>bmm</code> yang ukuran tumpukannya tidak dapat dibuktikan (#197016)</li>
+<li>Tambahkan nilai <code>&quot;strict_pointwise&quot;</code> dan <code>&quot;strict_reduction&quot;</code> ke <code>torch._inductor.config.numerics</code> dan buat <code>&quot;strict&quot;</code> lebih cocok dengan angka yang diinginkan (#192883, #195640)</li>
+</ul>
+<h2>Induktor Terdepan (AOTI)</h2>
+<ul>
+<li>Mendukung <code>torch.compiler.nested_compile_region</code> dalam pembungkus AOTInductor C++ (#194703, #194704)</li>
+<li>Mendukung argumen TMA <code>TensorDescriptor</code> sisi host di <code>torch.library.triton_op</code> (#193608) dan opsi <code>launch_pdl</code> Triton (#194079) di wrapper AOTInductor C++</li>
+<li>Kembalikan <code>AOTI_RUNTIME_FAILURE</code> dari titik masuk waktu proses AOTInductor alih-alih membiarkan pengecualian C++ terlepas di seluruh C ABI (#194613)</li>
+<li>Tambahkan <code>config.aot_inductor.check_upperbound</code> untuk mengontrol apakah <code>AOTI_RUNTIME_CHECK_INPUTS=1</code> menolak dimensi di atas batas atas waktu kompilasi (#196131)</li>
+<li>Tambahkan <code>TORCHINDUCTOR_LITE_MODE=1</code> untuk menerapkan <code>torch.compile(mode=&quot;lite&quot;)</code> secara global, termasuk pada kompilasi AOTInductor (#195880)</li>
+<li>Tambahkan <code>torch._inductor.config.unsafe_skip_scalar_range_asserts</code> untuk melewati penegasan rentang yang dihasilkan ketika batasan waktu kompilasi terlalu ketat (#192857)</li>
+<li>Mengurangi memori perangkat puncak selama kompilasi AOTInductor (#197462, #197659)</li>
+<li>Perluas pembuatan profil kernel wrapper AOTInductor C++ ke kernel fallback, templat, dan kombo (#179699, #198433, #179700, #191063)</li>
+<li><code>torch._inductor.aoti_load_package</code> sekarang memuat direktori paket yang diekstraksi secara langsung (#195115)</li>
+<li>Jelaskan cara memperbaiki pendaftaran pytree yang hilang saat memuat paket yang mengembalikan tipe kustom (#186900)</li>
+<li>Tambahkan <code>AOTI_TORCH_SAVE_DIR</code> untuk memilih di mana printer debug AOTInductor menyimpan tensor (#195869)</li>
+</ul>
+<h2>Ekspor</h2>
+<ul>
+<li>Sertakan ID kompilasi dan bingkai dalam log <code>TORCH_TRACE</code> ekspor tidak ketat (#186495)</li>
+</ul>
+<h2>Pengirim AOT</h2>
+<ul>
+<li>Berhenti melewati cache AOTAutograd untuk wilayah <code>inference_mode</code> (#191409)</li>
+</ul>
+<h2>Komposabilitas</h2>
+<ul>
+<li>Tambahkan implementasi meta untuk operasi pembantu <code>torch.histogramdd</code>, aktifkan penelusuran tensor palsu (#198897)</li>
+<li>Pertahankan dimensi yang didukung dengan petunjuk 1 simbolis di <code>expand</code> dan penyiaran (#198258)</li>
+<li>Mendukung penelusuran tensor palsu dari konstruktor tensor terkompresi jarang dan <code>_to_dense</code> (#192091)</li>
+</ul>
+<h2>Kuantisasi</h2>
+<ul>
+<li>Mendukung tabel yang dipangkas dalam <code>embedding_bag</code> terkuantisasi pada CUDA (#194934)</li>
+</ul>
+<h2>C++ Bagian Depan</h2>
+<ul>
+<li>Ditambahkan dukungan untuk ekstensi C++ inline yang tidak kompatibel dengan GIL (#196802)</li>
+<li>Menambahkan pemeriksaan untuk header <code>TORCH_TARGET_VERSION</code> dan <code>libtorch</code> yang kompatibel (#193962)</li>
+<li>Mengklarifikasi kesalahan untuk tanda tangan kernel C++ simbolik yang tidak didukung (#197736)</li>
+<li>Mendukung <code>torch.utils.cpp_extension</code> CUDA yang dibangun pada Windows ARM64 (#191656)</li>
+</ul>
+<h2>Rekayasa Rilis</h2>
+<ul>
+<li>Tambahkan roda CUDA 13.4 (rilis GA, <code>cu134</code>) dan build libtorch untuk Linux x86_64, Linux aarch64 dan Windows, dengan cuBLAS 13.8.1 dan cuDNN 9.26; roda Linux bergantung pada <code>cupti-python</code> 13.4.0 (tidak diinstal pada Python 3.15 dan penerjemah berulir bebas) (#196560, #194996, #196014, #199269, #194942, #197212, #198912, #194905, #192769, #197764)</li>
+<li>Perbarui roda CUDA 13.2 ke CUDA 13.2.2, di Linux dan Windows (#196351, #198843)</li>
+<li>Perbarui Triton yang dibundel ke 3.9, termasuk Intel XPU Triton (#190440, #195006)</li>
+<li>Tambahkan gfx1250 (MI450) ke arsitektur roda ROCm dan bangun ROCm CI terhadap ROCm 10.0 (#196610, #194794)</li>
+<li>Perbarui roda XPU ke Intel Deep Learning Essentials 2026.1.3 (<code>intel-sycl-rt</code>, <code>dpcpp-cpp-rt</code> dan <code>intel-opencl-rt</code> 2026.1.2, <code>oneccl</code> 2022.1.2, <code>intel-pti</code> 1.1.0), dan buat image Linux XPU CI dan CD dengan Intel OMIX (#195128, #187900)</li>
+<li>Tingkatkan NVSHEM ke 3.7.2 (#194279)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Mendukung skalar <code>scatter</code> untuk tipe float8 di CUDA (#197199)</li>
+<li>Perluas anotasi kernel grafik CUDA: argumen <code>annotation_config</code> ke <code>torch.cuda.graph</code> dengan backend CUPTI (#191999), mode <code>key_by=&quot;source&quot;</code> dan <code>&quot;auto&quot;</code> yang dapat membuat anotasi kernel di dalam badan <code>torch.cond</code> / <code>torch.while_loop</code> yang disarangkan (#196528, #196530, #197577), dan argumen <code>cuda_graph_annotations</code> pada <code>export_chrome_trace</code> yang menuliskannya ke dalam jejak (#194854)</li>
+<li><code>CUDAGraph.get_graph_data()</code> sekarang melaporkan grid kernel dan dimensi blok, ukuran memori bersama dinamis, dan tepi ketergantungan terprogram (#196018, #196527)</li>
+<li>Tambahkan opsi <code>PYTORCH_CUDA_ALLOC_CONF</code> <code>expandable_segments_reserve</code> dan <code>expandable_segments_reserve_by_class</code> untuk memperkecil reservasi alamat virtual dari segmen yang dapat diperluas (#192269), dan jelaskan opsi ini ketika reservasi tersebut gagal (#193211)</li>
+<li>Kesalahan kehabisan memori CUDA sekarang menyatakan ketika pengalokasi <code>MemPool</code> kustom mengembalikan penunjuk nol (#199363)</li>
+<li>Tambahkan <code>TORCH_CUDA_CHECK_STRAY_CONTEXT=warn|error</code> keikutsertaan, yang membuat <code>torch.cuda.set_device</code> memperingatkan atau menaikkan ketika perangkat lain telah memiliki konteks utama CUDA (#191036)</li>
+</ul>
+<h2>CPU (Arch64)</h2>
+<ul>
+<li>Jadikan float32 <code>sum</code> dan <code>norm</code> di NEON menggunakan urutan akumulasi yang sama seperti AVX2 dan SVE256, sehingga hasilnya identik secara bitwise di semua jenis CPU ini; Hasil NEON dapat berbeda dari rilis sebelumnya pada bit terakhir (#197037, #197252)</li>
+</ul>
+<h2>anggota parlemen</h2>
+<ul>
+<li>Tambahkan dukungan MPS untuk <code>torch.logspace</code>, <code>torch.take</code>/<code>Tensor.put_</code>, <code>torch.frexp</code>, <code>torch.heaviside</code>, <code>torch.special.laguerre_polynomial_l</code>, dan perbandingan integer unsigned (#190495, #192980, #194110, #195265, #195225, #198860)</li>
+<li>Tambahkan dukungan complex64 pada MPS untuk <code>linalg.lu_factor</code>, <code>linalg.lu_solve</code>, penyelesaian segitiga dan <code>tanh</code> mundur (#188473, #195369, #195861, #195601)</li>
+<li>Mendukung <code>sinh</code>, <code>hypot</code>, <code>ldexp</code> dan operasi matematika lainnya di <code>torch.compile</code> pada MPS (#197403)</li>
+<li>Tambahkan <code>PYTORCH_MPS_METAL_VERSION</code> untuk memilih versi bahasa Metal (#196881)</li>
+<li>Memunculkan kesalahan pada <code>torch.use_deterministic_algorithms(True)</code> untuk operasi MPS nondeterministik (#195754)</li>
+<li>Hitung setengah dan bfloat16 <code>torch.lerp</code> di float pada MPS (#196923)</li>
+<li>Tambahkan implementasi MPS asli dari <code>torch.nn.functional.grouped_mm</code> untuk model campuran pakar (#194933, #198725)</li>
+<li>Tambahkan implementasi MPS asli dari <code>torch._int_mm</code>, yang juga mengaktifkannya di AOTInductor pada MPS (#193153)</li>
+</ul>
+<h2>ROCM</h2>
+<ul>
+<li>Aktifkan perhatian flash SDPA Composable Kernel (CK) pada RDNA4 (gfx1200/gfx1201) (#188114)</li>
+<li>Perbarui AOTriton ke 0.14.2b, menambahkan kernel FlyDSL SDPA untuk gfx950 dan gfx1201 dan beberapa perbaikan kebenaran perhatian (#197747)</li>
+<li>Tambahkan tata letak skala blok MX FP4/FP8 pra-swizzle gfx950 untuk <code>scaled_mm</code> (<code>SwizzleType.SWIZZLE_32_8</code>) (#190290), dan izinkan semua tata letak operan di <code>torch._scaled_mm</code> dengan penskalaan tensorwise FP8 (#196884)</li>
+<li>Tambahkan dukungan Tensor Data Mover gfx1250 ke Induktor untuk <code>mm</code>/<code>addmm</code>, codegen pointwise dan reduksi, dan FlexAttention (#191166, #196525, #197329)</li>
+<li>Kembali ke implementasi RNN asli ketika MIOpen RNN gagal pada waktu proses (#189658)</li>
+<li>Laporkan kegagalan peluncuran perhatian AOTriton dari operasi perhatian yang menyebabkannya (#194100)
+##XPU</li>
+<li>Tambahkan dukungan <code>no_split</code> dan <code>use_on_oom</code> ke <code>torch.xpu.MemPool</code> (#192048, #192033, #192038)</li>
+<li>Mendukung <code>torch.xpu.mem_get_info</code> dan <code>torch.accelerator.get_memory_info</code> dengan pengalokasi XPU yang dapat dicolokkan (#197412)</li>
+<li>Tambahkan dukungan XPU untuk <code>linalg.polar</code>, <code>linalg.qr</code> (varian keluar), <code>geqrf</code>, <code>linalg.householder_product</code>, <code>sparse.spsolve</code> dan <code>linalg.vector_norm</code> jarang; <code>linalg.qr</code>, <code>geqrf</code> dan <code>linalg.householder_product</code> sekarang berjalan secara asli dan bukannya kembali ke CPU (#188253, #187564, #189372, #194165, #189238, #193110)</li>
+<li>Gunakan backend XPU SDPA untuk perhatian multi-kueri bahkan ketika <code>enable_gqa=True</code> tidak diteruskan, konsisten dengan pemeriksaan CUDA dan CPU (#196731)</li>
+<li>Mendukung unsigned integer dtypes di <code>where</code> dan float8 di <code>scatter</code> isi XPU (#198720)</li>
+<li>Tambahkan dukungan presisi campuran pada implementasi <code>Adam</code> dan <code>AdamW</code> yang digabungkan pada XPU (#200289)</li>
+<li>Mendukung tensor besar di saluran <code>upsample_bilinear2d</code>-terakhir dengan menggunakan pengindeksan 64-bit (#200289)</li>
+<li>Mendukung operasi Philox RNG tanpa kewarganegaraan <code>_philox_normal</code> dan <code>_philox_uniform</code> di XPU (#198200)</li>
+<li>Aktifkan memori simetris pada XPU dengan mendaftarkan pengalokasi SymmetricMemory untuk <code>torch.xpu.MemPool</code> (#197065, #198720)</li>
+<li>Mendukung <code>Float4_e2m1fn_x2</code> dan <code>Float8_e8m0fnu</code> di kolektif non-reduksi XCCL (#198200)</li>
+</ul>
+<h2>Bagian Depan Jarang</h2>
+<ul>
+<li>Aktifkan ketersebaran FP8 2:4 pada ROCm MI300 (#191682)</li>
+</ul>
+<h1>Perbaikan Bug</h1>
+<h2>Python Bagian Depan</h2>
+<ul>
+<li>Perbaiki <code>torch.asarray</code> pada objek protokol buffer untuk mengambil tipe d dari format buffer (#188784)</li>
+<li>Perbaiki <code>torch.load</code> dengan <code>map_location=&quot;meta&quot;</code> atau <code>FakeTensorMode</code> kehilangan pembagian penyimpanan (#193566)</li>
+<li>Perbaiki <code>torch.aminmax</code> mengembalikan hasil yang salah untuk tensor <code>out=</code> yang tumpang tindih (#195342)</li>
+<li>Perbaiki segfault <code>torch.accelerator.empty_host_cache()</code> pada MPS (#197593)</li>
+<li>Perbaiki presisi <code>Multinomial.entropy()</code> untuk <code>float64</code> dan setelah <code>expand()</code> (#198006)</li>
+<li>Perbaiki <code>torch.finfo(torch.float8_e5m2fnuz).eps</code> yang mati 2x (#198855)</li>
+<li>Perbaiki <code>Tensor.__dlpack__</code> yang mengekspor tensor pada perangkat non-CUDA yang tidak ada saat ini (#195721)</li>
+<li>Perbaiki peningkatan <code>torch.isinf</code>/<code>isfinite</code> untuk tipe fp8 tanpa batas (#197444)</li>
+<li>Perbaiki <code>torch.isfinite</code> yang melaporkan NaN sebagai terbatas untuk <code>float8_e8m0fnu</code> (#199878)</li>
+<li>Perbaiki <code>torch.linspace</code> untuk <code>float16</code> dan <code>bfloat16</code> di CPU, dan <code>torch.linspace</code> dan <code>torch.logspace</code> di CUDA, kehilangan presisi karena langkahnya dibulatkan ke tipe keluaran; misalnya elemen 3 <code>torch.linspace(0, 10, 38, dtype=torch.half)</code> pada CPU adalah <code>0.8105</code> dan bukan <code>0.8110</code> yang dibulatkan dengan benar (#198415)</li>
+</ul>
+<h2>obor.nn</h2>
+<ul>
+<li>Memperbaiki gradien yang salah di cuDNN/MIOpen RNN ke belakang dengan keluaran tersimpan yang tidak bersebelahan, masker dropout berulang di RNN MIOpen multi-lapis, dan segfault di sel RNN dan fallback RNN yang dikemas (#198773, #189285, #191232, #197560)</li>
+<li>Memperbaiki gradien CUDA <code>softmax</code>/<code>log_softmax</code>, <code>layer_norm</code> (CUDA mundur dan ROCm maju) dan SDPA hemat memori pada tensor yang sangat besar (#188031, #193016, #199438, #199594)</li>
+<li>Perbaiki <code>varlen_attn</code> yang mengabaikan pemilihan backend <code>sdpa_kernel</code>, kerusakan pada backend cuDNN, dan pemilihan pemisahan FlashAttention-4 (#193631, #194818, #198872)</li>
+<li>Perbaiki SDPA hemat memori dengan <code>causal_lower_right</code> ketika kueri lebih panjang dari kunci (#193632)</li>
+<li>Perbaiki <code>grid_sample</code> yang mengembalikan angka nol dengan kernel CPU AVX512 (#197635)</li>
+<li>Perbaiki <code>weight_norm</code> yang menghasilkan gradien <code>nan</code> untuk input kosong pada CPU (#192179)</li>
+<li>Meningkatkan kesalahan daripada melakukan segfault pada mode eval <code>native_batch_norm</code> tanpa menjalankan statistik dan pada <code>max_pool1d</code>/<code>F.unfold</code> dengan ukuran yang melimpah (#194031, #194112)</li>
+<li>Perbaiki <code>rms_norm</code> dengan bobot C++ yang diaktifkan namun tidak ditentukan (#195574)</li>
+<li>Perbaiki kesalahan meta <code>pixel_shuffle</code>/<code>pixel_unshuffle</code> untuk faktor non-positif (#195224)</li>
+<li>Simpan petunjuk <code>Module.to_empty()</code> dalam kesalahan meta-modul <code>to()</code> dengan <code>TORCH_SHOW_CPP_STACKTRACES=1</code> (#191151)</li>
+<li>Memperbaiki NaN nondeterministik dalam perhatian hemat memori ke depan dengan dimensi head 256 atau lebih besar pada GPU Ampere, Ada, dan konsumen Blackwell (#198922)</li>
+<li>Menyatukan pemeriksaan bentuk padding dan pooling di seluruh CPU, CUDA dan MPS (#196457, #196230)</li>
+</ul>
+<h2>Pengoptimal</h2>
+<ul>
+<li>Memperbaiki momentum penimpaan <code>Muon</code> dengan lulusan bf16 (#194664)</li>
+</ul>
+<h2>Otomatis</h2>
+<ul>
+<li>Perbaiki gradien <code>torch.fmin</code>/<code>fmax</code> ketika satu masukan adalah NaN (#193035)</li>
+<li>Memperbaiki pengait pada tampilan setelah pembaruan di tempat pada basisnya menggunakan <code>grad_fn</code> yang basi (#196514)</li>
+<li>Perbaiki mode cepat <code>gradcheck</code> memeriksa output yang salah atau menaikkan <code>IndexError</code> (#194222, #194991)</li>
+<li>Perbaiki <code>region_activation_memory_budget</code> di seluruh jeda grafik (#194808)</li>
+<li>Perbaiki segfault yang mengakses tensor yang disimpan setelah kait paket diangkat (#189160)</li>
+</ul>
+<h2>Didistribusikan (c10d)</h2>
+<ul>
+<li>Memperbaiki bug seumur hidup backend NCCL yang baru: crash atau hang ketika <code>Work</code> hidup lebih lama dari <code>destroy_process_group()</code>, tensor tetap hidup setelah <code>wait_tensor</code>, konteks CUDA yang menyimpang pada GPU 0, pemisahan nonblocking yang gagal dianggap siap, dan kesalahan menghancurkan grup yang digunakan dalam grafik CUDA (#195485, #193239, #198339, #199263, #199226)</li>
+<li>Memperbaiki perekam penerbangan yang tidak dilampirkan ke grup <code>nccl</code> yang menggunakan backend NCCL baru (#192858)</li>
+<li>Memperbaiki NCCL <code>reduce_scatter</code> warisan peringkat tunggal yang menghilangkan faktor <code>PREMUL_SUM</code> (#198961)</li>
+<li>Memperbaiki gradien semua-nol dari gabungan fungsional kolektif di bawah <code>torch.compile</code> (#196077)</li>
+<li>Perbaiki <code>all_gather_single</code> yang fungsional dengan <code>gather_dim</code> negatif (#194865)</li>
+<li>Perbaiki <code>split_group</code> yang menolak pemisahan yang valid atau hang ketika backend berbeda dari grup default (#195758, #197568)</li>
+<li>Memperbaiki segfault ketika mendaftarkan perangkat kedua untuk tipe backend tanpa melewati backend (#195536)</li>
+<li>Memperbaiki penggantian <code>reconfigure</code> subkelas Python <code>ProcessGroup</code> yang dilewati dari C++ (#198251)</li>
+<li>Memperbaiki kolektif <code>LocalTensorMode</code> pada grup dengan peringkat yang tidak diurutkan (#192777)</li>
+<li>Perbaiki kesalahan <code>NCCL host communicator for group ... not found</code> dari ekstensi yang ditautkan secara terpisah (#193942)</li>
+<li>Memperbaiki sinkronisasi memori simetris: no-op NVSHEM <code>barrier()</code>/<code>put_signal()</code>/<code>wait_signal()</code>, pengurutan aliran, hang pertemuan dan multicast, balapan papan sinyal, dan mengosongkan memori yang masih digunakan (#192579, #195947, #196350, #195596, #196546, #192300, #198306, #196003)</li>
+<li>Perbaiki <code>register_mem_pool(pool, symm=True)</code> pada backend <code>nccl</code> yang tidak mendaftarkan segmen kumpulan berikutnya sebagai jendela simetris (#200771)</li>
+<li>Perbaiki <code>all_gather</code> pada backend <code>nccl</code> yang gagal dengan <code>RuntimeError: shape '[...]' is invalid for input of size 0</code> ketika keluaran berisi tensor elemen nol (#200585) (bukan di RC akhir; dikirimkan hanya jika RC lain dipotong)</li>
+</ul>
+<h2>D Tensor</h2>
+<ul>
+<li>Memperbaiki FlexAttention paralel konteks dengan penyeimbangan beban pada pengambilan grafik dan dengan ukuran blok <code>BlockMask</code> non-default (#188766, #198250)</li>
+<li>Memperbaiki pengambilan grafik dengan pecahan tidak rata dan pemisahan <code>Shard</code> berukuran simbolis yang membuat peringkat akhir kosong (#195641, #198168)</li>
+</ul>
+<h2>FSDP Terdistribusi</h2>
+<ul>
+<li>Perbaiki gradien yang salah secara diam-diam dengan <code>NO_SHARD</code> plus <code>CPUOffload(offload_params=True)</code> (#194519)</li>
+<li>Perbaiki penggantian bungkus presisi campuran yang bocor antar modul (#194895)</li>
+</ul>
+<h2>FSDP2 yang didistribusikan</h2>
+<ul>
+<li>Perbaiki FSDP2 unshard pada <code>torch.inference_mode()</code> (#197327)</li>
+<li>Perbaiki gradien yang salah secara diam-diam dengan <code>set_all_reduce_hook</code> pada aliran terpisah (#198804)</li>
+<li>Perbaiki <code>AttributeError: 'FSDPParam' object has no attribute '_unsharded_param'</code> dalam akumulasi gradien dengan parameter yang tidak digunakan (#194058)</li>
+<li>Perbaiki <code>fully_shard</code> yang menjaga keluaran semua pengumpulan yang diambil sebelumnya tetap hidup, penggunaan pengurangan sebaran setelah bebas, dan <code>cudaErrorStreamCaptureUnjoined</code> dalam pengambilan grafik CUDA (#196460, #193686, #199677)</li>
+<li>Perbaiki nilai float8 yang salah di jalur pengumpulan semua peringkat tunggal untuk tampilan <code>uint8</code> (#199733)</li>
+</ul>
+<h2>Didistribusikan (Lain-lain)</h2>
+<ul>
+<li>Memperbaiki <code>multiprocessing.spawn</code> yang menganggap <code>KeyboardInterrupt</code> anak sebagai sukses (#194439)</li>
+</ul>
+<h2>OborElastis</h2>
+<ul>
+<li>Memperbaiki <code>find_free_port()</code> server dll yang memunculkan <code>UnboundLocalError</code> dan <code>EtcdServer</code> membocorkan subprosesnya (#191451, #197711, #197744)</li>
+<li>Perbaiki <code>get_socket_with_port()</code> yang mengembalikan port yang sedang digunakan (TCPStore <code>EADDRINUSE</code>) dan kebocoran deskriptor file pertemuan penyimpanan file (#199015, #191425)</li>
+<li>Memperbaiki log pekerja berekor terpotong dan kesalahan pematian <code>launch_agent</code> yang menyembunyikan <code>ChildFailedError</code> (#195211, #195316)</li>
+</ul>
+<h2>RPC Terdistribusi</h2>
+<ul>
+<li>Memperbaiki penggunaan-setelah-bebas dalam penanganan kesalahan <code>RRef</code> (#192960)</li>
+</ul>
+<h2>Frontend Aljabar Linier</h2>
+<ul>
+<li>Perbaiki AD penerusan urutan kedua yang salah secara diam-diam untuk <code>linalg.det</code>, <code>slogdet</code> dan <code>solve</code> (#192667)</li>
+<li>Perbaiki hasil <code>torch.linalg.matrix_exp</code> yang salah untuk beberapa masukan (#196658)</li>
+<li>Memperbaiki hasil CPU <code>torch._int_mm</code> yang salah untuk dimensi ukuran-1 melangkah (#194682)</li>
+</ul>
+<h2>Profiler</h2>
+<ul>
+<li>Perbaiki peningkatan waktu perangkat profiler dari kejadian berbagi id korelasi (#196282)</li>
+<li>Memperbaiki kerusakan tumpukan pembongkaran Cuspy dan kwarg <code>record_function</code> yang dikirim sebagai JSON mentah (#195471, #196352)</li>
+<li>Memperbaiki beberapa bug visualisator memori (MemoryViz), termasuk atribusi kumpulan yang salah dan puncak yang tidak dilaporkan (#199335, #199415, #193989)</li>
+</ul>
+<h2>FX</h2>
+<ul>
+<li>Pertahankan <code>torch._check(not expr)</code> pada boolean simbolik sebagai pernyataan runtime, dan perbaiki <code>TypeError</code> yang membandingkan dua boolean simbolik (#186043, #186461)</li>
+<li>Memperbaiki hasil basi dari argumen float yang dimasukkan ke dalam grafik cache di bawah <code>specialize_float=False</code> (#195040)</li>
+<li>Memperbaiki pengawetan <code>GraphModule</code> dari <code>aot_export_module</code> dan ekspor tidak ketat, serta grafik dengan tensor tampilan palsu dalam metadata (#186418, #194771)</li>
+<li>Memperbaiki pencetakan grafik FX dengan tensor BSR atau BSC dalam metadata simpul (#195253)</li>
+<li>Perbaiki <code>replace_pattern</code> yang menghasilkan grafik tidak sah ketika kecocokan berdekatan berbagi simpul (#185365)</li>
+<li>Memperbaiki kebocoran memori dari <code>torch.fx.wrap</code> yang menjaga frame pemanggil tetap hidup dan <code>torch.export</code> mempertahankan setiap grafik yang dilacak (#198561, #198295)</li>
+<li>Menjadikan deterministik penemuan fusi pembagi akselerator FX (#198684)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Memperbaiki penjaga yang memperlakukan <code>-0.0</code> dan <code>0.0</code> sama dan menolak konstanta <code>NaN</code>, yang menggunakan kembali grafik dengan float yang salah (#192604, #192608)</li>
+<li>Memperbaiki penjaga relasional yang dilewati oleh pintasan versi dict (#185911)</li>
+<li>Menjaga objek autocast berdasarkan nilai, memperbaiki kompilasi ulang palsu dan grafik usang (#194754)</li>
+<li>Memperbaiki hasil yang salah secara diam-diam dari <code>isinstance</code> dengan Protokol <code>@runtime_checkable</code>, argumen nol <code>super()</code> dalam metode kelas, deskriptor pengguna, dan mutasi daftar penutupan di kelas lokal (#196124, #198435, #198410, #197830)</li>
+<li>Perbaiki penarikan modul <code>random</code> yang mengembalikan nilai basi pada cache yang ditemukan, mengabaikan <code>random.seed()</code>, atau menggunakan float32 (#196921, #197221, #199075)</li>
+<li>Perbaiki <code>torch.Tensor(torch.Size([...]))</code> memilih kelebihan beban yang salah (#196717)</li>
+<li>Memperbaiki gradien yang salah atau hilang dengan <code>autograd.Function</code> kustom di bawah <code>torch.func</code>, jeda grafik di <code>torch.autograd.grad</code>, dan penetapan <code>Parameter.data</code> yang mengubah bentuk (#193724, #185829, #186512)</li>
+<li>Memperbaiki penelusuran pengoptimal yang dikompilasi secara permanen mengatur <code>capturable=True</code> di <code>param_groups</code> pengoptimal (terlihat setelah jeda grafik, misalnya di <code>optimizer.state_dict()</code>) (#184704)</li>
+<li>Memperbaiki varian <code>out=</code> dari kompilasi ulang <code>torch.max</code>, <code>torch.min</code> dan <code>torch.topk</code> pada setiap bentuk baru (#187952)</li>
+<li>Memperbaiki kebocoran memori yang menjaga tensor CUDA, tumpukan Python, dan input operasi tingkat tinggi tetap hidup setelah kompilasi (#193015, #197567, #195954)</li>
+<li>Memperbaiki kerusakan, kesalahan internal, dan kasus tepi pelindung, termasuk <code>list.pop()</code> dengan indeks turunan bentuk, operasi di tempat pada subkelas <code>__torch_function__</code>, pos pemeriksaan aktivasi dengan bentuk dinamis, <code>torch._C._infer_size</code>, panggilan <code>torch.compile</code> bersarang, dan <code>torch.random.fork_rng</code> (#196590, #193969, #193254, #185471, #185742, #184793, #195413, #191977, #184977, #185373, #185462, #186168, #196865, #198330, #197191, #197745, #198153, #194749, #197049, #197585, #185300, #198060)</li>
+<li>Memperbaiki deskriptor Triton TMA yang stabil, metode objek buram nilai, dan metode C++ terikat nanobind di bawah <code>torch.compile</code> (#185469, #188799, #188632, #194556)</li>
+<li>Perbaiki f-string debug pemecah grafik (<code>f&quot;{x=}&quot;</code>) yang mengabaikan keseluruhan frame (#186500)</li>
+<li>Memperbaiki masalah keamanan thread pada Python 3.14 dan build free-thread, dan status eval-frame seperti <code>set_stance(skip_guard_eval_unsafe=True)</code> bocor di antara thread (#191281, #199210, #196637)</li>
+<li>Cocokkan perilaku CPython untuk subkelas kontainer bawaan, tampilan <code>dict_keys</code>, <code>frozenset</code>, kasus tepi <code>deque</code>, <code>range.index</code>, <code>operator.length_hint</code>, dan dunder numerik tak terikat (#193679, #193649, #193580, #197454, #195010, #195029, #195030, #196711, #196901, #198482, #198604, #198726)</li>
+<li>Cocokkan jenis pengecualian CPython dan pesan untuk operasi pelipatan konstan, pelingkupan <code>except X as e</code>, pemeriksaan argumen <code>getattr()</code>, <code>.index()</code>, dan kesalahan atribut (#198590, #198380, #196526, #197443, #198476, #198512, #192509, #196080, #195496)</li>
+<li>Perbaiki repro minifier untuk keluaran non-UTF-8, bentuk simbolik, softmax FP64 dan <code>is_inference</code>, dan pertahankan kegagalan backend asli (#186546, #196620, #194827, #194595, #193565)</li>
+<li>Memperbaiki artefak prakompilasi dan <code>aot_compile</code>: nilai internal yang dipangkas seperti <code>torch.float32</code> yang gagal saat dimuat (<code>argument 'dtype' must be torch.dtype, not _Missing</code>), satu kompilasi yang tidak dapat diserialisasi membuang yang lain, dan tabrakan nama global (#197749, #196505, #196756, #196895, #196822, #196814)</li>
+<li>Perbaiki <code>canonicalize_output_graph_node_order</code> memindahkan operasi dari <code>inference_mode</code>, membuat keluaran memerlukan lulusan (#195518)</li>
+<li>Perbaiki repro minifier yang gagal untuk <code>repeat_interleave</code> dengan pengulangan <code>int32</code> (#197035)</li>
+</ul>
+<h2>Induktor</h2>
+<ul>
+<li>Nonaktifkan jalur Triton RNG dengan vektor 4x, yang menghasilkan masker dropout CUDA yang berkorelasi sejak 2.13 (<code>TORCHINDUCTOR_USE_RAND4X=1</code> memulihkannya) (#198680)</li>
+<li>Memperbaiki hasil yang salah secara diam-diam dari mutasi di tempat: pencar yang ditempatkan kembali dan <code>index_put</code> yang sumbernya alias masukan, <code>remove_noop_ops</code> pada salinan masukan yang bermutasi, fusi pada mutasi berulang dari satu buffer, dan mutasi buffer yang sudah direferensikan oleh tampilan (#198010, #198132, #198325, #198549, #198637)</li>
+<li>Memperbaiki hasil yang salah secara diam-diam untuk tampilan pembentukan ulang yang tidak bersebelahan dan <code>torch.while_loop</code> yang <code>cond_fn</code>-nya memutasi tensor yang ditangkap (#192575, #195393)</li>
+<li>Perbaiki gradien yang salah secara diam-diam dan hasil dari pengurangan urutan campuran dengan tampilan ke dalam buffer bersama (regresi sejak 2.10) atau jumlah baris yang tidak habis dibagi <code>XBLOCK</code> (#193103, #196565)</li>
+<li>Memperbaiki gradien yang rusak dari <code>nested_compile_region</code> yang digunakan kembali yang mewarisi indeks buffer yang disumbangkan (#193960)</li>
+<li>Memperbaiki hasil yang salah dari templat <code>scaled_mm</code> blok-blok Triton FP8, termasuk skala gaya DeepSeek (#195751, #197028, #197458)</li>
+<li>Memperbaiki hasil yang salah dari fusi pola SDPA ketika kunci diijinkan selain <code>key.transpose(-2, -1)</code>, dan kegagalan dengan skala tensor 0-d (#195383, #191496)</li>
+<li>Memperbaiki hasil yang salah dalam lintasan fusi sebelum/pasca-sarjana: <code>aten.sub</code> yang di-batch menjatuhkan <code>alpha</code>, tipe-tipe pencampuran linier yang di-batch, penggantian tuple satu elemen, <code>merge_select_cat_aten</code>, dan fusi matematika batch dari <code>torch.clamp</code> dan dropout di tempat (#195463, #197069, #197832, #198638, #198285)</li>
+<li>Memperbaiki kegagalan kompilasi pada pencar yang dipartisi, penghapusan no-op grafik gabungan dan melihat lintasan pembersihan dan pola <code>cumsum</code> yang konstan (#194366, #193052, #193708, #193422, #193959)</li>
+<li>Memperbaiki kasus tepi <code>torch.special.log_ndtr</code>, <code>torch.frexp</code> dan <code>torch.nextafter</code> yang dikompilasi (angka nol yang ditandatangani, subnormal, <code>float16</code>/<code>bfloat16</code>), <code>torch.randn</code> dengan <code>align_random_eager=True</code>, dan <code>torch.nan_to_num</code> pada input kompleks (#191339, #195041, #196578, #194118, #190428)</li>
+<li>Akumulasi pemindaian Triton <code>float16</code>/<code>bfloat16</code> seperti <code>cumsum</code> di <code>float32</code> (#199088)</li>
+<li>Memperbaiki boolean <code>index_put(..., accumulate=True)</code> pada GPU (#193584)</li>
+<li>Memperbaiki pengumpulan maksimal yang dikompilasi dengan indeks yang mengembalikan indeks yang dialihkan untuk masukan yang tidak bersebelahan, dan gradien <code>adaptive_max_pool3d</code> pada masukan terakhir saluran (#197596, #199068)</li>
+<li>Perbaiki indeks <code>argmax</code>/<code>argmin</code> yang salah setelah perubahan tata letak atau penyusunan ulang loop (#195178)</li>
+<li>Memperbaiki hasil yang salah pada <code>dynamic=True</code> ketika dimensi yang dijaga sama dengan 1 disiarkan (#198774)</li>
+<li>Memperbaiki kesalahan kompilasi bentuk dinamis (<code>cannot determine truth value of Relational</code>, <code>GuardOnDataDependentSymNode</code>, <code>ValueRangeError</code>) dengan langkah simbolis, ubin dan pembentukan ulang yang tidak didukung, dan padding <code>constant_pad_nd</code> negatif (#185871, #196081, #199105, #195465)</li>
+<li>Memperbaiki hasil yang salah pada XPU dari templat <code>mm_plus_mm</code> dan <code>bmm</code>/<code>baddbmm</code> Triton (#189516)</li>
+<li>Memperbaiki kerusakan dan keluaran yang salah dari templat Triton <code>grouped_mm</code> pada masukan yang sangat besar (#192649)</li>
+<li>Memperbaiki argumen skalar peluncur statis <code>float16</code>/<code>bfloat16</code> yang diteruskan dengan lebar yang salah (#184065)</li>
+<li>Memperbaiki Pohon Grafik CUDA yang menangkap kernel eksternal lintas-perangkat, kesalahan <code>Detected N tensor(s) in the cudagraph pool not tracked as outputs</code> dengan tertunda mundur, kernel statis dipartisi di bawah <code>cudagraph_skip_dynamic_graphs</code>, dan grafik mundur memperlakukan aktivasi sebagai input statis (#190555, #194124, #197139, #197438)</li>
+<li>Perbaiki <code>NameError</code> untuk penetapan indeks kompleks dengan <code>mode=&quot;reduce-overhead&quot;</code> dan partisi grafik (#199414)</li>
+<li>Perbaiki <code>CUDA driver error: misaligned address</code> ke belakang untuk masukan tersimpan yang tidak selaras (#192263)</li>
+<li>Emit runtime menegaskan untuk input <code>SymInt</code> yang didukung ketika <code>prefer_deferred_runtime_asserts_over_guards=True</code> (#185588)</li>
+<li>Perbaiki penyusunan ulang operasi efek samping berturut-turut yang lebih rendah ke tipe kernel berbeda (#188301)</li>
+<li>Memperbaiki buffer CPU yang diteruskan ke kernel CUDA setelah penghapusan penyalinan perangkat yang salah (#199402)</li>
+<li>Perbaiki hasil yang salah pada MPS ketika muatan bertopeng dihapus duplikatnya (#199673)</li>
+<li>Memperbaiki kernel Triton yang ditentukan pengguna dengan tampilan offset yang bermutasi (pembacaan di luar batas), nilai <code>tl.constexpr</code> non-bawaan, alias impor <code>triton.language</code>, literal <code>float</code>, dan tampilan buffer di backend pembungkus FX (#192227, #189692, #196237, #190340, #193820)</li>
+<li>Memperbaiki kesalahan penyetelan otomatis dengan masukan <code>bmm</code> yang dideduplikasi, penyetelan otomatis pipeline, benchmark masa depan yang basi, dekomposisi-K atau ROCm <code>multi_kernel_hints</code> (<code>NoValidChoicesError</code>), bias <code>addmm</code> 0-d, pilihan fusi templat <code>CantSplit</code>, dan kernel kombo deterministik (#188268, #193094, #196148, #196453, #196510, #197214, #199113, #189724)</li>
+<li>Hormati <code>max_autotune_gemm_search_space=&quot;EXHAUSTIVE&quot;</code> dengan dekomposisi-K dan tolok ukur semua kandidat berdasarkan kebijakan grafik CUDA yang sama (#192285, #194649)</li>
+<li>Memperbaiki kerusakan, tumpukan luapan dan siklus grafik dalam penjadwalan yang tumpang tindih, penurunan <code>control_deps</code> dan pengelompokan kolektif manual, dan menghapus penantian duplikat pada satu kolektif (#192268, #192628, #192903, #195517, #197323, #199227, #199228)</li>
+<li>Perbaiki decoding FlexAttention yang membaca kueri pada offset yang salah setelah operasi yang tepat, kegagalan penalaan otomatis maksimal dengan buffer yang ditangkap sebaris, dan <code>TORCHINDUCTOR_EMIT_POINTER_RANGE_32=0</code> diabaikan (#198543, #194555, #194136)</li>
+<li>Memperbaiki kesalahan NVGEMM di GEMM skala blok, dengan instalasi <code>cutlass.operators</code> opsional yang rusak, dan ketika melakukan benchmarking pada input alias (#194727, #198292, #199072)</li>
+<li>Memperbaiki kesalahan kompilasi backend CPU untuk masker vektor boolean, <code>ZeroDivisionError</code> palsu dari bilangan bulat <code>%</code>, saluran konvolusi transposisi mkldnn yang salah, dan bilangan bulat <code>bmm</code> yang mengembalikan <code>int64</code> (#184155, #199560, #192025, #184950, #191324)</li>
+<li>Memperbaiki penyetelan otomatis ROCm CK-Tile GEMM yang menjatuhkan semua kernel <code>float16</code> dan kesalahan cast <code>float8_e4m3fnuz</code>/<code>float8_e5m2fnuz</code> (#193902, #197905)</li>
+<li>Memperbaiki kegagalan setelah presisi matmul fp32 diatur melalui <code>torch.backends.cuda.matmul.fp32_precision</code> (#189955, #196860)</li>
+<li>Memperbaiki build kernel hanya dengan <code>libcuda.so.1</code>, fallback <code>CUDA_HOME</code> untuk <code>nvcc</code>, ROCm di Windows, dan operasi DSL dengan <code>triton-rocm</code> (#186538, #197573, #194471, #195022)</li>
+<li>Gagal alih-alih hang ketika pekerja kompilasi mati, dan perlakukan cache lokal yang telah dibersihkan sebagai kesalahan (#192301, #196189)</li>
+<li>Perbaiki <code>AttributeError</code> dengan <code>torch._foreach_pow</code> pada tensor bilangan bulat (#198675)</li>
+<li>Memperbaiki kerusakan kompilasi untuk pembagian lantai <code>float16</code>/<code>bfloat16</code> dari nilai <code>arange</code>, epilog reduksi berkelompok yang disarangkan, kernel fallback tanpa input tensor, dan <code>FakeTensorUpdater</code> awal (#197132, #195874, #197584, #196946)</li>
+<li>Memperbaiki kesalahan ketidakcocokan ukuran <code>alloc_id</code> memori simetris setelah melakukan penyemaian ulang <code>random</code> di antara kompilasi (#192089)</li>
+<li>Memperbaiki perkiraan TFLOPS berbasis Triton yang meleset 1000x (#196372)</li>
+<li>Memperbaiki kernel templat Triton yang dikompilasi dua kali ketika kumpulan pekerja hangat (#197471)</li>
+<li>Memperbaiki hasil yang salah dari fusi yang menghilangkan kwarg non-default seperti <code>add(..., alpha=a)</code>; <code>add</code> dengan <code>alpha != 1</code> tidak lagi digabungkan menjadi <code>addmm</code> (#199871, #200442)</li>
+<li>Perbaiki <code>InductorError: AttributeError: 'NotImplementedType' object has no attribute 'expr'</code> ketika menggabungkan prolog dengan <code>float16</code>/<code>bfloat16</code> yang dimasukkan ke matmul Triton (#201029)</li>
+</ul>
+<h2>Induktor Terdepan (AOTI)</h2>
+<ul>
+<li>Memperbaiki kegagalan AOTInductor ketika operator kembali ke Aten melalui pelaksana proksi atau C shim, seperti pada <code>torch.compile(mode=&quot;lite&quot;)</code> (#193767, #199204, #193768, #194261, #194262, #194324, #194700)</li>
+<li>Memperbaiki kegagalan kompilasi pembungkus AOTInductor C++: <code>int_array_N</code> yang tidak dideklarasikan (#193621), variabel aliran duplikat di <code>while_loop</code> (#196324), pembuatan profil kernel (#179698), simbol yang tidak didukung dalam predikat <code>torch.cond</code> (#186094), dan operasi kustom yang mengembalikan daftar tensor bertumpuk (#194644)</li>
+<li>Perbaiki paket AOTInductor yang kehilangan mutasi buffer karena pelipatan konstan (#185077)</li>
+<li>Perbaiki model <code>cond</code>/<code>while_loop</code> dengan konstanta tensor subgraf yang gagal dengan <code>Can not find the original value for ..._constant0</code> (#199188)</li>
+<li>Perbaiki pelipatan konstan runtime yang mengirimkan kernel yang salah melalui pelaksana proksi (#199295)</li>
+<li>Perbaiki kebocoran runtime AOTInductor pada pegangan konstan dan konstanta yang didukung mmap (#194480, #195090) dan antrian perangkat keras pada ROCm (#193249)</li>
+<li>Memperbaiki artefak MPS AOTInductor yang gagal <code>dlopen</code> pada mesin lain (#198232) dan melakukan segfault pada kesalahan kompilasi Metal (#196634)</li>
+<li>Perbaiki kemasan model yang mengembalikan keluaran <code>torch.return_types</code>, misalnya. dari <code>torch.max</code> (#197128)</li>
+<li>Perbaiki AOTInductor yang menjatuhkan pernyataan runtime pada ukuran bergantung data dalam mode ringan (#199294)</li>
+</ul>
+<h2>Ekspor</h2>
+<ul>
+<li>Memperbaiki kesalahan penjaga yang bergantung pada data dalam ekspor untuk <code>torch._assert</code> bernilai tensor (sekarang merupakan pernyataan runtime), <code>scaled_dot_product_attention</code> dengan head dims yang bergantung pada data, dan validasi argumen <code>torch.distributions</code> (#186306, #184983, #186291)</li>
+<li>Perbaiki <code>move_to_device_pass</code> meninggalkan argumen perangkat basi dalam kode yang dihasilkan (#185105)</li>
+<li>Memperbaiki deserialisasi program yang diekspor dengan konstanta tensor palsu ukuran simbolis (#185025)</li>
+<li>Perbaiki kesalahan <code>... is not tracked with proxy</code> dari cache pengiriman tensor palsu (#185100)</li>
+<li>Perbaiki <code>torch.export.export</code> menaikkan <code>GuardOnDataDependentSymNode</code> untuk <code>x[mask] = scalar</code> ketika <code>x</code> mempunyai ukuran bergantung pada data (#200412)</li>
+</ul>
+<h2>Pengirim AOT</h2>
+<ul>
+<li>Memperbaiki kompilasi matmul atau melihat operasi pada subkelas <code>Tensor</code> tanpa <code>__torch_dispatch__</code> (#193968)</li>
+<li>Perbaiki penyalinan kembali yang salah ke masukan yang bermutasi pada <code>keep_inference_input_mutations</code> (#198622)</li>
+<li>Memperbaiki kesalahan dan kerusakan kunci cache AOTAutograd untuk beberapa metadata subkelas, dan kunci fallback prakompilasi yang identik di seluruh peringkat (#193419, #190080, #191427)</li>
+<li>Perbaiki <code>PendingUnbackedSymbolNotFound</code> ketika hook paket <code>saved_tensors_hooks</code> yang dikompilasi mengalokasikan SymInts yang tidak didukung (#193258)</li>
+<li>Perbaiki konstanta buram yang rusak dalam grafik yang dikompilasi dengan keluaran subkelas tensor (#193190)</li>
+<li>Memperbaiki kerusakan partisi min-cut pada grafik dengan node <code>torch.device</code> (#196146)</li>
+<li>Perbaiki masukan yang tidak selaras mencapai kernel Induktor setelah penghapusan token efek (#198005)</li>
+<li>Perbaiki kesalahan penghitung versi di belakang untuk masukan yang dimutasi di luar grafik yang dikompilasi (#185876)</li>
+<li>Memperbaiki hasil yang salah secara diam-diam untuk <code>resize_()</code> pada tampilan tanpa pengoperasian dari perantara yang dikembalikan (#191844)</li>
+<li>Memperbaiki kegagalan <code>assert_size_stride</code> pada panggilan kedua dari grafik pelatihan yang dikompilasi dalam bentuk dinamis (#194420)</li>
+</ul>
+<h2>Komposabilitas</h2>
+<ul>
+<li>Perbaiki nilai yang salah dan gradien <code>nan</code> saat mengkompilasi <code>weight_norm</code> pada parameter 1-D (#198772)</li>
+<li>Perbaiki tipe output <code>torch.normal(mean, std)</code> yang dikompilasi dengan tipe float campuran (#194557)</li>
+<li>Memperbaiki kernel palsu/meta: pemeriksaan tipe <code>out=</code> yang sangat cocok untuk banyak operasi, pergeseran bitwise <code>out=</code> secara simbolis, dan <code>linalg.cross</code> yang bergantung pada data (#192383, #193050, #193555, #194375, #195767)</li>
+<li>Tambahkan kernel meta sel GRU yang menyatu sehingga CUDA <code>nn.GRUCell</code> dapat dikompilasi (#191156)</li>
+<li>Cocokkan bersemangat dalam dekomposisi dan referensi pada XPU (<code>native_layer_norm</code>), MPS (FFT strides, <code>logspace</code>) dan MTIA (<code>masked_fill</code>) (#198647, #199030, #195611)</li>
+<li>Memperbaiki ketidakcocokan metadata cabang <code>torch.cond</code> dari <code>math.trunc(s / 1)</code> pada <code>SymInt</code> (#186194)</li>
+<li>Perbaiki kesalahan <code>Tensor device mismatch</code> palsu dari cache pengiriman FakeTensor (#197583)</li>
+<li>Naikkan <code>NotImplementedError</code> sebagai pengganti <code>RuntimeError</code> untuk tipe d yang tidak didukung dalam operasi linalg dan norma, dan untuk <code>mean</code>, <code>var</code>, <code>std</code> dan operasi terkait pada tensor bilangan bulat (#192352, #192351)</li>
+<li>Validasi <code>attn_bias</code> dan bentuk kunci/nilai dalam kernel palsu SDPA fusi yang dapat diganti (#194271, #198303)</li>
+<li>Cocokkan kesalahan bentuk yang sangat diinginkan untuk konvolusi meta yang dialihkan dan input <code>addmm</code>/<code>addmv</code> yang disiarkan secara berlebihan (#188328, #195594)</li>
+<li>Memperbaiki kerusakan pada modulo int biasa dalam bentuk simbolik, dan menyederhanakan <code>C * (x // C)</code> kembali ke <code>x</code> (#198395, #198808)</li>
+<li>Memperbaiki kesalahan pelindung untuk masukan <code>NestedTensor</code> bergerigi yang ukuran batchnya berubah atau dengan pengurangan <code>keepdim=True</code> (#193059, #184628)</li>
+</ul>
+<h2>Kuantisasi</h2>
+<ul>
+<li>Perbaiki FX FP16/BF16 lipat beban linier <code>KeyError</code> untuk beban bersama (#194292)</li>
+</ul>
+<h2>ONNX</h2>
+<ul>
+<li>Perbaiki panjang keluaran LSTM/GRU hardcoding <code>torch.onnx.export(dynamo=True)</code> dalam bentuk dinamis (#193192)</li>
+</ul>
+<h2>C++ Bagian Depan</h2>
+<ul>
+<li>Memperbaiki penggantian nama submodul <code>torch::nn::Sequential::clone()</code> (#195107)</li>
+<li>Memperbaiki <code>multi_head_attention_forward</code> yang mogok dengan <code>num_heads=0</code> (#195381)</li>
+<li>Memperbaiki <code>std::numeric_limits&lt;c10::BFloat16&gt;::signaling_NaN()</code> yang kembali tanpa batas (#195415)</li>
+<li>Memperbaiki kesalahan kompilasi dentang <code>time_t</code> di <code>torch/csrc/stable/macros.h</code> (#197021)</li>
+</ul>
+<h2>Bangun Bagian Depan</h2>
+<ul>
+<li>Memperbaiki sumber Windows MSVC yang membangun hasil komputasi yang salah di kernel <code>parallel_for</code>, termasuk CPU <code>scaled_dot_product_attention</code> (#193792)</li>
+<li>Memperbaiki pembangunan yang dikompilasi silang menghasilkan <code>_C.so</code> yang tidak dapat diimpor oleh penerjemah target (#189388)</li>
+<li>Memperbaiki deteksi BLAS/LAPACK untuk ATLAS, vecLib, BLIS dan FlexiBLAS (#196427, #196428, #196430)</li>
+<li>Memperbaiki persyaratan C++20 yang tidak disebarkan melalui target CMake <code>torch</code> atau diperiksa di MSVC (#190784, #197417)</li>
+</ul>
+<h2>Rekayasa Rilis</h2>
+<ul>
+<li>Memperbaiki kegagalan kompilasi C++ <code>argmax</code> dan <code>argmin</code> di bawah <code>torch.compile</code> di s390x dengan memindahkan implementasi ZVECTOR <code>Vectorized</code> ke vektor 16-byte; CPU s390x yang dibuat sekarang menargetkan z15 (#173072)</li>
+<li>Perbaiki distribusi sumber PEP 517 yang tidak disertakan dalam rilis GitHub karena melampaui batas aset 2 GiB (arsip sumber biasa bocor ke dalamnya), dan periksa ukuran aset rilis pada setiap tag (#195783)</li>
+<li>Perbaiki pembuatan CUDA dari distribusi sumber atau tarball rilis yang gagal dengan &quot;Tidak ada info unduhan yang diberikan untuk 'nccl_external'&quot;: berkas pin NCCL kini dikirimkan, dan NCCL yang hilang kini gagal dengan pesan yang menyebutkan nama perbaikan (<code>USE_SYSTEM_NCCL=1</code> atau <code>USE_NCCL=0</code>) (#197544)</li>
+<li>Memperbaiki pencetakan roda ROCm 7.14 <code>rocSHMEM Could not open libnuma</code> pada <code>import torch</code> (#195672)</li>
+<li>Memperbaiki roda Windows yang gagal diimpor dengan <code>[WinError 1114]</code> ketika <code>msvcp140.dll</code> yang lama (sebelum 14.40) telah dimuat (#196987)</li>
+<li>Memperbaiki metadata lisensi roda yang mencantumkan berkas lisensi untuk kode yang tidak dikirimkan, dan kegagalan Windows <code>MAX_PATH</code> saat mengemasnya (#185813)</li>
+<li>Memperbaiki berkas paket <code>cmake --install</code> mandiri yang menyebarkan berkas paket Python di seluruh awalan pemasangan dan menulis ke dalam checkout sumber (#191494)</li>
+<li>Jadikan roda Linux Python 3.15 bergantung pada <code>triton</code>, jadi <code>torch.compile</code> bekerja pada GPU setelah <code>pip install torch</code> (#200294)</li>
+<li>Kirimkan <code>top_level.txt</code> dalam roda lagi, perbaiki panggilan <code>importlib.metadata.packages_distributions()</code> lambat yang menunda pengimporan pustaka seperti <code>transformers</code> (#201347)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Memperbaiki hasil yang salah secara diam-diam atau akses memori ilegal dari indeks overflow 32-bit pada CUDA di <code>arange</code>, <code>range</code>, <code>linspace</code> dan <code>logspace</code> (#197713), <code>cdist</code> mundur (#198452), <code>bincount</code> (#189685), dan <code>bmm</code> (#196431)</li>
+<li>Perbaiki norma batch CUDA di bawah AMP yang meluap ke <code>inf</code> (#196125)</li>
+<li>Memperbaiki kebuntuan ketika panggilan balik init malas seperti <code>torch.cuda.manual_seed</code> memasukkan kembali inisialisasi malas CUDA (#182948)</li>
+<li>Memperbaiki pernyataan sisi perangkat pada build CUDA 13 yang gagal dengan <code>CUDA error: invalid argument</code> alih-alih melaporkan pernyataan tersebut (#195899)</li>
+<li>Memperbaiki bug anotasi grafik CUDA: <code>mark_stream</code> mengubah dict pemanggil (#194851), anotasi bocor (#198418), tidak ada anotasi mundur dengan backend CUPTI (#194853), dan <code>get_graph_data()</code> gagal pada node operasi memori batch (#193091)</li>
+<li>Memperbaiki grafik <code>torch.cuda.make_graphed_callables</code> yang dikumpulkan dari sampah selama penangkapan yang tidak berhubungan (#195397)</li>
+<li>Perbaiki <code>torch.cuda.empty_cache()</code> yang tidak memetakan segmen yang dapat diperluas pada perangkat lain tanpa menyinkronkannya (#197159), dan segmen yang dapat diperluas yang diimpor melalui IPC masing-masing mencadangkan sekitar 9/8 memori perangkat (#198129)</li>
+<li>Pulihkan dari entri cache kernel JITerator yang rusak atau terpotong dengan mengkompilasi ulang kernel (#186346)</li>
+<li>Perbaiki akses memori ilegal di CUDA <code>embedding_bag</code> mundur dengan <code>per_sample_weights</code> dengan menambahkan batas indeks, periksa kernel penerus yang telah dimiliki (#193408)</li>
+<li>Kembali ke implementasi Aten produk luar <code>bmm</code> ketika driver Triton tidak dapat diatur, bukannya gagal (#197695)</li>
+</ul>
+<h2>cuDNN</h2>
+<ul>
+<li>Perbaiki <code>scaled_dot_product_attention</code> dengan backend cuDNN yang mengembalikan gradien kueri NaN pada Hopper (H100/H200) untuk perhatian non-kausal ketika panjang urutan kunci/nilai adalah 64 modulo 128, dan secara diam-diam merusak pembuatan pada B200 untuk model dengan kurang dari 8 kepala kunci/nilai; roda sekarang dikirimkan cuDNN 9.26, dan dengan versi cuDNN yang lebih lama, bentuk Hopper yang terpengaruh akan kembali ke backend lain (#196861, #195492)</li>
+</ul>
+<h2>CPU (x86)</h2>
+<ul>
+<li>Memperbaiki konversi <code>double</code> ke <code>int64</code> yang divektorkan pada CPU AVX2, yang hanya tepat dalam +/-2^51 dan dibulatkan ke bilangan bulat terdekat alih-alih terpotong ke arah nol; sekarang terpotong menuju nol di seluruh rentang <code>int64</code> seperti set instruksi CPU lainnya. Perbaiki juga konversi <code>int64</code> ke <code>double</code> yang divektorkan yang mengembalikan <code>-0.0</code> untuk <code>0</code> ketika mode pembulatan adalah bulat ke arah negatif (#196614, #196607)</li>
+</ul>
+<h2>CPU (Arch64)</h2>
+<ul>
+<li>Perbaiki konversi float32, float16, dan bfloat16 yang berdekatan ke <code>uint8</code> dari nilai di luar jangkauan (misalnya <code>Tensor.byte()</code> pada <code>-1</code>) pada CPU Arm yang jenuh ke <code>0</code> alih-alih membungkusnya ke <code>255</code> seperti pada x86 dan untuk input bertahap (#196646, #198744)</li>
+<li>Perbaiki <code>torch.compile</code> matmul terkuantisasi dinamis 4-bit pada CPU Arm tanpa ekstensi produk titik (#197518)</li>
+</ul>
+<h2>anggota parlemen</h2>
+<ul>
+<li>Memperbaiki kerusakan dan hasil yang salah di MPS <code>linalg.svd</code>, <code>linalg.lstsq</code> dan <code>linalg.solve</code> (#195949, #196128, #195872, #196139, #199063, #199694, #199031)</li>
+<li>Perbaiki <code>torch.compile</code> di MPS: indeks <code>argmax</code>/<code>argmin</code> salah, kesalahan langkah mundur konv <code>channels_last</code>, dan peringatan &quot;SMS tidak cukup&quot; yang menyesatkan (#199134, #199132, #174241, #192375)</li>
+<li>Meningkatkan kesalahan alih-alih membatalkan proses pada MPS untuk input tipe campuran (<code>batch_norm</code>, <code>mse_loss</code>, <code>addr</code>, ...), <code>linear</code> bobot 1-D mundur, <code>BCELoss</code> kosong, dan kegagalan di dalam blok pengiriman (#198740, #198738, #198739, #187989, #196204, #196893)</li>
+<li>Memperbaiki hasil yang salah senyap untuk tensor MPS besar di <code>torch.cat</code>, <code>arange</code>/<code>linspace</code>, <code>nll_loss</code>, padding dan pooling, dan memperbaiki pembatalan <code>histogram</code> dan penghitungan di luar jangkauan (#189965, #198593, #198776, #198592, #195147, #196985, #194460, #195714, #198416)</li>
+<li>Menyebarkan NaN/Inf di MPS <code>addmm</code>/<code>addbmm</code>/<code>baddbmm</code> dengan <code>beta=0</code> dan <code>add</code>/<code>sub</code> dengan <code>alpha=0</code> (#193850, #194474, #196661)</li>
+<li>Perbaiki MPS <code>pow</code> dengan eksponen bilangan bulat, dan <code>std</code>/<code>var</code> kompleks, <code>pow</code> dan operasi logis (#195585, #195344, #195592)</li>
+<li>Memperbaiki hasil MPS yang salah dalam pengurangan <code>var</code>/<code>std</code> yang besar, <code>softplus</code> yang diijinkan, <code>lerp</code> dengan bobot skalar, <code>rand</code> mencapai batas atasnya, bfloat16 <code>nextafter</code>, dan <code>expm1</code> masukan kecil (#198495, #197000, #196662, #197081, #193897, #198771)</li>
+<li>Memperbaiki bentuk keluaran MPS <code>scaled_dot_product_attention</code> dengan batch siaran/head redup, dan <code>scatter_add_</code>/<code>index_add_</code> pada tampilan offset <code>bool</code> (#189631, #195081)</li>
+<li>Meningkatkan kesalahan untuk kegagalan buffer perintah MPS (seperti kehabisan memori) dan salinan MPS-ke-CPU ke <code>float64</code> alih-alih mengembalikan keluaran yang salah (#198883, #197722)</li>
+<li>Memperbaiki kerusakan dan hang saat menjalankan operasi MPS dari beberapa thread, dan hang di acara MPS <code>elapsed_time()</code> (#167541, #197836, #196395)</li>
+<li>Memperbaiki ekspor DLPack dari irisan tensor MPS, kegagalan validasi lapisan debug logam, dan <code>active_bytes</code> dalam statistik memori MPS (#182924, #199452, #193838)</li>
+<li>Perbaiki <code>torch.linalg.svd</code> yang mengembalikan <code>U</code>/<code>Vh</code> non-ortonormal dengan <code>full_matrices=True</code>, hasil yang tidak akurat untuk entri yang sangat kecil atau besar, dan nol <code>pinv</code>/<code>lstsq</code> untuk nilai tunggal yang kecil (#200536, #200776, #200649)</li>
+<li>Perbaiki pembagian kompleks (dan kompleks <code>linalg.solve</code>, <code>solve_triangular</code>, <code>det</code>) yang menghasilkan NaN atau 0 untuk besaran ekstrim, dan kompleks <code>pow</code> yang menghasilkan 0 untuk setiap basis nol (#200765, #200564)</li>
+<li>Perbaiki <code>var</code>/<code>std</code> yang mengembalikan 0 alih-alih NaN untuk input NaN/Inf, <code>float16</code> <code>addmm</code> meluap ke <code>inf</code> dengan <code>beta=0</code>, dan <code>grouped_mm</code> diam-diam menerima dtype yang tidak cocok (#200758, #200657, #200659)</li>
+<li>Perbaiki <code>torch.compile</code> yang memotong konstanta <code>int64</code> menjadi 32 bit (#201060)</li>
+</ul>
+<h2>ROCM</h2>
+<ul>
+<li>Memperbaiki flash dan perhatian hemat memori yang gagal pada input kosong; mereka sekarang mengembalikan keluaran kosong seperti CUDA (#195812, #195813, #196723, #198022)</li>
+<li>Perbaiki dropout perhatian flash CK yang mengembalikan seed/offset yang salah ke autograd ketika GPU sedang sibuk (#197563)</li>
+<li>Perbaiki hasil SDPA yang salah pada gfx11 dengan AOTriton 0.11 dan yang lebih baru (#194280)</li>
+<li>Memperbaiki kegagalan peluncuran pada input besar di <code>pdist</code>/<code>cdist</code> (#188006) dan kernel produk luar BMM (#194131)</li>
+<li>Memperbaiki GEMM FP8 yang gagal dengan <code>HIPBLAS_STATUS_INTERNAL_ERROR</code> di ROCm 7.14 (#197201)</li>
+<li>Memperbaiki kerusakan dan hang ketika gerakan mundur yang ditangkap menciptakan pegangan hipBLASLt selama pengambilan grafik CUDA (#196399)</li>
+<li>Memperbaiki akumulasi atom Induktor BF16 yang salah, mis. <code>index_put_</code> dengan indeks berulang, pada gfx11/gfx12 (#198199)</li>
+<li>Memperbaiki urutan keluaran <code>torch.topk</code> nondeterministik pada irisan yang lebih panjang dari 256 elemen (#199425)</li>
+<li>Perbaiki <code>F.batch_norm</code> pada input DTensor yang dipecah (#197160)</li>
+<li>Perbaiki argumen <code>std::max</code>/<code>std::min</code> yang menyempit 64-bit dan tidak bertanda tangan ke <code>int</code> (#199444)</li>
+<li>Memperbaiki ekstensi JIT C++ yang gagal dengan <code>hipblas/hipblas.h: No such file or directory</code> dengan ROCm dari roda pip TheRock (#196503)</li>
+<li>Hentikan RCCL 2.28+ dari mencetak peringatan penghentian pada setiap all-to-all (#197534, #199124)</li>
+<li>Perbaiki indeks salah yang jarang terjadi dari <code>argmax</code>, <code>argmin</code>, <code>max</code> dan <code>min</code> untuk pengurangan besar pada ROCm (#193291)
+##XPU</li>
+<li>Memperbaiki hasil mundur <code>conv1d</code> yang salah pada XPU untuk beberapa tata letak dimensi tunggal, yang disebabkan oleh pendeteksian format memori sebelum tampilan 3D-ke-4D yang digunakan oleh jalur oneDNN (#194328)</li>
+<li>Memperbaiki akurasi norma batch, <code>fft</code>/<code>ifft</code> pada batch kosong, pengurangan global <code>norm</code>, dan <code>sampled_addmm</code> setengah presisi pada XPU (#193929)</li>
+<li>Memperbaiki kehilangan presisi di <code>addmm</code> dan <code>baddbmm</code> untuk bf16/fp16 dengan <code>alpha</code>/<code>beta</code> non-sepele di XPU, yang sekarang terakumulasi di fp32 seperti yang dilakukan CPU dan CUDA (#174864)</li>
+<li>Memperbaiki <code>torch.xpu.mem_get_info</code> memori bebas yang kurang dilaporkan pada Xe2 dan GPU yang lebih baru (#195987)</li>
+<li>Memperbaiki indeks perangkat XPU yang tidak cocok dengan urutan SYCL pada platform yang menghitung GPU terintegrasi sebelum yang diskrit (#198336)</li>
+<li>Perbaiki oneDNN SDPA dengan perhatian kueri yang dikelompokkan dan siaran topeng di dimensi kepala (#194973)</li>
+<li>Perbaiki <code>torch.xpu.Event.record()</code> yang memasukkan dua perintah pada penggunaan pertama, yang dapat meninggalkan kejadian tanpa pembuatan profil data dan kadang-kadang gagal dalam penyetelan otomatis Induktor (#194609)</li>
+<li>Perbaiki kesalahan &quot;Suatu peristiwa tidak dapat diantrekan untuk memberi sinyal atau menunggu di belakang perintah yang tidak diantrekan di backend&quot; dengan oneCCL pada Intel® Arc™ B-Series Graphics, dengan membatasi peristiwa yang dapat digunakan kembali pada kasus IPC (#197396)</li>
+<li>Perbaiki <code>_safe_softmax</code> yang salah memusatkan perhatian pada baris yang berisi NaN pada XPU (#195708)</li>
+<li>Memperbaiki hasil <code>_weight_int4pack_mm</code> yang salah pada XPU (#195708)</li>
+<li>Memperbaiki perilaku yang tidak terdefinisi dengan masukan NaN di <code>topk</code>, penegasan <code>group_reduce</code> palsu, dan menggabungkan ketidakcocokan tipe dpengamat rata-rata bergerak/kuantisasi palsu di XPU (#194185)</li>
+<li>Memperbaiki pembatalan perhatian flash XPU ke belakang dengan kumpulan kosong, dan mengembalikan gradien input bersebelahan BSHD dari perhatian efisien XPU ke belakang (#198200)</li>
+<li>Perbaiki <code>weight_norm</code> kehabisan memori untuk input 1-D pada XPU, dan perlombaan metadata host-ke-perangkat di <code>_transform_bias_rescale_qkv</code> bersarang (#200289)</li>
+<li>Perbaiki penggunaan kembali aliran RNG untuk tensor besar di XPU (#200289)</li>
+<li>Perbaiki Induktor yang memperlakukan setiap kernel XPU yang menggunakan memori awal sebagai register yang tumpah (#197061)</li>
+</ul>
+<h2>Bagian Depan Kompleks</h2>
+<ul>
+<li>Perbaiki <code>F.dropout</code> yang menaikkan <code>NotImplementedError</code> untuk masukan kompleks (#195373)</li>
+</ul>
+<h2>JIT</h2>
+<ul>
+<li>Memperbaiki anotasi kelas <code>torch.jit.Attribute</code> dan <code>nn.Module</code> yang hilang di Python 3.14; ini memerlukan <code>typing-extensions&gt;=4.13</code> (#195201, #199074)</li>
+<li>Memperbaiki penggabungan penggabungan <code>0.0</code> dengan <code>-0.0</code> (#192605)</li>
+<li>Perbaiki operasi <code>torch.jit.export_opnames</code> yang hilang di dalam subgraf <code>torch.jit.fork</code> (#197333)</li>
+</ul>
+<h2>Seluler</h2>
+<ul>
+<li>Perbaiki balapan di pembongkaran <code>CPUCachingAllocator</code> (#196759)</li>
+</ul>
+<h2>Bagian Depan Jarang</h2>
+<ul>
+<li>Memperbaiki panggilan <code>torch.load</code> serentak yang mengganggu validasi tensor renggang (#194751)</li>
+<li>Perbaiki nilai yang salah dari <code>add</code> terkompresi yang jarang dengan <code>out=</code> dan ROCm COO <code>coalesce</code> (#197564, #199484)</li>
+<li>Memperbaiki konversi bitmask semi-terstruktur pada perangkat non-CUDA (#193943)</li>
+</ul>
+<h2>obor.fungsi</h2>
+<ul>
+<li>Perbaiki <code>torch.vmap</code> yang kembali ke loop lambat untuk beberapa operasi kerugian dan <code>addr</code> pada <code>python -O</code> (#192859)</li>
+</ul>
+<h1>Kinerja</h1>
+<h2>Python Bagian Depan</h2>
+<ul>
+<li>Mengurangi overhead <code>TensorIterator</code> dan perselisihan penghitungan ulang tipe d pada threading bebas (#194422, #194371)</li>
+</ul>
+<h2>obor.nn</h2>
+<ul>
+<li>Mempercepat <code>nn.Module.__call__</code> sekitar 15% (#196236)</li>
+<li>Tambahkan kernel CUDA <code>GroupNorm</code> saluran terakhir (#191945)</li>
+<li>Mempercepat RMSNorm mundur hingga 2x pada sm12x dan memotong <code>linear_cross_entropy</code> sebesar 6-10% (#192400, #196134)</li>
+</ul>
+<h2>Didistribusikan (c10d)</h2>
+<ul>
+<li>Mempercepat <code>all_gather_object</code> (#196185)</li>
+<li>Bagikan koneksi induk <code>Store</code> ke seluruh grup anak <code>split_group</code> (#196665)</li>
+<li>Gunakan penghalang multicast (multimem) NVLS untuk memori simetris CUDA ketika pemetaan multicast tersedia (#192861)</li>
+</ul>
+<h2>Data TerdistribusiParalel (DDP)</h2>
+<ul>
+<li>Batch salinan DDP ke <code>.grad</code> dengan <code>batched_grad_copy=True</code> (#190524)</li>
+</ul>
+<h2>FSDP2 yang didistribusikan</h2>
+<ul>
+<li>Mengurangi memori gradien pengurangan-penyebaran untuk grup pecahan ukuran-1 dan gradien presisi rendah (#196348, #198668)</li>
+</ul>
+<h2>Perpipaan Terdistribusi</h2>
+<ul>
+<li>Menurunkan memori puncak dan meningkatkan tumpang tindih melalui buffer penerimaan lambat dan opsi <code>defer_reduce_grad_wait</code>/<code>unshard_lookahead</code> baru (#196463, #196963, #196725, #196706)</li>
+</ul>
+<h2>Frontend Aljabar Linier</h2>
+<ul>
+<li>Tambahkan kernel LU kumpulan CUDA bawaan yang cocok dengan MAGMA, dan tingkatkan pemilihan backend LU tanpa memutar (#190329, #193004)</li>
+</ul>
+<h2>FX</h2>
+<ul>
+<li>Mengurangi waktu kompilasi dalam pelacakan asal FX <code>from_node</code> (#193051)</li>
+<li>Mempercepat pembagi akselerator FX pada grafik besar (#198519, #198654)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Mengurangi overhead per panggilan dari kode yang dikompilasi dan pembantu seperti <code>assert_size_stride</code> (#190623, #195951, #198019, #196771, #197451, #197733)</li>
+<li>Kurangi waktu kompilasi: tunda GC gen-2 saat kompilasi (4.2 detik pada satu model; lihat <code>gc_gen2_threshold_during_compile</code>), lewati grafik kosong (backend kustom tidak lagi diperlukan untuk grafik seperti itu), dan percepat fungsi besar (#193289, #193157, #195622)</li>
+</ul>
+<h2>Induktor</h2>
+<ul>
+<li>Mengurangi waktu kompilasi dengan melakukan cache dalam pencarian fusi dan codegen, melakukan hashing pada sumber di latar belakang, dan mengkompilasi tolok ukur kombo-kernel secara paralel (#186319, #192817, #192820, #194010, #194011, #198747, #198881, #198320)</li>
+<li>Izinkan fusi pengurangan urutan campuran untuk lebih banyak bentuk, mempercepat RMSNorm mundur (#186370, #188660)</li>
+<li>Mengurangi overhead panggilan kernel <code>cpp_wrapper</code> sebesar 40-50% (#192287)</li>
+<li>Meningkatkan kinerja CPU FlexAttention BF16 sebesar 6-29% (#191780)</li>
+<li>Gunakan ubin pengurangan yang lebih besar pada GB300, kira-kira menggandakan penggunaan bandwidth HBM (#193774)</li>
+<li>Tambahkan konfigurasi mundur gfx950 FlexAttention (1.8-2.3x lebih cepat) (#194151)</li>
+<li>Meningkatkan kinerja dekode NVGEMM NVFP4 di Blackwell dan memperluas kandidat penyetelan otomatisnya (#194651, #194652, #197485, #195539, #198293)</li>
+<li>Hitung hanya satu segitiga untuk BF16 <code>X @ X.T</code> besar di SM100 (#194177, #194178)</li>
+<li>Mempercepat pengelompokan kolektif, termasuk padding pengurangan penyebaran tidak merata hingga 9x lebih cepat (#196647, #196621, #195616)</li>
+<li>Sederhanakan rantai <code>slice_scatter</code> untuk mengurangi komputasi ulang dan memori puncak (#192136, #195608, #195631)</li>
+<li>Memperbaiki paralelisasi CPU OpenMP yang berpindah ke loop reduksi dalam dalam kondisi beku, dan memulihkan regresi reduksi dalam XPU (#190928, #190986)</li>
+<li>Menggabungkan salinan <code>torch.cat</code>/<code>torch.stack</code> ke dalam kernel foreach untuk bentuk dinamis (#198294)</li>
+<li>Mengaktifkan fusi reduksi bersarang secara default (<code>TORCHINDUCTOR_NESTED_REDUCTION=0</code> menonaktifkannya), menggabungkan pola seperti RMSNorm diikuti dengan kuantisasi MXFP8/NVFP4 ke dalam satu kernel (#190594, #190595, #191974, #193598, #196332, #196333, #196334)</li>
+</ul>
+<h2>Induktor Terdepan (AOTI)</h2>
+<ul>
+<li>Paralelkan salinan penahapan host yang disematkan saat memuat konstanta CUDA (#195257)</li>
+</ul>
+<h2>Pengirim AOT</h2>
+<ul>
+<li>Mempercepat partisi min-cut, mengurangi waktu kompilasi dingin sekitar 5% (#197724)</li>
+</ul>
+<h2>Komposabilitas</h2>
+<ul>
+<li>Mempercepat tampilan cache FakeTensor (#192821)</li>
+<li>Mengurangi waktu kompilasi di <code>ShapeEnv</code> (#193219, #193161, #195623)</li>
+</ul>
+<h2>Kuantisasi</h2>
+<ul>
+<li>Mempercepat QNNPACK linear batch kecil AArch64 2-4x (#193595)</li>
+</ul>
+<h2>Pencarian ke depan</h2>
+<ul>
+<li>Mengurangi memori awal CUDA <code>_foreach_norm</code>/<code>max</code> (#190549)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Hindari sinkronisasi CPU-GPU saat menetapkan skalar melalui pengindeksan di CUDA, misalnya. <code>x[mask] = 1.0</code> (#189303, #188330, #198811)</li>
+<li>Mempercepat CUDA <code>upsample_linear1d</code> sebesar 5-25x untuk keluaran kecil (#180885), menggabungkan mundur (#191086, #195119, #196156), salinan konversi tipe-d (#195542, #198723), salinan transpos 2D (#194310), dan <code>zero_</code> (#195303, #198565)</li>
+<li><code>torch.topk</code> pada roda Linux CUDA 13 menggunakan kernel radix-select yang telah dikompilasi sebelumnya pada Hopper dan Blackwell (median 2,16x pada H100) (#190899)</li>
+<li>Memperbaiki pelambatan 10-30x pada <code>gather</code>, <code>index_select</code>, <code>x[idx]</code> dan <code>scatter_add</code> pada baris 16 atau 32 byte (#200995)</li>
+</ul>
+<h2>cuDNN</h2>
+<ul>
+<li>Lebih memilih backend cuDNN untuk SDPA pada sm86/sm89 untuk kinerja yang lebih tinggi (#192799)</li>
+</ul>
+<h2>CPU (x86)</h2>
+<ul>
+<li>Perbaiki cache pengiriman kernel CPU yang tidak pernah terisi, yang membuat setiap pengiriman ke kernel CPU mengulangi pemilihan kemampuan CPU (#195328)</li>
+</ul>
+<h2>CPU (Arch64)</h2>
+<ul>
+<li>Optimalkan tata letak kode <code>libtorch</code> dengan LLVM BOLT, menggunakan profil yang dikirimkan dalam repositori. Opsi build <code>USE_LLVM_BOLT</code> yang baru diaktifkan secara default untuk build CUDA aarch64 Linux ketika <code>llvm-bolt</code> 21 atau yang lebih baru ditemukan dan <code>USE_PRIORITIZED_TEXT_FOR_LD</code> diaktifkan, memberikan beban kerja hingga 30% lebih cepat dalam beberapa kasus dan hingga 3% lebih lambat pada kasus lainnya; atur <code>USE_LLVM_BOLT=0</code> untuk menyisih dalam pembuatan sumber (#186245)</li>
+<li>Gunakan jalur GEMV asli untuk GEMM BF16 kolom tunggal (<code>n == 1</code>) pada CPU Arm Neoverse yang dibuat dengan oneDNN ACL, untuk dekode GPT-2 BF16 thread tunggal sekitar 5x lebih cepat pada Graviton 4 dan 5 (1,4x-2,7x dengan 8-64 thread pada Graviton 5) (#198411)</li>
+<li>Mengirimkan matmul FP16 yang tidak bersebelahan ke kernel oneDNN ACL GEMM alih-alih implementasi referensi pada AArch64 (#198498)</li>
+</ul>
+<h2>anggota parlemen</h2>
+<ul>
+<li>Pindahkan lebih banyak operasi MPS (<code>softmax</code>, <code>nll_loss</code>, padding, <code>where</code>, ...) ke kernel Metal asli, memotong overhead peluncuran dan pertumbuhan memori driver dengan bentuk variabel (#196071, #195441, #195153, #195368, #193826, #198719, #198688, #198497, #196924, #189548, #199687, #198878)</li>
+<li>Mempercepat pengurangan MPS, aljabar linier, GEMV, konvolusi, <code>histc</code>, pengisian bertopeng, dropout dan pengurutan (#198494, #198611, #198635, #197397, #198646, #199278, #198721, #197862, #196241, #196900, #195944, #198732, #195950, #193623, #193167, #192164, #196016, #195020, #195011, #198960, #196922)</li>
+<li>Mempercepat <code>softmax</code> pada redup non-dalam dan <code>relu</code>, <code>clamp_min</code>, <code>leaky_relu</code> dan operasi unary argumen skalar lainnya pada tampilan baris-berjalan (#199758, #199933)
+##XPU</li>
+<li>Mempercepat pelatihan SDPA pada XPU dengan menyelaraskan pola SDPA grafik oneDNN dengan oneDNN v3.13 dan mengintegrasikan GQA dan dukungan dropout (#195419)</li>
+<li>Gabungkan penerus <code>GroupNorm</code> ke dalam satu kernel dan percepat <code>cat</code> yang berdekatan dengan penyimpanan vektor pada XPU (#194842)</li>
+<li>Hindari register tumpah di kernel campuran elemen fp32/bf16/fp16 pada XPU dengan menambahkan muatan pengecoran tipe vektor (#194185)</li>
+<li>Mempercepat <code>col2im</code> pada XPU dengan mengganti ukuran kelompok kerja yang dikodekan secara keras (#198720)</li>
+<li>Mengurangi overhead oneMKL LAPACK pada XPU dengan memangkas inisialisasi scratchpad, sinkronisasi host dan alokasi ulang (#193110)</li>
+</ul>
+<h2>JIT</h2>
+<ul>
+<li>Mempercepat <code>torch.jit.load</code> dan pra-optimasi grafik (#194035, #193107, #193250, #194009)</li>
+</ul>
+<h1>Dokumentasi</h1>
+<h2>Python Bagian Depan</h2>
+<ul>
+<li>Dokumentasikan perilaku tidak terdefinisi dari tensor bool yang menyimpan byte selain 0/1, dan klarifikasi argumen <code>index</code> <code>Tensor.index_add_</code> (#199012, #193403)</li>
+</ul>
+<h2>obor.nn</h2>
+<ul>
+<li>Perbaiki cuplikan dokumen <code>linear_cross_entropy</code> dan contoh <code>nn.RNN</code>, dan bias dokumen dengan target probabilitas (#198941, #188433, #173888)</li>
+</ul>
+<h2>Otomatis</h2>
+<ul>
+<li>Dokumentasikan bahwa gradien mundur <code>Function</code>/op khusus mungkin mempunyai langkah sewenang-wenang dan urutan <code>unpack_hook</code> tidak ditentukan (#195210, #198016)</li>
+<li>Arahkan dokumen <code>torch.utils.checkpoint</code> ke <code>torch_remat</code> dan hilangkan pemberitahuan kesalahan <code>use_reentrant</code> &quot;versi 2.9&quot; yang basi (#193998, #193720)</li>
+<li>Memperbaiki rendering matematika pada halaman mekanika autograd (#192562)</li>
+</ul>
+<h2>Didistribusikan</h2>
+<ul>
+<li>Dokumentasikan sisa ikatan NVSHEM (#193449)</li>
+</ul>
+<h2>Didistribusikan (c10d)</h2>
+<ul>
+<li>Tambahkan tutorial untuk server debug terdistribusi (#178800)</li>
+<li>Dokumentasikan <code>Backend.Options</code> dan perbaiki dokumen <code>irecv</code> dan NCCL env var (#196123, #189623, #194701)</li>
+</ul>
+<h2>FSDP2 yang didistribusikan</h2>
+<ul>
+<li>Batasan mutasi parameter dokumen <code>fully_shard</code> (#198826)</li>
+</ul>
+<h2>OborElastis</h2>
+<ul>
+<li>Perbaiki contoh <code>EtcdServer</code> dan docstring <code>Worker</code> (#198238, #199255)</li>
+</ul>
+<h2>Profiler</h2>
+<ul>
+<li>Perbaiki contoh <code>toggle_collection_dynamic</code> (#190369)</li>
+</ul>
+<h2>Dinamo</h2>
+<ul>
+<li>Hapus referensi ke konfigurasi <code>dynamic_shapes</code> yang usang (#198707)</li>
+<li>Perbaiki contoh konfigurasi PGO di dokumen bentuk dinamis (#191027)</li>
+<li>Dokumentasikan opsi <code>torch._logging.set_logs</code> lainnya (#188138)</li>
+</ul>
+<h2>Induktor</h2>
+<ul>
+<li>Dokumentasikan persyaratan FlexAttention <code>ROWS_GUARANTEED_SAFE</code> (#194154)</li>
+</ul>
+<h2>Pencarian ke depan</h2>
+<ul>
+<li>Perbaiki di tempat stub tipe foreach untuk mengembalikan daftar masukan (#193466)</li>
+</ul>
+<h2>Rekayasa Rilis</h2>
+<ul>
+<li>Perbaiki halaman stub modul peringkat pencarian dokumen di atas simbol API yang didokumentasikan dan mencantumkan hasil duplikat (#195042)</li>
+<li>Tautkan referensi variabel lingkungan pembangunan dari <code>README.md</code> dan <code>CONTRIBUTING.md</code>, dan perbaiki instruksi pembangunan yang usang di sana (#193617)</li>
+<li>Dokumentasikan masalah dan alur kerja permintaan tarik di <code>CONTRIBUTING.md</code> dan tambahkan panduan pengelola ke dokumen komunitas (#198527)</li>
+</ul>
+<h2>anggota parlemen</h2>
+<ul>
+<li>Catatan MPS tidak memiliki dukungan <code>float64</code> (#193545)</li>
+</ul>
+<h2>ROCM</h2>
+<ul>
+<li>Dokumentasikan tata letak SDPA gfx1151, Penyimpanan GPUDirect hipFile, dan masalah presisi matmul MI300 (#190771, #195478, #190736)</li>
+</ul>
+<h1>Keamanan</h1>
+<h2>Python Bagian Depan</h2>
+<ul>
+<li>Memperbaiki <code>torch.load(weights_only=True)</code> yang mengekspos objek yang didukung pybind11 yang tidak diinisialisasi (seperti penempatan DTensor) ketika pos pemeriksaan menggunakan opcode <code>NEWOBJ</code> tanpa <code>BUILD</code> yang cocok; pos pemeriksaan tersebut sekarang ditolak karena rusak atau berbahaya (#194647)</li>
+<li>Memperbaiki stack buffer overflow di <code>torch_shm_manager</code> (libshm) ketika jalur soket Unix terlalu panjang (misalnya <code>TMPDIR</code> yang panjang); itu sekarang memunculkan kesalahan (#195183)</li>
+<li>Setelah <code>import torch.distributed</code>, <code>torch.load(weights_only=True)</code> dan <code>get_unsafe_globals_in_checkpoint</code> tidak lagi memperlakukan pengecualian bawaan sebagai global yang aman (daftar seluruh proses yang diizinkan ditambahkan di 2.14), dan memuat tidak lagi memanggil <code>append</code>/<code>extend</code> yang diganti pada subkelas <code>list</code> yang diizinkan. Pos pemeriksaan dengan pengecualian acar sekarang membutuhkan <code>torch.serialization.add_safe_globals</code>; kolektif objek tidak berubah (#200956)</li>
+</ul>
+<h1>Pengembang</h1>
+<h2>Didistribusikan (c10d)</h2>
+<ul>
+<li>Jadikan <code>FakeProcessGroup</code> mendukung <code>all_to_all_single</code> dengan ukuran apa pun dan tambahkan opsi <code>simulate_uniform_ranks</code> (#193985, #194545)</li>
+<li>Perbaiki kesalahan pembuatan dentang dan tambahkan <code>amd_smi</code> sebagai ketergantungan pembuatan ROCm 7.14+ (#194104, #192520)</li>
+<li>Tambahkan <code>torch.distributed._functional_collectives.wait_tensors</code> pribadi, yang menunggu semua output dari kolektif fungsional multi-output sekaligus; <code>torch.compile</code> menggunakannya untuk kolektif yang bersatu dan <code>batch_isend_irecv</code> (#193892)</li>
+</ul>
+<h2>Profiler</h2>
+<ul>
+<li>Sumber Kineto sekarang ada di <code>third_party/kineto</code> dan bukannya submodul git (#198648)</li>
+<li>Hapus argumen <code>profiler_metrics</code> dan <code>profiler_measure_per_kernel</code> <code>_ExperimentalConfig</code> yang diabaikan (sekarang menjadi <code>TypeError</code>), dan hentikan opsi no-op <code>adjust_profiler_step</code> (#198262, #193042)</li>
+</ul>
+<h2>FX</h2>
+<ul>
+<li>Memperbaiki anotasi jenis pada <code>Tracer(autowrap_modules=...)</code> dan <code>CodeGen.process_inputs</code> (#195467, #188287)</li>
+</ul>
+<h2>Induktor</h2>
+<ul>
+<li>Tambahkan titik ekstensi <code>DeviceInterface</code> dan <code>DeviceOpOverrides</code> untuk backend akselerator di luar pohon (#190326, #190614, #192896, #193908, #190615)</li>
+<li>Tambahkan dukungan deklaratif <code>implies</code> ke Induktor/Dynamo <code>Config</code> (#196663)</li>
+</ul>
+<h2>Induktor Terdepan (AOTI)</h2>
+<ul>
+<li>Tambahkan <code>DeviceOpOverrides.aten_device_type()</code> sehingga backend menyediakan tipe perangkat ATEN mereka ke codegen AOTInductor C++ (#193904)</li>
+</ul>
+<h2>C++ Bagian Depan</h2>
+<ul>
+<li>Iterator <code>c10::List</code> memenuhi <code>std::random_access_iterator</code>, dan <code>List&lt;T&gt;::emplace</code> sekarang membuat <code>T</code> (#196002)</li>
+</ul>
+<h2>Pengalaman Pengembang</h2>
+<ul>
+<li>Tambahkan <code>spin test</code> untuk menjalankan <code>pytest</code> atau <code>test/run_test.py</code> seperti CI (#198649)</li>
+</ul>
+<h2>Bangun Bagian Depan</h2>
+<ul>
+<li>Tambahkan opsi pembangunan <code>USE_CMAKE_INSTRUMENTATION=1</code> keikutsertaan untuk mengumpulkan metrik pembangunan (CMake &gt;= 4.3) (#189455)</li>
+<li>Matikan <code>USE_FLASH_ATTENTION</code> secara otomatis ketika tidak ada target arsitektur CUDA yang sm80 atau lebih baru (#194502)</li>
+<li>Perbaiki <code>CUDA_LIMIT_GPU_ARCHITECTURE</code> yang salah eja dalam deteksi otomatis arsitektur CUDA (#195695)</li>
+<li>Hormatilah <code>USE_MIMALLOC=OFF</code> di Windows dan AArch64 (#199064)</li>
+<li>Perbaiki pembangunan CUDA FlashAttention di Windows dengan MSVC dalam mode C++20 (#197382)</li>
+</ul>
+<h2>Rekayasa Rilis</h2>
+<ul>
+<li>Pindahkan skrip pembuatan roda CD di bawah <code>.ci/wheel/</code> (<code>.ci/manywheel/</code> ke <code>.ci/wheel/linux/</code>, <code>.ci/macwheel/</code> ke <code>.ci/wheel/mac/</code>, dan pipeline Windows ke <code>.ci/wheel/windows/</code>) dan bagikan satu pin build <code>numpy</code> (#189275)</li>
+<li>Tambahkan tahap AOT asli ke build CUDA yang mengekspor kernel CuTeDSL dan Triton sebelumnya dan menyematkannya ke <code>libtorch_cuda</code>. Tahapan akan dilewati dengan sendirinya jika tidak diterapkan (misalnya CUDA yang lebih tua dari 13 atau tidak ada arsitektur GPU yang didukung), namun setelah memutuskan untuk mengekspor, <code>nvidia-cutlass-dsl</code> (atau Triton, yang dapat diinstal dengan <code>scripts/install_triton_wheel.sh</code>) yang hilang adalah kesalahan yang sulit; atur <code>TORCH_NATIVE_AOT=0</code> untuk melewati tahapan (#194243, #196747, #196507)</li>
+<li>Memperbaiki pemeriksaan tanda kompiler CMake C dan C++ yang berbagi satu variabel cache, sehingga hasil untuk satu bahasa dapat digunakan kembali untuk bahasa lainnya; variabel <code>HAS_&lt;FLAG&gt;</code> yang dihasilkan sekarang diawali <code>HAS_C</code> dan <code>HAS_CXX</code> (#197614)</li>
+<li>Tambahkan awalan judul PR <code>[no-ci]</code> yang terus-menerus melewatkan pekerjaan build, test dan lint, dan membuat <code>@pytorchbot merge -i</code> mengabaikan kegagalan saat ini di setiap PR dalam tumpukan ghstack (#196534, #197143)</li>
+</ul>
+<h2>CUDA</h2>
+<ul>
+<li>Perbarui CUTLASS yang dibundel ke v4.8.0 dan Operator CUTLASS ke v0.3.0 (#198179)</li>
+</ul>
+<h2>CPU (Arch64)</h2>
+<ul>
+<li>Tambahkan definisi kompilasi <code>AT_VEC_CUSTOM_MATH</code>, yang menyembunyikan fungsi matematika tervektorisasi bawaan pada build AVX2, AVX512, NEON dan SVE256 sehingga perpustakaan matematika tervektorisasi selain SLEEF dapat dipasang (#197419)</li>
+</ul>
+<h2>anggota parlemen</h2>
+<ul>
+<li>Perbaiki bangunan dengan clang 16 dan Apple clang 15 (#199115)</li>
+<li>Memperbaiki pembuatan dengan rantai alat Metal 4 terhadap macOS SDK yang lebih lama, dan peringatan penghentian penggunaan dengan macOS 27 SDK (#196104, #197200)</li>
+<li>Metode <code>at::mps::MPSProfiler</code> <code>begin*</code>/<code>end*</code> menggunakan <code>MPSStream*</code>; kelebihan beban <code>begin*</code> tanpa aliran tidak digunakan lagi (#192525, #193611)</li>
+<li>Memperbaiki kegagalan build macOS pada SDK yang tidak memiliki tensor kooperatif Metal 4 API (#195302)</li>
+<li>Perbaiki Metal shader tertanam yang basi di versi macOS inkremental (#196202)</li>
+<li>Perbaiki MPS shader yang disertakan dalam pemasangan yang dapat diedit (#195295)</li>
+</ul>
+<h2>ROCM</h2>
+<ul>
+<li><code>torch.utils.cpp_extension.ROCM_VERSION</code> sekarang menggunakan versi ROCm SDK dan bukan versi runtime HIP, dan <code>collect_env</code> melaporkan keduanya (#194985, #193602)
+##XPU</li>
+<li>Bangun XPU dengan kompilasi SYCL murni dan dukung Dentang sebagai kompiler host; mengekspos <code>USE_SYCLTLA</code> dan mengaktifkan oneMKL sparse di sistem build (#194185, #198720, #196387, #198200)</li>
+<li>Tingkatkan oneDNN ke v3.13 (#196712)</li>
+</ul>
+<h2>Kafe2</h2>
+<ul>
+<li>Perbaiki build sumber dengan CUDA 13.3 (#194659)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/pytorch/pytorch">pytorch/pytorch</a> · <code>v2.15.0</code> · 28-10-2026 · <a href="https://github.com/pytorch/pytorch/releases/tag/v2.15.0">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/pytorch/2.14.1"> <span class="k">Sebelumnya →</span> <span class="t">v2.14.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.15.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Python Bagian Depan</a><a href="#" class="lv3">import torch tidak dapat lagi dijalankan kembali dalam proses yang sama, termasuk melalui importlib.reload(torch) (#194654)</a><a href="#" class="lv3">Tensor bertumpuk tidak lagi diizinkan untuk torch.load(..., weightsonly=True) (#194380)</a><a href="#" class="lv3">Operator yang dipanggil melalui torch.ops. dan torch.C.dispatchcallboxed sekarang menggunakan terjemahan peringatan dan pengecualian milik PyTorch dan bukannya pybind11 (#193451)</a><a href="#" class>Otomatis</a><a href="#" class="lv3">Pos pemeriksaan aktivasi selektif kini menyimpan, alih-alih menghitung ulang, keluaran operator dengan efek terurut kecuali kebijakan mengembalikan CheckpointPolicy.MUSTRECOMPUTE (#196956)</a><a href="#" class>Didistribusikan (c10d)</a><a href="#" class="lv3">Backend nccl sekarang menggunakan implementasi NCCL yang ditulis ulang dan dibersihkan secara default (#192281, #192895, #193237, #193241)</a><a href="#" class>Pos Pemeriksaan Terdistribusi</a><a href="#" class="lv3">Metadata pos pemeriksaan terdistribusi sekarang mencatat langkah tensor, sehingga pos pemeriksaan yang disimpan dengan PyTorch 2.15 tidak dapat dimuat oleh PyTorch 2.14 atau yang lebih lama (#194251)</a><a href="#" class>FSDP2 yang didistribusikan</a><a href="#" class="lv3">Dengan MixedPrecisionPolicy(reducedtype=None), fullyshard sekarang mengakumulasi dan mengurangi gradien dalam graddtype parameter (tipe d aslinya secara default) dan bukan di paramdtype (#194434)</a><a href="#" class>Perpipaan Terdistribusi</a><a href="#" class="lv3">torch.distributed.config.pipelineperdirectionp2p diubah namanya menjadi pipelineperedgep2p dan sekarang menggunakan satu komunikator per tepi peringkat-ke-peringkat yang diarahkan (#196666)</a><a href="#" class>Profiler</a><a href="#" class="lv3">Jejak tumpukan C++ sekarang disimbolkan dengan dladdr dan bukannya addr2line secara default (#195462)</a><a href="#" class="lv3">Cuplikan memori CUDA merekam tag mallocWithAddress pengalokasi dalam bidang internalmetadata baru alih-alih menambahkannya ke usermetadata (#193432)</a><a href="#" class="lv3">Hapus properti FunctionEvent.metadatajson yang tidak digunakan lagi (#198265)</a><a href="#" class="lv3">Ubah nama backend profiler monitor CUPTI eksperimental menjadi Cuspy, tanpa alias untuk nama lama (#195881)</a><a href="#" class>Dinamo</a><a href="#" class="lv3">Operasi tingkat tinggi sekarang menolak mutasi masukan dan aliasing di tubuhnya kecuali operasi tersebut ikut serta (#185738)</a><a href="#" class>Induktor</a><a href="#" class="lv3">torch.compiler.nestedcompileregion(options=...) sekarang hanya menerima daftar patch konfigurasi Induktor yang diizinkan (#195864, #195865)</a><a href="#" class="lv3">torch.compiler.precompile sekarang menjadi modul, bukan callable; tangkap dengan torch.compiler.precompile.capture(...) dan muat ulang dengan torch.compiler.precompile.load(...) (#197993, #198135, #198213)</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0" aria-current="true"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/id/releases/pytorch" class="mono rail-all"> Lihat semua 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

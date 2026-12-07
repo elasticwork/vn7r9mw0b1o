@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>seatunnel 3.1.0 — STAGS NextStack</title><meta name="description" content="This is another important release for Apache SeaTunnel following version 3.0.0!"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/seatunnel/3.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="seatunnel 3.1.0 — STAGS NextStack"><meta property="og:description" content="This is another important release for Apache SeaTunnel following version 3.0.0!"><meta property="og:url" content="https://www.stags.cn/id/releases/seatunnel/3.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/seatunnel/3.1.0/#article","headline":"seatunnel 3.1.0 release notes","datePublished":"2026-11-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/seatunnel"},"opinion":"要 K8s 原生模式的可升并确认 Java11-17；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/seatunnel/3.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/seatunnel/seatunnel_3.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/seatunnel/3.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/seatunnel/3.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/seatunnel/3.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/seatunnel/3.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/seatunnel/3.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/seatunnel/3.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/seatunnel/3.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/seatunnel/3.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/seatunnel/3.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/seatunnel/3.1.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/seatunnel/3.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/seatunnel/3.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/seatunnel/3.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/seatunnel/3.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/seatunnel/3.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/seatunnel/3.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/seatunnel/3.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/seatunnel/3.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/seatunnel/3.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/seatunnel/3.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/seatunnel/3.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/seatunnel/3.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/seatunnel/3.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/seatunnel/3.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/seatunnel/3.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/seatunnel/3.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/seatunnel/3.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/seatunnel/3.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/seatunnel/3.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/seatunnel/3.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/seatunnel/3.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/seatunnel/3.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/seatunnel/3.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/seatunnel">seatunnel</a> </nav> <h1 class="detail-title"> <span class="p">seatunnel</span> 3.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>5131 kata-kata · 24 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>17 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/seatunnel </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/seatunnel/3.1.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/seatunnel/3.1.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">要 K8s 原生模式的可升并确认 Java11-17；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">K8s应用模式</span><span class="tag">作业隔离</span><span class="tag">资源回收</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>确认 Java 版本在 11-17 范围内</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/apache/seatunnel/pull/13090" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>seatunnel 3.1.0</h1>
+<h2>3.1.0 Release Note</h2>
+<p>Ini adalah rilis penting lainnya untuk Apache SeaTunnel setelah versi 3.0.0!
+Versi 3.1.0 mencakup 395 PR dan 11 konektor baru, dengan fokus pada stabilitas mesin Zeta dan kebenaran data Connector-V2. Hal ini juga meningkatkan penerapan, operasi, dan transformasi data untuk membuat pekerjaan integrasi data produksi lebih andal.
+Terima kasih kepada semua kontributor atas kerja keras mereka pada pembaruan ini. Kami yakin versi 3.1.0 akan memberikan pengalaman integrasi data yang lebih stabil dan andal kepada komunitas.</p>
+<h2>Sorotan</h2>
+<ul>
+<li>Mode Aplikasi Kubernetes Asli: Menyebarkan Master khusus dan sejumlah Pekerja per pekerjaan, dengan pembersihan sumber daya otomatis ketika pekerjaan selesai, menyediakan isolasi sumber daya dan pelepasan sumber daya sesuai permintaan untuk pekerjaan pemrosesan data satu kali dan tim yang menjalankan beban kerja batch skala besar.</li>
+<li>Versi Java minimum dinaikkan menjadi 11, dengan dukungan hingga Java 17.</li>
+</ul>
+<h2>Konektor Baru</h2>
+<ul>
+<li>konektor-azure-event-hubs</li>
+<li>konektor-cdc-oceanbase</li>
+<li>konektor-file-smb</li>
+<li>konektor-google-analytics4</li>
+<li>konektor-http-asana</li>
+<li>konektor-http-interkom</li>
+<li>konektor-http-paypal</li>
+<li>konektor-http-splunk</li>
+<li>konektor-http-typeform</li>
+<li>konektor-syslog</li>
+<li>konektor-websocket</li>
+</ul>
+<h2>Fitur</h2>
+<ul>
+<li>[Fitur][Connector-V2] Mendukung Elasticsearch 9 di konektor Elasticsearch (<a href="https://github.com/apache/seatunnel/pull/13090">#13090</a>)</li>
+<li>[Fitur][Zeta] Mendukung kredensial penyimpanan objek variabel lingkungan (<a href="https://github.com/apache/seatunnel/pull/12885">#12885</a>)</li>
+<li>[Fitur] [STIP-41] [Zeta] Tambahkan Mode Aplikasi Zeta Asli di Kubernetes (<a href="https://github.com/apache/seatunnel/pull/12460">#12460</a>)</li>
+<li>[Fitur] [Connector-V2] [Iceberg] Mendukung format tabel Iceberg v3 (<a href="https://github.com/apache/seatunnel/pull/12777">#12777</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektor sumber Typeform (<a href="https://github.com/apache/seatunnel/pull/12844">#12844</a>)</li>
+<li>[Fitur][Konektor-V2] Tambahkan konektor sumber interkom (<a href="https://github.com/apache/seatunnel/pull/12831">#12831</a>)</li>
+<li>[Fitur][Client] Tambahkan utilitas deteksi Java ke Python SDK (<a href="https://github.com/apache/seatunnel/pull/12740">#12740</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan uji coba konektivitas khusus metadata untuk sumber MongoDB (<a href="https://github.com/apache/seatunnel/pull/12399">#12399</a>)</li>
+<li>[Fitur][seatunnel-cli] Diagnosis pelambatan bertahap dari riwayat pos pemeriksaan (<a href="https://github.com/apache/seatunnel/pull/12688">#12688</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan sumber kejadian kesalahan proyek Sentry (<a href="https://github.com/apache/seatunnel/pull/12451">#12451</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektivitas wastafel ClickHouse uji coba (<a href="https://github.com/apache/seatunnel/pull/12686">#12686</a>)</li>
+<li>[Fitur][Connector-V2] Memperbaiki penanganan kredensial HTTP - menambahkan pemeriksaan skema dan mengecualikan token dari toString (<a href="https://github.com/apache/seatunnel/pull/12040">#12040</a>)</li>
+<li>[Fitur][Connector-V2] mendukung sumber konektor soket web (<a href="https://github.com/apache/seatunnel/pull/12465">#12465</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektivitas wastafel Kafka uji coba (<a href="https://github.com/apache/seatunnel/pull/12400">#12400</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan sumber antrian ActiveMQ yang sadar pos pemeriksaan (<a href="https://github.com/apache/seatunnel/pull/12341">#12341</a>)</li>
+<li>[Fitur][Connector-V2] Memperkenalkan abstraksi CDC dasar PG untuk Postgres dan OpenGauss (<a href="https://github.com/apache/seatunnel/pull/11029">#11029</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektivitas sumber Neo4j uji coba (<a href="https://github.com/apache/seatunnel/pull/12433">#12433</a>)</li>
+<li>[Fitur][Transform-V2] Tambahkan fungsi SQL GET_JSON_OBJECT (<a href="https://github.com/apache/seatunnel/pull/12666">#12666</a>)</li>
+<li>[Fitur] [Connector-V2] [AmazonDynamoDB] Mendukung pembacaan sumber multi-tabel (<a href="https://github.com/apache/seatunnel/pull/12665">#12665</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektivitas sink MongoDB uji coba (<a href="https://github.com/apache/seatunnel/pull/12687">#12687</a>)</li>
+<li>[Fitur][Transform-V2] Tambahkan fungsi hash SQL MD5 (<a href="https://github.com/apache/seatunnel/pull/12564">#12564</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektivitas sumber RabbitMQ uji coba (<a href="https://github.com/apache/seatunnel/pull/12432">#12432</a>)</li>
+<li>[Fitur][Transform-V2] Tambahkan fungsi SQL AES_ENCRYPT/AES_DECRYPT (<a href="https://github.com/apache/seatunnel/pull/12403">#12403</a>)</li>
+<li>[Fitur][Transform-V2] Mendukung kolom metadata yang dideklarasikan konektor dalam transformasi Metadata (<a href="https://github.com/apache/seatunnel/pull/12057">#12057</a>)</li>
+<li>[Fitur][Connector-V2] Eksposur MaxCompute client opsi batas waktu dan coba lagi (<a href="https://github.com/apache/seatunnel/pull/12390">#12390</a>)</li>
+<li>[Fitur] [Connector-V2] Dukungan - koneksi dry-run untuk sumber dan sink Redis (<a href="https://github.com/apache/seatunnel/pull/12431">#12431</a>)</li>
+<li>[Fitur][seatunnel-cli] Mengurai kegagalan tugas ke dalam bidang terstruktur (<a href="https://github.com/apache/seatunnel/pull/12537">#12537</a>)</li>
+<li>[Fitur][Zeta] Mendukung Google Cloud Storage untuk pos pemeriksaan dan penyimpanan IMap (<a href="https://github.com/apache/seatunnel/pull/12551">#12551</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan sumber Azure Event Hubs (<a href="https://github.com/apache/seatunnel/pull/12048">#12048</a>)</li>
+<li>[Fitur][Zeta] Menampilkan cuplikan sumber daya pekerja di UI Web (<a href="https://github.com/apache/seatunnel/pull/12398">#12398</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektor sumber &amp; sink SMB (<a href="https://github.com/apache/seatunnel/pull/12297">#12297</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan konektor sumber CDC OceanBase (<a href="https://github.com/apache/seatunnel/pull/11060">#11060</a>)</li>
+<li>[Fitur][Connector-V2] Mendukung sumber multi-tabel OpenMLDB (<a href="https://github.com/apache/seatunnel/pull/12303">#12303</a>)</li>
+<li>[Fitur][connector-http] Tambahkan Konektor Sumber Splunk dan Pengujian Unit (<a href="https://github.com/apache/seatunnel/pull/12281">#12281</a>)</li>
+<li>[Fitur][Firebase] konektor sink (<a href="https://github.com/apache/seatunnel/pull/12232">#12232</a>)</li>
+<li>[Fitur] [Connector-V2] [LocalFile] Mendukung tailing teks khusus tambahan (<a href="https://github.com/apache/seatunnel/pull/11819">#11819</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan sumber Pencarian Transaksi PayPal (<a href="https://github.com/apache/seatunnel/pull/12282">#12282</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan sumber laporan Google Analytics 4 (<a href="https://github.com/apache/seatunnel/pull/12280">#12280</a>)</li>
+<li>[Fitur][Connector-V2] Tambahkan RFC 5424 Syslog sink di atas TLS (<a href="https://github.com/apache/seatunnel/pull/12279">#12279</a>)</li>
+<li>[Fitur][Connector-V2] Mendukung evolusi skema TAMBAHKAN KOLOM untuk BigQuery (<a href="https://github.com/apache/seatunnel/pull/11577">#11577</a>)</li>
+<li>[Meningkatkan][Inti] Tingkatkan semua dependensi SeaTunnel Shade ke 3.0.1 (<a href="https://github.com/apache/seatunnel/pull/13265">#13265</a>)</li>
+<li>[Meningkatkan][Zeta] Kecualikan engine_checkpoint_monitor dari persistensi IMap (<a href="https://github.com/apache/seatunnel/pull/13015">#13015</a>)</li>
+<li>[Meningkatkan][API] Jalankan pembilasan pengatur waktu multi-tabel secara paralel (<a href="https://github.com/apache/seatunnel/pull/13201">#13201</a>)</li>
+<li>[Meningkatkan][API] Mengurangi overhead handoff antrian di MultiTableSinkWriter (<a href="https://github.com/apache/seatunnel/pull/13196">#13196</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi URL sumber CDC DB2 (<a href="https://github.com/apache/seatunnel/pull/12931">#12931</a>)</li>
+<li>[Improve][Connector-V2][Doris] Peringatkan ketika kolom TIMESTAMP_TZ menggunakan zona default JVM (<a href="https://github.com/apache/seatunnel/pull/12945">#12945</a>)</li>
+<li>[Peningkatan] Perbarui versi snapshot ke 3.1.0 (<a href="https://github.com/apache/seatunnel/pull/12950">#12950</a>)</li>
+<li>[Meningkatkan][Transform-V2] Tambahkan jalur cepat untuk proyeksi kolom biasa di mesin Zeta SQL (<a href="https://github.com/apache/seatunnel/pull/12528">#12528</a>)</li>
+<li>[Meningkatkan][CI] Jalankan alur kerja pelabel dan pemeriksaan Build pada workflow_run alih-alih pull_request_target (<a href="https://github.com/apache/seatunnel/pull/12725">#12725</a>)</li>
+<li>[Meningkatkan][Zeta] Tambahkan generateAt ke respons ikhtisar pos pemeriksaan (<a href="https://github.com/apache/seatunnel/pull/12794">#12794</a>)</li>
+<li>[Meningkatkan][CI] Meningkatkan batas waktu <code>mysql-cdc-connector-it</code> ci menjadi 180 menit (<a href="https://github.com/apache/seatunnel/pull/12946">#12946</a>)</li>
+<li>[Meningkatkan][Zeta] Membuat ukuran riwayat monitor pos pemeriksaan dapat dikonfigurasi (<a href="https://github.com/apache/seatunnel/pull/12789">#12789</a>)</li>
+<li>[Meningkatkan][CI] Jalankan rangkaian pengujian seatunnel-python-sdk di CI (<a href="https://github.com/apache/seatunnel/pull/12857">#12857</a>)</li>
+<li>[Meningkatkan][Transform-V2] Tambahkan validasi keikutsertaan untuk keluaran boolean LLM (<a href="https://github.com/apache/seatunnel/pull/12194">#12194</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi URL sumber CDC SQL Server yang tidak kosong (<a href="https://github.com/apache/seatunnel/pull/12764">#12764</a>)</li>
+<li>[Meningkatkan][CI] Jalankan hanya mesin E2E yang terpengaruh oleh perubahan (<a href="https://github.com/apache/seatunnel/pull/12812">#12812</a>)</li>
+<li>[Improve][Connector-V2][JDBC] Turunkan pelindung MySQL UNSIGNED dari konstanta konverter (<a href="https://github.com/apache/seatunnel/pull/12742">#12742</a>)</li>
+<li>[Meningkatkan][Connector-V2][Vitess] Memigrasikan validasi opsi sumber CDC ke OptionRule deklaratif (<a href="https://github.com/apache/seatunnel/pull/12746">#12746</a>)</li>
+<li>[Meningkatkan][Format] Mengoptimalkan alokasi dan throughput Debezium JSON SerDe (<a href="https://github.com/apache/seatunnel/pull/12172">#12172</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi URL sink HTTP tidak kosong (<a href="https://github.com/apache/seatunnel/pull/12773">#12773</a>)</li>
+<li>[Meningkatkan] [Connector-V2] [MongoDB] Memigrasikan validasi opsi sumber CDC ke OptionRule deklaratif (<a href="https://github.com/apache/seatunnel/pull/12735">#12735</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi titik akhir sumber MaxCompute yang tidak kosong (<a href="https://github.com/apache/seatunnel/pull/12690">#12690</a>)</li>
+<li>[Meningkatkan][Connector-V2][Paimon] Tambahkan validasi deklaratif notBlank ke opsi yang diperlukan (<a href="https://github.com/apache/seatunnel/pull/12573">#12573</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi sumber IoTDB SQL tidak kosong (<a href="https://github.com/apache/seatunnel/pull/12603">#12603</a>)</li>
+<li>[Meningkatkan][Connector-V2] Meningkatkan sink ActiveMQ: memperbaiki kebocoran sumber daya dan menambahkan opsi konfigurasi (<a href="https://github.com/apache/seatunnel/pull/12698">#12698</a>)</li>
+<li>[Peningkatan] Perbarui versi snapshot ke 3.0.1 (<a href="https://github.com/apache/seatunnel/pull/12682">#12682</a>)</li>
+<li>[Meningkatkan][CI] Mengizinkan pemicu ulang pembuatan fork manual dan memperjelas panduan deteksi-kegagalan (<a href="https://github.com/apache/seatunnel/pull/12720">#12720</a>)</li>
+<li>[Meningkatkan][CI] Lewati modul yang diperbarui pecahan IT yang tidak memiliki modul (<a href="https://github.com/apache/seatunnel/pull/12475">#12475</a>)</li>
+<li>[Meningkatkan][CLI] Instal pengaturan sumber di lingkungan virtual proyek (<a href="https://github.com/apache/seatunnel/pull/12464">#12464</a>)</li>
+<li>[Meningkatkan][seatunnel-cli] Merutekan panggilan REST mesin melalui satu modul (<a href="https://github.com/apache/seatunnel/pull/12629">#12629</a>)</li>
+<li>[Meningkatkan][Inti] Naikkan runtime Java minimum menjadi 11 dan pindahkan CI ke JDK 17/11 (<a href="https://github.com/apache/seatunnel/pull/11545">#11545</a>)</li>
+<li>[Improve][seatunnel-cli] Pertahankan akar permasalahan saat melaporkan kegagalan pekerjaan (<a href="https://github.com/apache/seatunnel/pull/12628">#12628</a>)</li>
+<li>[Meningkatkan][CLI] Mengklasifikasikan maksud perencana berdasarkan hasil, bukan berdasarkan kata kerja (<a href="https://github.com/apache/seatunnel/pull/12604">#12604</a>)</li>
+<li>[Meningkatkan][seatunnel-cli] Tambahkan preset benchmark cepat dan pertahankan run statis Docker (<a href="https://github.com/apache/seatunnel/pull/12538">#12538</a>)</li>
+<li>[Meningkatkan][Connector-V2] Memperbaiki dua komentar RocketMQ yang tidak berlaku lagi (<a href="https://github.com/apache/seatunnel/pull/12438">#12438</a>)</li>
+<li>[Meningkatkan][Zeta] Membatasi ukuran respons konten log REST (<a href="https://github.com/apache/seatunnel/pull/12299">#12299</a>)</li>
+<li>[Meningkatkan][API] Gunakan HashUtils.bucketIndex dalam perutean MultiTableSinkWriter (<a href="https://github.com/apache/seatunnel/pull/12290">#12290</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi host sumber ClickHouse sebagai tidak kosong (<a href="https://github.com/apache/seatunnel/pull/12574">#12574</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi opsi yang diperlukan SelectDB Cloud (<a href="https://github.com/apache/seatunnel/pull/12351">#12351</a>)</li>
+<li>[Meningkatkan][Connector-V2][Easysearch] Opsi deklaratifBatasan nilai aturan untuk sumber dan sink (<a href="https://github.com/apache/seatunnel/pull/12414">#12414</a>)</li>
+<li>[Meningkatkan][Konektor-V2][Palsu] Opsi deklaratif Batasan nilai aturan untuk sumber palsu (<a href="https://github.com/apache/seatunnel/pull/12404">#12404</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi nama_antrian sink RabbitMQ sebagai tidak kosong (<a href="https://github.com/apache/seatunnel/pull/12519">#12519</a>)</li>
+<li>[Meningkatkan][CI] Unggah laporan pengujian dan mencantumkan pengujian yang gagal ketika tugas pengujian gagal (<a href="https://github.com/apache/seatunnel/pull/12470">#12470</a>)</li>
+<li>[Meningkatkan][Connector-V2] Memigrasikan validasi SensorsData ke OptionRule (<a href="https://github.com/apache/seatunnel/pull/12315">#12315</a>)</li>
+<li>[Meningkatkan][Konektor-V2] Validasi opsi SLS yang diperlukan (<a href="https://github.com/apache/seatunnel/pull/12352">#12352</a>)</li>
+<li>[Meningkatkan][Zeta] Rangkaian benchmark inti harian yang sempit (<a href="https://github.com/apache/seatunnel/pull/12307">#12307</a>)</li>
+<li>[Meningkatkan][Zeta] Mengoptimalkan penggunaan memori pemulihan WAL (<a href="https://github.com/apache/seatunnel/pull/11494">#11494</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi opsi koneksi Tablestore (<a href="https://github.com/apache/seatunnel/pull/12424">#12424</a>)</li>
+<li>[Meningkatkan][Connector-V2] Validasi server bootstrap Fluss sink (<a href="https://github.com/apache/seatunnel/pull/12422">#12422</a>)</li>
+<li>[Improve][Connector-V2] Catat pengembalian awal multi-topik di currentOffsets (<a href="https://github.com/apache/seatunnel/pull/12417">#12417</a>)</li>
+<li>[Meningkatkan][Connector-V2] Gunakan HashUtils.bucketIndex di enumerator AmazonDocumentDB (<a href="https://github.com/apache/seatunnel/pull/12395">#12395</a>)</li>
+<li>[Meningkatkan][Connector-V2][Prometheus] Coba lagi kegagalan penulisan jarak jauh yang dapat dicoba ulang dan toleransi penolakan duplikat/rusak (<a href="https://github.com/apache/seatunnel/pull/11974">#11974</a>)</li>
+<li>[Meningkatkan][E2E] Menggunakan kembali kontainer SeaTunnel untuk kelas pengujian yang dipilih (<a href="https://github.com/apache/seatunnel/pull/11626">#11626</a>)</li>
+<li>[Meningkatkan][CI] Jalankan seatunnel-cli Python test suite di CI (<a href="https://github.com/apache/seatunnel/pull/12300">#12300</a>)</li>
+<li>[Meningkatkan][Zeta] Terapkan halaman pekerjaan yang telah selesai sebelum metrik per pekerjaan dan pencarian DAG (<a href="https://github.com/apache/seatunnel/pull/12130">#12130</a>)</li>
+</ul>
+<h2>Perbaikan Bug</h2>
+<ul>
+<li>[Fix][Zeta] Hapus tolok ukur penyimpanan ikhtisar pos pemeriksaan yang usang (<a href="https://github.com/apache/seatunnel/pull/13255">#13255</a>)</li>
+<li>[Fix][Connector-V2] Mengkodekan isi respons sumber HTTP sebagai UTF-8 (<a href="https://github.com/apache/seatunnel/pull/13011">#13011</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki deteksi tabel duplikat sumber Doris dan kesalahan ketik kode (<a href="https://github.com/apache/seatunnel/pull/13172">#13172</a>)</li>
+<li>[Perbaikan][Alat] Mendukung versi 3.x dan yang lebih baru pada konektor changelogs (<a href="https://github.com/apache/seatunnel/pull/13206">#13206</a>)</li>
+<li>[Perbaiki][Bangun] Konten distribusi sumber yang benar (<a href="https://github.com/apache/seatunnel/pull/13098">#13098</a>)</li>
+<li>[Fix][Transform-V2] Rebind Ganti kolom pada penyegaran skema (<a href="https://github.com/apache/seatunnel/pull/12365">#12365</a>)</li>
+<li>[Perbaiki][Zeta] Isolasi port HTTP uji REST dari penemuan Hazelcast (<a href="https://github.com/apache/seatunnel/pull/13030">#13030</a>)</li>
+<li>[Fix][Connector-V2] Pertahankan transisi NULL di upsert DB2 (<a href="https://github.com/apache/seatunnel/pull/13037">#13037</a>)</li>
+<li>[Perbaiki][Format] Pertahankan batas buffer byte Avro dan kepemilikan baris (<a href="https://github.com/apache/seatunnel/pull/12906">#12906</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Mencegah keberhasilan checkpoint setelah kehilangan batch yang tidak dikomit (<a href="https://github.com/apache/seatunnel/pull/13054">#13054</a>)</li>
+<li>[Fix][Connector-V2] Pertahankan kolom bidang null di wastafel Druid (<a href="https://github.com/apache/seatunnel/pull/13046">#13046</a>)</li>
+<li>[Perbaikan][Lisensi] Kembalikan lampiran Lisensi Apache kanonik (<a href="https://github.com/apache/seatunnel/pull/13064">#13064</a>)</li>
+<li>[Fix][Connector-V2] Berhenti memancarkan tipe kolom Databend TIME (<a href="https://github.com/apache/seatunnel/pull/13040">#13040</a>)</li>
+<li>[Fix][Transform-V2] Pertahankan jenis baris masukan saat mengekstrak metadata CDC (<a href="https://github.com/apache/seatunnel/pull/12580">#12580</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Menjadikan penjaga struktur SQL lokal independen (<a href="https://github.com/apache/seatunnel/pull/12996">#12996</a>)</li>
+<li>[Fix][Zeta] Baca opsi pengiriman tugas hanya dari string kueri (<a href="https://github.com/apache/seatunnel/pull/12921">#12921</a>)</li>
+<li>[Perbaiki][Format][Protobuf] Tidak menghasilkan baris untuk batu nisan alih-alih gagal (<a href="https://github.com/apache/seatunnel/pull/12953">#12953</a>)</li>
+<li>[Perbaiki][Connector-V2] Tambahkan ID Elasticsearch anti-tabrakan keikutsertaan (<a href="https://github.com/apache/seatunnel/pull/13003">#13003</a>)</li>
+<li>[Perbaikan][Connector-V2] Memulihkan status pos pemeriksaan RabbitMQ lama (<a href="https://github.com/apache/seatunnel/pull/11872">#11872</a>)</li>
+<li>[Fix][Zeta] Pertahankan status pembaca idle setelah saklar master (<a href="https://github.com/apache/seatunnel/pull/12042">#12042</a>)</li>
+<li>[Fix][Connector-V2] Simpan mikrodetik TIMESTAMP di wastafel Lance (<a href="https://github.com/apache/seatunnel/pull/13043">#13043</a>)</li>
+<li>[Fix][Transform-V2] Memperluas operan vektor sebelum aritmatika (<a href="https://github.com/apache/seatunnel/pull/12337">#12337</a>)</li>
+<li>[Fix][E2E] Tunggu salinan skrip starter LocalStack sebelum dieksekusi (<a href="https://github.com/apache/seatunnel/pull/13029">#13029</a>)</li>
+<li>[Perbaiki][Connector-V2] Kecualikan kolom yang tidak dipublikasikan oleh pgoutput dari skema Postgres-CDC (<a href="https://github.com/apache/seatunnel/pull/12561">#12561</a>)</li>
+<li>[Fix][Transform-V2] Gagal CAST ke BIGINT pada input numerik di luar jangkauan (<a href="https://github.com/apache/seatunnel/pull/12899">#12899</a>)</li>
+<li>[Fix][CI] Sematkan alur kerja Python SDK ke ubuntu-24.04 sehingga Python 3.9 dapat diinstal (<a href="https://github.com/apache/seatunnel/pull/12994">#12994</a>)</li>
+<li>[Fix][Zeta] Serahkan kunci pos pemeriksaan sumber ke injektor penghalang alih-alih memacunya (<a href="https://github.com/apache/seatunnel/pull/12316">#12316</a>)</li>
+<li>[Fix][Connector-V2][Jdbc] Menangani kunci primer sink yang kosong (<a href="https://github.com/apache/seatunnel/pull/11893">#11893</a>)</li>
+<li>[Perbaiki][Connector-V2] Pertahankan nilai MySQL DATETIME di seluruh zona waktu (<a href="https://github.com/apache/seatunnel/pull/13025">#13025</a>)</li>
+<li>[Perbaiki][Connector-V2] Memperbaiki kebuntuan snapshot MongoDB CDC yang tidak tepat sekali (<a href="https://github.com/apache/seatunnel/pull/13018">#13018</a>)</li>
+<li>[Fix][CDC] Pertahankan offset per tabel yang dipulihkan ketika tabel ditambahkan di savepoint (<a href="https://github.com/apache/seatunnel/pull/13006">#13006</a>)</li>
+<li>[Fix][Connector-V2] Pertahankan batas partisi JDBC numerik (<a href="https://github.com/apache/seatunnel/pull/12584">#12584</a>)</li>
+<li>[Fix][API] Teruskan restoreCommit ke setiap tabel di MultiTableSinkAggregatedCommitter (<a href="https://github.com/apache/seatunnel/pull/12807">#12807</a>)</li>
+<li>[Fix][Transform-V2] Pertahankan perbandingan numerik yang tepat dalam predikat SQL (<a href="https://github.com/apache/seatunnel/pull/12318">#12318</a>)</li>
+<li>[Fix][Connector-V2] Selesaikan pemisahan Kafka batch setelah rekaman kontrol (<a href="https://github.com/apache/seatunnel/pull/11486">#11486</a>)</li>
+<li>[Fix][Zeta] Memperbaiki anggota lite (pekerja) tidak dapat bergabung dengan cluster ketika dimulai sebelum master (<a href="https://github.com/apache/seatunnel/pull/12755">#12755</a>)</li>
+<li>[Perbaiki][Inti] Perbaiki validasi CLI dan penanganan status aplikasi (<a href="https://github.com/apache/seatunnel/pull/12898">#12898</a>)</li>
+<li>[Fix][E2E] Tunggu hingga penghentian terakhir MySQL selesai sebelum memeriksa nilai sink (<a href="https://github.com/apache/seatunnel/pull/12997">#12997</a>)</li>
+<li>[Fix][E2E] Coba lagi kegagalan koneksi kesiapan Fluss (<a href="https://github.com/apache/seatunnel/pull/13007">#13007</a>)</li>
+<li>[Fix][Zeta] Tunggu panggilan balik penyelesaian dalam tes penyelesaian tugas (<a href="https://github.com/apache/seatunnel/pull/12980">#12980</a>)</li>
+<li>[Fix][Connector-V2] Membaca struct null atau sel peta sebagai null (<a href="https://github.com/apache/seatunnel/pull/12969">#12969</a>)</li>
+<li>[Perbaikan][Inti] Perbaiki ServerExecuteCommand menolak peran klaster master_and_worker eksplisit (<a href="https://github.com/apache/seatunnel/pull/12963">#12963</a>)</li>
+<li>[Perbaiki][Format] Tidak menghasilkan baris untuk batu nisan kafka connect json (<a href="https://github.com/apache/seatunnel/pull/12967">#12967</a>)</li>
+<li>[Fix][Transform-V2] Membangun kembali perutean transformasi berantai setelah deserialisasi (<a href="https://github.com/apache/seatunnel/pull/12990">#12990</a>)</li>
+<li>[Perbaiki][Connector-V2] Memotong database jalur tabel (<a href="https://github.com/apache/seatunnel/pull/12877">#12877</a>)</li>
+<li>[Fix][CI] Isolasi rentang port pengujian Hazelcast dalam pengujian E2E tambahan (<a href="https://github.com/apache/seatunnel/pull/12778">#12778</a>)</li>
+<li>[Fix][Zeta] Sejajarkan jumlah percobaan port gabungan Hazelcast dengan rentang port (<a href="https://github.com/apache/seatunnel/pull/11868">#11868</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Laporkan panjang Dameng NVARCHAR dan NVARCHAR2 yang dinyatakan (<a href="https://github.com/apache/seatunnel/pull/12882">#12882</a>)</li>
+<li>[Fix][Zeta] Memperkuat status pemulihan alokasi slot (<a href="https://github.com/apache/seatunnel/pull/12948">#12948</a>)</li>
+<li>[Fix][Connector-V2] Memulihkan pemisahan file yang dibatasi setelah pendaftaran pembaca (<a href="https://github.com/apache/seatunnel/pull/12942">#12942</a>)</li>
+<li>[Fix][Transform-V2] Jadikan pencarian kata kunci transformasi SQL independen secara lokal (<a href="https://github.com/apache/seatunnel/pull/12495">#12495</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki konversi stempel waktu sub-milidetik CDC sebelum tahun 1970 (<a href="https://github.com/apache/seatunnel/pull/12957">#12957</a>)</li>
+<li>[Fix][Connector-V2] Membaca setiap batch rekaman panah, tidak hanya yang pertama (<a href="https://github.com/apache/seatunnel/pull/12650">#12650</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki stempel waktu mikrodetik Panah dengan konversi zona waktu (<a href="https://github.com/apache/seatunnel/pull/12616">#12616</a>)</li>
+<li>[Perbaiki][Zeta] Jalankan JVM di seatunnel-cluster.sh sehingga SIGTERM mencapainya (<a href="https://github.com/apache/seatunnel/pull/12710">#12710</a>)</li>
+<li>[Fix][Connector-V2][Jdbc] Tulis efek bersih setiap kunci saat mengurangi batch sink (<a href="https://github.com/apache/seatunnel/pull/12808">#12808</a>)</li>
+<li>[Fix][Zeta] Pertahankan pembatalan setelah kegagalan pekerja (<a href="https://github.com/apache/seatunnel/pull/12377">#12377</a>)</li>
+<li>[Fix][Zeta] Pertahankan waktu kedaluwarsa entri IMap selama restart di penyimpanan peta file (<a href="https://github.com/apache/seatunnel/pull/12973">#12973</a>)</li>
+<li>[Fix][Connector-V2] Hapus pengkodean konten entitas HTTP yang salah (<a href="https://github.com/apache/seatunnel/pull/11281">#11281</a>)</li>
+<li>[Fix][Zeta] Reset metrik setelah pemulihan pipeline (<a href="https://github.com/apache/seatunnel/pull/11495">#11495</a>)</li>
+<li>[Perbaiki][Format] Tambahkan tata letak Avro ROW yang dapat dibatalkan keikutsertaan (<a href="https://github.com/apache/seatunnel/pull/12900">#12900</a>)</li>
+<li>[Perbaiki][API] Penghitungan byte baris bertumpuk yang benar (<a href="https://github.com/apache/seatunnel/pull/12305">#12305</a>)</li>
+<li>[Fix][Connector-V2][Kafka] Lewati batu nisan Kafka daripada menggagalkan sumber Avro (<a href="https://github.com/apache/seatunnel/pull/12927">#12927</a>)</li>
+<li>[Fix][Connector-V2] Lewati pembukaan CSV sebelum menguraikan header (<a href="https://github.com/apache/seatunnel/pull/12936">#12936</a>)</li>
+<li>[Perbaiki][Format] Tolak susunan JSON dan bentuk peta yang tidak kompatibel (<a href="https://github.com/apache/seatunnel/pull/12962">#12962</a>)</li>
+<li>[Fix][E2E] Lewati suite ketika semua container yang dipilih dinonaktifkan (<a href="https://github.com/apache/seatunnel/pull/12895">#12895</a>)</li>
+<li>[Fix][CI] Memperbaiki pemeriksaan backend pada runner Ubuntu 26.04 (<a href="https://github.com/apache/seatunnel/pull/12964">#12964</a>)</li>
+<li>[Fix][CDC] Tunggu konfirmasi enumerator sebelum menghapus pemisahan snapshot yang telah selesai (<a href="https://github.com/apache/seatunnel/pull/12163">#12163</a>)</li>
+<li>[Fix][Connector-V2] Streaming hasil pengambilan sampel PostgreSQL dengan kursor JDBC (<a href="https://github.com/apache/seatunnel/pull/12731">#12731</a>)</li>
+<li>[Fix][Connector-File] Memperbaiki keluaran child_ids yang tidak sesuai dengan hasil yang diharapkan (<a href="https://github.com/apache/seatunnel/pull/12861">#12861</a>)</li>
+<li>[Fix][seatunnel-cli] Perbaiki dokumen --diagnose dan dua cabang aturan pemulihan yang rusak (<a href="https://github.com/apache/seatunnel/pull/12784">#12784</a>)</li>
+<li>[Fix][Transform-V2] Tolak input array untuk fungsi MD5 (<a href="https://github.com/apache/seatunnel/pull/12717">#12717</a>)</li>
+<li>[Perbaikan][Zeta] Memulihkan tugas dari pos pemeriksaan terbarunya pada failover utama (<a href="https://github.com/apache/seatunnel/pull/12387">#12387</a>)</li>
+<li>[Perbaiki][Transform-V2] Pulihkan deserialisasi pembungkus LLM yang diarsipkan (<a href="https://github.com/apache/seatunnel/pull/12938">#12938</a>)</li>
+<li>[Fix][Zeta] Memulihkan entri WAL status pekerjaan lama (<a href="https://github.com/apache/seatunnel/pull/11781">#11781</a>)</li>
+<li>[Fix][Transform-V2] Validasi panjang array berdasarkan jumlah elemen (<a href="https://github.com/apache/seatunnel/pull/12320">#12320</a>)</li>
+<li>[Fix][Transform-V2] Mempertahankan ekstrem array numerik yang tepat (<a href="https://github.com/apache/seatunnel/pull/12364">#12364</a>)</li>
+<li>[Fix][E2E] Membuat ulang tabel pengujian Fluss yang tidak pernah mendapatkan pemimpin bucket (<a href="https://github.com/apache/seatunnel/pull/12852">#12852</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki NPE saat membaca sumber Parket di Spark (tableId tidak ada) (<a href="https://github.com/apache/seatunnel/pull/11516">#11516</a>)</li>
+<li>[Fix][Connector-V2] Tolak kolom Map yang tidak didukung di Lance sink (<a href="https://github.com/apache/seatunnel/pull/12846">#12846</a>)</li>
+<li>[Fix][Connector-V2] Jalankan penggabungan CDC Databend terakhir saat penulis menutup (<a href="https://github.com/apache/seatunnel/pull/12848">#12848</a>)</li>
+<li>[Fix][Connector-V2][RocketMQ] Tutup konsumen client sebelum mengganggu pelaksananya (<a href="https://github.com/apache/seatunnel/pull/12099">#12099</a>)</li>
+<li>[Fix][Connector-V2] Pertahankan baris wastafel ClickHouse dengan kunci yang tidak lengkap (<a href="https://github.com/apache/seatunnel/pull/12840">#12840</a>)</li>
+<li>[Perbaiki] [Connector-V2] [Jdbc] Tambahkan opsi numerik_khusus_nilai_as_null untuk PostgreSQL (<a href="https://github.com/apache/seatunnel/pull/12792">#12792</a>)</li>
+<li>[Fix][Connector-V2][MySQL-CDC] Pertahankan NULL di kolom kunci unik tabel yang dapat dibatalkan tanpa kunci utama (<a href="https://github.com/apache/seatunnel/pull/12608">#12608</a>)</li>
+<li>[Fix][Connector-File] Memperbaiki pemetaan kolom Excel dan proyeksi read_columns (<a href="https://github.com/apache/seatunnel/pull/12768">#12768</a>)</li>
+<li>[Fix][Zeta] Bandingkan kredensial autentikasi dasar tanpa perbedaan waktu (<a href="https://github.com/apache/seatunnel/pull/12595">#12595</a>)</li>
+<li>[Fix][Transform-V2] Gagal CAST ke INT pada input numerik di luar jangkauan (<a href="https://github.com/apache/seatunnel/pull/12605">#12605</a>)</li>
+<li>[Fix][Connector-V2] Deklarasikan opsi sumber yang hilang di pabrik sumber file (<a href="https://github.com/apache/seatunnel/pull/12817">#12817</a>)</li>
+<li>[Fix][Connector-V2] Selesaikan nama jenis CDC PostgreSQL yang terlambat berdasarkan jalur pencarian (<a href="https://github.com/apache/seatunnel/pull/12836">#12836</a>)</li>
+<li>[Fix][Connector-V2] Tambahkan ID Easysearch dan Typesense anti tabrakan keikutsertaan (<a href="https://github.com/apache/seatunnel/pull/12839">#12839</a>)</li>
+<li>[Fix][Connector-V2][File] Sematkan kalender stempel waktu INT96 ke Locale.ROOT (<a href="https://github.com/apache/seatunnel/pull/12826">#12826</a>)</li>
+<li>[Fix][Connector-File] Gunakan kembali konektor FileSystem untuk membaca/menulis Parket dan ORC (<a href="https://github.com/apache/seatunnel/pull/12368">#12368</a>)</li>
+<li>[Fix][Connector-V2] Terapkan kunci Qdrant API ke sumber dan sink clients (<a href="https://github.com/apache/seatunnel/pull/12843">#12843</a>)</li>
+<li>[Fix][Connector-V2] Mendukung zona waktu lokal Dameng dan tipe interval (<a href="https://github.com/apache/seatunnel/pull/12791">#12791</a>)</li>
+<li>[Fix][Transform-V2] Terima konfigurasi table_transform saja (<a href="https://github.com/apache/seatunnel/pull/12804">#12804</a>)</li>
+<li>[Fix][Connector-V2][Doris] Mendukung kolom IPV4 dan IPV6 (<a href="https://github.com/apache/seatunnel/pull/12761">#12761</a>)</li>
+<li>[Fix][Connector-V2] Mendukung tipe karakter nasional Dameng di konektor JDBC (<a href="https://github.com/apache/seatunnel/pull/11684">#11684</a>)</li>
+<li>[Perbaiki][Connector-V2] Perbaiki kebocoran memori Arrow dengan memperbaiki urutan penutupan di ArrowToSeatunnelRowReader (<a href="https://github.com/apache/seatunnel/pull/11929">#11929</a>)</li>
+<li>[Perbaiki][Connector-CDC] Tetapkan kembali pemisahan yang dipulihkan ke pembaca yang menunggu setelah pemulihan pos pemeriksaan (<a href="https://github.com/apache/seatunnel/pull/11677">#11677</a>)</li>
+<li>[Fix][Connector-V2] Verifikasi status label StarRocks untuk Batas Waktu Publikasi sebelum merilis batch (<a href="https://github.com/apache/seatunnel/pull/12692">#12692</a>)</li>
+<li>[Perbaiki][Connector-V2] Memperbaiki kebijakan retensi sink InfluxDB, fallback stempel waktu null, dan loop percobaan ulang flush (<a href="https://github.com/apache/seatunnel/pull/12741">#12741</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki konversi skema katalog Hudi untuk kolom MAP dan ARRAY (<a href="https://github.com/apache/seatunnel/pull/12770">#12770</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki ClassCastException sink Tablestore untuk kolom numerik (<a href="https://github.com/apache/seatunnel/pull/12786">#12786</a>)</li>
+<li>[Fix][Connector-V2] Jangan gabungkan baris sink Jdbc yang kuncinya berisi NULL (<a href="https://github.com/apache/seatunnel/pull/12803">#12803</a>)</li>
+<li>[Perbaiki][Zeta] Pulihkan rute UI Web ketika fragmen URL dikodekan persen (<a href="https://github.com/apache/seatunnel/pull/12775">#12775</a>)</li>
+<li>[Fix][Connector-V2] Terapkan format tanggal, waktu dan waktu di sink file XML (<a href="https://github.com/apache/seatunnel/pull/12801">#12801</a>)</li>
+<li>[Fix][Connector-V2] Deklarasikan semua opsi sumber dan sink Jdbc yang dibaca oleh konektor (<a href="https://github.com/apache/seatunnel/pull/12800">#12800</a>)</li>
+<li>[Perbaiki][API] Tolak multi_table_sink_replica di bawah 1 dengan kesalahan yang dapat didiagnosis (<a href="https://github.com/apache/seatunnel/pull/12568">#12568</a>)</li>
+<li>[Fix][CI] Memperbaiki deteksi yang terlewat dan kesalahan positif dalam pemeriksaan seatunnel-ci-tools (<a href="https://github.com/apache/seatunnel/pull/12676">#12676</a>)</li>
+<li>[Fix][API] Salin array yang diteruskan ke konstruktor SeaTunnelRowType (<a href="https://github.com/apache/seatunnel/pull/12527">#12527</a>)</li>
+<li>[Fix][Connector-V2][CDC] Jangan gunakan kolom nullable sebagai kolom pemisahan snapshot (<a href="https://github.com/apache/seatunnel/pull/12597">#12597</a>)</li>
+<li>[Fix][seatunnel-cli] Default URL basis REST mesin ke port HTTP Jetty (<a href="https://github.com/apache/seatunnel/pull/12722">#12722</a>)</li>
+<li>[Fix][Connector-V2] Tunggu visibilitas data Doris (<a href="https://github.com/apache/seatunnel/pull/11562">#11562</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Terima nama tipe SET UNSIGNED sintetis untuk kolom MySQL SET (<a href="https://github.com/apache/seatunnel/pull/10453">#10453</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Dapatkan atribut MySQL UNSIGNED hanya untuk kolom numerik (<a href="https://github.com/apache/seatunnel/pull/12333">#12333</a>)</li>
+<li>[Fix][Connector-V2] Mendukung konversi tipe YashanDB VARCHAR2 dan NVARCHAR2 (<a href="https://github.com/apache/seatunnel/pull/11686">#11686</a>)</li>
+<li>[Perbaiki][Konektor-CDC] Selesaikan stop.mode=penghentian offset terbaru pada permulaan fase binlog (<a href="https://github.com/apache/seatunnel/pull/11885">#11885</a>)</li>
+<li>[Perbaiki][Connector-V2] Gagalkan pembaca aliran ClickHouse pada interupsi alih-alih melakukan polling selamanya (<a href="https://github.com/apache/seatunnel/pull/12727">#12727</a>)</li>
+<li>[Perbaiki][Connector-V2] Gagal dengan cepat ketika slot replikasi Postgres-CDC tidak valid (<a href="https://github.com/apache/seatunnel/pull/12587">#12587</a>)</li>
+<li>[Fix][Connector-V2][Doris] Tutup pembaca nilai pemisahan sebelumnya sebelum pemisahan berikutnya (<a href="https://github.com/apache/seatunnel/pull/12718">#12718</a>)</li>
+<li>[Fix][Connector-V2][Lance] Tulis satu fragmen per flush, bukan satu fragmen per baris buffer (<a href="https://github.com/apache/seatunnel/pull/12738">#12738</a>)</li>
+<li>[Perbaiki][E2E] Mencegah kehabisan memori langsung dalam pengujian Flink 1.20 Cassandra (<a href="https://github.com/apache/seatunnel/pull/12756">#12756</a>)</li>
+<li>[Perbaiki][Zeta][Connector-V2] Membatalkan kueri sumber JDBC dalam penerbangan (<a href="https://github.com/apache/seatunnel/pull/12420">#12420</a>)</li>
+<li>[Fix][Transform-V2] Membuat konversi kasus kalsit, nlpmodel, dan validator menjadi independen (<a href="https://github.com/apache/seatunnel/pull/12618">#12618</a>)</li>
+<li>[Fix][Connector-V2][TiDB-CDC] Memancarkan null alih-alih NPE untuk kolom yang hilang dari info tabel langsung (<a href="https://github.com/apache/seatunnel/pull/12696">#12696</a>)</li>
+<li>[Fix][Connector-V2][CDC] Validasi startup.special-offset.* opsi hanya terikat pada STARTUP_MODE = SPECIFIC (<a href="https://github.com/apache/seatunnel/pull/12708">#12708</a>)</li>
+<li>[Perbaiki][Connector-V2] Memperbaiki perlombaan penulisan pos pemeriksaan sink file (<a href="https://github.com/apache/seatunnel/pull/11103">#11103</a>)</li>
+<li>[Perbaiki][Connector-V2] Perbaiki kesalahan pemisahan snapshot CDC MySQL dengan ID kunci utama yang tidak berurutan (<a href="https://github.com/apache/seatunnel/pull/12463">#12463</a>)</li>
+<li>[Fix][E2E] Memperbaiki tugas pemulihan hang dan penanganan PostgreSQL CDC LSN (<a href="https://github.com/apache/seatunnel/pull/12454">#12454</a>)</li>
+<li>[Fix][Connector-V2] Terapkan Postgres-CDC ADD COLUMN pada RELASI pertama dengan pgjdbc 42.7.5+ (<a href="https://github.com/apache/seatunnel/pull/12547">#12547</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Stream OceanBase Sumber Oracle membaca alih-alih melakukan buffering pada kumpulan hasil lengkap (<a href="https://github.com/apache/seatunnel/pull/12530">#12530</a>)</li>
+<li>[Perbaiki][Connector-V2] Pertahankan titik kontak bootstrap Cassandra (<a href="https://github.com/apache/seatunnel/pull/12429">#12429</a>)</li>
+<li>[Fix][Connector-V2][MySQL-CDC] Pertahankan daftar opsi SET/ENUM saat membangun kembali tipe sumber (<a href="https://github.com/apache/seatunnel/pull/12355">#12355</a>)</li>
+<li>[Fix][Connector-V2] Menutup pemuat tabel Iceberg bahkan ketika penulis rekaman gagal (<a href="https://github.com/apache/seatunnel/pull/12326">#12326</a>)</li>
+<li>[Fix][Connector-V2] Hentikan polling pembaca Doris selamanya ketika pengambilan asinkron gagal (<a href="https://github.com/apache/seatunnel/pull/12325">#12325</a>)</li>
+<li>[Perbaiki][Connector-V2] Kegagalan pembacaan aliran Surface ClickHouse alih-alih mengakhiri pemisahan (<a href="https://github.com/apache/seatunnel/pull/12324">#12324</a>)</li>
+<li>[Perbaiki][Format] Buat serial TIMESTAMP_TZ sebagai jam dinding zona waktu sesi untuk wastafel Doris (<a href="https://github.com/apache/seatunnel/pull/11524">#11524</a>)</li>
+<li>[Fix][Transform-V2] Menangani ekspresi koleksi yang ditandatangani (<a href="https://github.com/apache/seatunnel/pull/12636">#12636</a>)</li>
+<li>[Perbaiki][Tegaskan] Gunakan skema masukan untuk field_type yang dihilangkan (<a href="https://github.com/apache/seatunnel/pull/12671">#12671</a>)</li>
+<li>[Fix][Connector-V2] Menangani pembuatan direktori SFTP secara bersamaan (<a href="https://github.com/apache/seatunnel/pull/12689">#12689</a>)</li>
+<li>[Fix][CLI] Melanjutkan sesi aktif terbaru (<a href="https://github.com/apache/seatunnel/pull/12632">#12632</a>)</li>
+<li>[Perbaiki][Connector-V2] Hasilkan DuckDB SQL dengan digit independen lokal (<a href="https://github.com/apache/seatunnel/pull/12576">#12576</a>)</li>
+<li>[Perbaiki][Connector-V2] Pertahankan mikrodetik WAKTU DuckDB (<a href="https://github.com/apache/seatunnel/pull/12541">#12541</a>)</li>
+<li>[Fix][Connector-V2] Pertahankan offset grup RocketMQ ketika topik berikutnya tidak memiliki rute percobaan ulang (<a href="https://github.com/apache/seatunnel/pull/12648">#12648</a>)</li>
+<li>[Perbaiki][CLI] Sunting kredensial dalam ringkasan percakapan (<a href="https://github.com/apache/seatunnel/pull/12633">#12633</a>)</li>
+<li>[Perbaiki][CLI] Hapus klarifikasi yang tertunda mengenai perubahan sesi (<a href="https://github.com/apache/seatunnel/pull/12634">#12634</a>)</li>
+<li>[Perbaiki][Connector-V2] Kutip jalur tabel SQL Server di DROP TABLE (<a href="https://github.com/apache/seatunnel/pull/12596">#12596</a>)</li>
+<li>[Perbaiki][CI] Abaikan deepwiki.com pada pemeriksaan tautan mati (<a href="https://github.com/apache/seatunnel/pull/12639">#12639</a>)</li>
+<li>[Fix][CI] Buat hanya dokumen yang dirilis terkini dan terbaru di pemeriksaan situs web (<a href="https://github.com/apache/seatunnel/pull/12614">#12614</a>)</li>
+<li>[Fix][Connector-V2][Assert] Evaluasi aturan jumlah baris satu kali per tabel setelah penulis terakhir ditutup (<a href="https://github.com/apache/seatunnel/pull/12216">#12216</a>)</li>
+<li>[Fix][Connector-V2][JDBC] Mendukung nama kolom yang berisi spasi dalam parameter bernama SQL (<a href="https://github.com/apache/seatunnel/pull/12529">#12529</a>)</li>
+<li>[Fix][Connector-V2] Mendukung kolom enum PostgreSQL di katalog Postgres dan CDC (<a href="https://github.com/apache/seatunnel/pull/12588">#12588</a>)</li>
+<li>[Fix][Transform-V2] Pertahankan buffer input vektor selama evaluasi SQL (<a href="https://github.com/apache/seatunnel/pull/12335">#12335</a>)</li>
+<li>[Perbaiki][Connector-V2] Jaga sesi MongoDB null selama penutupan committer (<a href="https://github.com/apache/seatunnel/pull/12600">#12600</a>)</li>
+<li>[Perbaiki][Connector-V2] Pertahankan panjang BIT DuckDB dan ENUM yang tidak diketahui (<a href="https://github.com/apache/seatunnel/pull/12593">#12593</a>)</li>
+<li>[Perbaiki][Connector-V2] Literal metadata katalog Escape DuckDB (<a href="https://github.com/apache/seatunnel/pull/12503">#12503</a>)</li>
+<li>[Fix][Connector-V2] Mencocokkan nama tipe DuckDB secara independen dengan lokalnya (<a href="https://github.com/apache/seatunnel/pull/12582">#12582</a>)</li>
+<li>[Fix][Connector-V2] Abaikan UPDATE SET yang kosong di JDBC MERGE untuk tabel semua kunci (<a href="https://github.com/apache/seatunnel/pull/11730">#11730</a>)</li>
+<li>[Fix][Connector-V2] Mendukung karakter khusus dalam nama kolom untuk parameter bernama wastafel ClickHouse SQL (<a href="https://github.com/apache/seatunnel/pull/12526">#12526</a>)</li>
+<li>[Fix][E2E] Selalu hentikan kontainer mesin E2E saat pembongkaran (<a href="https://github.com/apache/seatunnel/pull/12481">#12481</a>)</li>
+<li>[Perbaikan][CI] Hentikan proses backend malam hari dan pengembangan dev push agar tidak membatalkan satu sama lain (<a href="https://github.com/apache/seatunnel/pull/12467">#12467</a>)</li>
+<li>[Perbaiki][CI] Coba lagi kesalahan sementara Maven Central dan hentikan pengunduhan wrapper (<a href="https://github.com/apache/seatunnel/pull/12468">#12468</a>)</li>
+<li>[Fix][seatunnel-cli] Perlakukan nilai kosong yang diekspor sebagai placeholder yang diselesaikan (<a href="https://github.com/apache/seatunnel/pull/12536">#12536</a>)</li>
+<li>[Perbaiki][Connector-V2] Perbaiki kebuntuan Kudu client di Flink JobManager pada JDK 11 (<a href="https://github.com/apache/seatunnel/pull/12480">#12480</a>)</li>
+<li>[Perbaiki][CI] Gunakan tag yang dipilih untuk penerbitan Docker (<a href="https://github.com/apache/seatunnel/pull/12550">#12550</a>)</li>
+<li>[Fix][CI] Jaga agar pemeriksaan Build yang dicerminkan tetap akurat untuk pengoperasian ulang dan batas waktu (<a href="https://github.com/apache/seatunnel/pull/12473">#12473</a>)</li>
+<li>[Fix][CI] Periksa hanya file penurunan harga yang diubah untuk tautan mati pada dorongan cabang (<a href="https://github.com/apache/seatunnel/pull/12469">#12469</a>)</li>
+<li>[Perbaiki][CI] Perubahan mesin rute, UDF, dan modul mandiri pada pengujiannya (<a href="https://github.com/apache/seatunnel/pull/12474">#12474</a>)</li>
+<li>[Perbaikan][Connector-V2] Filter penemuan basis data CDC Postgres (<a href="https://github.com/apache/seatunnel/pull/11399">#11399</a>)</li>
+<li>[Fix][Connector-V2] Mendukung mode data penambahan FTP (<a href="https://github.com/apache/seatunnel/pull/11554">#11554</a>)</li>
+<li>[Fix][E2E] Stabilkan uji kegagalan pengiriman pemicu pos pemeriksaan (<a href="https://github.com/apache/seatunnel/pull/12449">#12449</a>)</li>
+<li>[Fix][Connector-V2] Hentikan bundling debezium-core di toples CDC OceanBase (<a href="https://github.com/apache/seatunnel/pull/12477">#12477</a>)</li>
+<li>[Fix][CI] Tunggu kesiapan MinIO di S3FileWithFilterIT dan perbaiki gambar benchmark MinIO (<a href="https://github.com/apache/seatunnel/pull/12478">#12478</a>)</li>
+<li>[Fix][Zeta] Selesaikan port HTTP REST terikat setiap anggota (<a href="https://github.com/apache/seatunnel/pull/12298">#12298</a>)</li>
+<li>[Fix][CDC] Pertahankan skema langsung pada pemulihan ketika propagasi perubahan skema dinonaktifkan (<a href="https://github.com/apache/seatunnel/pull/12321">#12321</a>)</li>
+<li>[Perbaiki][Connector-V2] Hapus duplikat id tabel dalam penemuan tabel CDC PostgreSQL untuk mendukung HighGo (<a href="https://github.com/apache/seatunnel/pull/12435">#12435</a>)</li>
+<li>[Fix][CI] Berikan ruang kepala jdbc-connectors-it-part-1 dan transform-v2-it-part-2 selama durasi sebenarnya (<a href="https://github.com/apache/seatunnel/pull/12445">#12445</a>)</li>
+<li>[Perbaiki][Flink] Proses peristiwa pemulihan skema stempel waktu yang sama (<a href="https://github.com/apache/seatunnel/pull/12306">#12306</a>)</li>
+<li>[Perbaiki][Zeta] Render metrik kesehatan Zeta dengan lokal stabil dan fanout REST terikat (<a href="https://github.com/apache/seatunnel/pull/12161">#12161</a>)</li>
+<li>[Perbaiki][Connector-V2] Hormati autentikasi pengguna bernama Redis (<a href="https://github.com/apache/seatunnel/pull/12402">#12402</a>)</li>
+<li>[Perbaiki][E2E] Coba lagi dan jaga rute sisa pembacaan offset RocketMqIT (<a href="https://github.com/apache/seatunnel/pull/12392">#12392</a>)</li>
+<li>[Perbaikan][Connector-V2] kegagalan pencarian offset grup Surface RocketMQ alih-alih memutar ulang (<a href="https://github.com/apache/seatunnel/pull/12349">#12349</a>)</li>
+<li>[Perbaiki][Connector-V2] Pertahankan perilaku skema CDC yang dinonaktifkan (<a href="https://github.com/apache/seatunnel/pull/12346">#12346</a>)</li>
+<li>[Perbaiki][Connector-V2] Jadikan MqttSourceConfig dapat diserialkan (<a href="https://github.com/apache/seatunnel/pull/12406">#12406</a>)</li>
+<li>[Fix][Zeta] Lewati operasi jar konektor pada node khusus master (<a href="https://github.com/apache/seatunnel/pull/12023">#12023</a>)</li>
+<li>[Perbaiki][Format] Menangani bidang JSON numerik heterogen (<a href="https://github.com/apache/seatunnel/pull/11415">#11415</a>)</li>
+<li>[Perbaiki][Connector-V2] Mengurai stempel waktu offset di predikat penghapusan Iceberg (<a href="https://github.com/apache/seatunnel/pull/12286">#12286</a>)</li>
+<li>[Fix][E2E] Hangatkan rute topik RocketMQ di setiap titik penggunaan (<a href="https://github.com/apache/seatunnel/pull/12323">#12323</a>)</li>
+<li>[Fix][Connector-File] Hapus referensi sistem file pada HadoopFileSystemProxy close (<a href="https://github.com/apache/seatunnel/pull/12369">#12369</a>)</li>
+<li>[Fix][CI] Berikan headroom tugas pengujian unit semua modul selama durasi sebenarnya (<a href="https://github.com/apache/seatunnel/pull/12374">#12374</a>)</li>
+<li>[Perbaiki][Connector-V2] Menyebarkan kegagalan penulisan sink HTTP (<a href="https://github.com/apache/seatunnel/pull/12312">#12312</a>)</li>
+<li>[Perbaiki][Inti] Kecualikan node_modules dari distribusi src (<a href="https://github.com/apache/seatunnel/pull/12389">#12389</a>)</li>
+<li>[Fix][Build] Menerapkan akhiran baris yang konsisten (<a href="https://github.com/apache/seatunnel/pull/12379">#12379</a>)</li>
+<li>[Fix][Connector-V2] Memperbaiki penyembunyian kesalahan data batch JDBC (<a href="https://github.com/apache/seatunnel/pull/11474">#11474</a>)</li>
+<li>[Fix][CI] Sematkan tindakan penerbitan Docker ke SHA yang disetujui (<a href="https://github.com/apache/seatunnel/pull/12356">#12356</a>)</li>
+<li>[Perbaiki] [Connector-V2] [Paimon] Daftarkan serializer status penulis (<a href="https://github.com/apache/seatunnel/pull/11978">#11978</a>)</li>
+<li>[Perbaiki][E2E] Menyatukan versi wadah uji ke 1.21.4 di semua konektor e2e (<a href="https://github.com/apache/seatunnel/pull/11201">#11201</a>)</li>
+<li>[Fix][Zeta] Percobaan ulang terikat untuk pembaruan snapshot metrik (<a href="https://github.com/apache/seatunnel/pull/12227">#12227</a>)</li>
+<li>[Fix][Connector-V2] Mendukung koneksi RabbitMQ pasif yang aman (<a href="https://github.com/apache/seatunnel/pull/11576">#11576</a>)</li>
+<li>[Fix][CI] Gunakan cermin MinIO untuk pengujian uji coba S3 (<a href="https://github.com/apache/seatunnel/pull/12302">#12302</a>)</li>
+<li>[Fix][Zeta] Checkpoint memulihkan status subtugas duplikat peta ulang untuk paralelisme &gt; 1 (<a href="https://github.com/apache/seatunnel/pull/12195">#12195</a>)</li>
+<li>[Bug][Zeta] Kegagalan pemicu pos pemeriksaan berkala permukaan (<a href="https://github.com/apache/seatunnel/pull/12448">#12448</a>)</li>
+<li>[Bug][Connector-V2][Http] Lepaskan kunci pos pemeriksaan sambil menunggu poll_interval_millis (<a href="https://github.com/apache/seatunnel/pull/12412">#12412</a>)</li>
+<li>[Bug][Connector-V2] Pastikan kunci utama MySQL yang dihasilkan bukan null (<a href="https://github.com/apache/seatunnel/pull/12425">#12425</a>)</li>
+</ul>
+<h2>Dokumen</h2>
+<ul>
+<li>[Dokumen][Connector-V2] Meningkatkan dokumen konektor PostgreSql Rabbitmq Sls Hudi dan Qdrant (<a href="https://github.com/apache/seatunnel/pull/11779">#11779</a>)</li>
+<li>[Dokumen] Memperbaiki konektor dan ketidakakuratan dokumen opsi umum yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/13062">#13062</a>)</li>
+<li>[Dokumen] Bagi perubahan-yang tidak kompatibel.md menjadi beberapa bagian per rilis (<a href="https://github.com/apache/seatunnel/pull/13065">#13065</a>)</li>
+<li>[Dokumen] Perbaiki bagian yang hilang dalam dokumen berbahasa Mandarin agar selaras dengan dokumentasi bahasa Inggris (<a href="https://github.com/apache/seatunnel/pull/13019">#13019</a>)</li>
+<li>[Dokumen][Connector-V2] Meningkatkan dokumen konektor Paimon StarRocks dan RabbitMQ (<a href="https://github.com/apache/seatunnel/pull/11705">#11705</a>)</li>
+<li>[Dokumen][Connector-V2] Memperjelas semantik header CSV LocalFile (<a href="https://github.com/apache/seatunnel/pull/11606">#11606</a>)</li>
+<li>[Dokumen][Connector-V2] Tingkatkan dokumen konektor Clickhouse Http MongoDB Redis dan Easysearch (<a href="https://github.com/apache/seatunnel/pull/11694">#11694</a>)</li>
+<li>[Dokumen] Memperbaiki ketidakakuratan dokumen DuckDB, Kingbase, SmbFile, Rabbitmq dan konektor lainnya yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12951">#12951</a>)</li>
+<li>[Dokumen] Memperbaiki konektor, transformasi, dan ketidakakuratan dokumen opsi umum yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12941">#12941</a>)</li>
+<li>[Dokumen] Perbaiki dokumen permulaan dan mesin yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12693">#12693</a>)</li>
+<li>[Dokumen] Memperbaiki ketidakakuratan dokumen konektor yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12615">#12615</a>)</li>
+<li>[Dokumen] Perbaiki ketidakakuratan opsi dan konfigurasi pada dokumen transformasi, mesin Zeta, dan konektor (<a href="https://github.com/apache/seatunnel/pull/12423">#12423</a>)</li>
+<li>[Dokumen] Memperbaiki ketidakakuratan dokumen CDC, InfluxDB, file dan konektor IM yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12771">#12771</a>)</li>
+<li>[Dokumen] Memperbaiki ketidakakuratan dokumen konektor Kafka, Hive, Jdbc, dan OLAP yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12911">#12911</a>)</li>
+<li>[Dokumen][Connector-V2] Memperbaiki link driver InterSystems IRIS JDBC yang mati (<a href="https://github.com/apache/seatunnel/pull/12965">#12965</a>)</li>
+<li>[Dokumen] Perbaiki Zeta REST API, operasi mesin, transformasi, dan ketidakakuratan dokumen FAQ yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12932">#12932</a>)</li>
+<li>[Dokumen] Perbaiki ketidakakuratan dokumen IoTDB, Http, Paimon, SelectDB, Neo4j dan Phoenix (<a href="https://github.com/apache/seatunnel/pull/12758">#12758</a>)</li>
+<li>[Dokumen] [Zeta] Dokumen Oracle JDBC mengamankan pemblokiran acak (<a href="https://github.com/apache/seatunnel/pull/12888">#12888</a>)</li>
+<li>[Dokumen][Transform-V2] Tingkatkan dokumentasi transformasi Filter (<a href="https://github.com/apache/seatunnel/pull/12816">#12816</a>)</li>
+<li>[Dokumen] Memperbaiki dokumentasi konektor yang hilang, salah tempat, dan berbeda yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12621">#12621</a>)</li>
+<li>[Dokumen] Perbaiki konektor dan ubah ketidakakuratan dokumen yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12833">#12833</a>)</li>
+<li>[Dokumen] Perbaiki dokumen opsi konektor yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12570">#12570</a>)</li>
+<li>[Dokumen] Host mandiri Minta gambar lencana DeepWiki untuk memperbaiki rendering yang rusak (<a href="https://github.com/apache/seatunnel/pull/12830">#12830</a>)</li>
+<li>[Dokumen][Connector-V2] Audit kelayakan baca terbatas PostgreSQL CDC (<a href="https://github.com/apache/seatunnel/pull/12359">#12359</a>)</li>
+<li>[Dokumen][CDC] Memperjelas batasan pembaruan sebagian (<a href="https://github.com/apache/seatunnel/pull/12782">#12782</a>)</li>
+<li>[Dokumen][Connector-V2] Perbaiki format tabel dokumen sumber CosFile: tambahkan kolom deskripsi yang hilang (<a href="https://github.com/apache/seatunnel/pull/12514">#12514</a>)</li>
+<li>[Dokumen] Klarifikasi penyedia kredensial S3File untuk lingkungan kontainer (<a href="https://github.com/apache/seatunnel/pull/11423">#11423</a>)</li>
+<li>[Dokumen] Perbaiki default opsi konektor, format tabel salah, tautan rusak, dan tambahkan dokumen zh Splunk yang hilang (<a href="https://github.com/apache/seatunnel/pull/12347">#12347</a>)</li>
+<li>[Dokumen][Connector-V2] Memperbaiki rendering tabel field_delimiter Mqtt dan menyelaraskan dokumen sumber en/zh (<a href="https://github.com/apache/seatunnel/pull/12675">#12675</a>)</li>
+<li>[Dokumen] Memperbaiki ketidakakuratan dokumen transformasi dan konfigurasi yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12609">#12609</a>)</li>
+<li>[Dokumen] Memperbaiki pemetaan bidang penyematan terbalik dalam contoh RAG (<a href="https://github.com/apache/seatunnel/pull/12611">#12611</a>)</li>
+<li>[Dokumen] Menyinkronkan tabel opsi konektor yang sudah ketinggalan zaman antara dokumen berbahasa Inggris dan Mandarin (<a href="https://github.com/apache/seatunnel/pull/12553">#12553</a>)</li>
+<li>[Dokumen] Pindahkan dokumen konektor yang baru ditambahkan ke direktori yang dapat dinavigasi dan sinkronkan daftar periksa fitur en/zh sink (<a href="https://github.com/apache/seatunnel/pull/12378">#12378</a>)</li>
+<li>[Dokumen][Connector-V2] Klaim dukungan DuckDB XA yang benar (<a href="https://github.com/apache/seatunnel/pull/12505">#12505</a>)</li>
+<li>[Dokumen] Perbaiki ketidakakuratan dokumen transformasi yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12476">#12476</a>)</li>
+<li>[Dokumen] Memperbaiki ketidakakuratan dokumen konektor file, format tabel yang salah, dan baris opsi yang hilang yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12499">#12499</a>)</li>
+<li>[Dokumen] [Connector-V2] Memperbaiki ketidakakuratan dokumen konektor dan kunci opsi Doris yang rusak diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12487">#12487</a>)</li>
+<li>[Dokumen] Tambahkan panduan pemrosesan data siap pakai RAG (<a href="https://github.com/apache/seatunnel/pull/12488">#12488</a>)</li>
+<li>[docs][jdbc] Memperbaiki contoh sharding default pada halaman Postgres dan Kingbase (<a href="https://github.com/apache/seatunnel/pull/12427">#12427</a>)</li>
+<li>[Perbaikan terbaru] [Dokumen] Ganti tautan RDS MySQL yang tidak tersedia (<a href="https://github.com/apache/seatunnel/pull/12452">#12452</a>)</li>
+<li>[Dokumen] Perbaiki ketidakakuratan dokumen konektor dan tambahkan baris opsi yang hilang yang diverifikasi berdasarkan kode sumber (<a href="https://github.com/apache/seatunnel/pull/12447">#12447</a>)</li>
+<li>[Dokumen] Integrasi Dokumen DolphinScheduler dengan penerapan Docker Compose (<a href="https://github.com/apache/seatunnel/pull/11691">#11691</a>)</li>
+<li>[Dokumen] Perbaiki inkonsistensi opsi dan jangkar yang rusak di dokumen konektor (<a href="https://github.com/apache/seatunnel/pull/12331">#12331</a>)</li>
+<li>[Dokumen] Tambahkan konvensi kelas pengujian ke AGENTS.md (<a href="https://github.com/apache/seatunnel/pull/12330">#12330</a>)</li>
+<li>[Dokumen][Connector-V2] Meningkatkan dokumen konektor Paimon RocketMQ dan Pulsar (<a href="https://github.com/apache/seatunnel/pull/12187">#12187</a>)</li>
+</ul>
+<h2>Lainnya</h2>
+<ul>
+<li>[Tes][E2E] Tutupi batu nisan kafka connect json dalam format Kafka IT (<a href="https://github.com/apache/seatunnel/pull/13010">#13010</a>)</li>
+<li>[Test][Connector-V2] Periksa apakah sumber Jdbc masih menolak kunci opsi yang tidak diketahui (<a href="https://github.com/apache/seatunnel/pull/12890">#12890</a>)</li>
+<li>[Tes][Connector-V2][Gunung Es] Jajak pendapat untuk penangkapan CDC dan penerapan pos pemeriksaan alih-alih tidur tetap (<a href="https://github.com/apache/seatunnel/pull/13067">#13067</a>)</li>
+<li>[Tes][E2E] Jajak pendapat untuk visibilitas tugas dan status pengoperasian sebelum membatalkan operasi (<a href="https://github.com/apache/seatunnel/pull/13068">#13068</a>)</li>
+<li>[Tes][Zeta] Jajak pendapat untuk registrasi pekerja dan pengumpulan beban sistem di TI strategi alokasi (<a href="https://github.com/apache/seatunnel/pull/13066">#13066</a>)</li>
+<li>[Tes][Connector-V2] Sinkronisasi pengujian dekat sumber Python (<a href="https://github.com/apache/seatunnel/pull/12987">#12987</a>)</li>
+<li>[Tes][E2E] Berikan kesiapan startup yang realistis pada container HANA dan OceanBase e2e (<a href="https://github.com/apache/seatunnel/pull/12128">#12128</a>)</li>
+<li>[Tes][Zeta] Lakukan pemanasan tolok ukur penjadwalan pos pemeriksaan berdasarkan jumlah pemicu (<a href="https://github.com/apache/seatunnel/pull/12896">#12896</a>)</li>
+<li>[Test][Transform-V2] Tambahkan cakupan tingkat SQL untuk CEIL/FLOOR/TRUNC pada kolom TINYINT (<a href="https://github.com/apache/seatunnel/pull/12007">#12007</a>)</li>
+<li>tugas(ci): melakukan tindakan/checkout ke v4 dalam alur kerja CodeQL (<a href="https://github.com/apache/seatunnel/pull/12913">#12913</a>)</li>
+<li>[Test][E2E] Membuat pengujian pemulihan Opengauss CDC dan startup Nebula toleran terhadap runner CI yang lambat (<a href="https://github.com/apache/seatunnel/pull/12380">#12380</a>)</li>
+<li>tugas: optimalkan AGENTS.md (<a href="https://github.com/apache/seatunnel/pull/12811">#12811</a>)</li>
+<li>[Konektor-V2][Asana] Konektor Sumber Asana (<a href="https://github.com/apache/seatunnel/pull/12719">#12719</a>)</li>
+<li>Tingkatkan/Dukungan parameter JSON melalui CLI (<a href="https://github.com/apache/seatunnel/pull/12491">#12491</a>)</li>
+<li>[Test][E2E] Pisahkan topik sink RocketMqIT dan tunggu visibilitas baris sebelum membaca (<a href="https://github.com/apache/seatunnel/pull/12701">#12701</a>)</li>
+<li>[Tes][E2E][MySQL-CDC] Tutupi SET/ENUM DDL yang dijalankan oleh sink MySQL dengan dialek yang sama (<a href="https://github.com/apache/seatunnel/pull/12373">#12373</a>)</li>
+<li>[Test][Connector-V2][Elasticsearch] Jajak pendapat untuk visibilitas indeks dalam pengujian irisan ElasticsearchIT (<a href="https://github.com/apache/seatunnel/pull/12711">#12711</a>)</li>
+<li>[Tes][Zeta] Ganti waktu tunggu tetap dengan waktu tunggu berdasarkan kondisi dalam pengujian mesin e2e (<a href="https://github.com/apache/seatunnel/pull/12652">#12652</a>)</li>
+<li>[Test][Connector-V2] Jajak pendapat untuk kesiapan penyimpanan alih-alih tidur tetap dalam pengujian e2e (<a href="https://github.com/apache/seatunnel/pull/12653">#12653</a>)</li>
+<li>[Test][Connector-V2] Jajak pendapat untuk kesiapan data CDC dan RabbitMQ alih-alih tidur tetap dalam pengujian e2e (<a href="https://github.com/apache/seatunnel/pull/12654">#12654</a>)</li>
+<li>[Tes][Zeta] Jajak pendapat untuk metrik pos pemeriksaan alih-alih tidur tetap di CommitedMetricsIT (<a href="https://github.com/apache/seatunnel/pull/12646">#12646</a>)</li>
+<li>[Tes][Connector-V2][Elasticsearch] Jajak pendapat untuk penyegaran indeks alih-alih tidur tetap di ElasticsearchIT (<a href="https://github.com/apache/seatunnel/pull/12642">#12642</a>)</li>
+<li>[Test][Connector-V2][Easysearch] Jajak pendapat untuk penyegaran indeks alih-alih memperbaiki mode tidur di EasysearchIT (<a href="https://github.com/apache/seatunnel/pull/12644">#12644</a>)</li>
+<li>[Tes][Zeta] Pertahankan file redisdiagnostik pernyataan pemulihan (<a href="https://github.com/apache/seatunnel/pull/12637">#12637</a>)</li>
+<li>[Tes][Zeta] Isolasi penemuan perlengkapan naungan konfigurasi REST (<a href="https://github.com/apache/seatunnel/pull/12338">#12338</a>)</li>
+<li>[Tes][Zeta] Isolasi identitas perlengkapan pelaksanaan tugas (<a href="https://github.com/apache/seatunnel/pull/12394">#12394</a>)</li>
+<li>[Tes][Zeta] Tunggu metrik pos pemeriksaan logis asinkron (<a href="https://github.com/apache/seatunnel/pull/12453">#12453</a>)</li>
+<li>[Tes][Zeta] Drive FileCollectReader idle close dan rediscovery dengan jam manual (<a href="https://github.com/apache/seatunnel/pull/12472">#12472</a>)</li>
+<li>[Test][Connector-V2] Toleransi penulisan isi yang dibatalkan dalam pengujian respons berukuran besar GA4 (<a href="https://github.com/apache/seatunnel/pull/12471">#12471</a>)</li>
+<li>[Pengujian] Memperluas anggaran waktu dalam pengujian unit yang peka terhadap gangguan (<a href="https://github.com/apache/seatunnel/pull/12381">#12381</a>)</li>
+<li>[Tes][Zeta] Tambahkan tolok ukur penundaan penjadwalan pos pemeriksaan (<a href="https://github.com/apache/seatunnel/pull/12418">#12418</a>)</li>
+<li>[Bagan] Nonaktifkan Zeta REST API v1 yang tidak diautentikasi di default bagan Helm Kubernetes (<a href="https://github.com/apache/seatunnel/pull/12513">#12513</a>)</li>
+<li>[Tugas] Segarkan kolaborator aktif (<a href="https://github.com/apache/seatunnel/pull/12532">#12532</a>)</li>
+<li>[Test][Connector-V2] Lepaskan kait kedatangan PayPalClientTest sebelum isi respons menulis (<a href="https://github.com/apache/seatunnel/pull/12444">#12444</a>)</li>
+<li>Tambahkan validasi opsi deklaratif yang diperlukan untuk TDengine (<a href="https://github.com/apache/seatunnel/pull/12490">#12490</a>)</li>
+<li>[Tes][CDC] Penutupan offset pos pemeriksaan di sekitar kegagalan pengambil (<a href="https://github.com/apache/seatunnel/pull/12360">#12360</a>)</li>
+<li>[Tes][Connector-V2] Mencakup batas serialisasi MqttSink (<a href="https://github.com/apache/seatunnel/pull/12455">#12455</a>)</li>
+<li>[Test][Transform-V2] Mencakup kontrak jenis pembagi MOD dan batas luapannya (<a href="https://github.com/apache/seatunnel/pull/12182">#12182</a>)</li>
+<li>[Test][Connector-V2] Memperkuat pernyataan MqttSource yang dipulihkan (<a href="https://github.com/apache/seatunnel/pull/12436">#12436</a>)</li>
+<li>[Test][E2E] Tambahkan MqttSourceIT yang mencakup sumber MQTT di Zeta (<a href="https://github.com/apache/seatunnel/pull/12408">#12408</a>)</li>
+<li>[Test][Connector-V2] Selesaikan cakupan bidang serialisasi MQTT (<a href="https://github.com/apache/seatunnel/pull/12416">#12416</a>)</li>
+<li>[Tes][Connector-V2] Memperkuat cakupan serialisasi sumber MQTT (<a href="https://github.com/apache/seatunnel/pull/12410">#12410</a>)</li>
+<li>[Tes][E2E] Tambahkan probe pertikaian slot pemulihan multi-pipa untuk Zeta (<a href="https://github.com/apache/seatunnel/pull/12109">#12109</a>)</li>
+<li>[Tes][E2E] Pisahkan pengujian tag RocketMqIT dengan topik unik dan grup konsumen (<a href="https://github.com/apache/seatunnel/pull/12396">#12396</a>)</li>
+<li>[Test][E2E] Hapus RocketMqIT.deleteTopicIfExist, yang tidak pernah menghapus apa pun (<a href="https://github.com/apache/seatunnel/pull/12393">#12393</a>)</li>
+<li>[Tes][E2E] Coba lagi NebulaPool init untuk menyerap perlombaan startup status-vs-RPC-port graphd (<a href="https://github.com/apache/seatunnel/pull/12329">#12329</a>)</li>
+<li>[Tes][CLI] Tambahkan rangkaian benchmark parafrase keikutsertaan (<a href="https://github.com/apache/seatunnel/pull/12241">#12241</a>)</li>
+<li>[Tes][E2E] Hitung setiap pesan yang disimpan satu kali dalam verifikasi pemulihan RocketMqIT (<a href="https://github.com/apache/seatunnel/pull/12375">#12375</a>)</li>
+<li>[Test][E2E] Mulai broker RocketMQ dengan satu identitas dan tunggu rute server nama (<a href="https://github.com/apache/seatunnel/pull/12115">#12115</a>)</li>
+<li>[Test][Connector-V2] Memperluas anggaran tunggu HTTP loopback PayPalClientTest untuk runner CI yang lebih lambat (<a href="https://github.com/apache/seatunnel/pull/12370">#12370</a>)
+Untuk catatan pemutakhiran selengkapnya, lihat <a href="https://github.com/apache/seatunnel/blob/98613bcbb43d0db7f15224863244243ecaa9c146/docs/en/introduction/concepts/incompatible-changes.md#dev">dokumentasi Perubahan Tidak Kompatibel</a>.
+Kontributor (tanpa urutan tertentu):</li>
+<li>88fantasi
+*Arvin</li>
+<li>chovygo</li>
+<li>Claire</li>
+<li>corgy-w
+*Daniel
+*Daniel Carter
+*David Zollo</li>
+<li>Doyeon Kim</li>
+<li>Pria Gemuk</li>
+<li>Gangavarapu Vivek</li>
+<li>Asam Urat Diinginkan</li>
+<li>Guobin Matahari</li>
+<li>Gokhan Elbistan
+*hutiefang76</li>
+<li>berubah
+*JacobZheng0927</li>
+<li>Yast
+*JeremyXin</li>
+<li>jiniiiiii233
+*Joel Shearon</li>
+<li>José Guilherme Souza</li>
+<li>Junvelop</li>
+<li>Kareem Ahmed</li>
+<li>Karthik Thota
+*kta1kri
+*Li Haodong</li>
+<li>Li Zhi</li>
+<li>hidup</li>
+<li>lw</li>
+<li>MOBIN</li>
+<li>nankeChen75</li>
+<li>Gelombang Ngan
+*Nikhil Kumar</li>
+<li>Telapak tangan
+*Pravin Jaywantrao Maske</li>
+<li>Rango
+*Ricky Makhija</li>
+<li>Rishavbhattarai</li>
+<li>Ryan Yang</li>
+<li>Saloni Gupta
+*Satyam Pandey</li>
+<li>Sepuri Sai Krishna</li>
+<li>KEK</li>
+<li>ditampilkan
+*Steven Zhao</li>
+<li>Stokastik</li>
+<li>Sudarshan Kumar Kaushik</li>
+<li>matahari</li>
+<li>Supidan
+*surafel
+*tengri</li>
+<li>TianHengZhuang</li>
+<li>tzy
+*WPNG</li>
+<li>xuepeng</li>
+<li>Yiğitcan Öztürk</li>
+<li>Yu, Wang
+*yusiwen</li>
+<li>Yuzhou</li>
+<li>yzeng1618
+*zhangdonghao</li>
+<li>kode zhengxiang378928908</li>
+<li>zhiweiniu</li>
+<li>ZIHAN DAI</li>
+<li>zzk
+*Lei Jiong
+Tautan unduhan paket instalasi: <a href="https://seatunnel.apache.org/download">Unduhan Apache SeaTunnel</a></li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/apache/seatunnel">apache/seatunnel</a> · <code>3.1.0</code> · 17-11-2026 · <a href="https://github.com/apache/seatunnel/releases/tag/3.1.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/seatunnel/3.0.0"> <span class="k">Sebelumnya →</span> <span class="t">v3.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/seatunnel/releases/tag/3.1.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span>apache/seatunnel</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>3.1.0 Release Note</a><a href="#" class>Sorotan</a><a href="#" class>Konektor Baru</a><a href="#" class>Fitur</a><a href="#" class>Perbaikan Bug</a><a href="#" class>Dokumen</a><a href="#" class>Lainnya</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/seatunnel/3.1.0" aria-current="true"> <span class="v">3.1.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/seatunnel/3.0.0"> <span class="v">v3.0.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/seatunnel/2.3.13"> <span class="v">2.3.13</span> <span class="d">26-03-14</span> </a> </li><li> <a href="/releases/seatunnel/2.3.12"> <span class="v">2.3.12</span> <span class="d">25-09-12</span> </a> </li><li> <a href="/releases/seatunnel/2.3.11"> <span class="v">2.3.11</span> <span class="d">25-05-27</span> </a> </li><li> <a href="/releases/seatunnel/2.3.10"> <span class="v">2.3.10</span> <span class="d">25-03-26</span> </a> </li><li> <a href="/releases/seatunnel/2.3.9"> <span class="v">2.3.9</span> <span class="d">25-01-19</span> </a> </li><li> <a href="/releases/seatunnel/2.3.8"> <span class="v">2.3.8</span> <span class="d">24-10-14</span> </a> </li> </ul> <a href="/id/releases/seatunnel" class="mono rail-all"> Lihat semua 51 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

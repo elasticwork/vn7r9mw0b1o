@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sglang v0.5.9 — STAGS NextStack</title><meta name="description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/sglang/0.5.9/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="sglang v0.5.9 — STAGS NextStack"><meta property="og:description" content="LoRA Weight Loading Overlap with Computation: Overlap LoRA weight loading with computation during inference, reducing TTFT by 78% and TPOT by 34.88% on large adaptors: #15512"><meta property="og:url" content="https://www.stags.cn/id/releases/sglang/0.5.9/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/sglang/0.5.9/#article","headline":"sglang v0.5.9 release notes","datePublished":"2026-02-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/sgl-project/sglang"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/sglang/0.5.9/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/sglang/sglang_v0.5.9" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/sglang/0.5.9/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/sglang/0.5.9/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/sglang/0.5.9/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/sglang/0.5.9/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/sglang/0.5.9/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/sglang/0.5.9/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/sglang/0.5.9/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/sglang/0.5.9/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/sglang/0.5.9/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/sglang/0.5.9/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/sglang/0.5.9/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/sglang/0.5.9/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/sglang/0.5.9/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/sglang/0.5.9/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/sglang/0.5.9/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/sglang/0.5.9/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/sglang/0.5.9/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/sglang/0.5.9/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/sglang/0.5.9/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/sglang/0.5.9/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/sglang/0.5.9/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/sglang/0.5.9/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/sglang/0.5.9/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/sglang/0.5.9/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/sglang/0.5.9/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/sglang/0.5.9/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/sglang/0.5.9/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/sglang/0.5.9/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/sglang/0.5.9/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/sglang/0.5.9/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/sglang/0.5.9/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/sglang/0.5.9/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/sglang/0.5.9/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/sglang">sglang</a> </nav> <h1 class="detail-title"> <span class="p">sglang</span> v0.5.9 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>10053 kata-kata · 46 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>24 Feb 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span class="k">Sumber</span>sgl-project/sglang </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/sglang/0.5.9/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/sglang/0.5.9/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>sglang v0.5.9</h1>
+<h1>Sorotan</h1>
+<ul>
+<li><strong>Pemuatan Berat LoRA yang Tumpang Tindih dengan Komputasi</strong>: Tumpang tindih pemuatan beban LoRA dengan komputasi selama inferensi, mengurangi TTFT sebesar ~78% dan TPOT sebesar ~34.88% pada adaptor besar: #15512</li>
+<li><strong>Integrasi Kernel NSA TRT-LLM untuk DeepSeek V3.2</strong>: Integrasikan kernel DSA TRT-LLM untuk Native Sparse Attention, meningkatkan kinerja DeepSeek V3.2 sebesar 3x-5x pada platform Blackwell dengan trtllm untuk --nsa-prefill-backend dan --nsa-decode-backend
+(dengan sedikit penurunan akurasi): #16758, #17662, #18389</li>
+<li><strong>Flashinfer All-to-All MoE Dispatcher</strong>: Tambahkan Flashinfer all-to-all MoE Dispatcher untuk komunikasi paralelisme pakar yang efisien, memungkinkan perutean yang dioptimalkan dalam model MoE: #14668</li>
+<li><strong>Dukungan FA4 (Perhatian FP4) untuk Encoder Multimodal</strong>: Memperkenalkan backend perhatian FP4 dan fungsi perhatian panjang variabel untuk encoder multimodal, memungkinkan inferensi dengan presisi lebih rendah untuk model bahasa visi: #13539</li>
+<li><strong>Titik Akhir API yang Kompatibel dengan Anthropic</strong>: Tambahkan kompatibilitas Anthropic API asli ke SGLang, memungkinkan integrasi langsung dengan alat dan client yang dibuat untuk format Anthropic API: #18630</li>
+<li><strong>Pengoptimalan Lanjutan Difusi SGLang</strong>: Peningkatan siap produksi termasuk sharding urutan tingkat token, decoding VAE paralel, kernel yang menyatu, dukungan Nunchaku dan FP8, dan beberapa model baru di plugin ComfyUI: <a href="https://lmsys.org/blog/">blog</a></li>
+<li><strong>Perbaikan bug penting Spesifikasi V2</strong>: Memperbaiki bug di luar indeks yang disebabkan oleh pengumpulan sampah obor dalam decoding spekulatif v2, meningkatkan keandalan verifikasi spekulatif: #18958</li>
+<li><strong>Menerapkan DeepSeek pada GB300 NVL72</strong>: Pengoptimalan berfungsi untuk inferensi konteks panjang menggunakan disagregasi dekode pra-pengisian dan fitur SGLang lainnya pada platform GB300 terbaru NVIDIA: <a href="https://lmsys.org/blog/">blog</a></li>
+<li><strong>Bump versi AITER ke 0.1.10.post3</strong>: Mendukung Prefill/Decode/KV Cache FP8</li>
+<li><strong>Pencarian Komit-ke-Versi di docs.sglang.io</strong>: Temukan dengan mudah versi resmi paling awal yang menyertakan PR atau komit tertentu, menyederhanakan pelacakan rilis untuk pengguna dan pengembang: #18450, <a href="https://docs.sglang.io/references/release_lookup.html">link</a></li>
+</ul>
+<h2>Dukungan Model Baru</h2>
+<ul>
+<li>Kimi-K2.5: #17789, <a href="https://cookbook.sglang.io/autoregressive/Moonshotai/Kimi-K2.5">buku masak</a></li>
+<li>GLM-5: <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-5">buku masak</a> (masih memerlukan docker khusus untuk peningkatan trafo, akan ditindaklanjuti dengan rilis rc karena peningkatan trafo berisiko)</li>
+<li>Qwen 3.5: #18489, #18926, #18937, <a href="https://cookbook.sglang.io/autoregressive/Qwen/Qwen3.5">buku masak</a></li>
+<li>MiniMax 2.5: <a href="https://cookbook.sglang.io/autoregressive/MiniMax/MiniMax-M2.5">buku masak</a></li>
+<li>Ernie4.5-VL: #15679</li>
+<li>Langkah3-VL: #17513</li>
+<li>Langkah-3.5-Flash: #18084, <a href="https://cookbook.sglang.io/autoregressive/StepFun/Step3.5">buku masak</a></li>
+<li>LLaDA 2.1: <a href="https://cookbook.sglang.io/autoregressive/LLaDA/LLaDA-2.1">buku masak</a></li>
+<li>Dering 2.5 1T / Ling 2.5 1T: #18598, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ring-2.5-1T">buku masak</a>, <a href="https://cookbook.sglang.io/autoregressive/InclusionAI/Ling-2.5-1T">buku masak</a></li>
+<li>MOVA (Difusi): #17704</li>
+<li>GLM-OCR: #17582, <a href="https://cookbook.sglang.io/autoregressive/GLM/GLM-OCR">buku masak</a></li>
+<li>DeepSeek-OCR-2: #17897</li>
+</ul>
+<h2>SGLang-Difusi</h2>
+<ul>
+<li>Mendukung beberapa model baru di Plugin ComfyUI</li>
+<li>Pelipatan Paralel dan Decoding VAE Paralel untuk pembuatan gambar/video yang lebih cepat</li>
+<li>Dukungan Nunchaku dan FP8 untuk model difusi</li>
+<li>Sequence Sharding (tingkat token) menggantikan Frame Sharding untuk meningkatkan efisiensi</li>
+<li>Dukungan LTX-2: #17495, #17496</li>
+<li>Dukungan model MOVA: #17704</li>
+<li>Optimasi Cache-DiT dan peningkatan kernel yang menyatu</li>
+<li>Banyak perbaikan bug dan pemfaktoran ulang di seluruh jalur difusi</li>
+</ul>
+<h2>Kinerja</h2>
+<ul>
+<li>Integrasikan kernel TRT-LLM NSA dengan kecepatan hingga 3-5x di Blackwell: #16758, #17662, #18389</li>
+<li>Pemuatan beban LoRA tumpang tindih mengurangi TTFT sebesar ~78%: #15512</li>
+<li>Flashinfer operator MoE menyeluruh: #14668</li>
+<li>FA4 untuk pembuat enkode multimodal: #13539</li>
+<li>Optimalkan dekode GDN untuk Qwen3 Berikutnya: #17094</li>
+<li>Menyetel kernel MoE yang menyatu untuk Llama-4-Scout, MiniMax M2: #17891, #18851, #18833</li>
+<li>Pra-alokasi memori simetris untuk menghindari fragmentasi: #17089</li>
+<li>Optimalkan TMA kernel menyatu_moe triton: #18782</li>
+<li>Kernel triton menyatu untuk penyematan putar Ernie4.5-VL: #18856</li>
+<li>Mendukung MxINT4 Flashinfer TRT-LLM MoE GEMM: #16892</li>
+<li>Dukungan MoE bias AITER untuk GPT-OSS MxFP4: #17735</li>
+</ul>
+<h2>Disagregasi Prefill-Decode</h2>
+<ul>
+<li>Mendukung transfer KV dengan MORI-IO: #14626</li>
+<li>Transfer NVLink KV intra-node kue bulan: #17866</li>
+<li>Meningkatkan perhitungan offset KV untuk model MHA dengan ukuran TP berbeda: #18163</li>
+<li>Dokumen SGLANG_MOONCAKE_CUSTOM_MEM_POOL: #18259</li>
+</ul>
+<h2>Difusi LLM (dLLM)</h2>
+<ul>
+<li>Hapus batasan ukuran batch grafik cuda: #17458</li>
+<li>Algoritme JointThreshold untuk decoding M2T dan T2T gabungan: #18171</li>
+<li>Strategi dan implementasi penjadwalan dLLM dasar: #17484</li>
+</ul>
+<h2>Penguraian Kode Spekulatif</h2>
+<ul>
+<li>Memperbaiki bug di luar indeks yang disebabkan oleh pengumpulan sampah obor di Spesifikasi V2: #18958</li>
+<li>Maju batas waktu sebelum verifikasi untuk memperbaiki ketidakcocokan filter Eagle v1: #18760</li>
+</ul>
+<h2>Ketergantungan</h2>
+<ul>
+<li>Flashinfer diperbarui ke 0.6.3: #17700</li>
+<li>AITER diperbarui ke 0.1.10.post3: #18741</li>
+<li>Mesin transfer kue bulan diperbarui ke 0.3.9: #18316</li>
+</ul>
+<h2>Perangkat Keras AMD</h2>
+<ul>
+<li>AITER diperbarui ke v0.1.10.post3 dengan FP8 Prefill, FP8 Decode, dukungan FP8 KV Cache</li>
+<li>Standardisasi ROCm 7 dan penghentian ROCm 6.3: #17785</li>
+<li>Dukungan ROCm Kimi K2.5 Hari 0: #17863</li>
+<li>Integrasi kernel perhatian pra-pengisian FP8: #18528</li>
+<li>Dua batch yang tumpang tindih untuk MORI EP: #17953</li>
+<li>Tes CI malam DeepSeek V3.2 dan Kimi-K2: #17523</li>
+</ul>
+<h2>NPU/Naik</h2>
+<ul>
+<li>Dukungan untuk MiniCPM3-4B: #16866</li>
+<li>Dukungan Qwen 3.5 di Ascend: #18544</li>
+<li>Peningkatan akurasi untuk StableLM-2: #17470</li>
+<li>Perbaikan bug untuk DeepSeek V3.2 dan DeepSeek-VL2: #17007</li>
+</ul>
+<h2>Bagian Belakang CPU</h2>
+<ul>
+<li>Optimalkan model Qwen3-Next pada CPU: #12525</li>
+<li>Optimalkan flash_attn_varlen_func: #15708</li>
+<li>Tambahkan kernel INT4 untuk CPU: #8226</li>
+</ul>
+<h2>Pelangsing Kernel</h2>
+<ul>
+<li>Migrasikan kernel repack GPTQ-Marlin ke JIT: #18543</li>
+<li>Migrasikan kernel repack AWQ Marlin ke JIT: #18949</li>
+</ul>
+<h2>Dokumentasi</h2>
+<ul>
+<li>Tambahkan dokumentasi RL: #17663</li>
+<li>Perbarui deskripsi kompilasi obor: #17819</li>
+<li>Sempurnakan dokumen dekode spesifikasi untuk SpecV2/STANDALONE/NGRAM: #18321</li>
+<li>Konsolidasi dokumentasi difusi: #18095</li>
+</ul>
+<h1>Apa yang Berubah</h1>
+<ul>
+<li>Perbarui uji README dengan dokumentasi registri CI dan panduan 5090/H100 oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17368</li>
+<li>perbarui dokumen ketergantungan npu oleh @ amote-i di https://github.com/sgl-project/sglang/pull/17573</li>
+<li>[AMD] CI - migrasikan pengujian kinerja dan perbaiki stage-b-test-1-gpu-amd oleh @yctseng0211 di https://github.com/sgl-project/sglang/pull/17340</li>
+<li>Lewati mm feature pool init untuk menghindari EPD OOM oleh @liusy58 di https://github.com/sgl-project/sglang/pull/16388</li>
+<li>Perbarui pengaturan mamba env oleh @ispobock di https://github.com/sgl-project/sglang/pull/17566</li>
+<li>Perbaikan bug [NPU]: perbaikan untuk dsv3.2 dan dsvl2 oleh @JiaruiChang5268 di https://github.com/sgl-project/sglang/pull/17007</li>
+<li>[AMD CI] Tambahkan Tes sgl-kernel 2-GPU oleh @bingxche di https://github.com/sgl-project/sglang/pull/17555</li>
+<li>Malas mengimpor torchao oleh @merrymercy di https://github.com/sgl-project/sglang/pull/17626</li>
+<li>Aktifkan kembali unit-test-deepep-8-gpu dan unit-test-backend-4-gpu-gb200 oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17438</li>
+<li>memperbaiki kegagalan peluncuran gpt-oss dengan grafik cuda sepotong-sepotong oleh @zminglei di https://github.com/sgl-project/sglang/pull/17532</li>
+<li>[NPU] [CI] menonaktifkan sementara tes mtp oleh @iforgetmyname di https://github.com/sgl-project/sglang/pull/17614</li>
+<li>[NPU] perbarui dokumen untuk Ascend NPU oleh @Hexq0210 di https://github.com/sgl-project/sglang/pull/17621</li>
+<li>matikan dit_layerwise_offload untuk wan on rocm oleh @zyzshishui di https://github.com/sgl-project/sglang/pull/17569</li>
+<li>setel cooldown_interval_menit ke 0 untuk liusy58 oleh @liusy58 di https://github.com/sgl-project/sglang/pull/17637</li>
+<li>Mendukung pra-alokasi memori simetris untuk menghindari fragmentasi oleh @nvcastet di https://github.com/sgl-project/sglang/pull/17089</li>
+<li>[DeepSeek V3.2] Aktifkan trtllm NSA dengan bf16 kvcache oleh @akhilg-nv di https://github.com/sgl-project/sglang/pull/16758</li>
+<li>tambahkan backend fa4 mm dan fungsi varlen oleh @vincentzed di https://github.com/sgl-project/sglang/pull/13539</li>
+<li>[Refactor] Tipe data aljabar untuk konfigurasi berikutnya + beberapa refactor dasar oleh @xyjixyjixyji di https://github.com/sgl-project/sglang/pull/17347</li>
+<li>[DLLM] Hapus batasan ukuran kumpulan grafik cuda oleh @btw616 di https://github.com/sgl-project/sglang/pull/17458</li>
+<li>Tambahkan pakar yang diarahkan kembali ke titik akhir penyelesaian dan obrolan/penyelesaian oleh @mansoor-s di https://github.com/sgl-project/sglang/pull/17434</li>
+<li>[MUSA][1/N] sglang.check_env oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/16959</li>
+<li>[MUSA][2/N] sgl-kernel dibuat oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/17053</li>
+<li>perbaiki post_residual_addition secara lebih umum oleh @nanjiangwill di https://github.com/sgl-project/sglang/pull/17286</li>
+<li>fitur: menambahkan permintaan API yang kompatibel dengan openai ke bench_serving oleh @dougyster di https://github.com/sgl-project/sglang/pull/17219</li>
+<li>[NPU]mendukung model MiniCPM3-4B untuk npu oleh @McZyWu di https://github.com/sgl-project/sglang/pull/16866</li>
+<li>[NPU] menyelesaikan masalah akurasi untuk stablelm-2-1-6b untuk npu oleh @McZyWu di https://github.com/sgl-project/sglang/pull/17470</li>
+<li>[Docker] Instal cudnn==9.16 untuk gambar cuda 13 untuk menghindari kesalahan pemeriksaan oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/17668</li>
+<li>Refactor: Ekstrak utilitas umum DeepSeek ke dalam modul bersama oleh @DotSlash-A di https://github.com/sgl-project/sglang/pull/16969</li>
+<li>[Difusi] LTX-2 Mendukung PR1 oleh @gmixiaojin di https://github.com/sgl-project/sglang/pull/17495</li>
+<li>[Difusi] LTX-2 Mendukung PR2 oleh @gmixiaojin di https://github.com/sgl-project/sglang/pull/17496</li>
+<li>perbaikan: penamaan roda malam untuk versi non-posting oleh @dougyster di https://github.com/sgl-project/sglang/pull/17538</li>
+<li>[JIT Kernel]Tambahkan Beberapa CUDA Runtime API Wrapper untuk JIT Kernel Header oleh @HydraQYH di https://github.com/sgl-project/sglang/pull/17588</li>
+<li>Memperbaiki: kesalahan sigmoid di kda oleh @strgrb di https://github.com/sgl-project/sglang/pull/17508</li>
+<li>Gunakan grup attn tp dalam penyematan untuk lebih banyak model oleh @ispobock di https://github.com/sgl-project/sglang/pull/17570</li>
+<li>[Diffusi] Tambahkan waktu difusi yang disematkan ke kernel jit oleh @BBuf di https://github.com/sgl-project/sglang/pull/17658</li>
+<li>Pindahkan fa4 dari sgl-kernel ke jit kernel dengan @BBuf di https://github.com/sgl-project/sglang/pull/17353</li>
+<li>tambahkan contoh dokumentasi untuk pemuatan tumpang tindih LoRA dan fungsi pembersihan yang tidak digunakan oleh @ glenliu21 di https://github.com/sgl-project/sglang/pull/17464</li>
+<li>[Perbaikan Bug] memperbaiki TypeError ketika tingkat permintaan log &gt;=2 dalam pemanasan simpul pra-pengisian oleh @yunkchen di https://github.com/sgl-project/sglang/pull/17129</li>
+<li>[Kimi-Linear] Refactor Kimi-Linear untuk mendukung RadixLinearAttention oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/17506</li>
+<li>[NPU] perbaikan jenis jalur tensorboard profiler torch_npu oleh @mengchengTang di https://github.com/sgl-project/sglang/pull/17545</li>
+<li>[NVIDIA] Tambahkan operator MOE flashinfer all-to-all oleh @trevor-m di https://github.com/sgl-project/sglang/pull/14668</li>
+<li>Perbaiki masalah batas waktu tes di pr-test oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17681</li>
+<li>Perbaiki tes pengindeks NSA dan pindahkan ke tes pra komit oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17682</li>
+<li>Nonaktifkan sementara tes pemuatan lora yang tumpang tindih karena kelemahan oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17683</li>
+<li>perbaikan: Refactor register_image_processor untuk menggunakan kwarg alih-alih positional arg oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/17685</li>
+<li>[difusi]: Perbaiki sharding ZImage SP untuk teks dan laten oleh @dutsc di https://github.com/sgl-project/sglang/pull/17301</li>
+<li>Perbaiki kondisi pemicu pengendali perintah garis miring dengan memangkas komentar oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17691</li>
+<li>Tambahkan validasi file .bin PyTorch ke validasi bobot CI oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17533</li>
+<li>[DeepSeek-V3.2] Perbaiki TRT-LLM NSA di target_verify/draft_extend oleh @mmangkad di https://github.com/sgl-project/sglang/pull/17662</li>
+<li>Perbaiki ukuran kumpulan memori swa dengan spesifikasi oleh @ispobock di https://github.com/sgl-project/sglang/pull/17630</li>
+<li>[Refactore] [CI] Hapus uji CI berlebihan yang dijalankan langkah 2 oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/17584</li>
+<li>kembalikan baris dari https://github.com/sgl-project/sglang/pull/17584/ oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/17701</li>
+<li>[Refactor] Gunakan utilitas is_in_ci() dalam benchmark kernel JIT oleh @luke396 di https://github.com/sgl-project/sglang/pull/17118</li>
+<li>gunakan peti parser penalaran yang diterbitkan oleh @ slin1237 di https://github.com/sgl-project/sglang/pull/17709</li>
+<li>perbarui untuk menggunakan peti protokol openai resmi oleh @slin1237 di https://github.com/sgl-project/sglang/pull/17710</li>
+<li>hapus protokol yang dikelola sendiri karena telah diganti dengan spesifikasi oai resmi oleh @ slin1237 di https://github.com/sgl-project/sglang/pull/17711</li>
+<li>[difusi] refactor: hapus kode cache-dit impor malas yang tidak berguna oleh @mickqian di https://github.com/sgl-project/sglang/pull/17659</li>
+<li>Dukungan mxint4 flashinfer_trtllm moe gemm oleh @ HandH1998 di https://github.com/sgl-project/sglang/pull/16892
+*Sedikit update tes malam oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17694</li>
+<li>Tambahkan semua tipe di pyproject.tml untuk menyertakan dukungan difusi oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17697</li>
+<li>Perpanjang batas waktu pengujian kernel b200 untuk perbedaan CPU dengan @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17718</li>
+<li>[lain-lain] hapus alat pengurai dan tolok ukur pohon karena tidak berarti atm oleh @slin1237 di https://github.com/sgl-project/sglang/pull/17719</li>
+<li>[lain-lain] ganti kode panggilan alat yang ada dengan paket peti baru dengan @slin1237 di https://github.com/sgl-project/sglang/pull/17720</li>
+<li>Unggah metrik pengujian setiap malam ke artefak GH oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17696</li>
+<li>Memperbaiki pengujian logprob streaming yang tidak stabil dengan menangani buffering teks detokenizer oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17687</li>
+<li>[Perbaikan Bug] Penambahan berulang modelslim quant_config dan perbaikan bug dengan &quot;enable-piecewise-cuda-graph&quot; di NPU oleh @ chenxu214 di https://github.com/sgl-project/sglang/pull/17511</li>
+<li>Perbaiki instalasi sgl-kernel: gagal alih-alih fallback PyPI ketika artefak hilang oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17728</li>
+<li>Tambahkan EP=2 ke tes malam qwen235b oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17738</li>
+<li>Perbarui nightly-test-nvidia.yml untuk menghapus pemicu push oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17625</li>
+<li>hapus mcp yang dikelola sendiri karena telah diganti dengan peti rmcp resmi oleh @slin1237 di https://github.com/sgl-project/sglang/pull/17740</li>
+<li>[Kimi-Linear] Hapus kode duplikat di kimi-linear oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/17731</li>
+<li>[NIXL] Tambahkan pilihan backend NIXL khusus untuk KVManager oleh @zackyoray di https://github.com/sgl-project/sglang/pull/17146</li>
+<li>Gabungkan rangkaian pengujian kinerja/akurasi ke dalam rangkaian tahap-b reguler oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17609</li>
+<li>hapus wasm yang dikelola sendiri karena telah diganti dengan wa smg resmi… oleh @slin1237 di https://github.com/sgl-project/sglang/pull/17746</li>
+<li>Kecualikan beberapa paket difusi untuk ARM di docker yang dirilis oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17745</li>
+<li>perbarui titik akhir wasm oleh @slin1237 di https://github.com/sgl-project/sglang/pull/17748</li>
+<li>[Perbaiki] Lewati argumen backend yang hilang dalam inisialisasi pipelines_core oleh @Prozac614 di https://github.com/sgl-project/sglang/pull/17343</li>
+<li>hapus multimodal karena ini adalah kode yang benar-benar mati oleh @slin1237 di https://github.com/sgl-project/sglang/pull/17750</li>
+<li>peningkatan akurasi untuk baichuan2-13B untuk npu oleh @McZyWu di https://github.com/sgl-project/sglang/pull/16868</li>
+<li>Versi Bump FI oleh @shaharmor98 di https://github.com/sgl-project/sglang/pull/17700</li>
+<li>refactor logika cache mamba radix di server_args oleh @ yizhang2077 di https://github.com/sgl-project/sglang/pull/17645</li>
+<li>[AMD CI] Tambahkan testcase moonshotai/Kimi-K2-Instruct-0905 oleh @sogalin di https://github.com/sgl-project/sglang/pull/17656</li>
+<li>[NPU]DeepSeek-V3.2 mendukung npu mlaprolog oleh @lawtherWu di https://github.com/sgl-project/sglang/pull/15381</li>
+<li>Tambahkan test_gpt_oss_4gpu.py ke test suite B200 oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17743</li>
+<li>perbaikan: pindahkan nightly whl ke folder versi cuda oleh @dougyster di https://github.com/sgl-project/sglang/pull/17762</li>
+<li>[NPU] Pisahkan pyproject npu dari pyproject lainnya oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/17641</li>
+<li>Logika khusus untuk pemeriksaan kesehatan oleh @whybeyoung di https://github.com/sgl-project/sglang/pull/17734</li>
+<li>[Dokumen] Tambahkan dokumentasi RL oleh @zijiexia di https://github.com/sgl-project/sglang/pull/17663</li>
+<li>perbaikan (prosesor): mendukung InternS1 text_config di prosesor InternVL oleh @ Mahdi-CV di https://github.com/sgl-project/sglang/pull/17040</li>
+<li>[perbaikan bug] Pemrosesan internal kerusakan hf3fs # 16614 oleh @ leihuang-sketch di https://github.com/sgl-project/sglang/pull/16938</li>
+<li>[difusi] Mendukung Qwen-Image, Multi-GPU Z-Image, dan Integrasi ComfyUI yang Ditingkatkan oleh @niehen6174 di https://github.com/sgl-project/sglang/pull/17678</li>
+<li>Mendukung model Kimi-K2.5 oleh @yhyang201 di https://github.com/sgl-project/sglang/pull/17789</li>
+<li>[HiCache][HA 1/N] Mendukung pemasangan/pelepasan runtime penyimpanan HiCache oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/15892</li>
+<li>perbaikan: pertahankan peristiwa pemutusan sambungan di middleware kunci api oleh @ alphabetc1 di https://github.com/sgl-project/sglang/pull/17253</li>
+<li>[AMD] Perbarui dokumen GPU AMD dsv3.2 dan satukan ROCm TileLang yang dibuat oleh @hubertlu-tw di https://github.com/sgl-project/sglang/pull/17783</li>
+<li>[Perbaikan Bug] Memperbaiki parser alasan ketika continue_final_message=true oleh @laixinn di https://github.com/sgl-project/sglang/pull/17065</li>
+<li>[GLM-OCR] Mendukung Model GLM-OCR oleh @zRzRzRzRzRzRzR di https://github.com/sgl-project/sglang/pull/17582</li>
+<li>perbaikan (kuantisasi): tambahkan sgl_kernel fallback untuk kuantisasi FP4 pada GPU Blackwell oleh @MikkoParkkola di https://github.com/sgl-project/sglang/pull/17816</li>
+<li>[Dok] Perbarui deskripsi tentang kompilasi obor oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/17819</li>
+<li>[NPU] Adaptasi cann 8.5: gunakan sfa dan operasi pengindeks petir dari cann dan pembaruan CI oleh @monkeyLoveding di https://github.com/sgl-project/sglang/pull/17615</li>
+<li>[DeepSeek] Perbarui tes dan dokumen untuk pos pemeriksaan DeepSeek V3.2 NVFP4 oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/17657</li>
+<li>[Difusi] refactor presisi dit oleh @fsygd di https://github.com/sgl-project/sglang/pull/17751</li>
+<li>Jadikan flashMLA berfungsi pada: Cu13, B300 oleh @vincentzed di https://github.com/sgl-project/sglang/pull/17600</li>
+<li>[model hybrid] membersihkan dan mengkonsolidasikan bidang yang berlebihan di RadixLinearAttention oleh @zminglei di https://github.com/sgl-project/sglang/pull/17660</li>
+<li>Berikan id GPU untuk mematikan perangkat tertentu dalam skrip. oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/17840</li>
+<li>[AMD] Menghentikan penggunaan artefak ROCm 6.3 dan menstandardisasi gfx942 di ROCm 7 oleh @hubertlu-tw di https://github.com/sgl-project/sglang/pull/17785</li>
+<li>[Diffusi] glm-image terapkan tali flashinfer oleh @BBuf di https://github.com/sgl-project/sglang/pull/17689</li>
+<li>Perbaikan [difusi]: memperbaiki penekanan log kesalahan pada peringkat non-utama oleh @mickqian di https://github.com/sgl-project/sglang/pull/17712</li>
+<li>Prestasi [difusi]: tambahkan argumen untuk mengontrol jumlah lapisan yang diambil sebelumnya di Layerwise-offload oleh @mickqian di https://github.com/sgl-project/sglang/pull/17693</li>
+<li>[difusi] Perbaiki simpul yang dihasilkan oleh @yashikagandhi-google di https://github.com/sgl-project/sglang/pull/17611</li>
+<li>perbaikan: tambahkan bias saat mengaktifkan varian mm fallback oleh @gongyisheng di https://github.com/sgl-project/sglang/pull/17690</li>
+<li>[AMD] CI - aktifkan deepseekv3.2 di MI325-8gpu dan gabungkan rangkaian pengujian kinerja/akurasi ke dalam rangkaian tahap-b oleh @yctseng0211 di https://github.com/sgl-project/sglang/pull/17633</li>
+<li>[DSv32] Proyeksi qk pengindeks yang tumpang tindih dan jumlah aktivasi oleh @zianglih di https://github.com/sgl-project/sglang/pull/17688</li>
+<li>[Difusi] Hapus kernel time_embedding sgl-kernel yang sudah ketinggalan zaman oleh @BBuf di https://github.com/sgl-project/sglang/pull/17278</li>
+<li>Tambahkan server dasbor kinerja dan frontend untuk tes CUDA malam hari oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17725</li>
+<li>[difusi] doc: perbaiki perintah jalankan docker yang salah oleh @mickqian di https://github.com/sgl-project/sglang/pull/17856</li>
+<li>[Kernel JIT] Perbarui cache jit_kernel dan kembangkan dokumen oleh @BBuf di https://github.com/sgl-project/sglang/pull/17842</li>
+<li>[AMD] Tambahkan pengujian Kimi-K2, DeepSeek-V3.2 ke nightly CI oleh @michaelzhang-ai di https://github.com/sgl-project/sglang/pull/17523</li>
+<li>[difusi] comfortui: memperbaiki kesalahan ketik impor oleh @triple-mu di https://github.com/sgl-project/sglang/pull/17834</li>
+<li>[AMD] [Kimi K2.5 Hari 0] ROCm: rutekan W4A16 MoE ke Triton dan perbaiki pemuatan barang bawaan oleh @jhinpan di https://github.com/sgl-project/sglang/pull/17863</li>
+<li>[MUSA][7/N] Tingkatkan pembungkus CUDA / PyNccl untuk mendukung deteksi konektivitas MTLink oleh @gingerXue di https://github.com/sgl-project/sglang/pull/17499</li>
+<li>[Perf] Tune Llama-4-Scout-17B-16E-Instruksikan kernel moe yang menyatu oleh @zhendonghua di https://github.com/sgl-project/sglang/pull/17891</li>
+<li>Jadikan fungsi di logits_processor.py dan sampler.py lebih modular dengan @merrymercy di https://github.com/sgl-project/sglang/pull/17885</li>
+<li>[Diffusi] Mendukung model MOVA oleh @CloudRipple di https://github.com/sgl-project/sglang/pull/17704</li>
+<li>[Kernel JIT]Dukungan menyatu_add_rmsnorm di Kernel JIT oleh @HydraQYH di https://github.com/sgl-project/sglang/pull/17677</li>
+<li>[Perbaiki] [trtllm-mha] Kanonikalisasikan langkah ketika num_head = 1 oleh @xyjixyjixyji di https://github.com/sgl-project/sglang/pull/17732</li>
+<li>Integrasi backend mori untuk komunikasi data EP a2a oleh @kkHuang-amd di https://github.com/sgl-project/sglang/pull/17012</li>
+<li>prestasi: tambahkan logging header permintaan khusus oleh @joearedmond di https://github.com/sgl-project/sglang/pull/17786</li>
+<li>perbarui dokumen ascend oleh @amote-i di https://github.com/sgl-project/sglang/pull/17741</li>
+<li>[FIX] parser alasan kimi_k2 oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/17901</li>
+<li>Memperbaiki panggilan alat yang tidak stabil pada model Kimi K2.5 oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/17914</li>
+<li>[MUSA][4/N] Tambahkan utilitas perangkat umum, backend terdistribusi, dan pengkabelan operasi khusus oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/17246</li>
+<li>[PD] Mendukung transfer KV dengan MORI-IO oleh @maning00 di https://github.com/sgl-project/sglang/pull/14626</li>
+<li>Perbaikan [Diffusion] [MOVA]: menyelesaikan ketidakcocokan perpustakaan di penjadwal dan memperbarui nama metode pembongkaran ini dengan @CloudRipple di https://github.com/sgl-project/sglang/pull/17916</li>
+<li>Model [difusi]: pindahkan cek tp_rmsnorm ke WanTransformerBlock oleh @triple-mu di https://github.com/sgl-project/sglang/pull/17792</li>
+<li>Tambahkan dukungan aiter bias moe dalam model gpt-oss mxfp4 oleh @kkHuang-amd di https://github.com/sgl-project/sglang/pull/17735</li>
+<li>[difusi]: menyelaraskan difusi sglang ketergantungan difusi AMD pyproject_other.toml dengan pyproject.toml oleh @ZiguanWang di https://github.com/sgl-project/sglang/pull/16225</li>
+<li>[wip] sinkronisasi dengan zImage upstream oleh @yhyang201 di https://github.com/sgl-project/sglang/pull/17822</li>
+<li>Tambahkan dukungan mxfp8 untuk kuantisasi online, Triton solid linear, dan CUTLASS MoE oleh @zianglih di https://github.com/sgl-project/sglang/pull/17449</li>
+<li>Dukungan LightOnOCR-2-1B oleh @shvmjndl di https://github.com/sgl-project/sglang/pull/17806</li>
+<li>[difusi]: tambahkan atribut perangkat tiruan untuk memperbaiki AttributeError oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/17949</li>
+<li>Tambahkan tes panggilan alat untuk DeepSeek V3.2 di nightly CI oleh @harvenstar di https://github.com/sgl-project/sglang/pull/17951</li>
+<li>[MUSA] Tambahkan konfigurasi labeler oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/17923</li>
+<li>Perbaiki <code>torch.__version__</code> untuk PEP440 oleh @EduardDurech di https://github.com/sgl-project/sglang/pull/15682</li>
+<li>Perbaiki rentang capture_sizes untuk pcg oleh @ch-wan di https://github.com/sgl-project/sglang/pull/17956</li>
+<li>Perbaiki penanganan logprob_start_len untuk permintaan prefill saja oleh @ch-wan di https://github.com/sgl-project/sglang/pull/17395</li>
+<li>feat: tambahkan batas waktu maju oleh @zhooooong di https://github.com/sgl-project/sglang/pull/17831</li>
+<li>[AMD] memperbaiki versi pip sglang oleh @yctseng0211 di https://github.com/sgl-project/sglang/pull/17950</li>
+<li>Tambahkan pelacakan konkurensi ke laporan pemanfaatan runner oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17963</li>
+<li>Mendukung DeepSeek-OCR-2 di SGLang (pipa visi OCR2, penyelarasan tokenisasi, dan perbaikan pemuatan bobot)#17833 oleh @baonudesifeizhai di https://github.com/sgl-project/sglang/pull/17897</li>
+<li>tambahkan norma qk tanpa bobot ke antarmuka RMSNorm untuk Llama 4 oleh @b8zhong di https://github.com/sgl-project/sglang/pull/12813</li>
+<li>Dukungan GPTJForCausalLM oleh @wenchen76 di https://github.com/sgl-project/sglang/pull/7839</li>
+<li>[Perbaikan] Hapus Impor Tipe yang tidak digunakan di gpt_j.py oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17975</li>
+<li>Perbaiki skenario di mana eh_proj dikuantisasi dalam bobot bailing moe berikutnya oleh @LHXuuu di https://github.com/sgl-project/sglang/pull/17808</li>
+<li>[Intel GPU] memperbaiki perangkat di DeepseekScalingRotaryEmbedding untuk menjalankan DeepSeek-V2-Lite BF16 di XPU oleh @polisettyvarma di https://github.com/sgl-project/sglang/pull/10021</li>
+<li>Memperbaiki penurunan kinerja latensi pra-pengisian pada bangku yang dilayani oleh @gaopengff di https://github.com/sgl-project/sglang/pull/14592</li>
+<li>[Intel GPU] memperbaiki kesalahan impor untuk menjalankan model DeepSeek-V2-Lite dengan BF16 di XPU oleh @polisettyvarma di https://github.com/sgl-project/sglang/pull/10858</li>
+<li>[CPU] Optimalkan model Qwen3-next pada CPU oleh @jianan-gu di https://github.com/sgl-project/sglang/pull/12525</li>
+<li>[CPU] optimalkan flash_attn_varlen_func oleh @mingfeima di https://github.com/sgl-project/sglang/pull/15708</li>
+<li>[CPU] [INT4] Tambahkan kernel INT4 untuk CPU oleh @jianan-gu di https://github.com/sgl-project/sglang/pull/8226</li>
+<li>fix(benchmark): tambahkan argumen yang hilang untuk benchmark decoding spekulatif oleh @cswuyg di https://github.com/sgl-project/sglang/pull/17974</li>
+<li>[NPU] meningkatkan akurasi untuk model kimi-vl-a3b-instruct oleh @McZyWu di https://github.com/sgl-project/sglang/pull/17480</li>
+<li>sesuaikan unduhan MODELSCOPE oleh @Hide-on-bushsh di https://github.com/sgl-project/sglang/pull/17922</li>
+<li>Tingkatkan batas waktu ketergantungan pemasangan untuk gb200 oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17977</li>
+<li>SGLang Tracing: Meningkatkan atribut rentang akar dengan @zhanghaotong di https://github.com/sgl-project/sglang/pull/17008</li>
+<li>Tambahkan status grafik cuda ke log pra-pengisian oleh @ispobock di https://github.com/sgl-project/sglang/pull/17836</li>
+<li>Perbaiki serialisasi ulang penunjuk SHM di DP perhatian. oleh @FlamingoPg di https://github.com/sgl-project/sglang/pull/17930</li>
+<li>perbarui dokumen npu oleh @amote-i di https://github.com/sgl-project/sglang/pull/17987</li>
+<li>[Model] Tambahkan dukungan model K-EXAONE oleh @xvyaward di https://github.com/sgl-project/sglang/pull/16294</li>
+<li>[BUGFIX] Perbaiki ukuran dp &gt; 1 untuk model qwen3 vl oleh @zju-stu-lizheng di https://github.com/sgl-project/sglang/pull/17624</li>
+<li>[Difusi] Memperbaiki bug lora_scale default lora oleh @BBuf di https://github.com/sgl-project/sglang/pull/17982</li>
+<li>Optimalkan dekode GDN untuk Qwen3 Berikutnya oleh @samuellees di https://github.com/sgl-project/sglang/pull/17094</li>
+<li>[Perbaikan Bug] Memperbaiki server mogok ketika spesifikasi req.grammar dan ngram diaktifkan oleh @ SYChen123 di https://github.com/sgl-project/sglang/pull/17585</li>
+<li>[NPU] mendukung mode llama-3.2-11B-vision-instruct untuk NPU oleh @JiaruiChang5268 di https://github.com/sgl-project/sglang/pull/17492</li>
+<li>[sglang] memperbaiki nilai bantalan token mm yang tumpang tindih dengan id token teks oleh @bixue2010 di https://github.com/sgl-project/sglang/pull/17781</li>
+<li>pembaruan dokumen untuk versi CANN oleh @wangtiance di https://github.com/sgl-project/sglang/pull/18014</li>
+<li>[NPU] memperbaiki kesalahan url paket sgl-kernel-npu di npu.Dockerfile oleh @22dimensions di https://github.com/sgl-project/sglang/pull/18017</li>
+<li>Tambahkan instruksi pembuatan ROCm + Mori docker di rocm.Dockerfile oleh @kkHuang-amd di https://github.com/sgl-project/sglang/pull/18018</li>
+<li>[Diffusi] Perbaiki ketidakcocokan argumen penyematan waktu FLUX.1-schnell oleh @BBuf di https://github.com/sgl-project/sglang/pull/17988</li>
+<li>Perbaiki deteksi cuBLAS &gt;=12.9 untuk penamaan paket cu12/cu13 oleh @mmangkad di https://github.com/sgl-project/sglang/pull/17766</li>
+<li>Perbaiki .gitignore mungkin mengabaikan file seperti core_attention.py oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/18021</li>
+<li>【dokumen】 【NPU】 Perbarui dokumen Paralelisme Pakar untuk Ascend NPU oleh @ husf1130 di https://github.com/sgl-project/sglang/pull/17940</li>
+<li>tambahkan tes penggunaan Reasoning_tokens untuk panggilan alat oleh @harvenstar di https://github.com/sgl-project/sglang/pull/18022</li>
+<li>Kurangi memori bersama kernel topk dari 128KB menjadi 32KB untuk hunian yang lebih baik oleh @hammersam di https://github.com/sgl-project/sglang/pull/17747</li>
+<li>Perbaiki OOM di pemuatan beban DeepSeek dengan menunda perwujudan dict(bobot) oleh @hsuchifeng di https://github.com/sgl-project/sglang/pull/17744</li>
+<li>[EPD] [Perf] memparalelkan pengiriman ZMQ untuk server encode oleh @ZhengWG di https://github.com/sgl-project/sglang/pull/16487</li>
+<li>[Perbaiki] Triton TP MoE Dpsk V3/Qwen3 Coder dengan SwapAB oleh @b8zhong di https://github.com/sgl-project/sglang/pull/17965</li>
+<li>Tambahkan tugas launch_command di crash dump oleh @merrymercy di https://github.com/sgl-project/sglang/pull/17967</li>
+<li>[difusi] refactor: membagi komponen_loader menjadi file berdasarkan komponen oleh @mickqian di https://github.com/sgl-project/sglang/pull/17820</li>
+<li>[Perbaikan] Kembali menggunakan backend CUTLASS <code>mm_fp4</code> oleh @b8zhong di https://github.com/sgl-project/sglang/pull/17369</li>
+<li>[MUSA] Perbarui direktori pihak ketiga untuk dibangun/_deps oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/18035</li>
+<li>Pembaruan file toml [CPU] oleh @ZailiWang di https://github.com/sgl-project/sglang/pull/17861</li>
+<li>Perbarui python/sglang/README.md oleh @haojin2 di https://github.com/sgl-project/sglang/pull/18045</li>
+<li>[Kinerja] Optimalkan Mllama LayerNorm -&gt; Perbarui oleh @vincentzed di https://github.com/sgl-project/sglang/pull/9725</li>
+<li>Perbaikan: Hapus penugasan duplikat untuk use_w4afp8 oleh @tianchongchong di https://github.com/sgl-project/sglang/pull/17858</li>
+<li>[Perf] Tambahkan Flashinfer DeepGEMM SM90 untuk Optimasi SwapAB oleh @b8zhong di https://github.com/sgl-project/sglang/pull/15514</li>
+<li>prestasi: validasi perangkat ib dalam argumen server oleh @acelyc111 di https://github.com/sgl-project/sglang/pull/17598</li>
+<li>Tingkatkan keluaran kesalahan dalam pengujian setiap malam oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18053</li>
+<li>Melewatkan peringatan di sm100 oleh @mattteochen di https://github.com/sgl-project/sglang/pull/18000</li>
+<li>Perbaiki perintah tahap jalankan ulang dengan riwayat komit gabungan oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/17960</li>
+<li>[Perbaikan Bug] Memperbaiki file konfigurasi yang ditentukan model draf oleh @khalil2ji3mp6 di https://github.com/sgl-project/sglang/pull/17815</li>
+<li>Tetapkan indeks url obor di pyproject.toml oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/16802</li>
+<li>[metrik] Label metrik tambahan opsional oleh @yinghai di https://github.com/sgl-project/sglang/pull/18049</li>
+<li>[Perbaikan Bug] memperbaiki masalah akurasi gpt-oss saat mengaktifkan grafik cuda sepotong demi sepotong oleh @zminglei di https://github.com/sgl-project/sglang/pull/18013</li>
+<li>Perbaiki alokasi memori cache swa kv oleh @ispobock di https://github.com/sgl-project/sglang/pull/18039</li>
+<li>Nonaktifkan test_mla_int8_deepseek_v3.py sementara oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18057</li>
+<li>Migrasikan pekerjaan alur kerja 4-GPU/8-GPU ke tahap-c dan tambahkan dekorator registri CI oleh @alisonshao di https://github.com/sgl-project/sglang/pull/17299</li>
+<li>Perbaiki skrip instalasi untuk pelari H200 oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18050</li>
+<li>[Perbaikan Bug] memperbaiki kesalahan tampilan (konteks tidak konsisten) oleh @lingebeng di https://github.com/sgl-project/sglang/pull/17699</li>
+<li>[model] Mendukung MiniCPM-V 4.5 oleh @tc-mb di https://github.com/sgl-project/sglang/pull/9610</li>
+<li>Perbaiki Validasi Permintaan Difusi untuk memungkinkan artefak masukan hilang jika masukan hanya berisi teks oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/16610</li>
+<li>Mengoptimalkan all_reduce di RMSNormTP di minimax_m2 oleh @rogeryoungh di https://github.com/sgl-project/sglang/pull/16483</li>
+<li>Perbaiki ketergantungan CUDA 12 saat mengimpor Kue Bulan dalam gambar resmi CUDA 13.x oleh @ZhenshengWu di https://github.com/sgl-project/sglang/pull/17540</li>
+<li>[Fitur] Mendukung format file:// URL untuk input multimodal oleh @ppraneth di https://github.com/sgl-project/sglang/pull/14490</li>
+<li>dukung qwen3-next eagle3 oleh @sleepcoo di https://github.com/sgl-project/sglang/pull/14607</li>
+<li>feat: Tambahkan dukungan Ling Flash v2.0 untuk Eagle3 oleh @yefei12 di https://github.com/sgl-project/sglang/pull/15119</li>
+<li>Pindahkan tes 8-GPU yang dihapus ke test/manual/ oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18060</li>
+<li>Reset status evict swa saat ditarik oleh @ispobock di https://github.com/sgl-project/sglang/pull/18059</li>
+<li>[NPU] disagregasi_decode_enable_fake_auto adaptasi parameter oleh @Estrella-xx di https://github.com/sgl-project/sglang/pull/17811</li>
+<li>[NPU] mendukung Aktifkan pakar yang diarahkan kembali oleh @jiashaokun-1 di https://github.com/sgl-project/sglang/pull/17025</li>
+<li>[VLM] Optimalkan get_rope_index untuk GLM4v oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/17420</li>
+<li>Optimalkan custom-all-reduce oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/17674</li>
+<li>[BUGFIX]: hanya menggunakan bahasa tidak akan menyediakan ruang untuk pembuat enkode visi oleh @koush di https://github.com/sgl-project/sglang/pull/18011</li>
+<li>[TestFix] menulis ulang tes pemuatan tumpang tindih LoRA oleh @ glenliu21 di https://github.com/sgl-project/sglang/pull/18047</li>
+<li>[Perbaikan] Hapus kode tidak boleh digunakan di MiMo-V2-Flash oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/18051</li>
+<li>Fix: Hindari Pengurangan Ganda di VLM DP Attention oleh @yhyang201 di https://github.com/sgl-project/sglang/pull/17991</li>
+<li>[difusi] cli: memperkenalkan konfigurasi backend perhatian umum di ServerArgs oleh @mickqian di https://github.com/sgl-project/sglang/pull/18036</li>
+<li>perbaikan [difusi]: memperbaiki nama komponen yang hilang untuk VAELoader oleh @mickqian di https://github.com/sgl-project/sglang/pull/18069</li>
+<li>Tambahkan validasi bootstrap_room untuk mendeteksi kerusakan metadata dalam pemilahan PD oleh @Simon-Li di https://github.com/sgl-project/sglang/pull/17430</li>
+<li>[AMD] Memperbaiki versi aiter di gambar rocm oleh @ yctseng0211 di https://github.com/sgl-project/sglang/pull/18076</li>
+<li>Sempurnakan logika logprob untuk penanganan permintaan oleh @ch-wan di https://github.com/sgl-project/sglang/pull/17986</li>
+<li>[EPD] [refactor]: memperkenalkan BaseMMReceiver untuk integrasi transport gRPC oleh @liusy58 di https://github.com/sgl-project/sglang/pull/17921</li>
+<li>Tingkatkan pemfilteran pekerjaan Per Commit Test untuk sglang-kernel oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18054</li>
+<li>perbaikan: transfer encoder zmq_to_tokenizer ketika host mendengarkan 0.0.0.0 oleh @RangerCD di https://github.com/sgl-project/sglang/pull/17929</li>
+<li>perbaikan: pemetaan awalan pemuatan berat yang benar untuk Qwen3-VL oleh @Lollipop di https://github.com/sgl-project/sglang/pull/18024</li>
+<li>[difusi] CI: penghentian WarmupRunner di CI oleh @yingluosanqian di https://github.com/sgl-project/sglang/pull/18038</li>
+<li>[AMD] memungkinkan MoRI untuk merilis dan membangun setiap malam oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/18101</li>
+<li>[Difusi] Memperbaiki bug Ring Parallel dengan FA4 oleh @BBuf di https://github.com/sgl-project/sglang/pull/18062</li>
+<li>dukungan kecil di kernel per_token_quant_fp8 oleh @zhangxin81 di https://github.com/sgl-project/sglang/pull/16725</li>
+<li>[Diffusi] menghapus ketergantungan percepatan untuk pemetaan perangkat oleh @RubiaCx di https://github.com/sgl-project/sglang/pull/18026</li>
+<li>[NPU]model mindspore mendukung moe oleh @zzzzzzzxh di https://github.com/sgl-project/sglang/pull/15363</li>
+<li>dokumen: pindahkan deepseek_ocr ke penggunaan model populer dan tambahkan referensi buku masak oleh @sglang-bot di https://github.com/sgl-project/sglang/pull/18120</li>
+<li>[NPU] perbarui tes malam oleh @Sugar920 di https://github.com/sgl-project/sglang/pull/17952</li>
+<li>tambahkan dukungan model Step-3.5-Flash oleh @yhyang201 di https://github.com/sgl-project/sglang/pull/18084</li>
+<li>[DeepSeek V3.2] [Perbaikan Bug] pengindeks irisan dan padding fa3 ketika tidak dapat menjalankan grafik cuda oleh @xu-yfei di https://github.com/sgl-project/sglang/pull/17076</li>
+<li>[NPU] mendukung dsv32 radixcache saat naik oleh @khalil2ji3mp6 di https://github.com/sgl-project/sglang/pull/17964</li>
+<li>[MiMoV2Flash] [feat]: mendukung dua batch yang tumpang tindih oleh @TZHelloWorld di https://github.com/sgl-project/sglang/pull/17634</li>
+<li>[Perbaiki] data race di req_to_token pool oleh @cctry di https://github.com/sgl-project/sglang/pull/17850</li>
+<li>Aktifkan kembali test_mla_int8_deepseek_v3.py setelah token HF diperbaiki oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18123</li>
+<li>fitur: menambahkan tes malam gpt-oss 120b oleh @dougyster di https://github.com/sgl-project/sglang/pull/18134</li>
+<li>[Kinerja] Optimalkan kinerja penggusuran cache radix oleh @YiXR di https://github.com/sgl-project/sglang/pull/14339</li>
+<li>[Diffsuion &amp; JIT_kernel] Kernel crosshead QKNorm oleh @BBuf di https://github.com/sgl-project/sglang/pull/18073</li>
+<li>[HiCache]: Mendukung pembongkaran cpu DeepSeek v32 oleh @hzh0425 di https://github.com/sgl-project/sglang/pull/17415</li>
+<li>[difusi] UX: tingkatkan logging oleh @mickqian di https://github.com/sgl-project/sglang/pull/18122</li>
+<li>[Pindahkan Kernel sgl-kernel ke JIT] Tambahkan kernel MLA concat JIT oleh @celve di https://github.com/sgl-project/sglang/pull/17889</li>
+<li>Tambahkan konfigurasi triton_fused_moe untuk GLM-4.7-FP8 tp8 H20 H20-3e oleh @HanHan009527 di https://github.com/sgl-project/sglang/pull/18091</li>
+<li>[Diffusi] memperbaiki penyajian image_edit, dapatkan bug masukan gambar oleh @BBuf di https://github.com/sgl-project/sglang/pull/18109</li>
+<li>Refaktor MoE: Refaktor <code>modelopt_quant.py</code> -&gt; <code>flashinfer_trllm.py</code> oleh @b8zhong di https://github.com/sgl-project/sglang/pull/16685</li>
+<li>Mendukung Ekspor Dokumentasi Markdown/ramah Notebook untuk Integrasi Hilir oleh @klhhhhh di https://github.com/sgl-project/sglang/pull/18131</li>
+<li>[TestFix] menggunakan pengujian unit untuk pengujian pemuatan tumpang tindih LoRA oleh @ glenliu21 di https://github.com/sgl-project/sglang/pull/18140</li>
+<li>[NVIDIA] Tambahkan argumen --top-k ke run_eval.py oleh @kaixih di https://github.com/sgl-project/sglang/pull/18025</li>
+<li>Pengurai alat Gigachat 3 dan pengujian oleh @ajpqs di https://github.com/sgl-project/sglang/pull/14765</li>
+<li>Perbaikan [HiCache]: terapkan extra_backend_tag di Mooncake batch_exists oleh @00fish0 di https://github.com/sgl-project/sglang/pull/17265</li>
+<li>[Perf] Gunakan safetensor <code>load_file</code> di multithread loader oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18124</li>
+<li>[Docker] Hapus zona waktu <code>America/Los_Angeles</code> yang dikodekan secara hardcode, default ke UTC oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18121</li>
+<li>AMD PD/D PR ci oleh @Lzy17 di https://github.com/sgl-project/sglang/pull/17183</li>
+<li>Pemanasan sebelum membuat profil latensi pra-pengisian untuk ukuran potongan dinamis oleh @ xiaoweiw-nv di https://github.com/sgl-project/sglang/pull/17198</li>
+<li>Prestasi [PD]: mendukung transfer nvlink kv intra-node kue bulan oleh @TTThanos di https://github.com/sgl-project/sglang/pull/17866</li>
+<li>[Perbaikan Bug] Perbaiki Mistral Large 3 NVFP4 TRTLLM MoE oleh @elvischenv di https://github.com/sgl-project/sglang/pull/18065</li>
+<li>perbaikan: tambahkan wadah dev cu13 ke rilis kami oleh @ishandhanani di https://github.com/sgl-project/sglang/pull/18192</li>
+<li>Kembalikan pola pengecualian sgl_kernel yang rusak di filter jalur oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18193</li>
+<li>aktifkan pengujian ut untuk perangkat xpu oleh @DiweiSun di https://github.com/sgl-project/sglang/pull/11712</li>
+<li>Prestasi [HiCache]: Tambahkan rincian cache hit untuk HiCache di metrik <code>sglext</code> dan Prometheus oleh @vladnosiv di https://github.com/sgl-project/sglang/pull/17648</li>
+<li>[Difusi] Hanya impor sgl_kernel di jalur op cuda khusus (SiluAndMul dan RMSNorm) oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/15592</li>
+<li>Perangkat keras [difusi]: mendukung model difusi pada MTGPU (multi-GPU, 5/N) oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/17318</li>
+<li>Perangkat keras [difusi]: mendukung model difusi pada MTGPU (doc, 6/N) oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/17346</li>
+<li>tambahkan kasus uji panggilan alat paralel streaming oleh @harvenstar di https://github.com/sgl-project/sglang/pull/18097</li>
+<li>Perbarui pemeriksaan penggantian nama berat untuk Qwen3 Embeddings oleh @satyamk7054 di https://github.com/sgl-project/sglang/pull/17535</li>
+<li>perbaikan: memastikan suasana malam ditandai dengan komitmen terbaru oleh @dougyster di https://github.com/sgl-project/sglang/pull/18204</li>
+<li>[difusi] memperbaiki bug cache-dit server di bawah permintaan dinamis berkelanjutan oleh @nono-Sang di https://github.com/sgl-project/sglang/pull/17140</li>
+<li>[Dokumen] memperbaiki kesalahan ketik readme oleh @kuafou di https://github.com/sgl-project/sglang/pull/18207</li>
+<li>Perbaiki Sesi untuk multimodal dan ekspos melalui Engine oleh @aurickq di https://github.com/sgl-project/sglang/pull/18152</li>
+<li>menggabungkan qkvbfg linear menjadi satu permata dan f_b g_b menjadi kumpulan permata. oleh @strgrb di https://github.com/sgl-project/sglang/pull/17801</li>
+<li>perbaikan: menabrak versi nightly whl oleh @dougyster di https://github.com/sgl-project/sglang/pull/18212</li>
+<li>Mendukung Ekspor Dokumentasi Markdown/ramah Notebook untuk Integrasi Hilir (salin semua file markdown dan pertama) oleh @klhhhhh di https://github.com/sgl-project/sglang/pull/18223</li>
+<li>[difusi] fusi kernel: pergeseran skala layernorm sisa yang terjaga keamanannya dan fusi kernel pergeseran skala layernorm untuk Qwen-Image, WAN, dan HunyuanVideo oleh @jianyingzhu di https://github.com/sgl-project/sglang/pull/14717</li>
+<li>[DeepGemm] Tambahkan tanda untuk pemanasan cepat oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/18111</li>
+<li>[RadixTree] [5/N Refactor]: Memperkenalkan metode pra dan pasca pemrosesan untuk pencocokan kunci oleh @ hzh0425 di https://github.com/sgl-project/sglang/pull/18147</li>
+<li>Memindahkan _alloc_extend_naive dari pengalokasi npu oleh @ch-wan di https://github.com/sgl-project/sglang/pull/18200</li>
+<li>[Diffusi] perbarui pemilik kode oleh @BBuf di https://github.com/sgl-project/sglang/pull/18247</li>
+<li>[Difusi] Turunkan log prompt dari info ke debug. oleh @Evrard-Nil di https://github.com/sgl-project/sglang/pull/17813</li>
+<li>Pastikan kita selalu menonaktifkan memori symm tanpa dp padding oleh @nvcastet di https://github.com/sgl-project/sglang/pull/18129</li>
+<li>optimalkan get_topk_ragged dengan menggabungkan kernel triton get k dan k_scale oleh @BJWang-ant di https://github.com/sgl-project/sglang/pull/16043</li>
+<li>[difusi] [mova] kode bersih oleh @CloudRipple di https://github.com/sgl-project/sglang/pull/18107</li>
+<li>[difusi] memperbaiki bug penggunaan memori berlebihan pada GPU-0 oleh @nono-Sang di https://github.com/sgl-project/sglang/pull/18221</li>
+<li>Mendukung penerusan spasi_between_special_tokens per permintaan oleh @RunningLeon di https://github.com/sgl-project/sglang/pull/17939</li>
+<li>mendukung magang1-pro oleh @RunningLeon di https://github.com/sgl-project/sglang/pull/18145</li>
+<li>[difusi] refactor: pindahkan model_stages ke folder tahapan oleh @mickqian di https://github.com/sgl-project/sglang/pull/18248</li>
+<li>[AMD] Tambahkan tes malam kimi mi35x, organisasi folder dan beberapa perbaikan stabilitas oleh @michaelzhang-ai di https://github.com/sgl-project/sglang/pull/17895</li>
+<li>perbaikan: perbaiki MockModelRunner dalam pengujian perhatian oleh @ zack041 di https://github.com/sgl-project/sglang/pull/18240</li>
+<li>Tambahkan konfigurasi gabungan MoE untuk Qwen3-Coder-Next-FP8 pada H100 TP=2 oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18195</li>
+<li>[Perbaikan Bug] memperbaiki kesalahan logika yang jelas oleh @lingebeng di https://github.com/sgl-project/sglang/pull/18254</li>
+<li>perbaikan: tambahkan SGLANG_IS_IN_CI env var ke alur kerja dokumen rilis oleh @zwang86 di https://github.com/sgl-project/sglang/pull/18225</li>
+<li>memperbaiki init konfigurasi moe gemm kimi k2.5 oleh @cicirori di https://github.com/sgl-project/sglang/pull/18064</li>
+<li>Tugas [difusi]: melarang karakter Cina oleh @mickqian di https://github.com/sgl-project/sglang/pull/18249</li>
+<li>[PD] meningkatkan perhitungan offset kv untuk model MHA dengan ukuran tp berbeda dengan @Ch3ngY1 di https://github.com/sgl-project/sglang/pull/18163</li>
+<li>Dokumen [PD]: Dokumen SGLANG_MOONCAKE_CUSTOM_MEM_POOL dan nilai yang didukung oleh @stmatengss di https://github.com/sgl-project/sglang/pull/18259</li>
+<li>[dokumen] memperbaiki kesalahan ejaan &amp; kesalahan ketik oleh @app/ di https://github.com/sgl-project/sglang/pull/18276</li>
+<li>Mendukung Ekspor Dokumentasi Penurunan Harga/Ramah Notebook untuk Integrasi Hilir (konversi file tikus ke file md dan simpan) oleh @klhhhhh di https://github.com/sgl-project/sglang/pull/18278</li>
+<li>Perbaiki test_return_routed_experts untuk menggunakan sglext tingkat respons oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18274</li>
+<li>[Diffusi] Mendukung offload berlapis untuk mova oleh @BBuf di https://github.com/sgl-project/sglang/pull/18272</li>
+<li>[XPU] Integrasikan MoE dan perbaikan kecil pada backend perhatian XPU oleh @airMeng di https://github.com/sgl-project/sglang/pull/13561</li>
+<li>[FIX] Selalu dukung TP &gt; 4 untuk FP4 Gemm oleh @danielafrimi di https://github.com/sgl-project/sglang/pull/17300</li>
+<li>[grafik sepotong-sepotong]: mendukung MiniMax-M2 oleh @hzh0425 di https://github.com/sgl-project/sglang/pull/18217</li>
+<li>[PD] Pembersihan kode kecil untuk backend kue bulan oleh @ShangmingCai di https://github.com/sgl-project/sglang/pull/18279</li>
+<li>docker: tambahkan patch untuk meningkatkan waktu tunggu mendalam GPU oleh @ishandhanani di https://github.com/sgl-project/sglang/pull/18298</li>
+<li>[difusi] [perbaikan panas] memperbaiki bug akurasi yang disebabkan oleh PR 14717 oleh @yingluosanqian di https://github.com/sgl-project/sglang/pull/18296</li>
+<li>[Kernel] Tambahkan JIT apply_rope_with_cos_sin_cache_inplace oleh @pansicheng di https://github.com/sgl-project/sglang/pull/18155</li>
+<li>terjadi kesalahan jika mendapat adaptor dengan add_tokens oleh @glenliu21 di https://github.com/sgl-project/sglang/pull/18046</li>
+<li>Prestasi [difusi]: izinkan Grup TP T5 menggunakan kembali Grup SP transformator oleh @nono-Sang di https://github.com/sgl-project/sglang/pull/17818</li>
+<li>Optimasi NixlKVManager oleh @ovidiusm di https://github.com/sgl-project/sglang/pull/17654</li>
+<li>Perbaiki test_frekuensi_penalty_reduces_word_repetition yang tidak stabil dengan menggunakan benih deterministik oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18285</li>
+<li>Refactor(qwen3-vl) mengoptimalkan interpolasi pengkodean posisi oleh @aaaandychen di https://github.com/sgl-project/sglang/pull/16781</li>
+<li>[Dok] perbaiki dokumen dekode spesifikasi untuk SpecV2/STANDALONE/NGRAM oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/18321</li>
+<li>[Dok] tambahkan bagian ringkasan untuk dokumen decode spesifikasi oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/18323</li>
+<li>[Kernel] Migrasi kernel GPTQ-Marlin GEMM ke JIT oleh @celve di https://github.com/sgl-project/sglang/pull/18067</li>
+<li>perbaiki praktik terbaik npu oleh @amote-i di https://github.com/sgl-project/sglang/pull/18330</li>
+<li>[difusi][perbaikan panas] memperbaiki kerusakan grafik torch.compile yang disebabkan oleh torch._dynamo.disable oleh @yingluosanqian di https://github.com/sgl-project/sglang/pull/18336</li>
+<li>tambahkan tes hicache jit oleh @XucSh di https://github.com/sgl-project/sglang/pull/17847</li>
+<li>Perbaikan [difusi]: membongkar model encoder teks dalam tahap pengkodean gambar oleh @xiaoyewww di https://github.com/sgl-project/sglang/pull/18317</li>
+<li>Tambahkan tes Nemotron 3 Nano oleh @shaharmor98 di https://github.com/sgl-project/sglang/pull/18119</li>
+<li>Tambahkan izin CI untuk Shunkangz, dongjiyingdjy, samuellees oleh @ Fridge003 di https://github.com/sgl-project/sglang/pull/18377</li>
+<li>[Dokumen] Tambahkan dukungan Falcon H1, Hunyuan-Large, Qwen3-Omni dan perbarui penggunaan Difusi oleh @pokymono di https://github.com/sgl-project/sglang/pull/17888</li>
+<li>tambahkan PD model hybrid ke konektor NIXL oleh @nealvaidya di https://github.com/sgl-project/sglang/pull/16229</li>
+<li>Gabungkan suite stage-c-test-large-4-gpu ke dalam suite yang dipartisi oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18325</li>
+<li>Kembalikan &quot;[Build] Aktifkan kernel lengkap di roda aarch64&quot; oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/18385</li>
+<li>[Qwen3Next] Optimalkan menyatu_sigmoid_gating_delta_rule_update_kernel oleh @hlu1 di https://github.com/sgl-project/sglang/pull/18271</li>
+<li>Dukungan mengeksekusi_shell_command untuk dukungan env var oleh @zhaochenyang20 di https://github.com/sgl-project/sglang/pull/18390</li>
+<li>[NPU] perbarui dokumen npu oleh @Hexq0210 di https://github.com/sgl-project/sglang/pull/18344</li>
+<li>[Diffusion] Terapkan menyatu_norm_scale_shift ke MOVA oleh @BBuf di https://github.com/sgl-project/sglang/pull/18257</li>
+<li>[Dok] Perbarui panduan pemasangan CUDA 13 untuk memasang obor terlebih dahulu oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18404</li>
+<li>Hapus argumen norm_type yang tidak perlu dari GLM-Image dits oleh @ haojin2 di https://github.com/sgl-project/sglang/pull/18382</li>
+<li>[Dok] Perbaiki dokumentasi <code>--fp4-gemm-backend</code> yang sudah ketinggalan zaman oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18350</li>
+<li>Perbaikan [difusi]: hormati opsi dist_timeout oleh @mickqian di https://github.com/sgl-project/sglang/pull/18386</li>
+<li>Prestasi [difusi]: mendukung penyimpanan video langsung di server untuk menghindari overhead transfer tensor oleh @nono-Sang di https://github.com/sgl-project/sglang/pull/18253</li>
+<li>[Kimi-K2.5] Perbaiki pemetaan bobot NVFP4 Kimi-K2.5 dan kecualikan daftar oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18370</li>
+<li>Model [NPU] [difusi]: mendukung WAN/FLUX/Qwen-Image/Qwen-Image-edit di Ascend oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/13662</li>
+<li>[Perbaiki] Perbaiki pilihan backend setelah pembaruan versi flashinfer oleh @DarkSharpness di https://github.com/sgl-project/sglang/pull/18364</li>
+<li>perbaikan: sinkronisasi server_args.kv_cache_dtype saat mendeteksi cache FP8 KV oleh @ zack041 di https://github.com/sgl-project/sglang/pull/18394</li>
+<li>Prestasi [difusi]: mendukung pecahan urutan yang efisien oleh @nono-Sang di https://github.com/sgl-project/sglang/pull/18161</li>
+<li>[ModelOpt] Perbaiki peluncuran Qwen3-235B-A22B-Instruct-2507-NVFP4 yang rusak oleh @vincentzed di https://github.com/sgl-project/sglang/pull/18189</li>
+<li>[difusi] refactor: mengelompokkan pemuat komponen di bawah direktori komponen_loaders/ oleh @mickqian di https://github.com/sgl-project/sglang/pull/18438</li>
+<li>Perbaiki backend TRT-LLM MLA yang menerapkan k_scale ke cache BF16 KV di BMM1 oleh @debo3 di https://github.com/sgl-project/sglang/pull/18396</li>
+<li>Tugas [difusi]: merevisi judul proses oleh @mickqian di https://github.com/sgl-project/sglang/pull/18446</li>
+<li>Tambahkan dukungan paralelisme tensor ke lapisan LFM2 ShortConv oleh @tugot17 di https://github.com/sgl-project/sglang/pull/17777</li>
+<li>[Kimi-K2.5] Memperbaiki <code>quant_config</code> yang hilang di <code>KimiK25</code> oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18440</li>
+<li>Perbarui informasi penulis di pyproject.toml oleh @merrymercy di https://github.com/sgl-project/sglang/pull/18453</li>
+<li>[ModelOPT] Mendukung Qwen 3 Next Coder NVFP4 oleh @vincentzed di https://github.com/sgl-project/sglang/pull/18224</li>
+<li>Memfaktorkan ulang Mooncake TE sebagai komponen terdistribusi bersama oleh @ShangmingCai di https://github.com/sgl-project/sglang/pull/17810</li>
+<li>[Perbaikan Bug] [PD] Perbaiki kebocoran metadata_buffer_index saat dibatalkan di PD oleh @ZhengWG di https://github.com/sgl-project/sglang/pull/17483</li>
+<li>perbaikan: memperbaiki jenis nilai pengembalian yang salah dari pelari model draf oleh @acelyc111 di https://github.com/sgl-project/sglang/pull/18105</li>
+<li>perbaikan: gunakan --no-build-isolation untuk instalasi human-eval oleh @harvenstar di https://github.com/sgl-project/sglang/pull/18455</li>
+<li>[AMD] Perbarui aiter ke v0.1.10.post2 oleh @bingxche di https://github.com/sgl-project/sglang/pull/18423</li>
+<li>[AMD] CI - Memperbaiki rilis gambar harian AMD dan menginstal ketergantungan oleh @yctseng0211 di https://github.com/sgl-project/sglang/pull/18452</li>
+<li>[DLLM] Tambahkan algoritme JointThreshold untuk decoding M2T dan T2T gabungan oleh @edwardzjl di https://github.com/sgl-project/sglang/pull/18171</li>
+<li>Jadikan MoE tensor terkompresi mendukung lapisan yang diabaikan oleh @LHXuuu di https://github.com/sgl-project/sglang/pull/17828</li>
+<li>Kembalikan &quot;optimalkan get_topk_ragged dengan menggabungkan kernel triton get k dan k_scale&quot; oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/18471</li>
+<li>feat: Tambahkan dukungan ModelScope untuk model multimodal_gen oleh @yrk111222 di https://github.com/sgl-project/sglang/pull/17924</li>
+<li>Tugas [difusi]: memperbaiki shutdown yang tidak bersih dan kebocoran sumber daya oleh @mickqian di https://github.com/sgl-project/sglang/pull/18477</li>
+<li>[Fitur] Mendukung perhatian dua arah untuk Gemma-3 oleh @zzhbrr di https://github.com/sgl-project/sglang/pull/10707</li>
+<li>Lewati <code>quantize_config</code> ke <code>_initialize_model</code> oleh @klshuster di https://github.com/sgl-project/sglang/pull/18273</li>
+<li>Perbaiki benchmark MMLU untuk mengunduh data secara otomatis dan menyelesaikan masalah jalur dengan @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/18486</li>
+<li>[MODEL] Menambahkan Dukungan untuk Model Qwen3.5 oleh @zju-stu-lizheng di https://github.com/sgl-project/sglang/pull/18489</li>
+<li>[AMD] tambahkan monitor amd ci oleh @bingxche di https://github.com/sgl-project/sglang/pull/17476</li>
+<li>feat(kv-events): Tambahkan bidang media ke jenis acara KV untuk pelacakan tingkat penyimpanan oleh @ishandhanani di https://github.com/sgl-project/sglang/pull/18205</li>
+<li>dokumen: perluas dan perbarui dokumentasi modelopt oleh @ zack041 di https://github.com/sgl-project/sglang/pull/18479</li>
+<li>Tambahkan metrik cache_config_info. oleh @kartikx di https://github.com/sgl-project/sglang/pull/17273</li>
+<li>[HiCache] [PP] tambahkan test case untuk kompatibilitas oleh @stmatengss di https://github.com/sgl-project/sglang/pull/16395</li>
+<li>Perbaiki prediksi batch menganggur dtype dalam spesifikasi v2 oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/18379</li>
+<li>Jadikan bench_one_batch_server kompatibel untuk lebih banyak backend oleh @maocheng23 di https://github.com/sgl-project/sglang/pull/18512</li>
+<li>[EPD] Tambahkan mekanisme notifikasi untuk memperbaiki server hang dan menambahkan timeout env var oleh @liusy58 di https://github.com/sgl-project/sglang/pull/18229</li>
+<li>Kompatibilitas Deepseekv32 dengan transformer v5 oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/18297</li>
+<li>Dukungan GlmMoeDsaForCausalLM oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/18521</li>
+<li>[AMD] Aktifkan aiter-prebuild oleh @yctseng0211 di https://github.com/sgl-project/sglang/pull/18425</li>
+<li>Perbaikan [HiCache]: StorageMetricsCollector diinisialisasi dua kali oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/18354</li>
+<li>[DLLM] Strategi dan implementasi penjadwalan dLLM dasar oleh @ClawSeven di https://github.com/sgl-project/sglang/pull/17484</li>
+<li>Prestasi [difusi]: mendukung dekode wan-vae paralel oleh @nono-Sang di https://github.com/sgl-project/sglang/pull/18179</li>
+<li>[NPU] [CI] Aktifkan menjalankan NPU CI multimodal ketika perubahan hanya di multimodal_gen oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/18523</li>
+<li>perbaikan [difusi]: perbaiki fsdp oleh @mickqian di https://github.com/sgl-project/sglang/pull/18187</li>
+<li>[sgl-kernel] tingkatkan deepgemm oleh @BBuf di https://github.com/sgl-project/sglang/pull/18362</li>
+<li>[NPU][dokumen] menyempurnakan dokumen untuk Praktik Terbaik di Ascend NPU oleh @husf1130 di https://github.com/sgl-project/sglang/pull/18360</li>
+<li>[NPU] perbarui dokumen npu oleh @ Hexq0210 di https://github.com/sgl-project/sglang/pull/18474</li>
+<li>fix(config): Mendukung pengaturan tipe status Mamba melalui file konfigurasi oleh @zju-stu-lizheng di https://github.com/sgl-project/sglang/pull/18532</li>
+<li>[NPU] [dokumen] memperbaiki bug tentang hyperlink untuk praktik terbaik untuk ascend npu oleh @ husf1130 di https://github.com/sgl-project/sglang/pull/18561</li>
+<li>Kembalikan &quot;[sgl-kernel] upgrade deepgemm&quot; oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/18562</li>
+<li>Tilelang sparse decode fwd untuk dsv32 mi355 oleh @1am9trash di https://github.com/sgl-project/sglang/pull/18488</li>
+<li>Perbaiki kunci cache radix untuk memasukkan token yang dihasilkan dalam multi-putaran (regresi) oleh @ycchen-tw di https://github.com/sgl-project/sglang/pull/16521</li>
+<li>Perbaiki log pra-isi yang salah. oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18570</li>
+<li>[Dok] Panduan Komprehensif: Menavigasi Praktik Terbaik DP, DPA, dan SMG oleh @zhaohaidao di https://github.com/sgl-project/sglang/pull/18096</li>
+<li>Tingkatkan panduan SMG dengan manfaat sistem peluncuran RL oleh @zhaochenyang20 di https://github.com/sgl-project/sglang/pull/18588</li>
+<li>Tambahkan cache hit rate UT oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18566</li>
+<li>[AMD] Perbaiki kerusakan Janus-Pro dan tambahkan tes malam Kimi-K2.5 oleh @michaelzhang-ai di https://github.com/sgl-project/sglang/pull/18269</li>
+<li>Perbaiki Bug di dsv3.2 oleh @ BourneSun0527 di https://github.com/sgl-project/sglang/pull/18553</li>
+<li>Pra-pengisian Fp8 dengan integrasi kernel oleh @ 1am9trash di https://github.com/sgl-project/sglang/pull/18528</li>
+<li>Daftarkan buffer cp-atten-allgather dengan memori symm oleh @wangfakang di https://github.com/sgl-project/sglang/pull/17756</li>
+<li>[NPU] mendukung model skywork-reward-gemma2-2-27B-v0.2 oleh @McZyWu di https://github.com/sgl-project/sglang/pull/16947</li>
+<li>[V3.2] Ubah metode pembagian token CP default menjadi <code>--round-robin-split</code> oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/18613</li>
+<li>tambahkan dukungan untuk mengaktifkan lora dengan penyematan model oleh @vedantjh2 di https://github.com/sgl-project/sglang/pull/17780</li>
+<li>Perbaiki statistik pra-pengisian untuk dllm oleh @ispobock di https://github.com/sgl-project/sglang/pull/18632</li>
+<li>Tambahkan arsitektur model LMF2 MoE oleh @tugot17 di https://github.com/sgl-project/sglang/pull/17997</li>
+<li>Bersihkan pesan log startup yang berisik dan refactor loader.py oleh @merrymercy di https://github.com/sgl-project/sglang/pull/18531</li>
+<li>Dokumen [difusi]: menggabungkan dokumentasi difusi ke dalam dokumen oleh @qianyue76 di https://github.com/sgl-project/sglang/pull/18095</li>
+<li>[PCG] Dukungan Kernel Triton GPT OSS oleh @Oasis-Git di https://github.com/sgl-project/sglang/pull/18405</li>
+<li>[Perbaikan Bug] memperbaiki bug konfigurasi yang disebabkan oleh PR #18273 oleh @1195343015 di https://github.com/sgl-project/sglang/pull/18535</li>
+<li>Hindari sinkronisasi aliran linier kimi oleh @vincentzed di https://github.com/sgl-project/sglang/pull/16186</li>
+<li>Tambahkan izin CI untuk Chen-0210 oleh @Chen-0210 di https://github.com/sgl-project/sglang/pull/18494</li>
+<li>glm5 md oleh @ liupeng374 di https://github.com/sgl-project/sglang/pull/18655</li>
+<li>Perbaikan [difusi]: webui tidak dapat menampilkan video yang dihasilkan dengan benar menggunakan wan2.2 oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/18473</li>
+<li>Cantumkan lebih banyak proses CI untuk <code>pr-test</code> oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18650</li>
+<li>perbarui glm5 readme di npu oleh @xiaobaicxy di https://github.com/sgl-project/sglang/pull/18657</li>
+<li>perbaiki max-parallel untuk <code>/rerun-stage</code> oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18658</li>
+<li>Perbarui penguraian konfigurasi kuantisasi modelopt oleh @ Edwardf0t1 di https://github.com/sgl-project/sglang/pull/13919</li>
+<li>[Mamba] Tambahkan dukungan float16 untuk tipe cache SSM oleh @danielafrimi di https://github.com/sgl-project/sglang/pull/18444</li>
+<li>Coba perbaiki lagi max-parallel untuk pengujian yang dipicu secara tidak sengaja. oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18686</li>
+<li>Perbarui izin ci oleh @ispobock di https://github.com/sgl-project/sglang/pull/18693</li>
+<li>Rilis gambar [AMD] rocm 7.2, tes PR, Tes Malam oleh @ yctseng0211 di https://github.com/sgl-project/sglang/pull/17799</li>
+<li>[Flashinfer Autotune] Perbaiki kerusakan autotuning FlashInfer FP4 MoE dengan menghapus perataan yang salah pada skala_hidden_states oleh @ YAMY1234 di https://github.com/sgl-project/sglang/pull/18500</li>
+<li>[Qwen3_5] Refactor implementasi kelas <code>Qwen3_5ForCausalLMMTP</code> oleh @zju-stu-lizheng di https://github.com/sgl-project/sglang/pull/18538</li>
+<li>Perbarui perintah README untuk menyertakan opsi model-path oleh @wplf di https://github.com/sgl-project/sglang/pull/18557</li>
+<li>perbaikan: /metrics endpoint selalu melaporkan engine_type=&quot;unified&quot; dalam mode disagregasi PD oleh @2JooYeon di https://github.com/sgl-project/sglang/pull/18552</li>
+<li>[Z-Image] Ganti TextEncoderConfig dengan Qwen3TextConfig oleh @rootonchair di https://github.com/sgl-project/sglang/pull/18560</li>
+<li>[AMD] Aktifkan pembuatan gambar rilis untuk ROCm 7.2.0 oleh @akao-amd di https://github.com/sgl-project/sglang/pull/18698</li>
+<li>[Ascend]Dukungan qwen3.5 oleh @chenxu214 di https://github.com/sgl-project/sglang/pull/18544</li>
+<li>[AMD] mengatur ulang waktu rilis gambar AMD dan mengurangi waktu antrian CI sebanyak @yctseng0211 di https://github.com/sgl-project/sglang/pull/18707</li>
+<li>[AMD] Memperbaiki masalah akurasi saat menjalankan model TP4 dsv3 dengan mtp oleh @1am9trash di https://github.com/sgl-project/sglang/pull/18607</li>
+<li>tambahkan tool_choice=auto nightly test case oleh @harvenstar di https://github.com/sgl-project/sglang/pull/18302</li>
+<li>Membuat alur kerja docker dan pypi berbasis PR berfungsi untuk PR bercabang oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18720</li>
+<li>Perbaiki tes penalti yang tidak stabil dengan menggunakan suhu yang lebih tinggi untuk perbandingan efek oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18380</li>
+<li>Tambahkan statistik permintaan <code>spec_accept_histogram</code> oleh @scottjlee di https://github.com/sgl-project/sglang/pull/18332</li>
+<li>refactor: ganti kompilasi proto lokal dengan paket smg-grpc-proto oleh @slin1237 di https://github.com/sgl-project/sglang/pull/18682</li>
+<li>[BUGFIX] memperbaiki bug dalam menangani cache mamba radix di server_args oleh @ yizhang2077 di https://github.com/sgl-project/sglang/pull/18723</li>
+<li>Perbaiki masalah instalasi B200 oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18725</li>
+<li>refactor: menggabungkan gRPC client ke dalam ketergantungan peti bersama oleh @slin1237 di https://github.com/sgl-project/sglang/pull/18730</li>
+<li>mempercepat pembuatan sgl-kernel oleh @BBuf di https://github.com/sgl-project/sglang/pull/18586</li>
+<li>perbaikan: versi gambar dalam alur kerja pypi pr oleh @dougyster di https://github.com/sgl-project/sglang/pull/18735</li>
+<li>refactor: hapus alias ekspor ulang peti dari lib.rs oleh @slin1237 di https://github.com/sgl-project/sglang/pull/18737</li>
+<li>Gunakan kembali mesin transfer yang diinisialisasi di toko kue bulan oleh @ShangmingCai di https://github.com/sgl-project/sglang/pull/18460</li>
+<li>Bangun Gambar ROCm7.2 dengan AITER v0.1.10.post3 terbaru oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/18741</li>
+<li>[Diffusion] [BUG] Memperbaiki inisialisasi konfigurasi encoder teks GLM-Image yang hilang oleh @haojin2 di https://github.com/sgl-project/sglang/pull/18704</li>
+<li>Perbaiki jalur impor yang tidak valid di glm_image.py oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18757</li>
+<li>Kembalikan perubahan pada Weight_utils.py oleh @merrymercy di https://github.com/sgl-project/sglang/pull/18759</li>
+<li>feat: mendukung pencarian rilis oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/18450</li>
+<li>Ubah glm5 readme di npu oleh @ BourneSun0527 di https://github.com/sgl-project/sglang/pull/18768</li>
+<li>[AMD] Perbaiki Multimodal Test 1 GPU oleh @bingxche di https://github.com/sgl-project/sglang/pull/18716</li>
+<li>[difusi]Memungkinkan penyesuaian kualitas gambar/video yang dihasilkan melalui permintaan. oleh @IPostYellow di https://github.com/sgl-project/sglang/pull/17937</li>
+<li>[BUG] memperbaiki masalah pemuatan model lokal dalam pengujian pembuatan multimoda oleh @blazingbhavneek di https://github.com/sgl-project/sglang/pull/18687</li>
+<li>[Kernel] Tambahkan JIT rotary_embedding_kernel oleh @pansicheng di https://github.com/sgl-project/sglang/pull/17934</li>
+<li>[Spesifikasi] Maju batas waktu sebelum verifikasi untuk memperbaiki ketidakcocokan filter Eagle v1 oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18760</li>
+<li>Prestasi [difusi]: dukungan tp untuk qwen-image-edit-2511 oleh @xiaoyewww di https://github.com/sgl-project/sglang/pull/18619</li>
+<li>Ganti nama request timeout env vars untuk tahapan menunggu/berjalan dengan @hnyls2002 di https://github.com/sgl-project/sglang/pull/18766</li>
+<li>[Perbaikan Bug] Tambahkan peringatan ketika indeks cache pengindeks NSA tidak cocok dalam modul PD oleh @ShangmingCai di https://github.com/sgl-project/sglang/pull/18727</li>
+<li>Mendukung model LingV2_5 oleh @ant-yy di https://github.com/sgl-project/sglang/pull/18598</li>
+<li>Prestasi [difusi]: mendukung backend perhatian SparseVideoGen2 oleh @tie-pilot-qxw di https://github.com/sgl-project/sglang/pull/17507</li>
+<li>[jadwal] Perbaiki pengembalian streaming customized_info oleh @yinghai di https://github.com/sgl-project/sglang/pull/18654</li>
+<li>Bersihkan tahapan pemutaran ulang yang tidak digunakan oleh @ispobock di https://github.com/sgl-project/sglang/pull/18788</li>
+<li>Sesuaikan alokasi cache mamba dengan @ispobock di https://github.com/sgl-project/sglang/pull/18786</li>
+<li>Tingkatkan pengujian gsm8k oleh @ispobock di https://github.com/sgl-project/sglang/pull/18791</li>
+<li>Bersihkan log debug untuk model Dering oleh @ispobock di https://github.com/sgl-project/sglang/pull/18793</li>
+<li>Menambahkan penjaga ketersediaan cuda oleh @mattteochen di https://github.com/sgl-project/sglang/pull/18480</li>
+<li>[difusi] refactor: gabungkan parameter default_dtype dan param_dtype yang berlebihan di pemuat FSDP oleh @mickqian di https://github.com/sgl-project/sglang/pull/18789</li>
+<li>perbaikan [difusi]: webui task_type diperiksa oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/18462</li>
+<li>[difusi] memperbaiki kesalahan ketik oleh @triple-mu di https://github.com/sgl-project/sglang/pull/18790</li>
+<li>Tugas [difusi]: gunakan operasi P2P batch dalam decoding paralel VAE oleh @mickqian di https://github.com/sgl-project/sglang/pull/18728</li>
+<li>[Kernel Slimming] Migrasi kernel repack GPTQ-Marlin ke JIT oleh @celve di https://github.com/sgl-project/sglang/pull/18543</li>
+<li>refactor keadaan paralel konteks oleh @dongjiyingdjy di https://github.com/sgl-project/sglang/pull/17213</li>
+<li>[perbaikan bug] memperbaiki kebocoran slot mamba ketika penjadwalan gagal dengan radix cache (#15840) oleh @kuafou di https://github.com/sgl-project/sglang/pull/16067</li>
+<li>memperbaiki cache kv bebas ganda untuk permintaan yang telah selesai dan dibebaskan selama preemption oleh @JD-ETH di https://github.com/sgl-project/sglang/pull/18694</li>
+<li>Perbarui pengguna yang diberitahukan di post_ci_failures_to_slack.py oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18817</li>
+<li>[FlashInfer] Bump versi FlashInfer dari 0.6.2 ke 0.6.3 oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18448</li>
+<li>Perbarui dasbor kinerja untuk tes malam oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18824</li>
+<li>[Perf] memfaktorkan ulang dukungan grafik cuda sepotong demi sepotong dari Qwen3-Next oleh @zminglei di https://github.com/sgl-project/sglang/pull/17613</li>
+<li>prestasi: tambahkan SGLANG_DISTRIBUTED_INIT_METHOD_OVERRIDE env var oleh @YazhiGao di https://github.com/sgl-project/sglang/pull/18743</li>
+<li>[PD-Disagg] Perbaiki gratis ganda ketika batch bawaan dibatalkan. oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18822</li>
+<li>Tambahkan kit pembatalan batas waktu untuk normal / elang. oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18815</li>
+<li>[Env] memusatkan vars hicache di environ.py oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/17204</li>
+<li>Tangani pembatalan untuk permintaan yang dicabut dalam antrian prealloc decode disagg oleh @qmzznbxhl di https://github.com/sgl-project/sglang/pull/18705</li>
+<li>[difusi][MUSA] perbaikan: kerusakan platform MUSA yang disebabkan oleh PR #13662 oleh @yeahdongcn di https://github.com/sgl-project/sglang/pull/18456</li>
+<li>Perbaiki/sebagian gen dari antrian tunggu yang melewatkan metadata oleh @JD-ETH di https://github.com/sgl-project/sglang/pull/17610</li>
+<li>[VLM][LLM] Optimalkan tma kernel triton leburan_moe oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/18782</li>
+<li>[AMD] Perbaiki Kesalahan Pembuatan sgl-model-gateway di ROCm Docker Rilis oleh @bingxche di https://github.com/sgl-project/sglang/pull/18836</li>
+<li>Kernel: optimalkan decoding metadata di backend multi-spesifikasi NSA dengan kernel yang menyatu oleh @Johnsonms di https://github.com/sgl-project/sglang/pull/17554</li>
+<li>Perbaiki encode_messages dsv32 oleh @whybeyoung di https://github.com/sgl-project/sglang/pull/18126</li>
+<li>Tambahkan tes ci untuk model cincin oleh @ispobock di https://github.com/sgl-project/sglang/pull/18829</li>
+<li>feat: Dukung <code>mrope_section</code> dengan <code>rope_type: &quot;yarn&quot;</code> oleh @raayandhar di https://github.com/sgl-project/sglang/pull/13313</li>
+<li>Aktifkan SGLANG_ENABLE_SPEC_V2 untuk pengujian decoding spekulatif setiap malam oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18719</li>
+<li>[kernel slimming] Pindahkan fast_hadamard_transform ke jit_kernel oleh @BBuf di https://github.com/sgl-project/sglang/pull/18475</li>
+<li>[Difusi] pilih dekode vae dengan <code>channels_last_3d</code> oleh @BBuf di https://github.com/sgl-project/sglang/pull/18540</li>
+<li>Tambahkan izin CI oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18847</li>
+<li>Perbaiki pemuatan model untuk DeepSeek-V3.2-AWQ oleh @bingps di https://github.com/sgl-project/sglang/pull/16907</li>
+<li>[Dok] Ubah notebook decoding spekulatif menjadi markdow oleh @alphabetc1 di https://github.com/sgl-project/sglang/pull/18395</li>
+<li>Model: Mendukung IBM Granite (Dense/Mamba + MoE) oleh @blazingbhavneek di https://github.com/sgl-project/sglang/pull/18040</li>
+<li>[FIX] Kompilasi kernel JIT yang benar pada GPU yang lebih baru dengan metadata driver yang sudah ketinggalan zaman. oleh @muse-coder di https://github.com/sgl-project/sglang/pull/18496</li>
+<li>[AMD] Fix/qwen3 5 amd tali cutedsl fallback oleh @andyluo7 di https://github.com/sgl-project/sglang/pull/18753</li>
+<li>[Perf] Tune MiniMax M2 menyatu dengan kernel moe pada GPU H100 oleh @zhendonghua di https://github.com/sgl-project/sglang/pull/18851</li>
+<li>kinerja: tambahkan konfigurasi tuning minimax-2.5 menyatu_moe untuk h20 oleh @zhangxiaolei123456 di https://github.com/sgl-project/sglang/pull/18833</li>
+<li>[difusi]: Aktifkan torch.compile untuk UlyssesAttention oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/18840</li>
+<li>memperbaiki bug pada kimi2.5 saat dp2 tp4 oleh @haowen-han di https://github.com/sgl-project/sglang/pull/18604</li>
+<li>Ekstrak dumper dan penundaan pra-pengisian menguji utilitas umum oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/18857</li>
+<li>Tambahkan tes dumper yang hilang oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/18859</li>
+<li>[AMD] Memperbaiki kegagalan pengujian 1-GPU setiap malam dan regresi bench_serving oleh @michaelzhang-ai di https://github.com/sgl-project/sglang/pull/18761</li>
+<li>[difusi] quant: tambahkan dukungan untuk svdquant dan nunchaku oleh @mickqian di https://github.com/sgl-project/sglang/pull/18549</li>
+<li>ubah npu.dockerfile oleh @chenxu214 di https://github.com/sgl-project/sglang/pull/18835</li>
+<li>[difusi]: Meningkatkan penggunaan kembali buffer offload berlapis dan penanganan penyimpanan bersama oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/18611</li>
+<li>fitur: menambahkan build commit ke alur kerja kernel sgl oleh @dougyster di https://github.com/sgl-project/sglang/pull/18853</li>
+<li>Aktifkan pemanasan cepat DeepGemm di CI untuk mencegah batas waktu cache dingin oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18823</li>
+<li>perbarui konfigurasi pra-komit oleh @SoluMilken di https://github.com/sgl-project/sglang/pull/18860</li>
+<li>perbaikan: perbarui log Blackwell/pesan kesalahan untuk menyertakan SM12x oleh @blake-snc di https://github.com/sgl-project/sglang/pull/18751</li>
+<li>perbaikan: tambahkan SM110 (Jetson AGX Thor) ke pemeriksaan kemampuan Blackwell oleh @WiwilZ di https://github.com/sgl-project/sglang/pull/18787</li>
+<li>tes: tambahkan tes untuk Modelopt FP8 di SM90 oleh @ zack041 di https://github.com/sgl-project/sglang/pull/18463</li>
+<li>fix_get_quant_method_in_fused_moe_condition oleh @tom-zju di https://github.com/sgl-project/sglang/pull/18459</li>
+<li>Gunakan port nccl sementara melalui get_free_port() oleh @chanh di https://github.com/sgl-project/sglang/pull/18009</li>
+<li>prestasi: mengekspos kebijakan hashing yang konsisten di router Python argumen CLI oleh @bledden di https://github.com/sgl-project/sglang/pull/17972</li>
+<li>Tingkatkan opsi profiler untuk bench_serving oleh @akhilg-nv di https://github.com/sgl-project/sglang/pull/16991</li>
+<li>Perbaiki libnuma.so tidak keluar oleh @QiuMike di https://github.com/sgl-project/sglang/pull/15355</li>
+<li>perbaikan (sgl-kernel): mendukung pramuat runtime CUDA 13 untuk DGX Spark oleh @blake-snc di https://github.com/sgl-project/sglang/pull/18747</li>
+<li>fix(sgl-kernel): gunakan &gt;= 120 untuk pengiriman kernel SM12x CUDA oleh @blake-snc di https://github.com/sgl-project/sglang/pull/18750</li>
+<li>Buat ascend_npu_qwen3_5_examples.md oleh @chenxu214 di https://github.com/sgl-project/sglang/pull/18864</li>
+<li>Perbarui ascend_npu_support.rst oleh @chenxu214 di https://github.com/sgl-project/sglang/pull/18868</li>
+<li>Tambahkan keterampilan claude untuk sgl-kernel dan jit-kernel oleh @BBuf di https://github.com/sgl-project/sglang/pull/18855</li>
+<li>Nsa trtllm dukungan mla sparse fp8 dengan Deepseek v3.2 NVFP4 oleh @rainj-me di https://github.com/sgl-project/sglang/pull/18389</li>
+<li>perbaikan: akhiran tanggal dev setiap malam oleh @dougyster di https://github.com/sgl-project/sglang/pull/18873</li>
+<li>[VLM] Optimalkan penyematan putar Ernie4.5-VL dengan kernel triton yang menyatu oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/18856</li>
+<li>Perbaikan [difusi]: hindari menyimpan output untuk permintaan pemanasan oleh @mickqian di https://github.com/sgl-project/sglang/pull/18867</li>
+<li>[difusi] refactor: refactor server_args menyesuaikan dan memvalidasi logika oleh @mickqian di https://github.com/sgl-project/sglang/pull/18863</li>
+<li>[Diff]: mendukung variabel lingkungan SGLANG_TORCH_PROFILER_DIR untuk direktori log profiler oleh @Johnsonms di https://github.com/sgl-project/sglang/pull/18454</li>
+<li>[AMD] MORI-EP inter kernel type switch oleh @Duyi-Wang di https://github.com/sgl-project/sglang/pull/18437</li>
+<li>Flip dumper untuk menonaktifkan secara default dan memfaktorkan ulang penanganan lingkungan oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/18878</li>
+<li>Ubah format keluaran dump menjadi dict dengan nilai dan metadata oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/18879</li>
+<li>Kumpulkan metadata tingkat atas untuk membuang keluaran oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/18880</li>
+<li>Mendukung pembuangan gradien, parameter, nilai malas oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/18881</li>
+<li>perbaikan: menyatukan pipa pembuatan gambar docker oleh @dougyster di https://github.com/sgl-project/sglang/pull/18814</li>
+<li>perbaikan: menambahkan pencatatan kinerja untuk difusi malam hari oleh @dougyster di https://github.com/sgl-project/sglang/pull/18023</li>
+<li>Perbaiki kegagalan malam test_lora_qwen3: ganti adaptor dengan add_tokens oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18884</li>
+<li>Perbarui ascend_npu_qwen3_5_examples.md oleh @realray808 di https://github.com/sgl-project/sglang/pull/18888</li>
+<li>[Diffusi] Memperbaiki aliasing snapshot bobot LoRA yang dipisahkan oleh @ChangyiYang di https://github.com/sgl-project/sglang/pull/18883</li>
+<li>Memperbaiki registrasi prosesor GLM-4V ketika glm_ocr tidak tersedia oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18885</li>
+<li>[Kernel JIT] hd=512.1024 dalam norma JIT QK (berbasis cta) oleh @vincentzed di https://github.com/sgl-project/sglang/pull/17515</li>
+<li>[difusi] logging: meningkatkan logging vram puncak oleh @mickqian di https://github.com/sgl-project/sglang/pull/18865</li>
+<li>Kembalikan &quot;[difusi]: Tingkatkan penggunaan kembali buffer offload berlapis dan penanganan penyimpanan bersama&quot; oleh @mickqian di https://github.com/sgl-project/sglang/pull/18866</li>
+<li>[Model] Tambahkan Qwen3ForRewardModel dan perbaiki Qwen3ForSequenceClassification oleh @shvmjndl di https://github.com/sgl-project/sglang/pull/17992</li>
+<li>[Perf] ~9,5x lebih cepat pemuatan bobot Blackwell MXFP4 MoE oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18858</li>
+<li>[difusi] [Wan]: memperbaiki backend perhatian jarang yang diterapkan ke perhatian silang oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/17596</li>
+<li>refactor backend transfer FAKE dan hapus parameter --disaggregation-decode-enable-fake-auto oleh @Estrella-xx di https://github.com/sgl-project/sglang/pull/18345</li>
+<li>[2/N] Refaktor Kuantisasi: Skema MoE tensor terkompresi oleh @TamirBaydasov di https://github.com/sgl-project/sglang/pull/17503</li>
+<li>Perbaiki modelopt FP8 buat bobot oleh @danielafrimi di https://github.com/sgl-project/sglang/pull/18447</li>
+<li>Perbaiki pakar bersama yang menyatu dengan GLM-5 oleh @FrankMinions di https://github.com/sgl-project/sglang/pull/18804</li>
+<li>[difusi]: memperbaiki kerusakan penjadwal pada pesan ZMQ dengan jumlah bingkai yang tidak terduga sebesar @Ratish1 di https://github.com/sgl-project/sglang/pull/17890</li>
+<li>Sesuaikan Qwen2Model._update_causal_mask untuk transformator==4.57.1 oleh @pansicheng di https://github.com/sgl-project/sglang/pull/18774</li>
+<li>Operator [difusi]: menyatukan impl penyematan putar oleh @triple-mu di https://github.com/sgl-project/sglang/pull/18164</li>
+<li>[lain-lain] menambahkan bidang metadata di UpdateWeightFromDiskReqInput oleh @happierpig di https://github.com/sgl-project/sglang/pull/18821</li>
+<li>Lewati test_tool_choice_required_non_streaming yang tidak stabil untuk Mistral oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18889</li>
+<li>[AMD] Memperbaiki kerusakan RotaryEmbedding pada AMD/ROCm (regresi dari #17934) oleh @michaelzhang-ai di https://github.com/sgl-project/sglang/pull/18903</li>
+<li>[TBO] memperbaiki grafik cuda sesekali menjadi bug yang dinonaktifkan oleh @billishyahao di https://github.com/sgl-project/sglang/pull/18320</li>
+<li>[Diffusion] [NPU] [Doc] Tambahkan dokumentasi NPU untuk sglang-diffusion oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/18894</li>
+<li>Kembalikan &quot;[AMD] Perbaiki kerusakan RotaryEmbedding pada AMD/ROCm (regresi dari #17934)&quot; oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/18922</li>
+<li>[difusi]: memperbaiki backend video jarang gen 2 yang diterapkan ke perhatian silang oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/18900</li>
+<li>[Diffusi] Perbaiki dapatkan nama model ketika jalur lokal model diakhiri dengan &quot;/&quot; oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/18918</li>
+<li>ROCm menggunakan rotary_embedding dari sgl-kernel oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/18920</li>
+<li>[Difusi] [NPU] Perbaiki CI yang dijalankan oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/18921</li>
+<li>Kembalikan &quot;operator [difusi]: satukan impl penyematan putar&quot; oleh @mickqian di https://github.com/sgl-project/sglang/pull/18929</li>
+<li>[PCG] mendukung grafik cuda sepotong-sepotong untuk model kimi-linear oleh @zminglei di https://github.com/sgl-project/sglang/pull/18849</li>
+<li>[difusi]: MOVA torch.compile dipilih oleh @triple-mu di https://github.com/sgl-project/sglang/pull/18914</li>
+<li>[gRPC] Memperbaiki startup penjadwal yang rusak oleh refactor paralel konteks oleh @slin1237 di https://github.com/sgl-project/sglang/pull/18933</li>
+<li>[difusi] perbarui pemilik kode oleh @ping1jing2 di https://github.com/sgl-project/sglang/pull/18495</li>
+<li>[3/N] Refaktor Kuantisasi: Skema ModelSlim MoE oleh @TamirBaydasov di https://github.com/sgl-project/sglang/pull/17993</li>
+<li>fix(glm-image): konfigurasi GPU T5 tunggal + dukungan SP untuk laten 4D (#18… oleh @Nickcp39 di https://github.com/sgl-project/sglang/pull/18739</li>
+<li>Perbaiki bench_serving awalan bersama yang dihasilkan oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/18769</li>
+<li>Perbaiki benchmark_sglang_fused_moe_triton.py oleh @satyamk7054 di https://github.com/sgl-project/sglang/pull/18940</li>
+<li>pembersihan pencatatan metrik pra-pengisian untuk memperbaiki metrik dp-attn oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/18778</li>
+<li>feat: tambahkan cuda core dump CI warpper oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18909</li>
+<li>Refactor sampler: Gunakan fungsi hash yang lebih baik untuk pengambilan sampel deterministik dan pengiriman yang jelas untuk jalur pengambilan sampel probs/logprobs/logits oleh @merrymercy di https://github.com/sgl-project/sglang/pull/18915</li>
+<li>Perbaiki tes eval yang tidak menangkap kegagalan peluncuran server oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18886</li>
+<li>Tampilkan parameter prioritas di Engine.generate() dan Engine.async_generate() oleh @PeaBrane di https://github.com/sgl-project/sglang/pull/18944</li>
+<li>feat: [Qwen3.5] Mendukung kuantisasi FP8 berdasarkan blok dan adaptasi model oleh @zju-stu-lizheng di https://github.com/sgl-project/sglang/pull/18926</li>
+<li>Kembalikan &quot;Perbaiki bench_serving awalan bersama yang dihasilkan&quot; oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18956</li>
+<li>feat: tambahkan dukungan nsa dan swa disagg dengan nixl oleh @nealvaidya di https://github.com/sgl-project/sglang/pull/18939</li>
+<li>[feat] Tambahkan parameter return_routed_experts ke async_generate untuk paritas dengan hasilkan oleh @Aphoh di https://github.com/sgl-project/sglang/pull/18508</li>
+<li>[Refactor] Perbaiki pengujian dan bersihkan kode hicache dengan @DarkSharpness di https://github.com/sgl-project/sglang/pull/18555</li>
+<li>[difusi] refactor: menyatukan konstruksi SamplingParams dan meningkatkan tipe pengembalian DiffGenerator oleh @mickqian di https://github.com/sgl-project/sglang/pull/18928</li>
+<li>Model penalaran memperbaiki dokumen oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/18963</li>
+<li>Hapus sumber ekstensi PyTorch fast-hadamard-transform yang tidak digunakan oleh @BBuf di https://github.com/sgl-project/sglang/pull/18927</li>
+<li>[Perbaikan kecil] Perbaikan super kecil mul_add bug forward yang naif oleh @BBuf di https://github.com/sgl-project/sglang/pull/18964</li>
+<li>Aktifkan fa3 PDL dengan mengkompilasinya dengan flag yang sesuai oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/18756</li>
+<li>[AMD] ROCm7.2: Tambahkan /sgl-workspace/aiter ke PYTHONPATH oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/18972</li>
+<li>[BUG] Memfaktorkan ulang logika penyelesaian tugas dalam fungsi benchmark untuk pembuatan multimodal oleh @zijiexia di https://github.com/sgl-project/sglang/pull/18948</li>
+<li>Tambahkan dukungan DP ViT untuk Kimi K2.5 oleh @yhyang201 di https://github.com/sgl-project/sglang/pull/18689</li>
+<li>[Perbaiki] Tambahkan dukungan kepala lm lora terikat (untuk kebutuhan model Qwen2.5, Gemma, dll) oleh @yushengsu-thu di https://github.com/sgl-project/sglang/pull/18634</li>
+<li>[4/N] Refaktor Kuantisasi: Skema Quark MoE oleh @TamirBaydasov di https://github.com/sgl-project/sglang/pull/18252</li>
+<li>[Fitur] Mengimplementasikan update_weights_from_disk untuk SGLang-D (Diffusion… oleh @dreamyang-liu di https://github.com/sgl-project/sglang/pull/18306</li>
+<li>[Dok] Tambahkan <code>flashinfer_deepgemm</code> ke <code>--fp8-gemm-backend</code> oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18982</li>
+<li>Perbaiki tes divergensi Qwen3-Next KL yang tidak stabil dengan mengembalikan rilis slot mamba oleh @alisonshao di https://github.com/sgl-project/sglang/pull/18910</li>
+<li>[AMD] Perbaiki mi35x dsv32 mtp nightly oleh @bingxche di https://github.com/sgl-project/sglang/pull/18978</li>
+<li>Tambahkan salinan nol batch ke backend NIXL oleh @hxieustc di https://github.com/sgl-project/sglang/pull/18850</li>
+<li>[Qwen3.5] Aktifkan pos pemeriksaan nvfp4 dengan @hlu1 di https://github.com/sgl-project/sglang/pull/18937</li>
+<li>Perbaiki Kesalahan PCG MoE oleh @Oasis-Git di https://github.com/sgl-project/sglang/pull/17739</li>
+<li>Feat/tambahkan panggilan kernel pembaruan status selektif oleh @shaharmor98 di https://github.com/sgl-project/sglang/pull/18070</li>
+<li>[RadixTree] [4/N Refactor]: Pindahkan Available_and_evictable_str ke masing-masing kelas cache radix oleh @pansicheng di https://github.com/sgl-project/sglang/pull/17852</li>
+<li>[Difusi] Refactor kernel triton difusi oleh @BBuf di https://github.com/sgl-project/sglang/pull/18966</li>
+<li>[Perbaiki] Memperbaiki peringkat yang digunakan dalam pelaksana paralel ketika aktifkan_cfg_parallel salah oleh @Prozac614 di https://github.com/sgl-project/sglang/pull/18975</li>
+<li>[Diffusion] [NPU] Aktifkan profiler di NPU oleh @ Makcum888e di https://github.com/sgl-project/sglang/pull/17807</li>
+<li>Pindahkan validasi permintaan lora ke tokenizer_manager dari server oleh @satyamk7054 di https://github.com/sgl-project/sglang/pull/18962</li>
+<li>Tugas [difusi]: meningkatkan penggunaan memori pada GPU tingkat konsumen oleh @mickqian di https://github.com/sgl-project/sglang/pull/18997</li>
+<li>[difusi] CI: aktifkan pemanasan sebagai default oleh @mickqian di https://github.com/sgl-project/sglang/pull/19010</li>
+<li>Tambahkan dukungan model SDR oleh @chengshuang18 di https://github.com/sgl-project/sglang/pull/18318</li>
+<li>[spec v2]Perbaiki torch gc indeks masa depan oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/18958</li>
+<li>Kembalikan &quot;Tambahkan dukungan model SDAR&quot; oleh @ch-wan di https://github.com/sgl-project/sglang/pull/19032</li>
+<li>Daftarkan tensor dengan memori simetris untuk qwen oleh @nvcastet di https://github.com/sgl-project/sglang/pull/18643</li>
+<li>Memperbaiki alokasi KV cepat yang panjang dengan kembali ke API asli obor ketika melebihi batas tensor Triton sebesar @ch-wan di https://github.com/sgl-project/sglang/pull/18250</li>
+<li>Perbaiki autotune flashinfer untuk hanya membungkus run_once() oleh @ch-wan di https://github.com/sgl-project/sglang/pull/19004</li>
+<li>Mendukung pembersihan dump sebelumnya di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19013</li>
+<li>Memberi petunjuk kepada pengguna ketika salah menjalankannya dengan peringkat parsial di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19014</li>
+<li>Mendukung keluaran dump yang diambil dan kontrol keluaran konsol di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19017</li>
+<li>Mendukung pemfilteran label di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19018</li>
+<li>Tingkatkan konfigurasi dan penguraian env di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19034</li>
+<li>Mendukung pengaturan ulang dan peningkatan titik akhir HTTP untuk dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19046</li>
+<li>Dukungan menggunakan port SGLang di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19038</li>
+<li>Dukungan fitur/sdar oleh @chengshuang18 di https://github.com/sgl-project/sglang/pull/19044</li>
+<li>[Perbaiki] [Qwen3.5] Teruskan max_mamba_cache_size ke kumpulan mamba di jalur dekode disagregasi oleh @ YAMY1234 di https://github.com/sgl-project/sglang/pull/19002</li>
+<li>[AMD] Ganti msgpack dengan msgspec di MORI-IO oleh @Duyi-Wang di https://github.com/sgl-project/sglang/pull/19007</li>
+<li>perbaiki lint di main oleh @ch-wan di https://github.com/sgl-project/sglang/pull/19052</li>
+<li>fitur: alur kerja patch docker oleh @dougyster di https://github.com/sgl-project/sglang/pull/19025</li>
+<li>Perbaiki lint di main oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19054</li>
+<li>Pencatatan [difusi]: mencatat mem yang tersedia saat setiap tahap dimulai di tingkat debug oleh @mickqian di https://github.com/sgl-project/sglang/pull/18998</li>
+<li>[kernel jit] Mendukung kernel jit per_token_group_quant_8bit oleh @yuan-luo di https://github.com/sgl-project/sglang/pull/18905</li>
+<li>[difusi] feat: mendukung nunchaku untuk Z-Image-Turbo dan flux.1 (int4) oleh @mickqian di https://github.com/sgl-project/sglang/pull/18959</li>
+<li>Perbaiki jalur cache NSA FP8 KV untuk kedua-trtllm MHA one-shot oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18931</li>
+<li>[Perbaiki] JANGAN lewati save_kv_cache untuk dllm oleh @DarkSharpness di https://github.com/sgl-project/sglang/pull/19020</li>
+<li>[Perbaiki] Jalankan autotune FlashInfer pada streaming non-default untuk kompatibilitas NCCL 2.29+ oleh @nvcastet di https://github.com/sgl-project/sglang/pull/18987</li>
+<li>Perbaiki adjust_num_token_non_padded_for_attn_tp mengembalikan tensor CPU oleh @ch-wan di https://github.com/sgl-project/sglang/pull/19051</li>
+<li>[AMD] mendukung dua batch yang tumpang tindih untuk mori ep oleh @billishyahao di https://github.com/sgl-project/sglang/pull/17953</li>
+<li>[prestasi] feat: dukung swa di trtllm_mha oleh @LuYanFCP di https://github.com/sgl-project/sglang/pull/18970</li>
+<li>Tambahkan kumpulan data awalan bersama yang dihasilkan di bench_one_batch oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/18986</li>
+<li>[GPT-OSS] mendukung kuantisasi online fp8 untuk gpt-oss bf16 oleh @zminglei di https://github.com/sgl-project/sglang/pull/18988</li>
+<li>Refaktor buffer input grafik oleh @ch-wan di https://github.com/sgl-project/sglang/pull/18991</li>
+<li>[DSv32] Perbaiki kompatibilitas MTP dan CP oleh @vladnosiv di https://github.com/sgl-project/sglang/pull/19062</li>
+<li>Memperbaiki bug di pra-alokasi symm mem default oleh @nvcastet di https://github.com/sgl-project/sglang/pull/19082</li>
+<li>Hapus kesalahan dllm dan dokumen difusi di basic_useage oleh @zhaochenyang20 di https://github.com/sgl-project/sglang/pull/19105</li>
+<li>[Kuantisasi] Mendukung format config.json quantization_config, memperbaiki pencocokan pengecualian_modules, dan memperbaiki pemuatan skala cache KV untuk Nemotron oleh @danielafrimi di https://github.com/sgl-project/sglang/pull/18546</li>
+<li>[difusi] refactor: mengurangi redundansi dan meningkatkan tahap api oleh @mickqian di https://github.com/sgl-project/sglang/pull/19060</li>
+<li>[FEAT] Tambahkan titik akhir API yang kompatibel dengan Anthropic oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/18630</li>
+<li>Prestasi [difusi]: mendukung penerusan jalur komponen melalui argumen server oleh @mickqian di https://github.com/sgl-project/sglang/pull/19108</li>
+<li>[Fitur] menulis ulang inti tali; hapus ketergantungan flashinfer oleh @DarkSharpness di https://github.com/sgl-project/sglang/pull/18844</li>
+<li>[Diffusi] Restrukturisasi dan bersihkan penyematan putaran Difusi oleh @BBuf di https://github.com/sgl-project/sglang/pull/19064</li>
+<li>memperbaiki penanganan alat di OpenAIServingChat oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/18996</li>
+<li>memperbaiki pola regex KimiK2Detector dengan re.DOTALL oleh @ JustinTong0323 di https://github.com/sgl-project/sglang/pull/19120</li>
+<li>Tampilan [sgl] dapat menampung memori terlalu lama dan memperkenalkan memori besar oleh @bixue2010 di https://github.com/sgl-project/sglang/pull/19109</li>
+<li>[FlashInfer] Ganti FlashInfer semua pengurangan fusi ke API terpadu oleh @mmangkad di https://github.com/sgl-project/sglang/pull/18341</li>
+<li>[Refactor] Benchmark Fase 1: ekstrak utilitas dan kumpulan data dari bench_serving oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/19077</li>
+<li>[Benchmark] Hapus ekspor ulang dari bench_serving.py oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/19130</li>
+<li>Kembalikan &quot;[jit kernel] Mendukung per_token_group_quant_8bit jit kernel&quot; oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/19131</li>
+<li>Perbaiki dev Docker build OOM di ARM64 cu13 dengan menambahkan sistem docker yang dipangkas oleh @Kangyan-Zhou di https://github.com/sgl-project/sglang/pull/18947</li>
+<li>[Perbaikan] Perbaikan cepat untuk int32 overflow di send_kvcache_slice Kue Bulan oleh @ YAMY1234 di https://github.com/sgl-project/sglang/pull/19076</li>
+<li>[difusi] Adaptasi FP8 linear ke fitur sgld (Rebase) oleh @fy1214 di https://github.com/sgl-project/sglang/pull/17023</li>
+<li>[BUG] [DLLM] Nilai max_running_requests oleh @blazingbhavneek di https://github.com/sgl-project/sglang/pull/18740 tidak ada</li>
+<li>Perbaiki perhatian spesifikasi v2+dp di backend nsa oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/19134</li>
+<li>[Qwen3-Next] Aktifkan juga menyatu_qkvzba_split_reshape_cat untuk pra-pengisian oleh @ YAMY1234 di https://github.com/sgl-project/sglang/pull/18917</li>
+<li>[PD] Ubah dtype metadata bootstrap_room dari int64 menjadi uint64 oleh @ShangmingCai di https://github.com/sgl-project/sglang/pull/19141</li>
+<li>Refactor dumper dan ubah on_forward_pass_start API oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19065</li>
+<li>Mendukung dumping non-intrusif di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19068</li>
+<li>Dukungan mengaktifkan dump parsial yang tidak mengganggu di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19069</li>
+<li>Anotasi konteks secara otomatis di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19071</li>
+<li>Ekstrak plugin kerangka kerja di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19072</li>
+<li>Tingkatkan mekanisme pengait di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19073</li>
+<li>Konfigurasikan dan panggil dumper di logika SGLang utama dengan @fzyzcjy di https://github.com/sgl-project/sglang/pull/19093</li>
+<li>Mendukung dumper multi lokasi, bernama pembersihan exp, konfigurasi argparse oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19094</li>
+<li>Tingkatkan reset, nyatakan, http di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19095</li>
+<li>Perbaiki file besar yang salah dan tangani reset kait yang tidak mengganggu di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19124</li>
+<li>[DSv32] [GLM5] Meningkatkan Kualitas Model dengan Menghindari Kehilangan Presisi FP32 di <code>weights_proj</code> oleh @zianglih di https://github.com/sgl-project/sglang/pull/19041</li>
+<li>Mendukung penguraian tensor inti kwarg dan megatron di dumper oleh @fzyzcjy di https://github.com/sgl-project/sglang/pull/19138</li>
+<li>Tugas [difusi]: pembersihan kecil oleh @mickqian di https://github.com/sgl-project/sglang/pull/19123</li>
+<li>[difusi] CI: santaikan ambang batas pemeriksaan kinerja oleh @mickqian di https://github.com/sgl-project/sglang/pull/19154</li>
+<li>Memperbaiki file metrik JSONL yang rusak karena penulisan bersamaan oleh @talorabr di https://github.com/sgl-project/sglang/pull/19011</li>
+<li>[difusi] refactor: ganti nama server jalur model terkuantisasi arg oleh @mickqian di https://github.com/sgl-project/sglang/pull/19142</li>
+<li>Kembalikan &quot;[AMD] mendukung dua batch yang tumpang tindih untuk mori ep #17953&quot; oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/19161</li>
+<li>perbaikan (difusi): menerapkan validasi input_reference yang ketat untuk T2V oleh @Ratish1 di https://github.com/sgl-project/sglang/pull/14825</li>
+<li>Kembalikan &quot;Refaktor buffer input grafik (#18991)&quot; oleh @Fridge003 di https://github.com/sgl-project/sglang/pull/19173</li>
+<li>Perbarui rocm7.2 Dockerfile untuk menginstal amdsmi untuk Inisialisasi QuickReduce oleh @ clintg6 di https://github.com/sgl-project/sglang/pull/19091</li>
+<li>Perbaiki bench_one_batch_server dengan memindahkan pernyataan cetak oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/19175</li>
+<li>[AMD] Penyetelan dan pembersihan ENV Flags oleh @HaiShaw di https://github.com/sgl-project/sglang/pull/19176</li>
+<li>[Diffusi] Deteksi jalur VAE khusus Flux2 dari path_komponen oleh @ChangyiYang di https://github.com/sgl-project/sglang/pull/19170</li>
+<li>[ROCm] Gunakan jalur unreg untuk pengurangan semua kustom selama pengambilan grafik CUDA oleh @zyzshishui di https://github.com/sgl-project/sglang/pull/19162</li>
+<li>Atur ulang logika topk untuk membersihkan kode dan mengekspos pakar logika oleh @ ocss884 di https://github.com/sgl-project/sglang/pull/16945</li>
+<li>Gunakan grup warp mma tunggal untuk q_len pendek di FA untuk mengoptimalkan kinerja decoding oleh @Qiaolin-Yu di https://github.com/sgl-project/sglang/pull/18985</li>
+<li>[NPU] ubah sgl-kernel-npu ke 2026.02.01.post2 oleh @iforgetmyname di https://github.com/sgl-project/sglang/pull/19178</li>
+<li>[Refactor] Pisahkan rotary_embedding.py menjadi paket modular oleh @BBuf di https://github.com/sgl-project/sglang/pull/19144</li>
+<li>[Difusi] Cocokkan gaya nama modul rotary_embedding oleh @BBuf di https://github.com/sgl-project/sglang/pull/19179</li>
+<li>[Kernel Slimming] Migrasi kernel repack AWQ marlin ke JIT oleh @celve di https://github.com/sgl-project/sglang/pull/18949</li>
+<li>[PD-Disagg] Mendukung permintaan peringkat dp dari server bootstrap. oleh @hnyls2002 di https://github.com/sgl-project/sglang/pull/19168</li>
+<li>tambahkan pengguna ci baru oleh @narutolhy di https://github.com/sgl-project/sglang/pull/19133</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@00fish0 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17265
+*@1195343015 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18535</li>
+<li>@1am9trash memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18488</li>
+<li>@22dimensions memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18017</li>
+<li>@2JooYeon memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18552</li>
+<li>@Aphoh memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18508</li>
+<li>@BJWang-ant memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16043</li>
+<li>@ BourneSun0527 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18553</li>
+<li>@Ch3ngY1 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18163</li>
+<li>@ChangyiYang memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18883</li>
+<li>@CloudRipple memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17704</li>
+<li>@DiweiSun memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/11712</li>
+<li>@DotSlash-A memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16969</li>
+<li>@Duyi-Wang memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18437</li>
+<li>@EduardDurech memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/15682</li>
+<li>@Estrella-xx memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17811</li>
+<li>@Evrard-Nil memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17813</li>
+<li>@FrankMinions memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18804</li>
+<li>@HaiShaw memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18101</li>
+<li>@HanHan009527 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18091</li>
+<li>@HandH1998 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16892</li>
+<li>@Hide-on-bushsh memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17922</li>
+<li>@JD-ETH memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18694</li>
+<li>@JiaruiChang5268 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17007</li>
+<li>@Lollipop memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18024</li>
+<li>@LuYanFCP memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18970</li>
+<li>@Lzy17 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17183</li>
+<li>@Mahdi-CV memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17040</li>
+<li>@ Makcum888e memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17584</li>
+<li>@McZyWu memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16866</li>
+<li>@MikkoParkkola memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17816</li>
+<li>@Nickcp39 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18739</li>
+<li>@PeaBrane memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18944</li>
+<li>@RangerCD memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17929</li>
+<li>@RubiaCx memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18026</li>
+<li>@RunningLeon memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17939</li>
+<li>@Simon-Li memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17430</li>
+<li>@SoluMilken memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18860</li>
+<li>@ Sugar920 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17952</li>
+<li>@TTThanos memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17866</li>
+<li>@TamirBaydasov memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17503</li>
+<li>@WiwilZ memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18787</li>
+<li>@YazhiGao memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18743</li>
+<li>@ZhenshengWu memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17540</li>
+<li>@ZiguanWang memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16225</li>
+<li>@aaaandychen memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16781</li>
+<li>@airMeng memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/13561</li>
+<li>@ajpqs memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/14765</li>
+<li>@akao-amd memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18698</li>
+<li>@akhilg-nv memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/16758</li>
+<li>@amote-i memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17573</li>
+<li>@andyluo7 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18753</li>
+<li>@ant-yy memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18598</li>
+<li>@aurickq memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18152</li>
+<li>@billishyahao memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18320</li>
+<li>@bingps memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16907</li>
+<li>@bixue2010 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17781</li>
+<li>@blake-snc memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18751</li>
+<li>@blazingbhavneek memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18687</li>
+<li>@bledden memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17972</li>
+<li>@cctry memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17850</li>
+<li>@celve memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17889</li>
+<li>@chanh memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18009</li>
+<li>@ chengshuang18 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18318</li>
+<li>@ chenxu214 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17511</li>
+<li>@cicirori memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18064</li>
+<li>@ clintg6 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/19091</li>
+<li>@cswuyg memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17974</li>
+<li>@debo3 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18396</li>
+<li>@dongjiyingdjy memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17213</li>
+<li>@dreamyang-liu memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18306</li>
+<li>@dutsc memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17301</li>
+<li>@edwardzjl memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18171</li>
+<li>@fsygd memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17751</li>
+<li>@fy1214 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17023</li>
+<li>@gaopengff memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/14592</li>
+<li>@gingerXue memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17499</li>
+<li>@ glenliu21 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17464</li>
+<li>@gongyisheng memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17690</li>
+<li>@hammersam memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17747</li>
+<li>@haojin2 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18045</li>
+<li>@haowen-han memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18604</li>
+<li>@happierpig memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18821</li>
+<li>@hsuchifeng memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17744</li>
+<li>@hxieustc memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18850</li>
+<li>@jhinpan memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17863</li>
+<li>@jianyingzhu memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/14717</li>
+<li>@jiashaokun-1 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17025</li>
+<li>@joearedmond memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17786</li>
+<li>@kaixih memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18025</li>
+<li>@kartikx memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17273</li>
+<li>@klhhhhh memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18131</li>
+<li>@klshuster memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18273</li>
+<li>@koush memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18011</li>
+<li>@kuafou memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18207</li>
+<li>@laixinn memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17065</li>
+<li>@lawtherWu memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/15381</li>
+<li>@lingebeng memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17699</li>
+<li>@ luke396 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17118</li>
+<li>@maning00 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/14626</li>
+<li>@mansoor-s memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17434</li>
+<li>@ maocheng23 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18512</li>
+<li>@mattteochen memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18000</li>
+<li>@mengchengTang memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17545</li>
+<li>@michaelzhang-ai memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17523</li>
+<li>@mmangkad memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17662</li>
+<li>@muse-coder memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18496</li>
+<li>@nanjiangwill memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17286</li>
+<li>@nono-Sang memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17140</li>
+<li>@nvcastet memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17089</li>
+<li>@ovidiusm memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17654</li>
+<li>@pansicheng memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18155</li>
+<li>@ping1jing2 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18495</li>
+<li>@pokymono memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17888</li>
+<li>@polisettyvarma memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/10021</li>
+<li>@ qianyue76 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18095</li>
+<li>@qmzznbxhl memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18705</li>
+<li>@raayandhar memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/13313</li>
+<li>@ realray808 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18888</li>
+<li>@rootonchair memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18560</li>
+<li>@shaharmor98 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17700</li>
+<li>@shvmjndl memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17806</li>
+<li>@sleepcoo memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/14607</li>
+<li>@sogalin memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17656</li>
+<li>@strgrb memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17508</li>
+<li>@talorabr memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/19011</li>
+<li>@tc-mb memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/9610</li>
+<li>@tianchongchong memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17858</li>
+<li>@tie-pilot-qxw memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17507</li>
+<li>@tom-zju memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18459</li>
+<li>@triple-mu memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17834</li>
+<li>@ tugot17 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17777</li>
+<li>@vedantjh2 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17780</li>
+<li>@wangfakang memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17756</li>
+<li>@wenchen76 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/7839</li>
+<li>@xiaobaicxy memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18657</li>
+<li>@ xiaoweiw-nv memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17198</li>
+<li>@xiaoyewww memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18317</li>
+<li>@xu-yfei memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17076</li>
+<li>@xvyaward memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16294</li>
+<li>@xyjixyjixyji memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17347</li>
+<li>@ ycchen-tw memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16521</li>
+<li>@yefei12 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/15119</li>
+<li>@yingluosanqian memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18038</li>
+<li>@yunkchen memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17129</li>
+<li>@zack041 memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/18240</li>
+<li>@zackyoray memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17146</li>
+<li>@ zhangxiaolei123456 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18833</li>
+<li>@ zhangxin81 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/16725</li>
+<li>@zhaochenyang20 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18390</li>
+<li>@zhaohaidao memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18096</li>
+<li>@zhendonghua memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17891</li>
+<li>@zianglih memberikan kontribusi pertamanya di https://github.com/sgl-project/sglang/pull/17688</li>
+<li>@zijiexia memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17663</li>
+<li>@zju-stu-lizheng memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/17624</li>
+<li>@ zwang86 memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/18225</li>
+<li>@zzhbrr memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/10707</li>
+<li>@zzzzzzzxh memberikan kontribusi pertama mereka di https://github.com/sgl-project/sglang/pull/15363
+<strong>Changelog Penuh</strong>: https://github.com/sgl-project/sglang/compare/v0.5.8...v0.5.9</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/sgl-project/sglang">sgl-project/sglang</a> · <code>v0.5.9</code> · 24-02-2026 · <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/sglang/0.5.10"> <span class="k">← Berikutnya</span> <span class="t">v0.5.10</span> </a> <a href="/releases/sglang/0.5.8"> <span class="k">Sebelumnya →</span> <span class="t">v0.5.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener"> <span>sgl-project/sglang</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Dukungan Model Baru</a><a href="#" class>SGLang-Difusi</a><a href="#" class>Kinerja</a><a href="#" class>Disagregasi Prefill-Decode</a><a href="#" class>Difusi LLM (dLLM)</a><a href="#" class>Penguraian Kode Spekulatif</a><a href="#" class>Ketergantungan</a><a href="#" class>Perangkat Keras AMD</a><a href="#" class>NPU/Naik</a><a href="#" class>Bagian Belakang CPU</a><a href="#" class>Pelangsing Kernel</a><a href="#" class>Dokumentasi</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/sglang/0.5.23"> <span class="v">v0.5.23</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/sglang/0.5.22"> <span class="v">v0.5.22</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/sglang/0.5.21"> <span class="v">v0.5.21</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/sglang/0.5.20"> <span class="v">v0.5.20</span> <span class="d">26-09-18</span> </a> </li><li> <a href="/releases/sglang/0.5.19"> <span class="v">v0.5.19</span> <span class="d">26-09-05</span> </a> </li><li> <a href="/releases/sglang/0.5.18"> <span class="v">v0.5.18</span> <span class="d">26-08-22</span> </a> </li><li> <a href="/releases/sglang/0.5.17"> <span class="v">v0.5.17</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/sglang/0.5.16"> <span class="v">v0.5.16</span> <span class="d">26-07-25</span> </a> </li> </ul> <a href="/id/releases/sglang" class="mono rail-all"> Lihat semua 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

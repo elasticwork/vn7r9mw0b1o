@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>seatunnel 2.3.4 — STAGS NextStack</title><meta name="description" content="[Core] [API] Fixed generic class loss for lists (#4421) · [Starter] Fix the problem of ',' being divided in [] (#5401) · [Core] [API] Fix ReadonlyConfig lose key error (#5565)"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/seatunnel/2.3.4/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="seatunnel 2.3.4 — STAGS NextStack"><meta property="og:description" content="[Core] [API] Fixed generic class loss for lists (#4421) · [Starter] Fix the problem of ',' being divided in [] (#5401) · [Core] [API] Fix ReadonlyConfig lose key error (#5565)"><meta property="og:url" content="https://www.stags.cn/id/releases/seatunnel/2.3.4/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/seatunnel/2.3.4/#article","headline":"seatunnel 2.3.4 release notes","datePublished":"2024-02-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/seatunnel"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/seatunnel/2.3.4/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/seatunnel/seatunnel_2.3.4" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/seatunnel/2.3.4/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/seatunnel/2.3.4/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/seatunnel/2.3.4/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/seatunnel/2.3.4/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/seatunnel/2.3.4/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/seatunnel/2.3.4/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/seatunnel/2.3.4/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/seatunnel/2.3.4/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/seatunnel/2.3.4/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/seatunnel/2.3.4/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/seatunnel/2.3.4/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/seatunnel/2.3.4/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/seatunnel/2.3.4/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/seatunnel/2.3.4/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/seatunnel/2.3.4/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/seatunnel/2.3.4/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/seatunnel/2.3.4/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/seatunnel/2.3.4/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/seatunnel/2.3.4/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/seatunnel/2.3.4/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/seatunnel/2.3.4/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/seatunnel/2.3.4/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/seatunnel/2.3.4/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/seatunnel/2.3.4/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/seatunnel/2.3.4/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/seatunnel/2.3.4/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/seatunnel/2.3.4/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/seatunnel/2.3.4/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/seatunnel/2.3.4/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/seatunnel/2.3.4/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/seatunnel/2.3.4/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/seatunnel/2.3.4/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/seatunnel/2.3.4/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/seatunnel">seatunnel</a> </nav> <h1 class="detail-title"> <span class="p">seatunnel</span> 2.3.4 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>3558 kata-kata · 17 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>20 Feb 2024</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/seatunnel </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/seatunnel/2.3.4/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/seatunnel/2.3.4/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>seatunnel 2.3.4</h1>
+<h1>2.3.4 Release Note</h1>
+<h2>Perbaikan Bug</h2>
+<h3>Inti</h3>
+<ul>
+<li>[Inti] [API] Memperbaiki kehilangan kelas generik untuk daftar (#4421)</li>
+<li>[Pemula] Perbaiki masalah &quot;,&quot; yang terbagi di [] (#5401)</li>
+<li>[Inti] [API] Perbaiki kesalahan ReadonlyConfig kehilangan kunci (#5565)</li>
+<li>[Inti] [API] Perbaiki dapatkan byte dari LinkHashMap (#5622)</li>
+<li>[Inti] [API] Memperbaiki kesalahan log saat wastafel multi-tabel ditutup (#5683)</li>
+<li>[Inti] [API] Perbaiki penghantar pengembalian MultiTableSink tetapi wastafel tidak mendukung (#5710)</li>
+<li>[Inti] [API] Perbaiki pesan kesalahan saat mengurai skema dengan tipe yang tidak didukung (#5790)</li>
+<li>[Inti] [API] Perbaiki tes yang tidak stabil <code>OptionUtilTest.test</code> (#5894)</li>
+<li>[Inti] [API] Perbaiki SaveModeHandler tidak ditutup (#5843)</li>
+<li>[Inti] [API] Perbaiki indeks thread MultiTableSinkWriter selalu 1 (#5832)</li>
+<li>[Inti] [API] Perbaiki <code>SeaTunnelRow::getBytesSize</code> tidak mendukung antarmuka peta (#5990)</li>
+<li>[Inti] [Umum] Perbaiki <code>FileUtils::createNewFile</code> tidak membuat berkas baru (#5943)</li>
+<li>[Inti] [API] Memperbaiki format Debezium tidak dapat menguraikan tanggal/waktu/cap waktu (#5887)</li>
+<li>[Pemula] Ketika di dalam tanda kutip ganda,',' diperlakukan sebagai karakter normal dan bukan pembatas (#6042</li>
+<li>[Inti] [Umum] Ganti CommonErrorCodeDeprecated.JSON_OPERATION_FAILED (#5978)</li>
+<li>[Inti] [API] Perbaiki nilai opsi <code>Object.class</code> tidak dapat mengembalikan nilai normal (#6247)</li>
+</ul>
+<h3>Transformator-V2</h3>
+<ul>
+<li>[Semua] Perbaiki PrimaryKey dalam transformasi (#5704)</li>
+<li>[Semua] Perbaiki kesalahan transmisi ke stempel waktu, tanggal, waktu (#5812)</li>
+</ul>
+<h3>Format</h3>
+<ul>
+<li>[Teks] Izinkan entri di peta menjadi nol dan izinkan kunci di entri menjadi nol (#5277)</li>
+</ul>
+<h3>Konektor-V2</h3>
+<ul>
+<li>[Connector-V2] [Clickhouse] Perbaiki kompatibilitas versi lama clickhouse (#5326)</li>
+<li>[Connector-V2] [Clickhouse] Perbaiki penutup header http (#5446)</li>
+<li>[Connector-V2] [StarRocks] Memperbaiki parser sql templat starrocks (#5332)</li>
+<li>[Connector-V2] [Hive] Perbaiki bug yang hive-site.xml tidak dapat dimasukkan ke dalam HiveConf (#5261)</li>
+<li>[Connector-V2] [Clickhouse] Perbaiki bug wastafel clickhouse (#5448)</li>
+<li>[Connector-V2] [Hive] Perbaiki Terjadi kesalahan saat membaca direktori kosong (#5427)</li>
+<li>[Connector-V2] [Hive] Perbaiki Terjadi kesalahan saat membaca direktori kosong (#5427)&quot; (#5487)</li>
+<li>[Connector-V2] [Oss jindo] Memperbaiki masalah kegagalan pengunduhan driver jindo. (#5511)</li>
+<li>[Connector-V2] [Oss jindo] Hapus kode yang tidak berguna (#5540)</li>
+<li>[Connector-V2] [File] Perbaiki masalah tidak aman thread penulisan paralel WriteStrategy (#5546)</li>
+<li>[Connector-V2] [CDC] Perbaiki bug cdc tentang NPE ketika tabel asli menghapus sebuah field (#5579)</li>
+<li>[Connector-V2] [Jdbc] katalog Oracle membuat pengulangan tabel dan Oracle pg null point (#5517)</li>
+<li>[Connector-V2] [CDC] Perbaiki wadah pengumpulan thread-tidak aman di enumerator cdc (#5614)</li>
+<li>[Connector-V2] [Mongodb] Memperbaiki pengecualian yang tidak didukung yang disebabkan oleh bsonNull (#5659)</li>
+<li>[Connector-V2] [File] Perbaiki wastafel file <code>isPartitionFieldWriteInFile</code> terjadi pengecualian ketika tidak ada kolom yang diberikan (#5508)</li>
+<li>[Connector-V2] [Doris] Perbaiki laporan RestService NullPointerException (#5319)</li>
+<li>[Connector-V2] [MaxCompute] Perbaiki MaxCompute menggunakan opsi SCHEMA yang tidak ada (#5708)</li>
+<li>[Connector-V2] [Doris] Menggunakan sumber daya coba untuk menyederhanakan kode. (#4995)</li>
+<li>[Connector-V2] [Clickhouse] Memperbaiki BUG yang rusak dengan bidang data keluaran clickhouse-sink (#5346)</li>
+<li>[Konektor-V2] [Jdbc] mendukung tipe postgresql xml (#5724)</li>
+<li>[Connector-V2] [Jdbc] Sumber Kolom Nullable yang memiliki data null bisa jadi merupakan hasil yang tidak diharapkan. (#5560)</li>
+<li>[Connector-V2] [Gunung Es] Sumber gunung es kehilangan data dengan opsi paralelisme (#5732)</li>
+<li>[Connector-V2] [Jdbc] Memperbaiki PG tidak akan membuat indeks saat menggunakan tabel buat otomatis #5721</li>
+<li>[Connector-V2] [Jdbc] Memperbaiki pengidentifikasi basis data (#5756)</li>
+<li>[Connector-V2] [CDC] Perbaiki pemulihan MultiTableSink gagal saat menambahkan tabel baru (#5746)</li>
+<li>[Connector-V2] [Postgres CDC] Perbaiki kasus pengujian pembuatan tabel Postgres gagal (#5778)</li>
+<li>[Connector-V2] [CDC] Bersihkan kode yang tidak digunakan (#5785)</li>
+<li>[Connector-V2] [CDC] Perbaiki kesalahan pemulihan status saat mengalihkan satu tabel ke beberapa tabel (#5784)</li>
+<li>[Connector-V2] [ElasticSearch] Memperbaiki pengecualian konversi format array elasticsearch (#5825)</li>
+<li>[Connector-V2] [Jdbc] Memperbaiki pembacaan dari Oracle Nilai tipe tanggal kehilangan waktu (#5814)</li>
+<li>[Connector-V2] [Pulsar] Perbaikan: perbarui IDENTIFIER = Pulsar untuk sumber data pulsar pada proyek:seatunnel-web (#5852)</li>
+<li>[Connector-V2] [Jdbc] Perbaiki Hive-Jdbc menggunakan krb5 menimpa kerberosKeytabPath (#5891)</li>
+<li>[Connector-V2] [InfluxDB] Mengatasi SQL yang tidak valid dalam metode initColumnsIndex yang disebabkan oleh embel-embel QUERY_LIMIT langsung dengan fungsi 'tz'. (#4829)</li>
+<li>[Connector-V2] [Jdbc] Memperbaiki pembaruan cdc yang tidak memfilter kunci utama yang sama (#5923)</li>
+<li>[Connector-V2] [File] Pengecualian tipe array parsing pembaca parket. (#4457)</li>
+<li>[Connector-V2] [Http] Perbaiki bug http config tanpa opsi skema dan tingkatkan kasus penambahan pengujian e2e (#5939)</li>
+<li>[Connector-V2] [Doris] Perbaiki DorisCatalog tidak mengimplementasikan metode <code>name</code> (#5988)</li>
+<li>[Connector-V2] [TDengine] Memperbaiki tingkat paralelisme ganda yang mempengaruhi pemuatan driver (#6020)</li>
+<li>[Konektor-V2] [Jdbc] Perbaiki kesalahan jdbc setFetchSize (#6005)</li>
+<li>[Connector-V2] [CDC] Memperbaiki pekerjaan CDC tidak dapat menggunakan data tambahan Setelah pemulihan dijalankan (#625) (#6094)</li>
+<li>[Connector-V2] [File] Perbaiki Masalah Pembacaan Data Tidak Normal dari File Excel (#5932)</li>
+<li>[Connector-V2] [CDC] Perbaiki NPE yang disebabkan oleh penambahan tabel untuk pekerjaan pemulihan (#6145)</li>
+<li>[Connector-V2] [Jdbc] Memperbaiki tabel kueri katalog dameng sql (#6141)</li>
+<li>[Connector-V2] [Jdbc] perbarui katalog pgsql untuk mode simpan (#6080)</li>
+<li>[Connector-V2] [Jdbc] Perbaiki Kesalahan Spliter dalam Kasus Duplikat Data yang Luas (#6026)</li>
+<li>[Connector-V2] [CDC] Perbaiki kolom yang ditambahkan tidak dapat diuraikan setelah pemulihan pekerjaan (#6118)</li>
+<li>[Connector-V2] [CDC] Perbaiki nilai negatif dalam metrik CDCRecordEmitDelay (#6259)</li>
+<li>[Connector-V2] [Oracle CDC] Memperbaiki kunci pemisah yang tidak valid ketika tidak ada kunci utama (#6251)</li>
+</ul>
+<h3>Zeta(Mesin ST)</h3>
+<ul>
+<li>[Zeta] Perbaiki NotifyTaskRestoreOperation npe (#5362)</li>
+<li>[Zeta] Perbaiki Zeta akan menutup tugas dua kali kesalahan (#5422)</li>
+<li>[Zeta] Nonaktifkan CheckpointTimeOutTest (#5438)</li>
+<li>[Zeta] Perbaiki tugas CDC, pemulihan lemparan NPE (#5507)</li>
+<li>[Zeta] Beberapa tindakan sink dengan tipe yang sama mempunyai nama yang sama (#5499)</li>
+<li>[Zeta] Pesan status pengecualian pos pemeriksaan tidak termasuk data negara bagian (#5547)</li>
+<li>[Zeta] Perbaiki masalah kebocoran memori yang berhubungan dengan pos pemeriksaan (#5539)</li>
+<li>[Zeta] Perbaiki pos pemeriksaan yang diblokir dalam waktu lama (#5695)</li>
+<li>[Zeta] Perbaiki masalah status pekerjaan tidak stabil (#5450)</li>
+<li>[Zeta] Perbaiki pengiriman pekerjaan api (#5702)</li>
+<li>[Zeta] Setel DeployMode default ke DeployMode.CLIENT (#5783)</li>
+<li>[Zeta] sisanya api kirimkan pekerjaan dengan nama Cina kembalikan nama kode yang kacau (#5870)</li>
+<li>[Zeta] Perbaiki laporan CheckpointCoordinator NPE ketika ack tidak ada menunggu checkpoint (#5909)</li>
+<li>[Zeta] Perbaiki pengiriman pekerjaan memiliki kesalahan nama pekerjaan yang sama. (#6041)</li>
+<li>[Zeta] Memperbaiki masalah daftar pengembalian kosong karena tidak ada parameter status (#6040)</li>
+<li>[Zeta] Perbaiki bug penjadwal zeta (#6050)</li>
+<li>[Zeta] Pekerjaan perbaikan tidak dapat dipulihkan ketika pos pemeriksaan terakhir gagal (#6193)</li>
+<li>[Zeta] [Rest-API] Kirim atau hentikan pekerjaan dari node master yang tidak aktif (#6217)</li>
+</ul>
+<h3>E2E</h3>
+<ul>
+<li>[E2E] [Umum] Perbarui versi wadah pengujian mesin seatunnel (#5323)</li>
+<li>[E2E] [Jdbc] Perbaiki tidak menghapus gambar docker setelah pengujian selesai pada jdbc suite (#5586)</li>
+<li>[E2E] [ClickHouse] Tingkatkan pengujian ClickHouse E2E untuk memicu beberapa pos pemeriksaan (#5476)</li>
+<li>[E2E] Perbaiki tidak menghapus gambar docker setelah pengujian selesai pada jdbc suite (#5586)</li>
+<li>[E2E] Perbaiki <code>ConnectorPackageServiceContainer</code> yang gagal mengimplementasikan getSavePointCommand/getRestoreCommand (#5780)</li>
+<li>[E2E] Memperbaiki kegagalan build yang disebabkan oleh <code>JdbcHiveIT</code> dan <code>SparkSinkTest</code> (#5798)</li>
+<li>[E2E] Perbaiki kesalahan pengiriman kasus pekerjaan (#6059)</li>
+<li>[E2E] Memperbaiki kesalahan terkait tindakan (#6264)</li>
+<li>[E2E] Kunci versi kontainer mysql ke 8.0 (#6263)</li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li>[CI] Perbaiki nama konektor jindo oss (#5385)</li>
+<li>[Build] Perbaiki pesan kesalahan saat repositori fork tidak diperbarui. (#5497)</li>
+<li>[CI] Perbaiki perubahan berkas yang tidak dapat diperiksa ketika CI dijalankan di repositori fork (#5515)</li>
+<li>[CI] menghapus ketergantungan jindo (#5528)</li>
+<li>[CI] Perbaiki kesalahan phoenix ci (#5530)</li>
+<li>[Build] Perbarui versi build ke 2.3.4-SNAPSHOT (#5619)</li>
+<li>[Build] Pastikan kompatibilitas install-plugin.sh dengan sh di Debian #5630 (#5631)</li>
+<li>[CI] [Tugas] Hapus skrip pemeriksaan sonar yang tidak berguna (#5665</li>
+<li>[Tugas] Hapus file DISCLAIMER (#5673)</li>
+<li>[CI] Perbaiki masalah CI yang tidak stabil (#5896)</li>
+<li>[Build] Perbaiki baris kosong di config/plugin_config menyebabkan BUILD FAILURE (#5921)</li>
+<li>[CI] Perbaiki CI tidak menjalankan Kudu/AmazonSQS IT ketika tidak mengubah api (#5955)</li>
+<li>[CI] Pisahkan doris e2e menjadi modul terpisah (#5999)</li>
+<li>[CI] Perbaiki kegagalan pemeriksa Tautan Mati (#6016)</li>
+<li>[CI] Perbaiki kesalahan e2e (#6018)</li>
+<li>[Bangun] Pom.xml yang diperbarui (#6113)</li>
+<li>[Build] Memecahkan masalah contoh kegagalan berjalan (#6173)</li>
+<li>[Build] Perbaiki kesalahan build (#6196)</li>
+<li>[CI] Perbaiki mesin client tidak menutup  (#6241)</li>
+</ul>
+<h3>Contoh</h3>
+<ul>
+<li>[Contoh] memodifikasi tautan URL transformasi (#5298)</li>
+</ul>
+<h2>Tingkatkan</h2>
+<ul>
+<li>[Improve] [CheckStyle] Hapus anotasi 'SuppressWarnings' yang tidak berguna pada checkstyle. (#5260)</li>
+<li>[Meningkatkan] [CheckStyle] Menyesuaikan fase plugin bersih untuk plugin rilis. (#5607)</li>
+</ul>
+<h3>Inti</h3>
+<ul>
+<li>[Inti] [API] Hapus bidang CatalogTable di CatalogTableUtil (#5521)</li>
+<li>[Inti] [API] Pindahkan logika skema dapatkan dari Config ke ReadonlyConfig (#5534)</li>
+<li>[Pemula] Lemparkan IllegalArgumentException ketika menemukan beberapa stoples konektor untuk satu pluginIdentifier (#5551)</li>
+<li>[Inti] [API] Refactor CatalogTable dan tambahkan <code>SeaTunnelSource::getProducedCatalogTables</code> (#5562)</li>
+<li>[Inti] [API] Mendukung kolom konfigurasi/primaryKey/constraintKey dalam skema (#5564)</li>
+<li>[Inti] [API] Hapus fitur perataan ReadonlyConfig yang tidak berguna (#5612)</li>
+<li>[Inti] [Flink &amp; Spark] Prosesor eksekusi Spark/Flink Refaktor (#5595)</li>
+<li>[Inti] [API] Tandai <code>SeaTunnelPluginLifeCycle</code> sebagai tidak digunakan lagi (#5625</li>
+<li>[Inti] [API] Mendukung konfigurasi tableIdentifier untuk skema (#5628)</li>
+<li>[Inti] [Pom] Tambahkan junit4 ke akar pom (#5611)</li>
+<li>[Inti] [API] Hapus tag katalog untuk file konfigurasi (#5645)</li>
+<li>[Inti] [API] Hapus kode transformasi tak berguna yang berasal dari <code>setTypeInfo</code> (#5647)</li>
+<li>[Inti] [API] Pastikan opsi CatalogTable dan Kunci partisi dapat diubah (#5681)</li>
+<li>[Inti] [API] Tambahkan implementasi default untuk <code>SeaTunnelSource::getProducedType</code> (#5670)</li>
+<li>[Inti] [API] Tambahkan implementasi default untuk <code>SeaTunnelSink::setTypeInfo</code> (#5682)</li>
+<li>[Inti] [API] Tambahkan peringatan untuk penggunaan kunci cadangan (#5753)</li>
+<li>[Core] [API] Sesuaikan mode tidur flink dan spark engine agar konsisten dengan zeta (#5698)</li>
+<li>[Inti] [API] Hapus opsi <code>Factory</code> untuk menghindari info yang tidak berguna (#5754)</li>
+<li>[Inti] [API] Tambahkan nama field ke <code>DataTypeConvertor</code> untuk memperbaiki pesan kesalahan (#5782)</li>
+<li>[Inti] [API] Hapus penggunaan metode <code>SeaTunnelSink::getConsumedType</code> dan tandai sebagai tidak digunakan lagi (#5755)</li>
+<li>[Inti] [Umum] Hapus kata kunci penegasan. (#5915)</li>
+<li>[Inti] [Umum] Kode kontrol aliran bersih (#5991)</li>
+<li>[Inti] [Umum] Sesuaikan <code>FILE_OPERATION_FAILED</code> ke <code>CommonError</code> (#5928)</li>
+<li>[Inti] [API] Tambahkan <code>serialVersionUID</code> ke Kolom</li>
+<li>[Inti] [Umum] Perpanjang <code>SupportResourceShare</code> ke percikan/flink (#5847)</li>
+<li>[Inti] [API] Hapus pemeriksaan batas waktu pos pemeriksaan jika pos pemeriksaan dinonaktifkan (#6231)</li>
+</ul>
+<h3>Format</h3>
+<ul>
+<li>[Json]Gunakan pemeta objek statis alih-alih membuatnya setiap saat (#5460)</li>
+<li>[Json] Hapus kata kunci penegasan. (#5919)</li>
+<li>[Format] Ganti CommonErrorCodeDeprecated.JSON_OPERATION_FAILED. (#5948)</li>
+<li>[Format] Tangkapan pengecualian pemfaktoran ulang untuk <code>ignoreParseErrors</code>. (#6065)</li>
+<li>[Format] Menggunakan format angka untuk tipe Desimal di <code>seatunnel-format-compatible-debezium-json</code> (#5803)</li>
+<li>[Teks] tambahkan dateTimeFormatter untuk menguraikan ISO8601 (#5974)</li>
+<li>[Format] Ganti <code>CommonErrorCodeDeprecated.JSON_OPERATION_FAILED</code> (#5948)</li>
+</ul>
+<h3>Konektor-V2</h3>
+<ul>
+<li>[Connector-V2] [IoTDB] Hapus penjadwal di wastafel IoTDB (#5270)</li>
+<li>[Connector-V2] [InfluxDB] Hapus penjadwal di sink InfluxDB (#5271)</li>
+<li>[Connector-V2] [Dynamodb] Hapus penjadwal di sink Dynamodb (#5248)</li>
+<li>[Connector-V2] [StarRocks] Hapus penjadwal di wastafel StarRocks (#5269)</li>
+<li>[Connector-V2] [CDC] menghindari daftar tabel di bawah basis data yang tidak diperlukan (#5365)</li>
+<li>[Konektor-V2] [Jdbc] Refactor AbstrakJdbcCatalog (#5096)</li>
+<li>[Connector-V2] [CDC] Mendukung flink yang menjalankan pekerjaan cdc (#4918)</li>
+<li>[Connector-V2] [Tegaskan] mendukung tipe 'DECIMAL' dan Memperbaiki masalah presisi tipe 'Nomor' (#5479)</li>
+<li>[Connector-v2] [Redis] Redis dukungan pilih db (#5570)</li>
+<li>[Connector-v2] [CDC] Gunakan Sumber untuk mengeluarkan CatalogTable (#5626)</li>
+<li>[Connector-v2] [SqlServer CDC] tambahkan dataType datetimeoffset (#5548)</li>
+<li>[Connector-v2] [Jdbc] Dukungan membaca beberapa tabel (#5581)</li>
+<li>[Connector-v2] [SqlServer CDC] Mode konversi tipe sqlserver TypeUtils terpadu (#5668)</li>
+<li>[Connector-v2] [Http] meningkatkan pengujian http e2e (#5655)</li>
+<li>[Connector-v2] [AmazonDynamicDB] tambahkan pemisahan sumber amazondynamicdb (#5275)</li>
+<li>[Connector-v2] [File] parket menggunakan zona waktu sistem (#5605)</li>
+<li>[Connector-v2] [Amazonsqs] Ubah <code>amazonsqs</code> menjadi <code>AmazonSqs</code> sebagai pengidentifikasi konektor (#5742)</li>
+<li>[Connector-v2] [File] pilihan menyatukan antara sumber file/sink dan memperbarui dokumen (#5680)</li>
+<li>[Connector-v2] [AmazonDynamicDB] Kode bersih untuk konektor AmazonDynamoDB (#5791)</li>
+<li>[Connector-v2] [MongoDB] Implementasikan TableSourceFactory untuk membuat sumber mongodb</li>
+<li>[Connector-v2] [Jdbc] Optimalkan logika penggabungan metadata tabel-katalog (#5828)</li>
+<li>[Connector-v2] [Jdbc] Ganti nama <code>getCountSql</code> menjadi <code>getExistDataSql</code> (#5838)</li>
+<li>[Connector-v2] [ClickHouse] Mempercepat ClickhouseFile Lokal menghasilkan objek mmap (#5822)</li>
+<li>[Connector-v2] [Jdbc] Memperbaiki pesan kesalahan konektor Jdbc ketika tipe data tidak didukung (#5864)</li>
+<li>[Connector-v2] [Jdbc] Mengurangi biaya waktu getCatalogTable di jdbc (#5908)</li>
+<li>[Connector-v2] [StarRocks] Mendukung pembuatan jenis bidang varchar di StarRocks (#5911)</li>
+<li>[Connector-v2] [StarRocks] tambahkan batas waktu soket http. (#5918)</li>
+<li>[Connector-v2] [File] Bersihkan buffer memori <code>JsonWriteStrategy</code> &amp; <code>ExcelWriteStrategy</code> (#5925)</li>
+<li>[Connector-v2] [StarRocks] Dukungan StarRocks membuat templat tabel dengan kunci unik (#5905)</li>
+<li>[Connector-v2] [CDC] Nonaktifkan buffering memori ketika <code>exactly_once</code> dimatikan (#6017)</li>
+<li>[Connector-v2] [Doris] Tambahkan batch flush di wastafel doris (#6024</li>
+<li>[Connector-v2] [Paimon] Adaptasi Versi Paimon 0.6 (#6061)</li>
+<li>[Connector-v2] [File] Membuat pabrik sumber implementasi Oss dan pabrik sink (#6062)</li>
+<li>[Connector-v2] [File] Nonaktifkan cache Sistem File HDFS (#6039)</li>
+<li>[Connector-v2] [Jdbc] Bayangan hikari di konektor jdbc (#6116)</li>
+<li>[Connector-v2] [Jdbc] Mendukung Tipe Data Niche Sqlserver (#6122)</li>
+<li>[Connector-v2] [Kafka] Hapus kode yang tidak berguna untuk konektor kafka (#6157)</li>
+<li>[Connector-v2] [Doris] Tingkatkan wastafel doris agar digunakan secara acak (#6132)</li>
+<li>[Connector-v2] [Http] Meningkatkan batas waktu konfigurasi khusus. (#6223)</li>
+<li>[Konektor-v2] [Pulsar] Meningkatkan kinerja throughput pulsar. (#6234)</li>
+<li>[Connector-v2] [SqlServer CDC] Mendukung tipe <code>int identity</code> di server sql (#6186)</li>
+<li>[Connector-v2] [Doris] Pemuatan aliran Doris menggunakan FE bukan BE (#6235)</li>
+<li>[Connector-v2] [Postgres CDC] Perbaiki kesalahan ketik nama (#6248)</li>
+<li>[Connector-v2] [Tdengine] mendukung kolom baca bool dari tdengine (#6025)</li>
+<li>[Connector-v2] [Jdbc] Gunakan PreparedStatement untuk mengambil sampel data dari kolom (#6242)</li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li>[CI] perbarui dokumen sql-udf (#5197)</li>
+<li>[CI][E2E][Zeta] Tingkatkan batas waktu pos pemeriksaan Zeta untuk menghindari file konektor-sftp-e2e sering gagal (#5339)</li>
+<li>[CI] Perbaiki kesalahan phoenix ci</li>
+<li>[Build] Masukkan <code>seatunnel-hadoop3-3.1.4-uber.jar</code> ke dalam paket biner rilis (#5743)</li>
+<li>[Tes] Pastikan nilai di spark tidak digunakan kembali. (#5767)</li>
+<li>[Tes] Pindahkan file kasus uji MaxCompute (#5786)</li>
+<li>[CI] Selalu jalankan semua pengujian unit modul (#5800)</li>
+<li>[Tes] Ubah System.out.println untuk mencatat output. (#5912)</li>
+<li>[Tes] Tambahkan beberapa kasus uji untuk penggunaan perintah</li>
+<li>[Pengujian] Perbaiki kasus pengujian katalog server sql gagal (#6128)</li>
+<li>[Tes] Perbaiki JobMetricsTest tidak stabil (#6152)</li>
+<li>[Tes] Perbaiki ConnectorSpecificationCheckTest tidak berfungsi (#5820</li>
+</ul>
+<h3>E2E</h3>
+<ul>
+<li>[E2E] Hapus kode yang tidak perlu untuk mengurangi tekanan disk (#5613)</li>
+<li>[E2E] Aktifkan kasus IT untuk mode Oceanbase Mysql (#5697)</li>
+<li>[E2E] memuat kelas driver dari url sesuai permintaan (#5712)</li>
+<li>[E2E] Tes Jdbc memeriksa konsistensi data. (#5734)</li>
+<li>[E2E] Aktifkan keluaran log e2e dan nonaktifkan log wastafel konsol (#5879)</li>
+<li>[E2E] Meningkatkan log e2e untuk semua mesin (#5936)</li>
+<li>[E2E] Peningkatan stabilitas Kudu E2E (#6258)</li>
+</ul>
+<h3>Zeta(Mesin ST)</h3>
+<ul>
+<li>[Zeta] Optimalkan Kasus Uji <code>CheckpointTimeOutTest.testJobLevelCheckpointTimeOut</code> (#5403)</li>
+<li>[Zeta] Meningkatkan paket ketergantungan (#5624)</li>
+<li>[Zeta] Ubah kunci konfigurasi kode keras ke referensi (#5618)</li>
+<li>[Zeta] Ubah nama kelas untuk implementasi <code>RestJobExecutionEnvironment</code> (#5671)</li>
+<li>[Zeta] Ubah nilai tumpukan Zeta client JVM default (#5674)</li>
+<li>[Zeta] Pindahkan generate_client_protocol.sh ke modul mesin (#5667)</li>
+<li>[Zeta] Optimalkan logika pengunggahan paket Jar mesin SeaTunnel Zeta (#5542)</li>
+<li>[Zeta] Pindahkan <code>RestJobExecutionEnvironment</code> ke paket istirahat (#5764)</li>
+<li>[Zeta] Hapus <code>result_table_name</code> dari nama tindakan (kunci status pos pemeriksaan) (#5779)</li>
+<li>[Zeta] Modul layanan paket jar pemfaktoran ulang (#5763)</li>
+<li>[Zeta] Ekspos client cluster-connect-timeout-millis ke yaml (#5868)</li>
+<li>[Zeta] Mengurangi log pos pemeriksaan yang selesai (#5916)</li>
+<li>[Zeta] Hapus kata kunci penegasan (#5947)</li>
+<li>[Zeta] Menyesuaikan level log untuk implementasi validasi pabrik. (#6153)</li>
+<li>[Zeta] Abaikan kesalahan slot target salah yang tidak berguna (#6135)</li>
+<li>[Zeta] Tambahkan pemulihan ketika penerapan gagal (#6101)</li>
+</ul>
+<h3>Transformator-V2</h3>
+<ul>
+<li>[Semua] Kode bersih untuk transformasi SeaTunnel (#5810)</li>
+<li>[Semua] Tambahkan kesalahan umum untuk transformasi (#5815)</li>
+</ul>
+<h2>Fitur</h2>
+<h3>Inti</h3>
+<ul>
+<li>[Inti] [API] Tambahkan konfigurasi tingkat pekerjaan untuk batas waktu pos pemeriksaan. (#5222)</li>
+<li>[Inti] [API] Katalog tambahkan Definisi Konversi Kasus (#5328)</li>
+<li>[Inti] [API] Tambahkan InMemoryCatalog untuk pengujian dan tambahkan metode getCatalogTableFromConfig baru (#5485)</li>
+<li>[Inti] [Flink] Mendukung Tipe Desimal dengan presisi dan skala yang dapat dikonfigurasi (#5419)</li>
+<li>[Inti] [API] Tambahkan metode <code>init</code> dan <code>restoreCommit</code> di <code>SinkAggregatedCommitter</code> (#5598)</li>
+<li>[Inti] [Flink] Mendukung kontrol aliran di Flink (#5509)</li>
+<li>[Inti] [Spark] Mendukung Jenis Waktu SeaTunnel. (#5188)</li>
+<li>[Inti] [Flink] Hapus stageType yang tidak berguna. (#5650)</li>
+<li>[Inti] [API] Mendukung wastafel multi-meja (#5620)</li>
+<li>[Inti] [Spark] Mendukung kontrol aliran di Spark (#5510)</li>
+<li>[Inti] [Flink] Tambahkan parameter konfigurasi eksternal (#5480)</li>
+<li>[Inti] [API] Hapus semua metode <code>prepare</code>, <code>getProducedType</code> yang tidak berguna (#5741)</li>
+<li>[Inti] [Umum] Memperkenalkan aturan penentuan kesalahan baru (#5793)</li>
+<li>[Inti] [Umum] Hapus DeserializationFormatFactory yang tidak berguna dan implementasinya (#5880)</li>
+<li>[Core] [API] Ganti SeaTunnelRowType dengan TableSchema di JdbcRowConverter</li>
+<li>[Inti] [Flink] Tingkatkan terjemahan sumber flink (#5100)</li>
+<li>[Inti] [API] Tambahkan pemeriksaan tipe data yang tidak didukung untuk semua katalog (#5890)</li>
+<li>[Inti] [Flink] Mendukung metrik rekaman di mesin flink (#6035)</li>
+</ul>
+<h3>Konektor-V2</h3>
+<ul>
+<li>[Connector-V2] [SqlServer CDC] Mendukung pembacaan multi-tabel (#4377)</li>
+<li>[Connector-V2] [Jdbc] Pengidentifikasi dukungan basis data Jdbc (#5089)</li>
+<li>[Connector-V2] [Jdbc] konektor jdbc mendukung database Kingbase (#4803)</li>
+<li>[Connector-V2] [Jdbc] Tambahkan konverter tipe data tidb (#5440)</li>
+<li>[Connector-V2] [Jdbc] Tambahkan katalog Dameng (#5451)</li>
+<li>[Connector-V2] [File] Mendukung penulisan nama kolom ketika tipe outputnya adalah file (CSV) (#5459)</li>
+<li>[Connector-V2] [File] FILE_FORMAT_TYPE adalah teks/csv , tambahkan parameter BaseSinkConfig.ENABLE_HEADER_WRITE: #5566 (#5567)</li>
+<li>[Connector-V2] [CDC] Dukungan untuk memilih bidang numerik sebagai kunci terpisah (#5384)</li>
+<li>[Connector-V2] [File] Mendukung pembacaan direktori kosong (#5591)</li>
+<li>[Connector-V2] [Fake&amp;Assert] Tambahkan <code>table-names</code> dari FakeSource/Assert untuk memproduksi/menegaskan multi-tabel (#5604)</li>
+<li>[Connector-V2] [Jdbc] Tambahkan katalog OceanBase (#5439)</li>
+<li>[Connector-V2] [File] Mendukung kompres <code>LZO</code> pada Pembacaan File (#5083)</li>
+<li>[Connector-V2] [MongoDB CDC] Mendukung CDC MongoDB yang berjalan di flink (#5644)</li>
+<li>[Connector-V2] [Jdbc] Mendukung lebih banyak cara untuk mengkonfigurasi parameter koneksi. (#5388)</li>
+<li>[Connector-V2] [Kafka] KafkaSource menggunakan Pabrik untuk membuat sumber (#5635)</li>
+<li>[Konektor-V2] [Jdbc] Tambahkan konektor amazonsqs (#5367)</li>
+<li>[Connector-V2] [Jdbc] Katalog dukungan di Sumber MaxCompute (#5283)</li>
+<li>[Connector-V2] [Kudu] Fungsi Refactor Kudu dan Sink mendukung data CDC. (#5437)</li>
+<li>[Connector-V2] [Mysql CDC] Optimalkan rentang nilai default id server mysql untuk mengurangi konflik. (#5550)</li>
+<li>[Connector-V2] [Http] HTTP mendukung peningkatan halaman #5477 (#5561)</li>
+<li>[Connector-V2] [Jdbc] Tambahkan fungsi Save Mode dan konektor Connector-JDBC (MySQL) telah direalisasikan (#5663)</li>
+<li>[Connector-V2] [Jdbc] Mendukung integrasi data XMLTYPE #5716 (#5723)</li>
+<li>[Connector-V2] [Jdbc] Mendukung Konektor Sumber Hive JDBC (#5424)</li>
+<li>[Connector-V2] [Http] Parameter Http mendukung enkripsi khusus (#5727)</li>
+<li>[Connector-V2] [Kudu] Dukungan TableSourceFactory/TableSinkFactory di kudu (#5789)</li>
+<li>[Connector-V2] [File] LocalFileSource mendukung banyak tabel</li>
+<li>[Connector-V2] [Palsu] Dukungan FakeSource menghasilkan CatalogTable berbeda untuk MultipleTable (#5766)</li>
+<li>[Connector-V2] [Kudu] Mendukung pembacaan sumber multi-tabel (#5878</li>
+<li>[Connector-V2] [Http] Dukungan TableSourceFactory/TableSinkFactory di http (#5816)</li>
+<li>[Connector-V2] [Redis] Mendukung TableSourceFactory/TableSinkFactory di redis (#5901)</li>
+<li>[Connector-V2] [Jdbc] Memperbaiki kunci split tidak mendukung tipe BigInteger</li>
+<li>[Connector-V2] [File] Sink LocalFile mendukung banyak tabel (#5931)</li>
+<li>[Konektor-V2] [Doris] Katalog Doris (#5175)</li>
+<li>[Connector-V2] [Kudu] Mendukung fitur wastafel multi-meja untuk kudu (#5951)</li>
+<li>[Connector-V2] [File] Dukungan menggunakan beberapa akun hadoop (#5903)</li>
+<li>[Connector-V2] [File] Masukkan Beberapa File Tabel API ke Modul Basis File (#6033)</li>
+<li>[Connector-V2] [Paimon] Penyimpanan tabel Flink gagal mempersiapkan penerapan (#6057)</li>
+<li>[Connector-V2] [File] Tambahkan beberapa sink file tabel ke dasar (#6049)</li>
+<li>[Connector-V2] [Jdbc] menambahkan tipe string dukungan sumber JDBC sebagai kunci partisi (#6079)</li>
+<li>[Connector-V2] [File] Mendukung pembacaan file excel .xls (#6066)</li>
+<li>[Connector-V2] [CDC] Dukungan membaca tanpa tabel kunci primer (#6098)</li>
+<li>[Konektor-V2] [Tegaskan] Dukungan memeriksa presisi dan skala tipe Desimal. (#6110)</li>
+<li>[Connector-V2] [Hbase] mendukung data array. (#6100)</li>
+<li>[Konektor-V2] [File] Sumber/sink FTP tambahkan mode koneksi ftp (#6077) (#6099)</li>
+<li>[Connector-V2] [Jdbc] perbarui katalog sqlserver untuk mode simpan (#6086)</li>
+<li>[Connector-V2] [CDC] Mendukung kunci utama tabel khusus (#6106)</li>
+<li>[Connector-V2] [Doris] Mendukung SaveMode pada Doris (#6085)</li>
+<li>[Connector-V2] [Jdbc] memperbarui katalog Oracle untuk mode simpan (#6092)</li>
+<li>[Konektor-V2] [ElasticSearch] tambahkan elasticsearch save_mode (#6046) (#6092)</li>
+<li>[Connector-V2] [Jdbc] Meningkatkan kompatibilitas dapatkan kolom sql (#5664)</li>
+<li>[Connector-V2] [Jdbc] Meningkatkan kompatibilitas dapatkan kolom sql (#5664)</li>
+<li>[Konektor-V2] [Pulsar] Tambahkan Konektor Wastafel Pulsar. (#4382)</li>
+<li>[Connector-V2] [StarRocks] tambahkan starrocks save_mode (#6029)</li>
+<li>[Connector-V2] [Oracle CDC] Dukungan untuk Oracle cdc (#5196)</li>
+<li>[Connector-V2] [Doris] Tambahkan Sumber Doris ConnectorV2 (#6161)</li>
+<li>[Konektor-V2] [Jdbc] Mendukung <code>uuid</code> di postgres jdbc (#6185)</li>
+<li>[Connector-V2] [Oracle CDC] Dukungan membaca tanpa tabel kunci primer (#6209)</li>
+<li>[Connector-V2] [Oracle CDC] Perbaiki kesalahan jdbc setFetchSize (#6210)</li>
+<li>[Connector-V2] [Oracle CDC] Memperbaiki kesalahan pemulihan status saat mengalihkan satu tabel ke beberapa tabel (#6211)</li>
+<li>[Connector-V2] [Oracle CDC] Bersihkan kode yang tidak digunakan (#6212)</li>
+<li>[Connector-V2] [File] menambahkan fungsi mode simpan s3file (#6131)</li>
+<li>[Connector-V2] [Oracle CDC] Mendukung kunci utama tabel khusus (#6216)</li>
+<li>[Connector-V2] [CDC] Tambahkan dukungan pemisahan kolom tipe tanggal dan tipe float (#6160)</li>
+<li>[Connector-V2] [Postgres CDC] Dukungan untuk Postgres cdc (#5986)</li>
+<li>[Connector-V2] [Postgres CDC] Perbarui ukuran pengambilan jdbc (#6245)</li>
+<li>[Connector-V2] [CDC] Nonaktifkan tepat_sekali secara default untuk meningkatkan stabilitas (#6244)</li>
+<li>[Connector-V2] [CDC] Mendukung spliter Tipe Pendek dan Byte (#6027)</li>
+<li>[Connector-V2] [Jdbc] Tingkatkan kueri Perkiraan Total Jumlah Baris Tabel (#5972)</li>
+</ul>
+<h3>Zeta(Mesin ST)</h3>
+<ul>
+<li>[Zeta] Tambahkan status pekerjaan TIDAK DAPAT DIKETAHUI. (#5303)</li>
+<li>[Zeta] Mendukung kontrol aliran di zeta (#5502)</li>
+<li>[Zeta] [REST-API] Hentikan pekerjaan yang sedang berjalan. (#5512)</li>
+<li>[Zeta] Mendukung mesin Zeta di Kubernetes (#5594)</li>
+<li>[Zeta] Dalam mode batch, pos pemeriksaan dapat dinonaktifkan (#5914)</li>
+<li>[Zeta] Ubah level log pos pemeriksaan pemicu lewati menjadi debug (#5954)</li>
+<li>[Zeta] menambahkan status pekerjaan baru <code>DOING_SAVEPOINT</code> dan <code>SAVEPOINT_DONE</code> (#5917)</li>
+<li>[Zeta] Tambahkan waitForJobCompleteV2 api (#5965)</li>
+<li>[Zeta] Dapat mengirimkan pekerjaan dengan api lainnya ke node master Zeta secara otomatis (#5950)</li>
+<li>[Zeta] [REST-API] menyelesaikan info pekerjaan (#5949)</li>
+<li>[Zeta] Perbaiki aksi transformasi kembalikan nama yang sama (#6034)</li>
+<li>[Zeta] Menyatukan parameter lingkungan pekerjaan (#6003)</li>
+<li>[Zeta] Tambahkan TaskGroupLocation ke nama thread dari TaskExecutionService (#6095)</li>
+<li>[Zeta] Menggunakan G1 sebagai pengumpul sampah pencemaran nama baik di zeta (#6114)</li>
+<li>[Zeta] Perbaiki permulaan dengan savepoint tanpa kesalahan file checkpoint (#6215)</li>
+<li>[Zeta] Mendukung gaya hocon mendeklarasikan tipe baris dalam tipe generik (#6187)</li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li>[Bin] Tambahkan skrip .bat untuk semua skrip shell. (#5445)</li>
+<li>[INFRA] Pindahkan CI agar berjalan pada wadah repositori fork (#5495)</li>
+<li>[Build] Hapus direktori <code>connector/seatunnel</code> (#5489)</li>
+<li>[INFRA] Perbarui template PR untuk menambahkan pertanyaan tes dan perubahan pengguna (#5486)</li>
+<li>[INFRA] Tambahkan log untuk notify_test_workflow.yml untuk melacak alasan kesalahan</li>
+<li>[INFRA] Perbaiki notify_test_workflow.yml tidak stabil</li>
+<li>[Tes]Hapus gambar docker setelah pengujian selesai pada jdbc suite (#5568)</li>
+<li>[Tes] Tambahkan pengujian untuk ResourceManager untuk menjaga tugas akan disebarkan di node yang berbeda (#5518)</li>
+<li>[Tugas] Hapus file <code>.scalafmt.conf</code> yang tidak berguna (#5616)</li>
+<li>[LISENSI] Tambahkan lisensi hadoop (#6067)</li>
+<li>[Build] Tambahkan seatunnel-spark-3-starter.jar ke dalam paket rilis (#6044)</li>
+<li>[Tes] Mengurangi waktu pengujian katalog yang berulang (#6207)</li>
+<li>[CI] Pastikan kesalahan notify_test_workflow.yml akan muncul (#6226)</li>
+</ul>
+<h3>Format</h3>
+<ul>
+<li>[Ogg] Mendukung membaca pesan format ogg #4201 (#4225)</li>
+<li>[Json] Hapus kata kunci penegasan. (#5919)</li>
+<li>[Avro] mendukung format avro (#5084)</li>
+<li>[Format] Tangkapan pengecualian pemfaktoran ulang untuk <code>ignoreParseErrors</code>. (#6065)</li>
+<li>[Avro] meningkatkan konversi format avro (#6082)</li>
+</ul>
+<h3>Transformator-V2</h3>
+<ul>
+<li>[Semua] tambahkan transformasi JsonPath (#5632)</li>
+<li>[Semua] Mendukung SqlTransform Tidak Seperti Ekspresi (#5768)</li>
+<li>[Semua] tambahkan fungsi from_unixtime (#5462)</li>
+<li>[Semua] Kasus dukungan ketika Ekspresi (#6123)</li>
+</ul>
+<h2>Dokumen</h2>
+<ul>
+<li>[Dokumen] Memfaktorkan ulang dokumen konektor-v2 menggunakan format terpadu Feishu (#5343)</li>
+<li>[Dokumen] Memfaktorkan ulang dokumen sink IoTDB (#5306)</li>
+<li>[Dokumen] Memperbaiki kesalahan kata (#5360)</li>
+<li>[Dokumen] Peningkatan dokumentasi gunung es (#5335)</li>
+<li>[Dokumen] Gunakan url pendek https://s.apache.org/seatunnel-slack untuk menggantikan URL panjang (#5363)</li>
+<li>[Dokumen] tingkatkan http doc param body des (#5368)</li>
+<li>[Dokumen] Memfaktorkan ulang dokumen konektor-v2 menggunakan format terpadu Slack (#5344)</li>
+<li>[Dokumen] perbarui dokumen sql-udf (#5197)</li>
+<li>[Dokumen] Refaktor dokumen MySQL-CDC (#5302)</li>
+<li>[Dokumen] Ganti nama pengguna berdasarkan pengguna dalam deskripsi opsi FtpFile (#5421)</li>
+<li>[Dokumen] perbarui dokumen iotdb (#5404)</li>
+<li>[Dokumen] Menambahkan Judul versi Dokumen Konektor mysql Contoh pr (#5249)</li>
+<li>[Dokumen] tambahkan paralelisme Paralel (#5310)</li>
+<li>[Dokumen] Kunci opsi sumber Http poll_interval_ms berbeda dalam kode sumber (#5430)</li>
+<li>[Dokumen] Perbaiki contoh kesalahan kafka sink (#5527)</li>
+<li>[Dokumen] Perbaiki dokumen Console Sink (#5230)</li>
+<li>[Dokumen] Tambahkan cara mengubah konfigurasi pencatatan pengujian e2e (#5589)</li>
+<li>[Dokumen] Tambahkan konektor RocketMq (#5361)</li>
+<li>[Dokumen] Perbaiki status pembangunan di README.md bukan pembaruan (#5574)</li>
+<li>[Dokumen] hdfsFile file_format diubah menjadi file_format_type (#5653)</li>
+<li>[Dokumen] Peningkatan README.md (#5662)</li>
+<li>[Dokumen] Tambahkan dokumentasi konektor FakeSource (#5255)</li>
+<li>[Dokumen] Perkenalkan proyek web SeaTunnel di README.md (#5634)</li>
+<li>[Dokumen] Menambahkan Daftar Isi dan FAQ ke README (#5693)</li>
+<li>[Dokumen] Perbarui quick-start-spark.md (#5795)</li>
+<li>[Dokumen] Tambahkan konektor Socket doc #5255 (#5287)</li>
+<li>[Dokumen] Perbaiki dokumen sink file (#5799)</li>
+<li>[Dokumen] Tambahkan dokumentasi konektor SqlServer (#5498)</li>
+<li>Pembaruan [Dokumen] (#5808)</li>
+<li>[Dokumen] Tambahkan nilai referensi hive jdbc (#5882)</li>
+<li>[Dokumen] Deskripsi Pos Pemeriksaan-Penyimpanan salah. (#5883)</li>
+<li>[Dokumen] Rekonstruksi dokumen konektor OssFile (#5233)</li>
+<li>[Dokumen] Memperbaiki konektor oss tidak dapat menjalankan bug (#6010)</li>
+<li>[Dokumen] perbarui dokumen untuk konektor jdbc (#5765)</li>
+<li>[Dokumen] Tambahkan parameter dokumen jdbc konektor V2 dapat mempercepat PR impor data (#6176)</li>
+<li>[Dokumen] Ubah beberapa spesifikasi judul dokumen (#6237)</li>
+<li>[Dokumen] Rekonstruksi dokumen Socket Source dan konektor SftpFile (#5386)</li>
+<li>[Dokumen] Perbaiki dokumen jalur penempatan driver</li>
+<li>[Dokumen] Perbaiki pengenalan tipe elemen array dan tipe kunci peta (#6261)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/apache/seatunnel">apache/seatunnel</a> · <code>2.3.4</code> · 20-02-2024 · <a href="https://github.com/apache/seatunnel/releases/tag/2.3.4">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/seatunnel/2.3.5"> <span class="k">← Berikutnya</span> <span class="t">2.3.5</span> </a> <a href="/releases/seatunnel/2.3.3"> <span class="k">Sebelumnya →</span> <span class="t">2.3.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/seatunnel/releases/tag/2.3.4" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span>apache/seatunnel</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Perbaikan Bug</a><a href="#" class="lv3">Inti</a><a href="#" class="lv3">Transformator-V2</a><a href="#" class="lv3">Format</a><a href="#" class="lv3">Konektor-V2</a><a href="#" class="lv3">Zeta(Mesin ST)</a><a href="#" class="lv3">E2E</a><a href="#" class="lv3">CI</a><a href="#" class="lv3">Contoh</a><a href="#" class>Tingkatkan</a><a href="#" class="lv3">Inti</a><a href="#" class="lv3">Format</a><a href="#" class="lv3">Konektor-V2</a><a href="#" class="lv3">CI</a><a href="#" class="lv3">E2E</a><a href="#" class="lv3">Zeta(Mesin ST)</a><a href="#" class="lv3">Transformator-V2</a><a href="#" class>Fitur</a><a href="#" class="lv3">Inti</a><a href="#" class="lv3">Konektor-V2</a><a href="#" class="lv3">Zeta(Mesin ST)</a><a href="#" class="lv3">CI</a><a href="#" class="lv3">Format</a><a href="#" class="lv3">Transformator-V2</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/seatunnel/3.1.0"> <span class="v">3.1.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/seatunnel/3.0.0"> <span class="v">v3.0.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/seatunnel/2.3.13"> <span class="v">2.3.13</span> <span class="d">26-03-14</span> </a> </li><li> <a href="/releases/seatunnel/2.3.12"> <span class="v">2.3.12</span> <span class="d">25-09-12</span> </a> </li><li> <a href="/releases/seatunnel/2.3.11"> <span class="v">2.3.11</span> <span class="d">25-05-27</span> </a> </li><li> <a href="/releases/seatunnel/2.3.10"> <span class="v">2.3.10</span> <span class="d">25-03-26</span> </a> </li><li> <a href="/releases/seatunnel/2.3.9"> <span class="v">2.3.9</span> <span class="d">25-01-19</span> </a> </li><li> <a href="/releases/seatunnel/2.3.8"> <span class="v">2.3.8</span> <span class="d">24-10-14</span> </a> </li> </ul> <a href="/id/releases/seatunnel" class="mono rail-all"> Lihat semua 51 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

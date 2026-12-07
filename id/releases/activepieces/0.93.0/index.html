@@ -1,0 +1,1116 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>activepieces 0.93.0 — STAGS NextStack</title><meta name="description" content="fix(dev): dev-piece rebuild clears the cache without scanning every piece folder (#17221) @kishanprmr · fix(engine): raise the disk-pressure threshold to 90% and the idle wi… (#17232) @MrChaker"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/activepieces/0.93.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="activepieces 0.93.0 — STAGS NextStack"><meta property="og:description" content="fix(dev): dev-piece rebuild clears the cache without scanning every piece folder (#17221) @kishanprmr · fix(engine): raise the disk-pressure threshold to 90% and the idle wi… (#17232) @MrChaker"><meta property="og:url" content="https://www.stags.cn/id/releases/activepieces/0.93.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/activepieces/0.93.0/#article","headline":"activepieces 0.93.0 release notes","datePublished":"2026-11-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/activepieces/activepieces"},"opinion":"本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/activepieces/0.93.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/activepieces/activepieces_0.93.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/activepieces/0.93.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/activepieces/0.93.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/activepieces/0.93.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/activepieces/0.93.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/activepieces/0.93.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/activepieces/0.93.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/activepieces/0.93.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/activepieces/0.93.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/activepieces/0.93.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/activepieces/0.93.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/activepieces/0.93.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/activepieces/0.93.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/activepieces/0.93.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/activepieces/0.93.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/activepieces/0.93.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/activepieces/0.93.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/activepieces/0.93.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/activepieces/0.93.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/activepieces/0.93.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/activepieces/0.93.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/activepieces/0.93.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/activepieces/0.93.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/activepieces/0.93.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/activepieces/0.93.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/activepieces/0.93.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/activepieces/0.93.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/activepieces/0.93.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/activepieces/0.93.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/activepieces/0.93.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/activepieces/0.93.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/activepieces/0.93.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/activepieces/0.93.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/activepieces/0.93.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/activepieces">activepieces</a> </nav> <h1 class="detail-title"> <span class="p">activepieces</span> 0.93.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>13451 kata-kata · 62 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>8 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/activepieces/activepieces" target="_blank" rel="noopener"> <span class="k">Sumber</span>activepieces/activepieces </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/activepieces/0.93.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/activepieces/0.93.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">见亮点分点</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>升级前阅读变更说明</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/activepieces/activepieces/pull/17072" target="_blank" rel="noopener">Bukti 1 ↗</a><a href="https://github.com/activepieces/activepieces/pull/17075" target="_blank" rel="noopener">Bukti 2 ↗</a><a href="https://github.com/activepieces/activepieces/pull/15699" target="_blank" rel="noopener">Bukti 3 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>potongan aktif 0.93.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Peralatan agen dan MCP yang diautentikasi</strong> — Banyak bagian kini mengekspos tindakan AI dengan skema keluaran yang diketik, sehingga mengurangi pemetaan hilir yang rapuh. Postgres, MySQL dan SQL Server mendapatkan eksplorasi skema, pembuatan kueri dan alat penulisan baris untuk agen (#17072–#17075); gunakan kredensial basis data dengan hak istimewa paling rendah dan tinjau gerbang untuk aliran berkemampuan menulis. MCP clients juga mendapatkan dukungan OAuth2 (#15699), sehingga penerapan yang dihosting sendiri harus memvalidasi callback OAuth, rahasia dan siklus hidup token.</li>
+<li><strong>Pipa perpesanan berlatensi rendah</strong> — Kafka menambahkan pemicu sub-detik dan penerbitan batch dalam satu permintaan (#16732), bersama dengan bagian terbitkan/konsumsi khusus (#16291). RabbitMQ memperoleh penemuan/pemeriksaan antrian dan pertukaran (#16927), sementara SQS mendukung penerimaan, penghapusan dan pengiriman pesan secara batch (#16766), menurunkan latensi dan overhead permintaan untuk alur kerja yang digerakkan oleh peristiwa.</li>
+<li><strong>Peningkatan yang lebih aman dan pembaruan sebagian</strong> — Status pemungutan suara sekarang bertahan dari peningkatan bagian dan penerbitan ulang (#16719, #16694, #16695), mengurangi kejutan pemutaran ulang dan pengisian ulang setelah pembaruan. Pembaruan sebagian yang didorong oleh agen juga berhenti menghapus bidang yang dihilangkan di Zoom, Notion dan Discord (#17000), sementara Trello dan Todoist mempertahankan keadaan yang diarsipkan dan favorit (#17078, #17079).</li>
+<li><strong>Ketahanan runtime</strong> — Respon Pengembalian yang gagal tidak lagi membuat proses API terhenti (#17063), dan nama header respons webhook dibersihkan (#17003), meningkatkan isolasi kesalahan untuk respons yang tidak berformat atau salah format rust. Ambang batas tekanan disk meningkat menjadi 90% (#17232); operator harus mempertimbangkan titik intervensi selanjutnya dalam perencanaan kapasitas dan peringatan.</li>
+<li><strong>Penghentian dan kompatibilitas model</strong> — Gistly tidak digunakan lagi dan digantikan dengan Supadata (#17127), jadi aliran yang ada memerlukan rencana migrasi. Tindakan Claude dan Groq diperbaiki setelah penghentian model hulu (#17107, #17123), menggarisbawahi pentingnya menjaga ID model produksi tetap dapat dikonfigurasi.</li>
+<li><strong>Perubahan yang dapat menyebabkan gangguan</strong> — Tidak ada yang disebutkan di changelog.</li>
+</ul>
+<ul>
+<li>fix(dev): pembangunan kembali dev-piece membersihkan cache tanpa memindai setiap folder bagian (#17221) @kishanprmr</li>
+<li>fix(engine): naikkan ambang tekanan disk menjadi 90% dan idle wi… (#17232) @MrChaker</li>
+<li>fix(webhook): menghentikan Respon Pengembalian yang gagal karena menghentikan proses API (#17063) @fabio-kozlowski, @claude</li>
+<li>fix(web): tombol tambah proyek yang terkunci di sidebar menunjukkan nilai tambah, bukan permata (#17176) @moaaz-ae</li>
+<li>feat(pekerja): menampilkan halaman grup pekerja kepada pengguna yang tidak dapat menggunakannya, dengan cara mendapatkannya (#17151) @moaaz-ae</li>
+<li>perbaikan (authn): tolak ZeroBounce do_not_mail/pendaftaran yang diblokir (#16994) @AhmadTash, @claude</li>
+<li>fix(server): grup pekerja hardcode dinonaktifkan pada edisi cloud (#16745) @MrChaker</li>
+<li>feat(apache-kafka): tambahkan bagian untuk mempublikasikan dan menggunakan pesan (#16291) @eliseukadesh67, @OdaiAhmed99</li>
+<li>prestasi: MCP client OAuth2 (#15699) @danielpoonwj</li>
+<li>fix(web): menyelesaikan tindakan audiens:'ai' saat merender langkah-langkah yang ditempatkan (#15598) @ibrahim-abuznaid, @claude</li>
+<li>dokumen(potongan): pemeriksa interaktif untuk versi bagian mana yang diterima oleh rilis yang dihosting sendiri (#16213) @Code-a-Genie, @AbdulTheActivePiecer, @claude</li>
+<li>dokumen: tambahkan fabio-kozlowski sebagai kontributor plugin (#16333) <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a>, @kishanprmr</li>
+<li>dokumen: tambahkan james-novino sebagai kontributor kode (#16328) <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a></li>
+<li>dokumen: tambahkan JuampiHernandez sebagai kontributor untuk kode (#16195) <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a></li>
+<li>tugas(deps): server tambahan dan dependensi bagian (#16096) @KhaledR57</li>
+<li>dokumen(potongan): merekomendasikan keterampilan pembuat bagian untuk membuat bagian (#15997) <a href="https://github.com/apps/mintlify">@mintlify[bot]</a></li>
+</ul>
+<h2>🔌 Potongan</h2>
+<ul>
+<li>feat(rendex): merender halaman, mengekstrak konten, dan melihat halaman untuk melihat perubahan dari agen (#17237) @OdaiAhmed99</li>
+<li>feat(letmepost): mempublikasikan, menjadwalkan dan mengelola postingan dari agen (#17236) @OdaiAhmed99</li>
+<li>feat(photoroom): perbaiki hapus latar belakang dan tambahkan tindakan edit, buat, dan akun dengan skema keluaran (#17207) @OdaiAhmed99, @claude</li>
+<li>feat(goodmem): menambahkan tindakan AI dengan skema keluaran, spasi daftar, dan memperbaiki parameter filter (#17206) @OdaiAhmed99, @claude</li>
+<li>feat(quickzu): buat diskon dan kode promo dari agen AI, perbarui sebagian produk, dan dapatkan pesanan dari pemicu (#16932) @OdaiAhmed99</li>
+<li>feat(letta): menambahkan 28 alat agen AI, skema keluaran dan memperbaiki pemicu Pesan Baru (#17032) @OdaiAhmed99</li>
+<li>fix(trello): menjaga arsip kartu ketika Kartu Pembaruan (Agen) keluar dari Diarsipkan (#17078) @OdaiAhmed99</li>
+<li>feat(bigin-by-zoho): biarkan agen AI mencari, membuat, memperbarui, dan menghapus data Bigin (#17091) @OdaiAhmed99</li>
+<li>feat(gender-api): mendeteksi gender dari email, menemukan nama negara asal, dan menghormati petunjuk negara (#17125) @OdaiAhmed99</li>
+<li>fix(claude): biarkan Tanya Claude dan Ekstrak Data Terstruktur berfungsi setelah Anthropic menghentikan model lama (#17107) @OdaiAhmed99</li>
+<li>feat(pdf): mengisi formulir PDF dan memeriksa kolomnya (#17112) @ibrahim-abuznaid, @claude</li>
+<li>feat(loop): biarkan agen AI menemukan kontak, mengelola daftar dan properti, dan mengirim acara dan email (#17164) @OdaiAhmed99</li>
+<li>feat(mem): biarkan agen AI mencari, membaca dan mengatur catatan dan koleksi Mem (#17165) @OdaiAhmed99</li>
+<li>feat(leexi): biarkan agen AI mencari panggilan, membaca transkrip dan catatan, dan mengelola acara pertemuan (#17158) @OdaiAhmed99</li>
+<li>feat(help-scout): biarkan agen AI mengelola percakapan dan pelanggan, dan memperbaiki tanda tangan webhook (#17129) @OdaiAhmed99</li>
+<li>feat(knack): biarkan agen AI membaca, mencari, membuat dan memperbarui catatan Knack (#17157) @OdaiAhmed99</li>
+<li>feat(base44): biarkan agen AI mendapatkan, memperbarui, menghapus dan membuat daftar catatan entitas (#17102) @OdaiAhmed99</li>
+<li>feat(podio): biarkan agen AI bekerja dengan item, aplikasi, tugas, file, dan spasi (#17222) @kishanprmr, @claude</li>
+<li>feat(twitch): tambahkan 51 tindakan untuk saluran, obrolan, moderasi dan jadwal, dan perbaiki Streaming Dimulai (#17031) @OdaiAhmed99</li>
+<li>fix(intinya): bagian yang tidak digunakan lagi, intinya sekarang menjadi Supadata (#17127) @OdaiAhmed99</li>
+<li>feat(pushbullet): biarkan agen AI mengirim, membuat daftar, mengabaikan dan menghapus dorongan, dan memicu dorongan baru (#16991) @OdaiAhmed99</li>
+<li>feat(streak): biarkan agen AI memperbarui kotak dan mencari jalur pipa, tahapan, bidang, tim, dan tugas (#16993) @OdaiAhmed99</li>
+<li>feat(bexio): menambahkan 103 alat agen AI dan skema keluaran, memperbaiki pembaruan kontak dan pemicu produk (#17034) @OdaiAhmed99</li>
+<li>fix(todoist): tetap memfavoritkan proyek dan label ketika Is Favorite tidak diubah (#17079) @OdaiAhmed99</li>
+<li>fix(discord): jelaskan ketika saluran yang ditemukan tidak dapat melihat saluran karena izin Lihat Saluran tidak ada (#17090) @OdaiAhmed99</li>
+<li>feat(doctly): biarkan agen AI mengkonversi dokumen, menjalankan ekstraktor dan memeriksa penggunaan (#17220) @kishanprmr</li>
+<li>feat(parseur): biarkan agen AI mengelola dokumen, kotak surat, dan templat Parseur (#17219) @kishanprmr</li>
+<li>feat(millionverifier): biarkan agen AI memverifikasi email, menjalankan verifikasi massal dan memeriksa kredit (#17218) @kishanprmr</li>
+<li>feat(pocketbase): biarkan agen AI mengelola koleksi, pengaturan, log, cadangan, dan cron (#17217) @kishanprmr</li>
+<li>feat(filetopdf): biarkan agen AI mengonversi file, HTML, dan Markdown ke PDF (#17216) @kishanprmr</li>
+<li>fix(google-slides): biarkan agen mengubah satu gaya teks tanpa menghapus huruf tebal, miring, garis bawah, atau coret (#17080) @OdaiAhmed99</li>
+<li>feat(microsoft-sharepoint): biarkan agen AI mengelola berkas, daftar, halaman dan izin (#17058) @kishanprmr</li>
+<li>feat(folk): biarkan agen AI mengelola orang, perusahaan, catatan, tugas, dan kesepakatan di folk (#16725) @OdaiAhmed99</li>
+<li>feat(formbricks): biarkan agen AI mengelola survei, respons, dan kontak, dengan pemicu webhook bertanda tangan (#16671) @OdaiAhmed99</li>
+<li>prestasi(pemburu): tambahkan tindakan AI, skema keluaran dan tindakan prospek/daftar/kampanye (#16902) @OdaiAhmed99</li>
+<li>feat(chargekeep): biarkan agen AI mengelola kontak, faktur, dan produk ChargeKeep (#16726) @OdaiAhmed99</li>
+<li>feat(quickbooks-sandbox): biarkan agen AI mengelola transaksi, daftar, dan laporan QuickBooks (#17170) @kishanprmr</li>
+<li>feat(zoho-books): biarkan agen AI mengelola kontak, pembayaran pelanggan, dan faktur (#17166) @kishanprmr</li>
+<li>feat(amazon-bedrock): biarkan agen AI memanggil model, mengelola permintaan dan sesi (#17190) @kishanprmr</li>
+<li>feat(figma): membaca kerangka berkas, mengekspor gambar, mengelola reaksi komentar dan memicu peristiwa berkas, versi dan pustaka (#16826) @OdaiAhmed99</li>
+<li>feat(anggaran aktual): tambahkan tindakan AI, skema keluaran dan pemicu transaksi baru (#16870) @OdaiAhmed99</li>
+<li>perbaikan(sematkan): tautan persetujuan menggunakan subdomain penyematan platform (GIT-2025) (#17153) @lina-alomari, @claude</li>
+<li>fix(deps): patch undici, MCP SDK, systeminformation, tiptap dan vite, dan batasi permintaan MCP (#17163) @KhaledR57</li>
+<li>prestasi (yang paling penting): biarkan agen AI mengelola postingan, saluran, tim, pengguna, dan bot yang paling penting (#17162) @kishanprmr</li>
+<li>feat(webflow): biarkan agen AI mengelola situs Webflow, CMS, halaman, aset dan formulir (#17069) @kishanprmr</li>
+<li>feat(amazon-redshift): tambahkan karya Amazon Redshift (#17140) @kishanprmr</li>
+<li>fix(gmail): ucapkan dalam deskripsi AI Pesan Teruskan bahwa lampiran diteruskan (#17120) @kishanprmr, @claude</li>
+<li>feat(groq): biarkan agen AI mengobrol, berbicara, menyalin dan menerjemahkan audio, dan mencari model (#17048) @kishanprmr</li>
+<li>feat(microsoft-teams): biarkan agen AI bekerja dengan tim, saluran, obrolan dan pesan (#17051) @kishanprmr</li>
+<li>feat(microsoft-sql-server): biarkan agen AI menjelajahi skema, menanyakan dan menulis baris dengan aman (#17075) @kishanprmr</li>
+<li>feat(postgres): biarkan agen AI menjelajahi skema, menanyakan dan menulis baris dengan aman (#17073) @kishanprmr</li>
+<li>feat(mysql): biarkan agen AI menjelajahi skema, menanyakan dan menulis baris dengan aman (#17072) @kishanprmr</li>
+<li>feat(perplexity-ai): biarkan agen AI menjalankan respons agen, penelusuran web, keterampilan, dan kumpulan (#17047) @kishanprmr</li>
+<li>feat(gravityforms): biarkan agen AI mengelola formulir, entri, pengiriman dan feed (#17046) @kishanprmr</li>
+<li>feat(duckdb): biarkan agen AI melakukan kueri, membuat profil, dan membandingkan kumpulan data JSON (#17074) @kishanprmr, @claude</li>
+<li>feat(mongodb): biarkan agen AI menanyakan, menulis dan mengelola koleksi dan indeks (#17070) @kishanprmr</li>
+<li>feat(surrealdb): biarkan agen AI menjelajahi, menanyakan, menulis dan menautkan catatan SurrealDB (#17076) @kishanprmr</li>
+<li>feat(sendfox): biarkan agen AI mengelola kontak dan membaca daftar, kampanye, dan formulir (#17071) @kishanprmr</li>
+<li>fix(groq): jalankan lagi alur Tanya AI yang menggunakan model Groq yang dimatikan (#17123) @sanket-a11y, @claude</li>
+<li>tugas(docker): tingkatkan roti ke 1.4.4 (#17064) @KhaledR57</li>
+<li>feat(penyedia ai): tambahkan meta dan nvidia sebagai penyedia ai (#17037) @Louai-Zokerburg</li>
+<li>feat(rabbitmq): publikasikan, periksa dan temukan antrian dan pertukaran dari aliran dan agen AI (#16927) @OdaiAhmed99</li>
+<li>feat(microsoft-outlook-calendar): biarkan agen AI mengelola kalender, acara dan undangan (#17009) @kishanprmr</li>
+<li>feat(microsoft-onenote): biarkan agen AI mengelola buku catatan, bagian, dan halaman OneNote (#16999) @kishanprmr, @claude</li>
+<li>fix(webhook): membersihkan nama header respon untuk mencegah proses crash (#17003) @MrChaker</li>
+<li>fix(zoom,notion,discord): hentikan tindakan pembaruan AI menyetel ulang setelan yang tidak disebutkan agen (#17000) @OdaiAhmed99</li>
+<li>feat(rintik hujan): biarkan agen AI mengelola bookmark, sorotan, koleksi, berbagi, dan tag (#16980) @kishanprmr</li>
+<li>prestasi(dapat diterapkan): mengelola kandidat dan bereaksi terhadap perubahan tahapan dari aliran dan agen AI (#16825) @OdaiAhmed99</li>
+<li>feat(iloveapi): edit, ubah dan beri tanda air pada gambar dan biarkan agen menjalankan alat PDF dan tanda tangan (#16827) @OdaiAhmed99</li>
+<li>feat(send-it): tambahkan tindakan AI, skema keluaran dan pemeriksaan tanda tangan webhook (#16869) @OdaiAhmed99</li>
+<li>feat(pastefy): menambahkan tindakan AI, skema keluaran dan tindakan daftar/pencarian (#16903) @OdaiAhmed99</li>
+<li>feat(smartlead): mengelola kampanye dan prospek dari aliran dan agen AI, dan memicu aliran pada acara kampanye (#16928) @OdaiAhmed99</li>
+<li>feat(canva): membuat, mengekspor dan mengimpor desain dan mengelola aset dan folder dari aliran dan agen AI (#16956) @OdaiAhmed99</li>
+<li>feat(ninjapipe): biarkan agen AI bekerja dengan kontak, kesepakatan dan tugas NinjaPipe, dengan keluaran yang diketik pada setiap langkah (#16860) @OdaiAhmed99</li>
+<li>feat(monitor kampanye): mengelola daftar, pelanggan, laporan kampanye, dan email transaksi cerdas (#16771) @OdaiAhmed99</li>
+<li>feat(bannerbear): merender gambar secara andal dengan tombol V5, menjelajahi templat dan gambar, dan memicu gambar yang sudah selesai (#16772) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fix(millionverifier): mengembalikan hasil verifikasi dari Verify Email alih-alih halaman website (#16914) @majewskibartosz, @kishanprmr</li>
+<li>feat(freshsales): mengelola kontak, akun, kesepakatan, tugas dan janji temu, dan memicu aliran pada catatan baru dan yang diperbarui (#16770) @OdaiAhmed99</li>
+<li>feat(amazon-sqs): menerima, menghapus dan mengirim pesan antrean secara batch dan memicu alur pada pesan baru (#16766) @OdaiAhmed99</li>
+<li>feat(Apache-kafka): bereaksi terhadap pesan Kafka baru dalam hitungan detik dan menerbitkan batch dalam satu permintaan (#16732) @OdaiAhmed99</li>
+<li>feat(pandadoc): biarkan agen AI membuat, mengirim dan melacak dokumen, dengan pemicu webhook yang ditandatangani (#16691) @OdaiAhmed99</li>
+<li>feat(cognito-forms): biarkan agen AI membuat, membaca, memperbarui dan menghapus entri dan mengambil dokumen (#16673) @OdaiAhmed99</li>
+<li>feat(mindee): menjalankan ekstraksi Mindee v2, OCR, mengklasifikasikan, memotong dan memisahkan dari aliran dan agen AI (#16690) @OdaiAhmed99</li>
+<li>feat(alai): biarkan agen membuat daftar, membuat, mengekspor, dan memberi anotasi pada deck Alai (#16728) @OdaiAhmed99</li>
+<li>feat(tarvent): biarkan agen mengelola kontak Tarvent dengan aman dan gagal melakukan langkah-langkah pada kesalahan Tarvent (#16730) @OdaiAhmed99</li>
+<li>feat(potongan): lihat akun mana yang dimiliki setiap koneksi pada 7 buah lagi (#16897) @kishanprmr, @OdaiAhmed99</li>
+<li>feat(google-workspace): tambahkan karya Google Workspace (#16295) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>perbaikan (pemicu): menjaga status pemungutan suara melalui penerbitan ulang peningkatan bagian (#16719) @amrdb, amr, @claude, @kishanprmr</li>
+<li>feat(databricks): kueri dan muat tabel Katalog Unity, unggah file ke volume dan tanyakan Genie dari arus (#16750) @kishanprmr</li>
+<li>feat(zoho-invoice): menambahkan tindakan AI dan skema keluaran (#16815) @kishanprmr</li>
+<li>feat(zoho-campaigns): menambahkan tindakan AI dan skema keluaran (#16811) @kishanprmr</li>
+<li>feat(emailoctopus): tambahkan tindakan AI dan skema keluaran (#16803) @kishanprmr</li>
+<li>feat(dua puluh): tambahkan tindakan AI dan skema keluaran (#16807) @kishanprmr</li>
+<li>feat(qdrant): tambahkan tindakan AI dan skema keluaran (#16812) @kishanprmr</li>
+<li>feat(zoho-bookings): tambahkan tindakan AI dan skema keluaran (#16813) @kishanprmr</li>
+<li>feat(metabase): tambahkan tindakan AI dan skema keluaran (#16814) @kishanprmr</li>
+<li>feat(zoho-desk): menambahkan tindakan AI dan skema keluaran (#16817) @kishanprmr</li>
+<li>fix(potongan): meneruskan seluruh konteks ke pollingHelper di setiap pemicu polling (#16695) @amrdb, amr, @claude, @kishanprmr</li>
+<li>perbaikan(potongan): pulihkan terjemahan bahasa Jepang dan Prancis yang hilang di Gemini, Excel 365, Tally, Airtable, dan lainnya (#16795) @majewskibartosz, @AhmadTash</li>
+<li>prestasi (kontak-google): peningkatan ui (#16595) @Talaljaber</li>
+<li>fix(google-docs): keluar dari pencarian Drive dan berhenti memuat setiap folder (#16450) @Talaljaber</li>
+<li>feat(dropbox): peningkatan ui (#16805) @Talaljaber</li>
+<li>feat(mistral-ai): peningkatan ui (#16704) @Talaljaber</li>
+<li>feat(asana): peningkatan ui (#16710) @Talaljaber</li>
+<li>feat(baris): peningkatan ui (#16706) @Talaljaber</li>
+<li>feat(cal-com): peningkatan ui (#16781) @Talaljaber</li>
+<li>feat(persetujuan): peningkatan ui (#16790) @Talaljaber</li>
+<li>feat(qrcode): peningkatan ui (#16791) @Talaljaber</li>
+<li>feat(mastodon): peningkatan ui (#16793) @Talaljaber</li>
+<li>feat(kebingungan-ai): peningkatan ui (#16752) @Talaljaber</li>
+<li>feat(google-bisnis-ku): peningkatan ui (#16755) @Talaljaber</li>
+<li>feat(apitable): peningkatan ui (#16756) @Talaljaber</li>
+<li>feat(salesforce): peningkatan ui (#16804) @Talaljaber</li>
+<li>feat(http-oauth2): peningkatan ui (#16802) @Talaljaber</li>
+<li>feat(claude): peningkatan ui (#16757) @Talaljaber</li>
+<li>feat(mysql): peningkatan ui (#16801) @Talaljaber</li>
+<li>feat(sendfox): peningkatan ui (#16784) @Talaljaber</li>
+<li>feat(postgres): peningkatan ui (#16783) @Talaljaber</li>
+<li>perbaikan (potongan): pertahankan status polling pada penerbitan ulang untuk gmail, kontak-google, dan wonderchat (#16694) @amrdb, amr, @claude, @kishanprmr</li>
+<li>feat(dokumen-kata): mengisi templat Word (#16779) @kishanprmr</li>
+<li>feat(dokumen-kata): mengekstrak teks dari dokumen Word (#16778) @kishanprmr</li>
+<li>fix(sendinblue): menjaga kontak tetap masuk daftar hitam dan templat tetap aktif ketika agen memperbaruinya (#16741) @kishanprmr</li>
+<li>fix(clickup): menyimpan item terselesaikan, waktu dapat ditagih dan beberapa penerima tugas tetap aktif ketika agen mengeditnya (#16737) @kishanprmr</li>
+<li>fix(nocodb): menjaga kolom tetap terlihat ketika agen menyusun ulang kolom tersebut dalam tampilan (#16736) @kishanprmr</li>
+<li>fix(google-drive): menyimpan file yang diberi bintang ketika agen mengganti namanya (#16735) @kishanprmr</li>
+<li>fix(google-sheets): menyembunyikan baris, kolom, dan lembar kerja saat agen mengubah ukuran atau menata ulangnya (#16734) @kishanprmr</li>
+<li>fix(github): hentikan Perbarui Repositori (Agen) menjadikan repo pribadi menjadi publik (#16727) @ibrahim-abuznaid, @claude</li>
+<li>feat(microsoft-365-planner): biarkan agen AI mengelola rencana, keranjang, tugas, dan penerima tugas (#16720) @kishanprmr</li>
+<li>fix(tabel): mematikan aliran sekarang menghapus pemicu Tabelnya bahkan ketika salinan tabel diimpor (#16465) @majewskibartosz, @hazemadelkhalel</li>
+<li>feat(ai): langkah teks ai dipilih dari pemilih model bersama, termasuk tingkatan (#16603) @Louai-Zokerburg</li>
+<li>fix(shopify): status produk, peralihan pelanggan, dan keandalan pemicu (#16507) @Talaljaber</li>
+<li>feat(pastebin): biarkan agen AI membuat daftar dan menghapus tempelan dan membaca detail akun (#16711) @kishanprmr</li>
+<li>feat(youform): biarkan agen AI membaca formulir dan membuat daftar kiriman (#16703) @kishanprmr</li>
+<li>feat(pengirim): tambahkan tindakan AI dan skema keluaran (#16674) @kishanprmr</li>
+<li>feat(clockify): biarkan agen AI melacak waktu dan mengelola proyek, tugas, clients dan laporan (#16699) @kishanprmr</li>
+<li>feat(posthog): biarkan agen menanyakan wawasan, tanda, kelompok dan survei (#16628) @OdaiAhmed99</li>
+<li>perbaikan(potongan): File Baru FTP tidak lagi mulai menjalankan file yang sama pada setiap polling (#16669) @hazemadelkhalel</li>
+<li>feat(pdfmonkey): biarkan agen AI membuat, menemukan, dan mengelola dokumen PDF (#16570) @OdaiAhmed99</li>
+<li>feat(netlify): biarkan agen AI mengelola situs, penerapan, formulir, dan env vars (#16567) @OdaiAhmed99</li>
+<li>perbaikan (potongan): Pemicu File Baru FTP/SFTP sekarang melaporkan login yang gagal alih-alih diam-diam tidak menemukan file (#16467) @majewskibartosz, Hazem Adel</li>
+<li>feat(invoiceninja): biarkan agen AI mengelola faktur, clients, pembayaran dan laporan (#16523) @OdaiAhmed99</li>
+<li>feat(gotify): biarkan agen mengelola pesan, aplikasi, dan clients (#16522) @OdaiAhmed99</li>
+<li>feat(discourse): mengelola topik, postingan, pengguna dan grup dari aliran dan agen AI, dengan pemicu webhook dan perbaikan SSRF (#16460) @OdaiAhmed99</li>
+<li>feat(matrix): biarkan agen AI mengirim pesan, bereaksi, dan mengelola ruangan dan anggota (#16524) @OdaiAhmed99</li>
+<li>feat(foreplay-co): biarkan agen mencari iklan, merek, papan dan data Spyder (#16633) @OdaiAhmed99</li>
+<li>feat(close): biarkan agen mengelola prospek, kesepakatan, tugas, aktivitas, dan urutan (#16629) @OdaiAhmed99</li>
+<li>feat(lemlist): mengelola kampanye, prospek, kontak, perusahaan, dan tugas dari aliran dan agen AI (#16459) @OdaiAhmed99</li>
+<li>feat(snowflake): menanyakan, mengelola dan memuat data dari aliran dan agen AI, dengan perbaikan keamanan SQL (#16458) @OdaiAhmed99</li>
+<li>feat(bettermode): mengelola postingan, balasan, anggota, spasi, dan lencana dari aliran dan agen AI (#16461) @OdaiAhmed99</li>
+<li>feat(google-ads): tambahkan karya Google Ads (#16294) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>feat(biji pinus): menambahkan tindakan AI dan skema keluaran (#16665) @kishanprmr</li>
+<li>feat(pdfcrowd): biarkan agen AI mengonversi, menggabungkan, dan membagi PDF (#16565) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(retell-ai): menjalankan panggilan suara, obrolan, agen, dan basis pengetahuan dari aliran dan agen AI, dengan pemicu webhook bertanda tangan (#16462) @OdaiAhmed99</li>
+<li>feat(magical-api): ambil pekerjaan yang waktunya habis dari agen AI dan periksa koneksi secara gratis (#16521) @OdaiAhmed99</li>
+<li>feat(stripe): peningkatan ui (#16636) @Talaljaber</li>
+<li>feat(router terbuka): peningkatan ui (#16614) @Talaljaber</li>
+<li>feat(groq): peningkatan ui (#16615) @Talaljaber</li>
+<li>feat(hubspot): peningkatan ui (#16641) @Talaljaber</li>
+<li>feat(youtube): peningkatan ui (#16631) @Talaljaber</li>
+<li>feat(penghitungan): peningkatan ui (#16634) @Talaljaber</li>
+<li>feat(linkedin): peningkatan ui (#16637) @Talaljaber</li>
+<li>feat(tabel): peningkatan ui (#16448) @Talaljaber</li>
+<li>feat(typeform): peningkatan ui (#16500) @Talaljaber</li>
+<li>fix(wordpress): pertahankan kategori dan tag pada posting pembaruan ketika kolom kosong (#16622) @Talaljaber</li>
+<li>feat(wordpress): peningkatan ui (#16618) @Talaljaber</li>
+<li>feat(shopify): peningkatan ui (#16499) @Talaljaber</li>
+<li>feat(calendly): peningkatan ui (#16441) @Talaljaber</li>
+<li>feat(gagasan): peningkatan ui (#16454) @Talaljaber</li>
+<li>feat(jira-cloud): peningkatan ui (#16597) @Talaljaber</li>
+<li>feat(discord): peningkatan ui (#16453) @Talaljaber</li>
+<li>feat(google-calendar): peningkatan ui (#16455) @Talaljaber</li>
+<li>feat(instagram-bisnis): peningkatan ui (#16600) @Talaljaber</li>
+<li>feat(flow-helper): peningkatan ui (#16438) @Talaljaber</li>
+<li>feat(tidycal): peningkatan ui (#16498) @Talaljaber</li>
+<li>feat(facebook-leads): peningkatan ui (#16598) @Talaljaber</li>
+<li>feat(pushover): peningkatan ui (#16594) @Talaljaber</li>
+<li>feat(crypto): peningkatan ui (#16440) @Talaljaber</li>
+<li>feat(trello): peningkatan ui (#16596) @Talaljaber</li>
+<li>feat(koneksi): peningkatan ui (#16607) @Talaljaber</li>
+<li>feat(apify): peningkatan ui (#16503) @Talaljaber</li>
+<li>feat(serp-api): peningkatan ui (#16599) @Talaljaber</li>
+<li>feat(kirim ulang): peningkatan ui (#16610) @Talaljaber</li>
+<li>feat(mailer-lite): peningkatan ui (#16608) @Talaljaber</li>
+<li>feat(pembantu matematika): peningkatan ui (#16624) @Talaljaber</li>
+<li>feat(firecrawl): peningkatan ui (#16601) @Talaljaber</li>
+<li>feat(file-helper): peningkatan ui (#16613) @Talaljaber</li>
+<li>feat(twitter): peningkatan ui (#16623) @Talaljaber</li>
+<li>feat(baserow): peningkatan ui (#16609) @Talaljaber</li>
+<li>feat(pdf): peningkatan ui (#16625) @Talaljaber</li>
+<li>feat(potongan): nama bagian inti seperti Text Helper sekarang ditampilkan dalam bahasa Anda (#16653) @hazemadelkhalel</li>
+<li>feat(woocommerce): peningkatan ui (#16442) @Talaljaber</li>
+<li>feat(pertemuan): tambahkan tindakan AI dan skema keluaran (#16649) @kishanprmr</li>
+<li>feat(amazon-lambda): tambahkan karya AWS Lambda (#16286) @eliseukadesh67, @claude, @cursoragent, @OdaiAhmed99</li>
+<li>feat(hari kerja): mencari, mengambil, dan menonton 15 objek Hari Kerja melalui Layanan Web Hari Kerja (#16564) @kishanprmr</li>
+<li>fix(potongan): upload file dan postingan formulir sebanyak 22 buah mencapai API utuh kembali (#16582) @kishanprmr</li>
+<li>feat(amazon-textract): menghubungkan AWS Textract dengan IAM Role alih-alih kunci akses (#16555) @majewskibartosz, @kishanprmr</li>
+<li>perbaikan(tabel): Buat Catatan tidak lagi menyimpan baris yang sama dua kali setelah gangguan jaringan (#16464) @majewskibartosz, @AbdulTheActivePiecer</li>
+<li>feat(potongan): lihat akun Canva, SurveyMonkey, Typeform, atau Facebook mana yang dimiliki setiap koneksi (#16551) @kishanprmr</li>
+<li>fix(google-drive): Pemicu File Baru dan Folder Baru tidak lagi melewatkan item setelah diterbitkan ulang (#16550) @kishanprmr</li>
+<li>feat(scrapegraphai): tambahkan tindakan AI dan skema keluaran (#16360) @kishanprmr</li>
+<li>perbaikan (hari kerja): jalankan Dapatkan Laporan melalui RaaS, tambahkan koneksi Pengguna Sistem Integrasi, perbaiki tindakan yang rusak (#16526) @kishanprmr, @claude</li>
+<li>fix(amazon-textract): unggah berkas PDF dan TIFF satu halaman secara langsung, tidak perlu S3 (#16538) @OdaiAhmed99</li>
+<li>feat(firecrawl): menangkap keluaran tindakan browser &amp; menambahkan tombol storeInCache (#15258) @chiadayy, @OdaiAhmed99</li>
+<li>feat(smartsuite): tindakan siap agen, catatan massal, anggota dan komentar; perbaiki loop pemicu webhook (#16426) @OdaiAhmed99</li>
+<li>feat(emailit): biarkan agen AI mengirim, melacak dan mengelola email, audiensi dan penindasan (#16429) @OdaiAhmed99</li>
+<li>feat(agent): langkah agen yang dijalankan mengambil dari pemilih model bersama, termasuk tingkatan (#16444) @Louai-Zokerburg</li>
+<li>feat(google-document-ai): tambahkan potongan AI Dokumen Google (#16251) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>feat (lemon-squeezy): mengelola pelanggan, langganan, diskon, dan kunci lisensi; verifikasi webhook (#16423) @OdaiAhmed99</li>
+<li>feat (short-io): tautan siap agen, folder, QR dan tindakan statistik; memperbaiki TTL dan memicu kebocoran kata sandi (#16420) @OdaiAhmed99</li>
+<li>feat(jumpcloud): tambahkan bagian JumpCloud untuk mengelola pengguna, perangkat, grup, dan aplikasi (#16292) @eliseukadesh67, @OdaiAhmed99</li>
+<li>feat(slack): tambahkan masukan Blok opsional ke Tindakan Permintaan (#16418) @AdamSelene, @claude, @kishanprmr</li>
+<li>feat(openai): peningkatan ui (#16366) @Talaljaber</li>
+<li>feat(google-drive): peningkatan ui (#16367) @Talaljaber</li>
+<li>feat(penundaan): peningkatan ui (#16403) @Talaljaber</li>
+<li>feat(pieces-common): kelompokkan formulir Panggilan API Kustom ke dalam Permintaan dan Data untuk mengirim kartu (#16383) @Talaljaber</li>
+<li>feat(google-gemini): peningkatan ui (#16406) @Talaljaber</li>
+<li>feat(slack): peningkatan ui (#16405) @Talaljaber</li>
+<li>feat(date-helper): peningkatan ui (#16364) @Talaljaber</li>
+<li>feat(bot-telegram): peningkatan ui (#16365) @Talaljaber</li>
+<li>feat(todoist): peningkatan ui (#16372) @Talaljaber</li>
+<li>feat(google-docs): peningkatan ui (#16404) @Talaljaber</li>
+<li>feat(sendinblue): peningkatan ui (#16375) @Talaljaber</li>
+<li>feat(gitlab): mengelola proyek, grup, label, webhook, dan pipeline CI/CD dari aliran dan agen AI (#16396) @OdaiAhmed99</li>
+<li>feat(vtiger): mengelola catatan, relasi, tag, dan prospek dari aliran dan agen AI (#16399) @OdaiAhmed99</li>
+<li>feat(pieces-common): pilihan untuk menjaga isi permintaan keluar dari log kesalahan http (#16419) @OdaiAhmed99</li>
+<li>feat(gitlab): mengelola masalah, menggabungkan permintaan, menyimpan berkas dan pengguna dari aliran dan agen AI (#16395) @OdaiAhmed99</li>
+<li>feat(nuelink): mengelola postingan, koleksi, dan otomatisasi dari aliran dan agen AI (#16386) @OdaiAhmed99</li>
+<li>feat(interkom): biarkan agen AI mengelola kontak, percakapan, dan tiket (#16385) @OdaiAhmed99</li>
+<li>feat(deepgram): menyalin, menganalisis teks dan menghasilkan ucapan dari aliran dan agen AI (#16384) @OdaiAhmed99</li>
+<li>feat(gmail): peningkatan ui (#16359) @Talaljaber</li>
+<li>feat(google-sheets): peningkatan ui (#16361) @Talaljaber</li>
+<li>feat(tugas-google): peningkatan ui (#16377) @Talaljaber</li>
+<li>feat(ai): peningkatan ui (#16362) @Talaljaber</li>
+<li>feat(http): peningkatan ui (#16358) @Talaljaber</li>
+<li>feat(github): peningkatan ui (#16379) @Talaljaber</li>
+<li>fix(chaindesk): arahkan URL dasar di app.askli.co setelah perubahan merek Chaindesk (#16413) @sanket-a11y, @claude</li>
+<li>feat(twilio): peningkatan ui (#16357) @Talaljaber</li>
+<li>feat(teable): mengelola tabel, field dan catatan batch, dengan tindakan agen AI dan pemicu polling (#16319) @OdaiAhmed99</li>
+<li>feat(webscraping-ai): tambahkan tindakan AI dan skema keluaran (#16349) @kishanprmr</li>
+<li>feat(flowise): tambahkan tindakan AI dan skema keluaran (#16340) @kishanprmr</li>
+<li>feat(opnform): tambahkan tindakan AI dan skema keluaran (#16339) @kishanprmr</li>
+<li>feat(google-translate): tambahkan karya Google Terjemahan (#16232) @fabio-kozlowski, @claude, @kishanprmr</li>
+<li>fix(google): tampilkan 401/403 asli Google alih-alih &quot;Tidak dapat menentukan ID client&quot; (#16314) @james-novino, @claude, @kishanprmr</li>
+<li>feat(mailjet): tambahkan tindakan AI dan skema keluaran (#16324) @kishanprmr</li>
+<li>feat(toggl-track): lacak waktu di Toggl Track dan Toggl 2.0 dari arus dan agen AI (#16318) @OdaiAhmed99</li>
+<li>feat(softr): mengelola basis data, tabel, bidang, catatan, dan pengguna aplikasi dari aliran dan agen AI (#16300) @OdaiAhmed99</li>
+<li>feat(localai): membuat daftar model, membuat penyematan, menghasilkan ucapan dan menyalin audio di server LocalAI Anda (#16296) @OdaiAhmed99</li>
+<li>feat(image-router): tambahkan tindakan AI dan skema keluaran (#16293) @kishanprmr</li>
+<li>feat(robolly): tambahkan tindakan AI dan skema keluaran (#16297) @kishanprmr</li>
+<li>feat(mautic): tambahkan tindakan AI dan skema keluaran (#16316) @kishanprmr, @claude</li>
+<li>prestasi(persegi): mengelola pelanggan, katalog, inventaris, pesanan dan pembayaran dari arus dan agen AI (#16219) @OdaiAhmed99, @odai-commits</li>
+<li>feat(totalcms): menghubungkan situs Total CMS 3 dan mengelola koleksi dan objek dari aliran dan agen AI (#16212) @OdaiAhmed99, @odai-commits</li>
+<li>feat(google-search-console): kinerja kueri, periksa URL dan kelola peta situs dari agen AI (#16227) @OdaiAhmed99, @odai-commits</li>
+<li>feat(taskade): mengelola proyek, tugas dan agen AI dari aliran dan agen AI, dan memicu pada tugas dan kejadian proyek (#16172) @OdaiAhmed99</li>
+<li>prestasi (tanpa browser): mengikis, mencari, merayapi dan mengambil halaman dari aliran dan agen AI (#16215) @OdaiAhmed99, @odai-commits</li>
+<li>feat(bika): temukan, buat, dan perbarui catatan dari aliran dan agen AI (#16217) @OdaiAhmed99, @odai-commits</li>
+<li>prestasi(tetes): biarkan agen AI mengelola pelanggan, tag, pesanan dan rangkaian email, dan memicu peristiwa pelanggan (#16180) @OdaiAhmed99</li>
+<li>feat(detak jantung): mengelola anggota, grup, saluran, rangkaian pesan, dan acara dari aliran dan agen AI (#16169) @OdaiAhmed99</li>
+<li>feat(coda): mengelola dokumen, halaman, baris, dan berbagi dari aliran dan agen AI (#16160) @OdaiAhmed99</li>
+<li>fix(microsoft-copilot): Koneksi Microsoft 365 Copilot tidak lagi berhenti bekerja setelah sekitar 90 menit (#16221) @majewskibartosz</li>
+<li>fix(openai): tandai Ask Assistant sebagai tidak digunakan lagi dan arahkan pengguna ke Ask ChatGPT (#16263) @kishanprmr</li>
+<li>feat(zoom): membuat daftar, mendapatkan, memperbarui dan menghapus rapat dan membuat daftar rekaman cloud dari aliran (#16137) @OdaiAhmed99</li>
+<li>feat(facebook-leads): tambahkan tindakan AI dan skema keluaran (#16209) @kishanprmr</li>
+<li>fix(microsoft-excel-365): mengatasi URL Tidak Valid di Baris Baru dan Diperbarui … (#16206) @sanket-a11y, @claude</li>
+<li>feat(amazon-s3): menambahkan tindakan AI dan skema keluaran (#16204) @kishanprmr</li>
+<li>feat(rss): tambahkan tindakan AI dan skema keluaran (#16202) @kishanprmr</li>
+<li>feat(firecrawl): mengembalikan konten halaman dari Pencarian Web, menambahkan sumber berita/gambar dan filter waktu (#16173) @JuampiHernandez, @kishanprmr</li>
+<li>feat(microsoft-outlook): tampilkan subfolder di dropdown folder email (#16192) @kishanprmr</li>
+<li>prestasi(potongan): lihat akun GitLab, Salesforce, atau QuickBooks mana yang dimiliki setiap koneksi (#16041) @ibrahim-abuznaid, @claude</li>
+<li>feat(xero): menghubungkan aplikasi Xero baru dan menambahkan tindakan AI, laporan dan alat faktur (#16136) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola pemasaran, operasi massal, pasar, dan analisis (#16091) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola blog, halaman, tema, metafield, dan objek meta (#16090) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola pemenuhan, pengiriman, diskon, dan kartu hadiah (#16089) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola produk, koleksi, inventaris, dan lokasi (#16088) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola pesanan, pengembalian dana, rancangan pesanan, dan pelanggan (#16087) @OdaiAhmed99</li>
+<li>feat(asana): menambahkan 59 tindakan agen AI untuk pengguna, tim, lampiran, dan fitur paket berbayar (#16072) @OdaiAhmed99</li>
+<li>feat(fathom): daftar jenis dan pengguna rapat, unduh rekaman dan berikan alat rapat kepada agen AI (#16133) @OdaiAhmed99</li>
+<li>feat(nifty): mengelola tugas, proyek dan pencapaian, dan memicu aliran pada tugas baru atau yang sudah selesai (#16128) @OdaiAhmed99</li>
+<li>feat(bluesky): mengikuti, membisukan dan membuat daftar orang, membaca notifikasi dan memicu sebutan (#16125) @OdaiAhmed99</li>
+<li>feat(memeluk wajah): biarkan agen membaca kumpulan data, menulis ke Hub dan mengelola webhook dan pemberitahuan (#16074) @OdaiAhmed99</li>
+<li>feat(mastodon): tambahkan pemicu dan Status Postingan yang lebih kaya untuk pembuat aliran (#16073) @OdaiAhmed99</li>
+<li>feat(odoo): biarkan agen AI mencari, membuat dan memperbarui catatan, prospek, pesanan, faktur, dan tugas Odoo (#16070) @OdaiAhmed99</li>
+<li>feat(pdf-co): menggabungkan, membagi, mengompres, melindungi dan mengonversi PDF, dan menyimpan hasilnya sebagai file (#16134) @OdaiAhmed99</li>
+<li>fix(pieces-common): memuat data formulir hanya ketika Panggilan API Kustom mengirimkan isi formulir (#16135) @OdaiAhmed99</li>
+<li>feat(0codekit): tambahkan PDF, kode QR, penyimpanan file, kode, teks AI, kripto, dan tindakan tautan pendek (#16071) @OdaiAhmed99</li>
+<li>feat(microsoft-outlook): Tab Ke/Cc/Bcc, kartu format isi, dan pemilih email dan folder yang lebih jelas (#15829) @Talaljaber</li>
+<li>feat(konektor utama): peningkatan ui (#16104) @Talaljaber</li>
+<li>perbaikan (microsoft-outlook): membuat filter Lampiran Baru dapat diandalkan dan menambahkan filter ekstensi file (#16108) @alexandronic, @claude, @kishanprmr</li>
+<li>feat(google-forms): peningkatan ui (#16078) @Talaljaber</li>
+<li>feat(smtp): peningkatan ui (#16080) @Talaljaber</li>
+<li>feat(bot-telegram): peningkatan ui (#16083) @Talaljaber</li>
+<li>feat(clickup): peningkatan ui (#16112) @Talaljaber</li>
+<li>feat(halaman facebook): peningkatan ui (#16101) @Talaljaber</li>
+<li>feat(linkedin): peningkatan ui (#16081) @Talaljaber</li>
+<li>feat(hackernews): biarkan agen AI menelusuri cerita, item, dan profil pengguna (#16129) @kishanprmr</li>
+<li>feat(supabase): peningkatan ui (#16103) @Talaljaber</li>
+<li>feat(potongan): lihat akun mana yang dimiliki setiap koneksi pada 20 buah lagi (#16025) @ibrahim-abuznaid, @claude</li>
+<li>feat(moxie-crm): biarkan agen AI mengelola clients, proyek, tugas, faktur, dan banyak lagi (#16097) @OdaiAhmed99</li>
+<li>feat(linear): biarkan agen AI mengelola masalah, komentar, proyek, dan tim Linear (#16069) @OdaiAhmed99</li>
+<li>feat(antrian): mengintip dan menghitung item yang diantri, dengan keluaran langkah yang diketik (#16002) @OdaiAhmed99</li>
+<li>feat(attio): tambahkan tindakan AI dan skema keluaran (#16105) @kishanprmr</li>
+<li>feat(reddit): tambahkan tindakan AI dan skema keluaran (#16100) @kishanprmr</li>
+<li>feat(ai): menjalankan langkah aliran tingkat platform dengan model fallback berperingkat (#16003) @Louai-Zokerburg</li>
+<li>feat(cloudinary): tambahkan tindakan AI dan skema keluaran (#16077) @kishanprmr</li>
+<li>feat(presentasi): tambahkan tindakan AI dan skema keluaran (#16045) @kishanprmr</li>
+<li>feat(supdata): tambahkan tindakan AI dan skema keluaran (#16044) @kishanprmr</li>
+<li>feat(grist): tambahkan tindakan AI dan skema keluaran (#16047) @kishanprmr</li>
+<li>feat(ticktic): tambahkan tindakan AI dan skema keluaran (#16049) @kishanprmr</li>
+<li>feat(zendesk): tambahkan tindakan AI dan skema keluaran (#16079) @kishanprmr</li>
+<li>feat(microsoft-todo): tambahkan tindakan AI dan skema keluaran (#16099) @kishanprmr</li>
+<li>feat(google-bisnisku): peningkatan ui (#16062) @Talaljaber</li>
+<li>feat(stripe): peningkatan ui (#16063) @Talaljaber</li>
+<li>feat(apitable): peningkatan ui (#16061) @Talaljaber</li>
+<li>feat(kebingungan-ai): peningkatan ui (#16060) @Talaljaber</li>
+<li>feat(linear): peningkatan ui (#16052) @Talaljaber</li>
+<li>feat(ai): peningkatan ui (#16032) @Talaljaber</li>
+<li>feat(claude): peningkatan ui (#16031) @Talaljaber</li>
+<li>feat(rss): peningkatan ui (#16029) @Talaljaber</li>
+<li>feat(google-gemini): formulir yang lebih jelas, kartu rasio aspek, dan langkah Membuat Video yang lebih singkat (#15826) @Talaljaber</li>
+<li>feat(imap): pengaturan koneksi lebih jelas, jalur folder lengkap dan peringatan penghapusan (#15822) @Talaljaber</li>
+<li>feat(hubspot): catatan properti yang dapat dibaca, label bahasa sederhana dan kolom opsional di bawah Lanjutan (#15814) @Talaljaber</li>
+<li>feat(youtube): Formulir pencarian yang lebih singkat, pencarian saluran dan daftar putar bertab, dan bantuan lapangan biasa (#15813) @Talaljaber</li>
+<li>feat(groq): peningkatan ui (#16048) @Talaljaber</li>
+<li>feat(twilio): peningkatan ui (#16030) @Talaljaber</li>
+<li>feat(twitter): peningkatan ui (#16050) @Talaljaber</li>
+<li>feat(openai): peningkatan ui (#16051) @Talaljaber</li>
+<li>feat(flowlu): mengelola akun CRM, peluang, tugas dan proyek, dengan pemicu rekor baru (#16015) @OdaiAhmed99</li>
+<li>feat(google-slides): membuat dan mengedit slide, teks, bentuk, tabel dan gambar, dan mengekspor deck (#16007) @OdaiAhmed99</li>
+<li>feat(binance): tambahkan harga, statistik 24 jam, buku pesanan, perdagangan, lilin dan pasangan perdagangan (#16006) @OdaiAhmed99</li>
+<li>feat(asana): lihat akun Asana mana yang dimiliki setiap koneksi (#16020) @ibrahim-abuznaid, @claude</li>
+<li>feat(jina-ai): tambahkan tindakan AI dan skema keluaran (#16011) @kishanprmr</li>
+<li>feat(maileroo): tambahkan tindakan AI dan skema keluaran (#16005) @kishanprmr</li>
+<li>feat(odoo): rekor baru, pemicu prospek dan pesanan penjualan, ditambah tindakan untuk prospek, penawaran harga, faktur, dan obrolan (#15949) @OdaiAhmed99</li>
+<li>feat(linier): menambahkan pencarian masalah, pencarian, label, penghapusan, tautan dan pembaruan status proyek (#15944) @OdaiAhmed99</li>
+<li>feat(csv): membaca, membuat, memfilter, mengurutkan, menghapus duplikat, menggabungkan dan membagi file CSV, dan mengonversi CSV ke Excel (#15942) @OdaiAhmed99</li>
+<li>feat(systeme-io): mengelola kursus, komunitas, dan langganan; bereaksi terhadap keikutsertaan dan pembatalan penjualan (#15979) @OdaiAhmed99</li>
+<li>feat(zoho-crm): bekerja dengan catatan di modul apa pun, menonton catatan baru dan yang diperbarui, dan menambahkan tindakan agen (#15982) @OdaiAhmed99</li>
+<li>feat(exa): menjalankan agen Exa, menonton pencarian dengan pemicu monitor, dan memberikan tindakan pencarian, konten, dan jawaban kepada agen AI (#15983) @OdaiAhmed99</li>
+<li>feat(jsm-operations): tambahkan bagian Operasi Manajemen Layanan Jira (penerus Opsgenie) (#15900) @OdaiAhmed99</li>
+<li>fix(xml): pertahankan angka nol di depan dalam Konversi XML ke JSON (#15856) @OdaiAhmed99</li>
+<li>feat(convertkit): biarkan agen AI mengelola pelanggan Kit, tag, formulir, urutan dan siaran (#15902) @OdaiAhmed99</li>
+<li>feat(customer-io): tambahkan pemfilteran Pelaporan pemicu Webhook (#15658) @AdamSelene, @claude, @kishanprmr</li>
+<li>feat(ghostcms): biarkan agen AI mengelola postingan, halaman, anggota, buletin Ghost, dan lainnya (#15901) @OdaiAhmed99</li>
+<li>feat(0codekit): validasi data bisnis dan bekerja dengan tanggal dan konversi (bagian 1/3) (#15857) @OdaiAhmed99</li>
+<li>feat(convertapi): menggabungkan, membagi dan mengkonversi file dengan ConvertAPI (#15855) @OdaiAhmed99</li>
+<li>feat(ntfy): memperbarui, menghapus dan menghapus notifikasi, mengirim file dan memicu pesan baru (#15969) @OdaiAhmed99</li>
+<li>feat(xml): tambahkan tindakan Buat XML (#15884) @OdaiAhmed99</li>
+<li>feat(elevenlabs): tambahkan tindakan AI dan skema keluaran (#15981) @kishanprmr</li>
+<li>feat(duckdb): Peningkatan kegunaan (#15584) @danielpoonwj, @kishanprmr</li>
+<li>feat(potongan): tambahkan Sisipkan Beberapa Baris ke Postgres, MySQL dan SQL Server (#15946) @kishanprmr</li>
+<li>feat(ai): langkah-langkah AI yang dikelola mengikuti tingkatannya ketika berpindah ke model yang lebih baru (#15866) @Louai-Zokerburg</li>
+<li>feat(slack): hanya mencantumkan saluran bot di dropdown saluran (#15907) @kishanprmr</li>
+<li>feat(google-slides): tambahkan otentikasi akun layanan (#15648) @OdaiAhmed99</li>
+<li>feat(potongan): klasifikasi tindakan pengisian ulang untuk 226 potongan lagi berdasarkan penggunaan sebenarnya (#15848) @ibrahim-abuznaid, @claude</li>
+<li>feat(forms): formulir langkah Masukan Manusia yang lebih jelas, ditambah formulir yang dihosting dan perbaikan obrolan (#15256) @Talaljaber</li>
+<li>feat(jotform): tambahkan tindakan AI dan skema keluaran (#15879) @kishanprmr</li>
+<li>fix(ai): dropdown model hanya menawarkan model yang dapat dipanggil oleh satu langkah (#15497) @othmanemad</li>
+<li>perbaikan(gagasan): mengatasi kesalahan serat (#15880) @kishanprmr</li>
+<li>fix(straico): bagian yang tidak digunakan lagi, layanan dimatikan (#15875) @kishanprmr</li>
+<li>feat(tavily): tambahkan tindakan AI dan skema keluaran (#15870) @kishanprmr</li>
+<li>feat(nocodb): tambahkan tindakan AI dan skema keluaran (#15865) @kishanprmr</li>
+<li>fix(reoon-verifier): hentikan tindakan verifikasi email yang diberi label salah sebagai Tulis di pemilih alat agen (#15863) @kishanprmr</li>
+<li>feat(apitemplate-io): tambahkan tindakan AI dan skema keluaran (#15862) @kishanprmr</li>
+<li>feat(cal-com): tambahkan tindakan AI dan skema keluaran (#15816) @kishanprmr</li>
+<li>feat(instagram-business): bangkit kembali di Grafik v23.0 dengan 27 tindakan terverifikasi (#15618) @OdaiAhmed99</li>
+<li>feat(dropbox): menambahkan tindakan atomik yang siap AI untuk berkas dan pekerjaan batch (#15661) @OdaiAhmed99</li>
+<li>feat(asana): tambahkan 65 tindakan agen AI untuk tugas, proyek, bagian dan tag (#15757) @OdaiAhmed99</li>
+<li>feat(whatsapp): 19 tindakan baru, 4 pemicu webhook, skema keluaran dan Grafik v23.0 (#15585) @OdaiAhmed99, @claude</li>
+<li>feat(potongan): menambahkan atom AI-agent ke pipedrive dan mailer-lite (#15725) @OdaiAhmed99</li>
+<li>feat(microsoft-outlook): biarkan agen membaca, mengirim dan mengatur email (#15696) @OdaiAhmed99</li>
+<li>feat(date-helper): membangun kembali formulir langkah dengan salinan bahasa sederhana (#15281) @Talaljaber</li>
+<li>feat(gagasan): perbaiki bentuk langkah (#15397) @Talaljaber</li>
+<li>feat(whatsapp): pengaturan pesan yang lebih jelas, pratinjau templat dan dropdown yang diberi nomor halaman (#15752) @Talaljaber</li>
+<li>feat(tally): tingkatkan koneksi dan formulir langkah Pengiriman Baru (#15396) @Talaljaber</li>
+<li>feat(OpenRouter): formulir langkah (#15484) @Talaljaber</li>
+<li>feat(memeluk wajah): biarkan agen mencari Hub, membaca repo dan makalah, dan menjalankan obrolan dan penyematan (#15793) @OdaiAhmed99</li>
+<li>prestasi(potongan): menambahkan atom agen AI ke mastodon dan skema keluaran ke kripto (#15756) @OdaiAhmed99</li>
+<li>feat(Senin): tambahkan tindakan AI dan skema keluaran (#15798) @kishanprmr</li>
+<li>feat(baserow): tambahkan tindakan AI dan skema keluaran (#15797) @kishanprmr</li>
+<li>feat(gmail): tab penerima, isi teks kaya, pemilih pesan dan pembuat filter untuk Temukan Email (#15753) @Talaljaber</li>
+<li>feat(microsoft-onedrive): biarkan agen mengelola file, berbagi, versi dan album (#15781) @OdaiAhmed99</li>
+</ul>
+<h2>⛓️‍💥 Perubahan yang Mengganggu</h2>
+<ul>
+<li>feat(rendex): merender halaman, mengekstrak konten, dan melihat halaman untuk melihat perubahan dari agen (#17237) @OdaiAhmed99</li>
+<li>feat(letmepost): mempublikasikan, menjadwalkan dan mengelola postingan dari agen (#17236) @OdaiAhmed99</li>
+<li>feat(goodmem): menambahkan tindakan AI dengan skema keluaran, spasi daftar, dan memperbaiki parameter filter (#17206) @OdaiAhmed99, @claude</li>
+<li>feat(quickzu): buat diskon dan kode promo dari agen AI, perbarui sebagian produk, dan dapatkan pesanan dari pemicu (#16932) @OdaiAhmed99</li>
+<li>feat(letta): menambahkan 28 alat agen AI, skema keluaran dan memperbaiki pemicu Pesan Baru (#17032) @OdaiAhmed99</li>
+<li>fix(trello): menjaga arsip kartu ketika Kartu Pembaruan (Agen) keluar dari Diarsipkan (#17078) @OdaiAhmed99</li>
+<li>feat(bigin-by-zoho): biarkan agen AI mencari, membuat, memperbarui, dan menghapus data Bigin (#17091) @OdaiAhmed99</li>
+<li>feat(gender-api): mendeteksi gender dari email, menemukan nama negara asal, dan menghormati petunjuk negara (#17125) @OdaiAhmed99</li>
+<li>fix(claude): biarkan Tanya Claude dan Ekstrak Data Terstruktur berfungsi setelah Anthropic menghentikan model lama (#17107) @OdaiAhmed99</li>
+<li>feat(loop): biarkan agen AI menemukan kontak, mengelola daftar dan properti, dan mengirim acara dan email (#17164) @OdaiAhmed99</li>
+<li>feat(leexi): biarkan agen AI mencari panggilan, membaca transkrip dan catatan, dan mengelola acara pertemuan (#17158) @OdaiAhmed99</li>
+<li>feat(help-scout): biarkan agen AI mengelola percakapan dan pelanggan, dan memperbaiki tanda tangan webhook (#17129) @OdaiAhmed99</li>
+<li>feat(knack): biarkan agen AI membaca, mencari, membuat dan memperbarui catatan Knack (#17157) @OdaiAhmed99</li>
+<li>feat(base44): biarkan agen AI mendapatkan, memperbarui, menghapus dan membuat daftar catatan entitas (#17102) @OdaiAhmed99</li>
+<li>feat(twitch): tambahkan 51 tindakan untuk saluran, obrolan, moderasi dan jadwal, dan perbaiki Streaming Dimulai (#17031) @OdaiAhmed99</li>
+<li>feat(pushbullet): biarkan agen AI mengirim, membuat daftar, mengabaikan dan menghapus dorongan, dan memicu dorongan baru (#16991) @OdaiAhmed99</li>
+<li>feat(streak): biarkan agen AI memperbarui kotak dan mencari jalur pipa, tahapan, bidang, tim, dan tugas (#16993) @OdaiAhmed99</li>
+<li>feat(bexio): menambahkan 103 alat agen AI dan skema keluaran, memperbaiki pembaruan kontak dan pemicu produk (#17034) @OdaiAhmed99</li>
+<li>feat(folk): biarkan agen AI mengelola orang, perusahaan, catatan, tugas, dan kesepakatan di folk (#16725) @OdaiAhmed99</li>
+<li>feat(formbricks): biarkan agen AI mengelola survei, respons, dan kontak, dengan pemicu webhook bertanda tangan (#16671) @OdaiAhmed99</li>
+<li>prestasi(pemburu): tambahkan tindakan AI, skema keluaran dan tindakan prospek/daftar/kampanye (#16902) @OdaiAhmed99</li>
+<li>feat(chargekeep): biarkan agen AI mengelola kontak, faktur, dan produk ChargeKeep (#16726) @OdaiAhmed99</li>
+<li>feat(figma): membaca kerangka berkas, mengekspor gambar, mengelola reaksi komentar dan memicu peristiwa berkas, versi dan pustaka (#16826) @OdaiAhmed99</li>
+<li>feat(anggaran aktual): tambahkan tindakan AI, skema keluaran dan pemicu transaksi baru (#16870) @OdaiAhmed99</li>
+<li>fix(deps): patch undici, MCP SDK, systeminformation, tiptap dan vite, dan batasi permintaan MCP (#17163) @KhaledR57</li>
+<li>feat(webflow): biarkan agen AI mengelola situs Webflow, CMS, halaman, aset dan formulir (#17069) @kishanprmr</li>
+<li>feat(audit-logs): catat setiap proses masuk dengan metode yang digunakan (#17061) @lina-alomari, @claude, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(rabbitmq): publikasikan, periksa dan temukan antrian dan pertukaran dari aliran dan agen AI (#16927) @OdaiAhmed99</li>
+<li>prestasi(dapat diterapkan): mengelola kandidat dan bereaksi terhadap perubahan tahapan dari aliran dan agen AI (#16825) @OdaiAhmed99</li>
+<li>feat(iloveapi): edit, ubah dan beri tanda air pada gambar dan biarkan agen menjalankan alat PDF dan tanda tangan (#16827) @OdaiAhmed99</li>
+<li>feat(send-it): tambahkan tindakan AI, skema keluaran dan pemeriksaan tanda tangan webhook (#16869) @OdaiAhmed99</li>
+<li>feat(pastefy): menambahkan tindakan AI, skema keluaran dan tindakan daftar/pencarian (#16903) @OdaiAhmed99</li>
+<li>feat(smartlead): mengelola kampanye dan prospek dari aliran dan agen AI, dan memicu aliran pada acara kampanye (#16928) @OdaiAhmed99</li>
+<li>feat(canva): membuat, mengekspor dan mengimpor desain dan mengelola aset dan folder dari aliran dan agen AI (#16956) @OdaiAhmed99</li>
+<li>feat(ninjapipe): biarkan agen AI bekerja dengan kontak, kesepakatan dan tugas NinjaPipe, dengan keluaran yang diketik di setiap langkah (#16860) @OdaiAhmed99</li>
+<li>feat(monitor kampanye): mengelola daftar, pelanggan, laporan kampanye, dan email transaksi cerdas (#16771) @OdaiAhmed99</li>
+<li>feat(bannerbear): merender gambar secara andal dengan tombol V5, menjelajahi templat dan gambar, dan memicu gambar yang sudah selesai (#16772) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(Apache-kafka): bereaksi terhadap pesan Kafka baru dalam hitungan detik dan menerbitkan batch dalam satu permintaan (#16732) @OdaiAhmed99</li>
+<li>feat(pandadoc): biarkan agen AI membuat, mengirim dan melacak dokumen, dengan pemicu webhook yang ditandatangani (#16691) @OdaiAhmed99</li>
+<li>feat(cognito-forms): biarkan agen AI membuat, membaca, memperbarui dan menghapus entri dan mengambil dokumen (#16673) @OdaiAhmed99</li>
+<li>feat(mindee): menjalankan ekstraksi Mindee v2, OCR, mengklasifikasikan, memotong dan memisahkan dari aliran dan agen AI (#16690) @OdaiAhmed99</li>
+<li>feat(alai): biarkan agen membuat daftar, membuat, mengekspor, dan memberi anotasi pada deck Alai (#16728) @OdaiAhmed99</li>
+<li>feat(tarvent): biarkan agen mengelola kontak Tarvent dengan aman dan gagal melakukan langkah-langkah pada kesalahan Tarvent (#16730) @OdaiAhmed99</li>
+<li>feat(asana): peningkatan ui (#16710) @Talaljaber</li>
+<li>feat(web): mendesain ulang laman kelompok pekerja (#16672) @moaaz-ae, @claude, @MrChaker, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>fix(github): hentikan Perbarui Repositori (Agen) menjadikan repo pribadi menjadi publik (#16727) @ibrahim-abuznaid, @claude</li>
+<li>fix(shopify): status produk, peralihan pelanggan, dan keandalan pemicu (#16507) @Talaljaber</li>
+<li>feat(posthog): biarkan agen menanyakan wawasan, tanda, kelompok dan survei (#16628) @OdaiAhmed99</li>
+<li>feat(pdfmonkey): biarkan agen AI membuat, menemukan, dan mengelola dokumen PDF (#16570) @OdaiAhmed99</li>
+<li>feat(netlify): biarkan agen AI mengelola situs, penerapan, formulir, dan env vars (#16567) @OdaiAhmed99</li>
+<li>feat(invoiceninja): biarkan agen AI mengelola faktur, clients, pembayaran dan laporan (#16523) @OdaiAhmed99</li>
+<li>feat(gotify): biarkan agen mengelola pesan, aplikasi, dan clients (#16522) @OdaiAhmed99</li>
+<li>feat(discourse): mengelola topik, postingan, pengguna dan grup dari aliran dan agen AI, dengan pemicu webhook dan perbaikan SSRF (#16460) @OdaiAhmed99</li>
+<li>feat(matrix): biarkan agen AI mengirim pesan, bereaksi, dan mengelola ruangan dan anggota (#16524) @OdaiAhmed99</li>
+<li>feat(close): biarkan agen mengelola prospek, kesepakatan, tugas, aktivitas, dan urutan (#16629) @OdaiAhmed99</li>
+<li>feat(snowflake): menanyakan, mengelola dan memuat data dari aliran dan agen AI, dengan perbaikan keamanan SQL (#16458) @OdaiAhmed99</li>
+<li>feat(pdfcrowd): biarkan agen AI mengonversi, menggabungkan, dan membagi PDF (#16565) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(retell-ai): menjalankan panggilan suara, obrolan, agen, dan basis pengetahuan dari aliran dan agen AI, dengan pemicu webhook bertanda tangan (#16462) @OdaiAhmed99</li>
+<li>fix(wordpress): pertahankan kategori dan tag pada posting pembaruan ketika kolom kosong (#16622) @Talaljaber</li>
+<li>perbaikan(migrasi): POSTGRES_MIGRATION_URL khusus untuk migrasi latar belakang (#16531) @amrdb</li>
+<li>feat(mesin): menjalankan langkah-langkah kode di deno secara default dan mencatat langkah-langkah kode yang gagal (#16573) @MrChaker</li>
+<li>feat(agen): setiap obrolan memilih model dan kuncinya sendiri, tanpa satu kunci obrolan (#16474) @Louai-Zokerburg</li>
+<li>feat(firecrawl): menangkap keluaran tindakan browser &amp; menambahkan tombol storeInCache (#15258) @chiadayy, @OdaiAhmed99</li>
+<li>feat(smartsuite): tindakan siap agen, catatan massal, anggota dan komentar; perbaiki loop pemicu webhook (#16426) @OdaiAhmed99</li>
+<li>feat(sendinblue): peningkatan ui (#16375) @Talaljaber</li>
+<li>prestasi(persegi): mengelola pelanggan, katalog, inventaris, pesanan dan pembayaran dari arus dan agen AI (#16219) @OdaiAhmed99, @odai-commits</li>
+<li>feat(totalcms): menghubungkan situs Total CMS 3 dan mengelola koleksi dan objek dari aliran dan agen AI (#16212) @OdaiAhmed99, @odai-commits</li>
+<li>fix(ai): menerapkan daftar model kunci pada waktu proses dan menjaga kemampuan serta kunci model yang diketik (#16207) @Louai-Zokerburg</li>
+<li>feat(xero): menghubungkan aplikasi Xero baru dan menambahkan tindakan AI, laporan dan alat faktur (#16136) @OdaiAhmed99</li>
+<li>feat(bot-telegram): peningkatan ui (#16083) @Talaljaber</li>
+<li>fix(helm): Hamparan OpenShift, dan kelas penyimpanan default klaster ketika tidak ada yang disetel (#16033) @amrdb, amr, @claude</li>
+<li>feat(zoho-crm): bekerja dengan catatan di modul apa pun, menonton catatan baru dan yang diperbarui, dan menambahkan tindakan agen (#15982) @OdaiAhmed99</li>
+<li>feat(instagram-business): bangkit kembali di Grafik v23.0 dengan 27 tindakan terverifikasi (#15618) @OdaiAhmed99</li>
+<li>feat(whatsapp): 19 tindakan baru, 4 pemicu webhook, skema keluaran dan Grafik v23.0 (#15585) @OdaiAhmed99, @claude</li>
+</ul>
+<h2>✨ Fitur Baru yang Menarik</h2>
+<ul>
+<li>feat(audit-logs): log undangan dikirim, diterima dan dihapus (#17241) @lina-alomari, @claude</li>
+<li>feat(auth): menerapkan metode masuk platform pemerintahan di Cloud (ENG-492) (#17227) @lina-alomari, @claude</li>
+<li>feat(mcp): rapikan halaman Connect dan tambahkan lima AI clients (#17197) @moaaz-ae, @claude, @othmanemad</li>
+<li>feat(rendex): merender halaman, mengekstrak konten, dan melihat halaman untuk melihat perubahan dari agen (#17237) @OdaiAhmed99</li>
+<li>feat(letmepost): mempublikasikan, menjadwalkan dan mengelola postingan dari agen (#17236) @OdaiAhmed99</li>
+<li>feat(photoroom): perbaiki hapus latar belakang dan tambahkan tindakan edit, buat, dan akun dengan skema keluaran (#17207) @OdaiAhmed99, @claude</li>
+<li>feat(goodmem): menambahkan tindakan AI dengan skema keluaran, spasi daftar, dan memperbaiki parameter filter (#17206) @OdaiAhmed99, @claude</li>
+<li>feat(quickzu): buat diskon dan kode promo dari agen AI, perbarui sebagian produk, dan dapatkan pesanan dari pemicu (#16932) @OdaiAhmed99</li>
+<li>feat(letta): menambahkan 28 alat agen AI, skema keluaran dan memperbaiki pemicu Pesan Baru (#17032) @OdaiAhmed99</li>
+<li>feat(bigin-by-zoho): biarkan agen AI mencari, membuat, memperbarui, dan menghapus data Bigin (#17091) @OdaiAhmed99</li>
+<li>feat(gender-api): mendeteksi gender dari email, menemukan nama negara asal, dan menghormati petunjuk negara (#17125) @OdaiAhmed99</li>
+<li>feat(pdf): mengisi formulir PDF dan memeriksa kolomnya (#17112) @ibrahim-abuznaid, @claude</li>
+<li>feat(loop): biarkan agen AI menemukan kontak, mengelola daftar dan properti, dan mengirim acara dan email (#17164) @OdaiAhmed99</li>
+<li>feat(mem): biarkan agen AI mencari, membaca dan mengatur catatan dan koleksi Mem (#17165) @OdaiAhmed99</li>
+<li>feat(leexi): biarkan agen AI mencari panggilan, membaca transkrip dan catatan, dan mengelola acara pertemuan (#17158) @OdaiAhmed99</li>
+<li>feat(help-scout): biarkan agen AI mengelola percakapan dan pelanggan, dan memperbaiki tanda tangan webhook (#17129) @OdaiAhmed99</li>
+<li>feat(knack): biarkan agen AI membaca, mencari, membuat dan memperbarui catatan Knack (#17157) @OdaiAhmed99</li>
+<li>feat(base44): biarkan agen AI mendapatkan, memperbarui, menghapus dan membuat daftar catatan entitas (#17102) @OdaiAhmed99</li>
+<li>feat(web): halaman kunci ai tempat setiap kotak centang model berfungsi (#17240) @Louai-Zokerburg</li>
+<li>feat(twitch): tambahkan 51 tindakan untuk saluran, obrolan, moderasi dan jadwal, dan perbaiki Streaming Dimulai (#17031) @OdaiAhmed99</li>
+<li>feat(pushbullet): biarkan agen AI mengirim, membuat daftar, mengabaikan dan menghapus dorongan, dan memicu dorongan baru (#16991) @OdaiAhmed99</li>
+<li>feat(streak): biarkan agen AI memperbarui kotak dan mencari jalur pipa, tahapan, bidang, tim, dan tugas (#16993) @OdaiAhmed99</li>
+<li>feat(bexio): menambahkan 103 alat agen AI dan skema keluaran, memperbaiki pembaruan kontak dan pemicu produk (#17034) @OdaiAhmed99</li>
+<li>feat(penyedia ai): tambahkan cohere sebagai penyedia ai (#17209) @Louai-Zokerburg</li>
+<li>feat(obrolan): tugas satu kali mencapai tindakan pertamanya selangkah lebih cepat (#17203) @hazemadelkhalel</li>
+<li>feat(chat): chat menanyakan arti &quot;lama&quot; sebelum menghapus, dan memilih tindakan dengan lebih hati-hati (#17204) @hazemadelkhalel</li>
+<li>feat(mcp): penelitian bagian menandai tindakan mana yang ditulis untuk AI (#17202) @hazemadelkhalel</li>
+<li>feat(folk): biarkan agen AI mengelola orang, perusahaan, catatan, tugas, dan kesepakatan di folk (#16725) @OdaiAhmed99</li>
+<li>feat(formbricks): biarkan agen AI mengelola survei, respons, dan kontak, dengan pemicu webhook bertanda tangan (#16671) @OdaiAhmed99</li>
+<li>prestasi(pemburu): tambahkan tindakan AI, skema keluaran dan tindakan prospek/daftar/kampanye (#16902) @OdaiAhmed99</li>
+<li>feat(chargekeep): biarkan agen AI mengelola kontak, faktur, dan produk ChargeKeep (#16726) @OdaiAhmed99</li>
+<li>feat(figma): membaca kerangka berkas, mengekspor gambar, mengelola reaksi komentar dan memicu peristiwa berkas, versi dan pustaka (#16826) @OdaiAhmed99</li>
+<li>feat(anggaran aktual): tambahkan tindakan AI, skema keluaran dan pemicu transaksi baru (#16870) @OdaiAhmed99</li>
+<li>feat(builder): konfirmasi sebelum saklar koneksi menghapus input langkah (#17132) @AbdulTheActivePiecer, @claude</li>
+<li>feat(builder): ganti koneksi dari tombol Connections di header pembuat (#17106) @AbdulTheActivePiecer, @claude</li>
+<li>feat(embed): tambahkan hideReplaceConnection untuk menyembunyikan penggantian koneksi di aplikasi tertanam (#16878) @AbdulTheActivePiecer, @claude</li>
+<li>feat(koneksi): tambahkan izin khusus untuk mengganti koneksi (#16846) @AbdulTheActivePiecer, @claude</li>
+<li>feat(koneksi): mengganti koneksi dalam satu aliran dari pembuat (#16765) @AbdulTheActivePiecer, @claude</li>
+<li>feat(koneksi): membangun kembali proyek ganti dialog koneksi (#16875) @AbdulTheActivePiecer, @claude</li>
+<li>feat(koneksi): ganti koneksi dalam aliran yang dipilih dan perbaiki proyek ganti (#16874) @AbdulTheActivePiecer, @claude</li>
+<li>feat(koneksi): ganti koneksi alat potong dalam langkah agen (#16873) @AbdulTheActivePiecer, @claude</li>
+<li>prestasi (migrasi): migrasi latar belakang melaporkan kemajuan secara langsung dan halaman yang dipanggil ketika mereka menyerah (#17016) @amrdb, Amr Elmohamady, @claude</li>
+<li>feat(audit-logs): catat setiap proses masuk dengan metode yang digunakan (#17061) @lina-alomari, @claude, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(ai): rute pusat ai menerima kunci platform api (#17040) @Louai-Zokerburg</li>
+<li>feat(web): halaman kemampuan pusat ai yang lebih jelas dan umpan balik tindakan (#17039) @Louai-Zokerburg</li>
+<li>feat(web): halaman penyedia yang berskala hingga 18 penyedia (#17038) @Louai-Zokerburg</li>
+<li>feat(penyedia ai): tambahkan meta dan nvidia sebagai penyedia ai (#17037) @Louai-Zokerburg</li>
+<li>feat(rabbitmq): publikasikan, periksa dan temukan antrian dan pertukaran dari aliran dan agen AI (#16927) @OdaiAhmed99</li>
+<li>feat(web): halaman penggunaan ai, disembunyikan hingga peluncuran (#16988) @Louai-Zokerburg</li>
+<li>feat(ai): penggunaan ai baca api untuk halaman penggunaan (#16981) @Louai-Zokerburg</li>
+<li>feat(ai): analitik penggunaan ai, salin setiap penggunaan panggilan ai dari musim gugur ke dalam rollup kami (#16974) @Louai-Zokerburg</li>
+<li>perbaikan(undangan): mengundang ulang di tingkat platform memperbarui undangan, dan dialog menyebutkan alasannya (#16320) @lina-alomari, @claude</li>
+<li>feat(proyek): tidak ada yang dapat dikeluarkan dari proyek terakhir mereka (#15975) @lina-alomari, @claude</li>
+<li>feat(proyek): mematikan proyek pribadi adalah kendali Perusahaan (#15974) @lina-alomari, @claude</li>
+<li>feat(projects): undangan memberi nama sebuah proyek, dan proyek pribadi dipindahkan ke Peran &amp; akses (#15973) @lina-alomari, @claude</li>
+<li>feat(proyek): anggota baru bergabung dengan proyek default sebagai Editor (#15976) @lina-alomari, @claude</li>
+<li>feat(proyek): biarkan admin memilih proyek default pada Peran &amp; akses (#15972) @lina-alomari, @claude</li>
+<li>prestasi(dapat diterapkan): mengelola kandidat dan bereaksi terhadap perubahan tahapan dari aliran dan agen AI (#16825) @OdaiAhmed99</li>
+<li>feat(auth): temukan platform pemilik domain dan metode masuknya (ENG-491) (#16973) @lina-alomari</li>
+<li>feat(iloveapi): edit, ubah dan beri tanda air pada gambar dan biarkan agen menjalankan alat PDF dan tanda tangan (#16827) @OdaiAhmed99</li>
+<li>feat(send-it): tambahkan tindakan AI, skema keluaran dan pemeriksaan tanda tangan webhook (#16869) @OdaiAhmed99</li>
+<li>feat(pastefy): menambahkan tindakan AI, skema keluaran dan tindakan daftar/pencarian (#16903) @OdaiAhmed99</li>
+<li>feat(smartlead): mengelola kampanye dan prospek dari aliran dan agen AI, dan memicu aliran pada acara kampanye (#16928) @OdaiAhmed99</li>
+<li>feat(canva): membuat, mengekspor dan mengimpor desain dan mengelola aset dan folder dari aliran dan agen AI (#16956) @OdaiAhmed99</li>
+<li>feat(ninjapipe): biarkan agen AI bekerja dengan kontak, kesepakatan dan tugas NinjaPipe, dengan keluaran yang diketik di setiap langkah (#16860) @OdaiAhmed99</li>
+<li>feat(monitor kampanye): mengelola daftar, pelanggan, laporan kampanye, dan email transaksi cerdas (#16771) @OdaiAhmed99</li>
+<li>feat(bannerbear): merender gambar secara andal dengan tombol V5, menjelajahi templat dan gambar, dan memicu gambar yang sudah selesai (#16772) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(audit-logs): mencatat siapa yang mengubah pengaturan autentikasi (ENG-495) (#16867) @lina-alomari, @claude</li>
+<li>feat(sso): berikan domain yang tertunda 7 hari untuk diverifikasi, bukan 3 jam (#16844) @lina-alomari, @claude</li>
+<li>feat(freshsales): mengelola kontak, akun, kesepakatan, tugas dan janji temu, dan memicu aliran pada catatan baru dan yang diperbarui (#16770) @OdaiAhmed99</li>
+<li>feat(amazon-sqs): menerima, menghapus dan mengirim pesan antrean secara batch dan memicu alur pada pesan baru (#16766) @OdaiAhmed99</li>
+<li>feat(Apache-kafka): bereaksi terhadap pesan Kafka baru dalam hitungan detik dan menerbitkan batch dalam satu permintaan (#16732) @OdaiAhmed99</li>
+<li>feat(pandadoc): biarkan agen AI membuat, mengirim dan melacak dokumen, dengan pemicu webhook yang ditandatangani (#16691) @OdaiAhmed99</li>
+<li>feat(cognito-forms): biarkan agen AI membuat, membaca, memperbarui dan menghapus entri dan mengambil dokumen (#16673) @OdaiAhmed99</li>
+<li>feat(mindee): menjalankan ekstraksi Mindee v2, OCR, mengklasifikasikan, memotong dan memisahkan dari aliran dan agen AI (#16690) @OdaiAhmed99</li>
+<li>feat(alai): biarkan agen membuat daftar, membuat, mengekspor, dan memberi anotasi pada deck Alai (#16728) @OdaiAhmed99</li>
+<li>feat(tarvent): biarkan agen mengelola kontak Tarvent dengan aman dan gagal melakukan langkah-langkah pada kesalahan Tarvent (#16730) @OdaiAhmed99</li>
+<li>feat(web): admin di cloud temukan halaman tingkatan ai di sidebar dan cari (#16889) @Louai-Zokerburg</li>
+<li>feat(mcp): Agen AI dapat meningkatkan sedikit demi sedikit ke versi yang lebih baru (#16843) @ziyadev</li>
+<li>feat(web): mode gelap netral yang lebih lembut pada skala abu-abu Radix (#16701) @moaaz-ae</li>
+<li>prestasi (kontak-google): peningkatan ui (#16595) @Talaljaber</li>
+<li>feat(flow-runs): mengirimkan anak penghalang dari tugas antrian sisi server (#14890) @othmanemad</li>
+<li>feat(dropbox): peningkatan ui (#16805) @Talaljaber</li>
+<li>feat(mistral-ai): peningkatan ui (#16704) @Talaljaber</li>
+<li>feat(asana): peningkatan ui (#16710) @Talaljaber</li>
+<li>feat(baris): peningkatan ui (#16706) @Talaljaber</li>
+<li>feat(cal-com): peningkatan ui (#16781) @Talaljaber</li>
+<li>feat(persetujuan): peningkatan ui (#16790) @Talaljaber</li>
+<li>feat(qrcode): peningkatan ui (#16791) @Talaljaber</li>
+<li>feat(mastodon): peningkatan ui (#16793) @Talaljaber</li>
+<li>feat(kebingungan-ai): peningkatan ui (#16752) @Talaljaber</li>
+<li>feat(google-bisnis-ku): peningkatan ui (#16755) @Talaljaber</li>
+<li>feat(apitable): peningkatan ui (#16756) @Talaljaber</li>
+<li>feat(salesforce): peningkatan ui (#16804) @Talaljaber</li>
+<li>feat(http-oauth2): peningkatan ui (#16802) @Talaljaber</li>
+<li>feat(claude): peningkatan ui (#16757) @Talaljaber</li>
+<li>feat(mysql): peningkatan ui (#16801) @Talaljaber</li>
+<li>feat(sendfox): peningkatan ui (#16784) @Talaljaber</li>
+<li>feat(postgres): peningkatan ui (#16783) @Talaljaber</li>
+<li>prestasi (broker pekerjaan): mencatat metrik penjemputan-tunggu pada dequeue (#16794) @lina-alomari, @AdamSelene, @claude</li>
+<li>feat(builder): segarkan tab yang terbuka di tempatnya, dan berikan Resource Lock ke satu tab (#16497) @othmanemad, @claude</li>
+<li>prestasi(aliran): beri tahu tab pembuat yang terbuka ketika draf aliran berubah (#16496) @othmanemad, @claude</li>
+<li>feat(chat): lihat pemikiran agen secara langsung, sesuai urutan terjadinya (#16705) @ziyadev, @hazemadelkhalel</li>
+<li>feat(web): mendesain ulang laman kelompok pekerja (#16672) @moaaz-ae, @claude, @MrChaker, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(web): tampilan tugas grup pekerja per aliran (#16547) @MrChaker</li>
+<li>feat(server): kelompok pekerja tingkat aliran (#16483) @MrChaker, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(web): mendesain ulang tab MCP (#16616) @moaaz-ae, @othmanemad</li>
+<li>feat(ai): langkah teks ai dipilih dari pemilih model bersama, termasuk tingkatan (#16603) @Louai-Zokerburg</li>
+<li>feat(posthog): biarkan agen menanyakan wawasan, tanda, kelompok dan survei (#16628) @OdaiAhmed99</li>
+<li>feat(pdfmonkey): biarkan agen AI membuat, menemukan, dan mengelola dokumen PDF (#16570) @OdaiAhmed99</li>
+<li>feat(netlify): biarkan agen AI mengelola situs, penerapan, formulir, dan env vars (#16567) @OdaiAhmed99</li>
+<li>feat(invoiceninja): biarkan agen AI mengelola faktur, clients, pembayaran dan laporan (#16523) @OdaiAhmed99</li>
+<li>feat(gotify): biarkan agen mengelola pesan, aplikasi, dan clients (#16522) @OdaiAhmed99</li>
+<li>feat(discourse): mengelola topik, postingan, pengguna dan grup dari aliran dan agen AI, dengan pemicu webhook dan perbaikan SSRF (#16460) @OdaiAhmed99</li>
+<li>feat(matrix): biarkan agen AI mengirim pesan, bereaksi, dan mengelola ruangan dan anggota (#16524) @OdaiAhmed99</li>
+<li>feat(foreplay-co): biarkan agen mencari iklan, merek, papan dan data Spyder (#16633) @OdaiAhmed99</li>
+<li>feat(close): biarkan agen mengelola prospek, kesepakatan, tugas, aktivitas, dan urutan (#16629) @OdaiAhmed99</li>
+<li>feat(lemlist): mengelola kampanye, prospek, kontak, perusahaan, dan tugas dari aliran dan agen AI (#16459) @OdaiAhmed99</li>
+<li>feat(snowflake): menanyakan, mengelola dan memuat data dari aliran dan agen AI, dengan perbaikan keamanan SQL (#16458) @OdaiAhmed99</li>
+<li>feat(bettermode): mengelola postingan, balasan, anggota, spasi, dan lencana dari aliran dan agen AI (#16461) @OdaiAhmed99</li>
+<li>feat(obrolan): pilihan obrolan dari pemilih model bersama, ditambah kunci AI bawaan dan kunci + model Embeddings (#16533) @Louai-Zokerburg</li>
+<li>feat(pdfcrowd): biarkan agen AI mengonversi, menggabungkan, dan membagi PDF (#16565) @OdaiAhmed99, <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></li>
+<li>feat(retell-ai): menjalankan panggilan suara, obrolan, agen, dan basis pengetahuan dari aliran dan agen AI, dengan pemicu webhook bertanda tangan (#16462) @OdaiAhmed99</li>
+<li>feat(magical-api): ambil pekerjaan yang waktunya habis dari agen AI dan periksa koneksi secara gratis (#16521) @OdaiAhmed99</li>
+<li>feat(web): mendesain ulang SSO sebagai Otentikasi dengan panduan penyiapan SAML (#16557) @lina-alomari, @claude</li>
+<li>feat(stripe): peningkatan ui (#16636) @Talaljaber</li>
+<li>feat(router terbuka): peningkatan ui (#16614) @Talaljaber</li>
+<li>feat(groq): peningkatan ui (#16615) @Talaljaber</li>
+<li>feat(hubspot): peningkatan ui (#16641) @Talaljaber</li>
+<li>feat(youtube): peningkatan ui (#16631) @Talaljaber</li>
+<li>feat(penghitungan): peningkatan ui (#16634) @Talaljaber</li>
+<li>feat(linkedin): peningkatan ui (#16637) @Talaljaber</li>
+<li>feat(tabel): peningkatan ui (#16448) @Talaljaber</li>
+<li>feat(typeform): peningkatan ui (#16500) @Talaljaber</li>
+<li>feat(wordpress): peningkatan ui (#16618) @Talaljaber</li>
+<li>feat(shopify): peningkatan ui (#16499) @Talaljaber</li>
+<li>feat(calendly): peningkatan ui (#16441) @Talaljaber</li>
+<li>feat(gagasan): peningkatan ui (#16454) @Talaljaber</li>
+<li>feat(jira-cloud): peningkatan ui (#16597) @Talaljaber</li>
+<li>feat(discord): peningkatan ui (#16453) @Talaljaber</li>
+<li>feat(google-calendar): peningkatan ui (#16455) @Talaljaber</li>
+<li>feat(instagram-bisnis): peningkatan ui (#16600) @Talaljaber</li>
+<li>feat(flow-helper): peningkatan ui (#16438) @Talaljaber</li>
+<li>feat(tidycal): peningkatan ui (#16498) @Talaljaber</li>
+<li>feat(facebook-leads): peningkatan ui (#16598) @Talaljaber</li>
+<li>feat(pushover): peningkatan ui (#16594) @Talaljaber</li>
+<li>feat(crypto): peningkatan ui (#16440) @Talaljaber</li>
+<li>feat(trello): peningkatan ui (#16596) @Talaljaber</li>
+<li>feat(koneksi): peningkatan ui (#16607) @Talaljaber</li>
+<li>feat(apify): peningkatan ui (#16503) @Talaljaber</li>
+<li>feat(serp-api): peningkatan ui (#16599) @Talaljaber</li>
+<li>feat(kirim ulang): peningkatan ui (#16610) @Talaljaber</li>
+<li>feat(mailer-lite): peningkatan ui (#16608) @Talaljaber</li>
+<li>feat(pembantu matematika): peningkatan ui (#16624) @Talaljaber</li>
+<li>feat(firecrawl): peningkatan ui (#16601) @Talaljaber</li>
+<li>feat(file-helper): peningkatan ui (#16613) @Talaljaber</li>
+<li>feat(twitter): peningkatan ui (#16623) @Talaljaber</li>
+<li>feat(baserow): peningkatan ui (#16609) @Talaljaber</li>
+<li>feat(pdf): peningkatan ui (#16625) @Talaljaber</li>
+<li>feat(potongan): nama bagian inti seperti Text Helper sekarang ditampilkan dalam bahasa Anda (#16653) @hazemadelkhalel</li>
+<li>feat(woocommerce): peningkatan ui (#16442) @Talaljaber</li>
+<li>feat(flow-runs): mengaitkan lari anak ke penghalang yang menunggunya (#14888) @othmanemad</li>
+<li>feat(amazon-lambda): tambahkan karya AWS Lambda (#16286) @eliseukadesh67, @claude, @cursoragent, @OdaiAhmed99</li>
+<li>feat(mesin): menjalankan langkah-langkah kode di deno secara default dan mencatat langkah-langkah kode yang gagal (#16573) @MrChaker</li>
+<li>feat(agen): setiap obrolan memilih model dan kuncinya sendiri, tanpa satu kunci obrolan (#16474) @Louai-Zokerburg</li>
+<li>feat(amazon-textract): menghubungkan AWS Textract dengan IAM Role alih-alih kunci akses (#16555) @majewskibartosz, @kishanprmr</li>
+<li>feat(chat): penelitian mendalam dengan satu peneliti per subjek (#16171) @hazemadelkhalel</li>
+<li>feat(obrolan): melihat agen tugas bekerja di panel samping (#16170) @hazemadelkhalel</li>
+<li>feat(obrolan): sasaran yang terfokus pada agen tugas (#16130) @hazemadelkhalel, @ziyadev</li>
+<li>feat(firecrawl): menangkap keluaran tindakan browser &amp; menambahkan tombol storeInCache (#15258) @chiadayy, @OdaiAhmed99</li>
+<li>feat(web): facelift halaman kunci penyedia (#16485) @Louai-Zokerburg</li>
+<li>feat(smartsuite): tindakan siap agen, catatan massal, anggota dan komentar; perbaiki loop pemicu webhook (#16426) @OdaiAhmed99</li>
+<li>feat(emailit): biarkan agen AI mengirim, melacak dan mengelola email, audiensi dan penindasan (#16429) @OdaiAhmed99</li>
+<li>feat(agent): langkah agen yang dijalankan mengambil dari pemilih model bersama, termasuk tingkatan (#16444) @Louai-Zokerburg</li>
+<li>feat(migrasi): kunci koordinasi rollback untuk migrasi latar belakang (re-land #16469) (#16493) @othmanemad, @amrdb</li>
+<li>feat(web): membangun setiap halaman admin dari blok penyusun admin bersama (#16198) @moaaz-ae, @claude</li>
+<li>feat (lemon-squeezy): mengelola pelanggan, langganan, diskon, dan kunci lisensi; verifikasi webhook (#16423) @OdaiAhmed99</li>
+<li>feat(ai): menyarankan model saat menambahkan kunci yang kompatibel dengan OpenAI (#16382) @Louai-Zokerburg</li>
+<li>feat (short-io): tautan siap agen, folder, QR dan tindakan statistik; memperbaiki TTL dan memicu kebocoran kata sandi (#16420) @OdaiAhmed99</li>
+<li>feat(jumpcloud): tambahkan bagian JumpCloud untuk mengelola pengguna, perangkat, grup, dan aplikasi (#16292) @eliseukadesh67, @OdaiAhmed99</li>
+<li>feat(web): menyatukan sidebar aplikasi dan admin menjadi satu komponen (#16200) @moaaz-ae, @claude</li>
+<li>feat(web): satu jenis, tinggi, radius dan skala jarak di seluruh aplikasi (#16196) @moaaz-ae, @claude</li>
+<li>feat(mcp): membuat daftar folder dan memindahkan aliran menjadi satu (#16327) @alexandronic, @claude, @hazemadelkhalel, @ziyadev</li>
+<li>feat(openai): peningkatan ui (#16366) @Talaljaber</li>
+<li>feat(google-drive): peningkatan ui (#16367) @Talaljaber</li>
+<li>feat(penundaan): peningkatan ui (#16403) @Talaljaber</li>
+<li>feat(pieces-common): kelompokkan formulir Panggilan API Kustom ke dalam Permintaan dan Data untuk mengirim kartu (#16383) @Talaljaber</li>
+<li>feat(google-gemini): peningkatan ui (#16406) @Talaljaber</li>
+<li>feat(slack): peningkatan ui (#16405) @Talaljaber</li>
+<li>feat(date-helper): peningkatan ui (#16364) @Talaljaber</li>
+<li>feat(bot-telegram): peningkatan ui (#16365) @Talaljaber</li>
+<li>feat(todoist): peningkatan ui (#16372) @Talaljaber</li>
+<li>feat(google-docs): peningkatan ui (#16404) @Talaljaber</li>
+<li>feat(sendinblue): peningkatan ui (#16375) @Talaljaber</li>
+<li>feat(gitlab): mengelola proyek, grup, label, webhook, dan pipeline CI/CD dari aliran dan agen AI (#16396) @OdaiAhmed99</li>
+<li>feat(vtiger): mengelola catatan, relasi, tag, dan prospek dari aliran dan agen AI (#16399) @OdaiAhmed99</li>
+<li>feat(pieces-common): pilihan untuk menjaga isi permintaan keluar dari log kesalahan http (#16419) @OdaiAhmed99</li>
+<li>feat(ai): pemilih model bersama dengan tingkatan, kredit dan kunci (#16264) @Louai-Zokerburg</li>
+<li>feat(gitlab): mengelola masalah, menggabungkan permintaan, menyimpan file dan pengguna dari aliran dan agen AI (#16395) @OdaiAhmed99</li>
+<li>feat(nuelink): mengelola postingan, koleksi, dan otomatisasi dari aliran dan agen AI (#16386) @OdaiAhmed99</li>
+<li>feat(interkom): biarkan agen AI mengelola kontak, percakapan, dan tiket (#16385) @OdaiAhmed99</li>
+<li>feat(deepgram): menyalin, menganalisis teks dan menghasilkan ucapan dari aliran dan agen AI (#16384) @OdaiAhmed99</li>
+<li>feat(gmail): peningkatan ui (#16359) @Talaljaber</li>
+<li>feat(google-sheets): peningkatan ui (#16361) @Talaljaber</li>
+<li>feat(tugas-google): peningkatan ui (#16377) @Talaljaber</li>
+<li>feat(ai): peningkatan ui (#16362) @Talaljaber</li>
+<li>feat(http): peningkatan ui (#16358) @Talaljaber</li>
+<li>feat(github): peningkatan ui (#16379) @Talaljaber</li>
+<li>feat(migrasi): jalur migrasi latar belakang yang tidak menghalangi (#15903) @amrdb, @claude</li>
+<li>feat(twilio): peningkatan ui (#16357) @Talaljaber</li>
+<li>feat(teable): mengelola tabel, field dan catatan batch, dengan tindakan agen AI dan pemicu polling (#16319) @OdaiAhmed99</li>
+<li>feat(toggl-track): lacak waktu di Toggl Track dan Toggl 2.0 dari aliran dan agen AI (#16318) @OdaiAhmed99</li>
+<li>feat(softr): mengelola basis data, tabel, bidang, catatan, dan pengguna aplikasi dari aliran dan agen AI (#16300) @OdaiAhmed99</li>
+<li>feat(localai): membuat daftar model, membuat penyematan, menghasilkan ucapan dan menyalin audio di server LocalAI Anda (#16296) @OdaiAhmed99</li>
+<li>feat(web): tab tingkatan admin di pusat ai (#16116) @Louai-Zokerburg</li>
+<li>prestasi(persegi): mengelola pelanggan, katalog, inventaris, pesanan dan pembayaran dari arus dan agen AI (#16219) @OdaiAhmed99, @odai-commits</li>
+<li>feat(obrolan): balasan dibaca seperti orang yang menulisnya (#16132) @hazemadelkhalel</li>
+<li>feat(totalcms): menghubungkan situs Total CMS 3 dan mengelola koleksi dan objek dari aliran dan agen AI (#16212) @OdaiAhmed99, @odai-commits</li>
+<li>feat(google-search-console): kinerja kueri, periksa URL dan kelola peta situs dari agen AI (#16227) @OdaiAhmed99, @odai-commits</li>
+<li>feat(taskade): mengelola proyek, tugas dan agen AI dari aliran dan agen AI, dan memicu pada tugas dan kejadian proyek (#16172) @OdaiAhmed99</li>
+<li>feat(agen): perintah sistem obrolan yang lebih ramping dan panduan membangun alur (#16167) @ziyadev, @hazemadelkhalel</li>
+<li>prestasi(agen): obrolan dan agen tersimpan memuat alat melalui keterampilan dengan daftar alat inti tetap (#16166) @ziyadev, @hazemadelkhalel</li>
+<li>prestasi (tanpa browser): mengikis, mencari, merayapi dan mengambil halaman dari aliran dan agen AI (#16215) @OdaiAhmed99, @odai-commits</li>
+<li>feat(bika): temukan, buat, dan perbarui catatan dari aliran dan agen AI (#16217) @OdaiAhmed99, @odai-commits</li>
+<li>prestasi(tetes): biarkan agen AI mengelola pelanggan, tag, pesanan dan rangkaian email, dan memicu peristiwa pelanggan (#16180) @OdaiAhmed99</li>
+<li>feat(detak jantung): mengelola anggota, grup, saluran, rangkaian pesan, dan acara dari aliran dan agen AI (#16169) @OdaiAhmed99</li>
+<li>feat(coda): mengelola dokumen, halaman, baris, dan berbagi dari aliran dan agen AI (#16160) @OdaiAhmed99</li>
+<li>feat(audit-logs): catat setiap perubahan retensi log audit sebagai peristiwa audit (#16076) @othmanemad, @claude</li>
+<li>feat(audit-logs): menyimpan acara audit untuk jangka waktu tertentu, dengan pembersihan setiap jam (#16004) @othmanemad, @claude</li>
+<li>feat(ai): tingkatan platform mengikuti cakupan proyek utama (#16197) @Louai-Zokerburg</li>
+<li>feat(zoom): membuat daftar, mendapatkan, memperbarui dan menghapus rapat dan membuat daftar rekaman cloud dari aliran (#16137) @OdaiAhmed99</li>
+<li>feat(ai): menjalankan agen dan ngobrol mengaktifkan tingkatan platform dengan fallback batas langkah (#16093) @Louai-Zokerburg</li>
+<li>feat(pekerja): izinkan pekerja untuk mengganti SANDBOX_MEMORY_LIMIT secara lokal (#16165) @amrdb, amr</li>
+<li>prestasi(potongan): lihat akun GitLab, Salesforce, atau QuickBooks mana yang dimiliki setiap koneksi (#16041) @ibrahim-abuznaid, @claude</li>
+<li>feat(xero): menghubungkan aplikasi Xero baru dan menambahkan tindakan AI, laporan dan alat faktur (#16136) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola pemasaran, operasi massal, pasar, dan analisis (#16091) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola blog, halaman, tema, metafield, dan objek meta (#16090) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola pemenuhan, pengiriman, diskon, dan kartu hadiah (#16089) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola produk, koleksi, inventaris, dan lokasi (#16088) @OdaiAhmed99</li>
+<li>feat(shopify): biarkan agen AI mengelola pesanan, pengembalian dana, rancangan pesanan, dan pelanggan (#16087) @OdaiAhmed99</li>
+<li>feat(asana): menambahkan 59 tindakan agen AI untuk pengguna, tim, lampiran, dan fitur paket berbayar (#16072) @OdaiAhmed99</li>
+<li>feat(fathom): daftar jenis dan pengguna rapat, unduh rekaman dan berikan alat rapat kepada agen AI (#16133) @OdaiAhmed99</li>
+<li>feat(nifty): mengelola tugas, proyek dan pencapaian, dan memicu aliran pada tugas baru atau yang sudah selesai (#16128) @OdaiAhmed99</li>
+<li>feat(bluesky): mengikuti, membisukan dan membuat daftar orang, membaca notifikasi dan memicu sebutan (#16125) @OdaiAhmed99</li>
+<li>feat(memeluk wajah): biarkan agen membaca kumpulan data, menulis ke Hub dan mengelola webhook dan pemberitahuan (#16074) @OdaiAhmed99</li>
+<li>feat(mastodon): tambahkan pemicu dan Status Postingan yang lebih kaya untuk pembuat aliran (#16073) @OdaiAhmed99</li>
+<li>feat(odoo): biarkan agen AI mencari, membuat dan memperbarui catatan, prospek, pesanan, faktur, dan tugas Odoo (#16070) @OdaiAhmed99</li>
+<li>feat(pdf-co): menggabungkan, membagi, mengompres, melindungi dan mengonversi PDF, dan menyimpan hasilnya sebagai file (#16134) @OdaiAhmed99</li>
+<li>feat(0codekit): tambahkan PDF, kode QR, penyimpanan file, kode, teks AI, kripto, dan tindakan tautan pendek (#16071) @OdaiAhmed99</li>
+<li>feat(microsoft-outlook): Tab Ke/Cc/Bcc, kartu format isi, dan pemilih email dan folder yang lebih jelas (#15829) @Talaljaber</li>
+<li>feat(konektor utama): peningkatan ui (#16104) @Talaljaber</li>
+<li>feat(google-forms): peningkatan ui (#16078) @Talaljaber</li>
+<li>feat(smtp): peningkatan ui (#16080) @Talaljaber</li>
+<li>feat(bot-telegram): peningkatan ui (#16083) @Talaljaber</li>
+<li>feat(clickup): peningkatan ui (#16112) @Talaljaber</li>
+<li>feat(halaman facebook): peningkatan ui (#16101) @Talaljaber</li>
+<li>feat(linkedin): peningkatan ui (#16081) @Talaljaber</li>
+<li>feat(supabase): peningkatan ui (#16103) @Talaljaber</li>
+<li>feat(potongan): lihat akun mana yang dimiliki setiap koneksi pada 20 buah lagi (#16025) @ibrahim-abuznaid, @claude</li>
+<li>feat(moxie-crm): biarkan agen AI mengelola clients, proyek, tugas, faktur dan banyak lagi (#16097) @OdaiAhmed99</li>
+<li>feat(linear): biarkan agen AI mengelola masalah, komentar, proyek, dan tim Linear (#16069) @OdaiAhmed99</li>
+<li>feat(antrian): mengintip dan menghitung item yang diantri, dengan keluaran langkah yang diketik (#16002) @OdaiAhmed99</li>
+<li>feat(event-streaming): halaman pengaturan tujuan pertama untuk alat OpenTelemetry dan webhook (#15874) @othmanemad, @claude</li>
+<li>feat(event-streaming): tajuk ubahsuaian terenkripsi dan titik akhir pengujian yang melaporkan hasilnya (#15873) @othmanemad, @claude</li>
+<li>feat(event-streaming): pengiriman gerbang sesuai rencana, tambahkan bendera yang diaktifkan dan format log OTLP (#15872) @othmanemad, @claude</li>
+<li>feat(obrolan): membuat permintaan dengan beberapa pekerjaan sebagai folder aliran kecil (#16115) @hazemadelkhalel</li>
+<li>feat(builder): minta tindakan yang diperlukan sebelum menerbitkan (#15954) @AbdulTheActivePiecer, @claude</li>
+<li>feat(piece-set): UI admin untuk tindakan yang diperlukan (#15953) @AbdulTheActivePiecer, @claude</li>
+<li>feat(piece-set): tindakan yang diperlukan suatu aliran harus berisi untuk mempublikasikan (#15952) @AbdulTheActivePiecer, @claude</li>
+<li>feat(web): sistem warna yang lebih segar dan netral dengan jalur warna yang dihasilkan (#16098) @moaaz-ae</li>
+<li>feat(obrolan): periksa apakah alur dan tabel solusi cocok satu sama lain (#16102) @hazemadelkhalel</li>
+<li>feat(chat): letakkan alur dan tabel solusi dalam satu folder (#16095) @hazemadelkhalel</li>
+<li>feat(ai): menjalankan langkah aliran tingkat platform dengan model fallback berperingkat (#16003) @Louai-Zokerburg</li>
+<li>feat(web): laporkan laman dan tombol admin platform mana yang digunakan admin, dan di mana rencana mereka menghentikan mereka (#15640) @AhmadTash</li>
+<li>feat(web): mendesain ulang halaman admin MCP sekitar empat tingkatan alat (#15908) @moaaz-ae</li>
+<li>refactor(web): warna diberi nomor langkah, dan setiap situs panggilan dipindahkan ke sana (#15839) @moaaz-ae</li>
+<li>feat(ai): data tingkatan model platform dan api (#15995) @Louai-Zokerburg</li>
+<li>feat(google-bisnisku): peningkatan ui (#16062) @Talaljaber</li>
+<li>feat(stripe): peningkatan ui (#16063) @Talaljaber</li>
+<li>feat(apitable): peningkatan ui (#16061) @Talaljaber</li>
+<li>feat(kebingungan-ai): peningkatan ui (#16060) @Talaljaber</li>
+<li>feat(linear): peningkatan ui (#16052) @Talaljaber</li>
+<li>feat(ai): peningkatan ui (#16032) @Talaljaber</li>
+<li>feat(claude): peningkatan ui (#16031) @Talaljaber</li>
+<li>feat(rss): peningkatan ui (#16029) @Talaljaber</li>
+<li>feat(google-gemini): formulir yang lebih jelas, kartu rasio aspek, dan langkah Membuat Video yang lebih singkat (#15826) @Talaljaber</li>
+<li>feat(imap): pengaturan koneksi lebih jelas, jalur folder lengkap dan peringatan penghapusan (#15822) @Talaljaber</li>
+<li>feat(hubspot): catatan properti yang dapat dibaca, label bahasa sederhana dan kolom opsional di bawah Lanjutan (#15814) @Talaljaber</li>
+<li>feat(csv): formulir langkah bahasa sederhana, dan JSON ke CSV menyimpan setiap kolom (#15821) @Talaljaber</li>
+<li>feat(youtube): Formulir pencarian yang lebih singkat, pencarian saluran dan daftar putar bertab, dan bantuan lapangan biasa (#15813) @Talaljaber</li>
+<li>feat(groq): peningkatan ui (#16048) @Talaljaber</li>
+<li>feat(twilio): peningkatan ui (#16030) @Talaljaber</li>
+<li>feat(twitter): peningkatan ui (#16050) @Talaljaber</li>
+<li>feat(openai): peningkatan ui (#16051) @Talaljaber</li>
+<li>feat(agen): menjalankan dan mengonfigurasi panel untuk membuka dan menutup dengan lancar, dengan tombol yang tetap di tempatnya (#16035) @hazemadelkhalel</li>
+<li>feat(flowlu): mengelola akun CRM, peluang, tugas dan proyek, dengan pemicu rekor baru (#16015) @OdaiAhmed99</li>
+<li>feat(google-slides): membuat dan mengedit slide, teks, bentuk, tabel dan gambar, dan mengekspor deck (#16007) @OdaiAhmed99</li>
+<li>feat(binance): tambahkan harga, statistik 24 jam, buku pesanan, perdagangan, lilin dan pasangan perdagangan (#16006) @OdaiAhmed99</li>
+<li>feat(agen): agen berjalan terbuka di panel samping di sebelah obrolan, seperti pembuat aliran (#16034) @hazemadelkhalel</li>
+<li>feat(obrolan): ngobrol di cloud mengikuti rencana dan bukannya batas beta 200 pengguna (#16016) @hazemadelkhalel</li>
+<li>feat(asana): lihat akun Asana mana yang dimiliki setiap koneksi (#16020) @ibrahim-abuznaid, @claude</li>
+<li>feat(sandbox): transpile kode deno langkah-langkah untuk membuat CommonJS ceroboh dengan sucrase (#16009) @MrChaker</li>
+<li>feat(agen): menghubungkan aliran yang masih menggunakan agen ketika anda mencoba untuk menghapus atau memindahkannya (#16010) @hazemadelkhalel</li>
+<li>feat(odoo): rekor baru, pemicu prospek dan pesanan penjualan, ditambah tindakan untuk prospek, penawaran harga, faktur, dan obrolan (#15949) @OdaiAhmed99</li>
+<li>feat(agen): lihat dan atur agen Anda di halaman Otomatisasi, di samping alur dan tabel (#15994) @hazemadelkhalel</li>
+<li>feat(linier): menambahkan pencarian masalah, pencarian, label, penghapusan, tautan dan pembaruan status proyek (#15944) @OdaiAhmed99</li>
+<li>feat(csv): membaca, membuat, memfilter, mengurutkan, menghapus duplikat, menggabungkan dan membagi file CSV, dan mengonversi CSV ke Excel (#15942) @OdaiAhmed99</li>
+<li>feat(systeme-io): mengelola kursus, komunitas, dan langganan; bereaksi terhadap keikutsertaan dan pembatalan penjualan (#15979) @OdaiAhmed99</li>
+<li>prestasi(pekerja): AP_SKIP_PREWARM_CODES mengecualikan langkah-langkah kode dari cakupan pra-pemanasan (#15836) @MrChaker</li>
+<li>feat(zoho-crm): bekerja dengan catatan di modul apa pun, menonton catatan baru dan yang diperbarui, dan menambahkan tindakan agen (#15982) @OdaiAhmed99</li>
+<li>feat(exa): menjalankan agen Exa, menonton pencarian dengan pemicu monitor, dan memberikan tindakan pencarian, konten, dan jawaban kepada agen AI (#15983) @OdaiAhmed99</li>
+<li>feat(jsm-operations): tambahkan bagian Operasi Manajemen Layanan Jira (penerus Opsgenie) (#15900) @OdaiAhmed99</li>
+<li>feat(convertkit): biarkan agen AI mengelola pelanggan Kit, tag, formulir, urutan dan siaran (#15902) @OdaiAhmed99</li>
+<li>feat(ghostcms): biarkan agen AI mengelola postingan, halaman, anggota, buletin Ghost, dan lainnya (#15901) @OdaiAhmed99</li>
+<li>feat(0codekit): validasi data bisnis dan bekerja dengan tanggal dan konversi (bagian 1/3) (#15857) @OdaiAhmed99</li>
+<li>feat(convertapi): menggabungkan, membagi dan mengkonversi file dengan ConvertAPI (#15855) @OdaiAhmed99</li>
+<li>feat(ntfy): memperbarui, menghapus dan menghapus notifikasi, mengirim file dan memicu pesan baru (#15969) @OdaiAhmed99</li>
+<li>feat(xml): tambahkan tindakan Buat XML (#15884) @OdaiAhmed99</li>
+<li>feat(duckdb): Peningkatan kegunaan (#15584) @danielpoonwj, @kishanprmr</li>
+<li>feat(platform): mengunci Pusat AI di belakang paket Plus seperti SSO (#15958) @Louai-Zokerburg</li>
+<li>feat(ai): agen mengikuti tingkatan mereka ketika berpindah ke model yang lebih baru (#15871) @Louai-Zokerburg</li>
+<li>feat(ai): memilih penyedia AI dan model gambar mana yang digunakan obrolan untuk pencarian dan gambar (#15886) @hazemadelkhalel</li>
+<li>feat(ai): langkah-langkah AI yang dikelola mengikuti tingkatannya ketika berpindah ke model yang lebih baru (#15866) @Louai-Zokerburg</li>
+<li>feat(ai): melayani tingkatan model yang diterbitkan ke obrolan dan pemilih agen (#15838) @Louai-Zokerburg</li>
+<li>feat(google-slides): tambahkan otentikasi akun layanan (#15648) @OdaiAhmed99</li>
+<li>feat(potongan): klasifikasi tindakan pengisian ulang untuk 226 potongan lagi berdasarkan penggunaan sebenarnya (#15848) @ibrahim-abuznaid, @claude</li>
+<li>feat(forms): formulir langkah Masukan Manusia yang lebih jelas, ditambah formulir yang dihosting dan perbaikan obrolan (#15256) @Talaljaber</li>
+<li>feat(mcp): jalankan MCP pada nama hostnya sendiri, dan perbaiki SSO yang kehilangan login MCP (#15376) @othmanemad</li>
+<li>feat(ai): obrolan dan agen menyelesaikan tingkatan model dari berkas yang diterbitkan (#15825) @Louai-Zokerburg</li>
+<li>feat(instagram-business): bangkit kembali di Grafik v23.0 dengan 27 tindakan terverifikasi (#15618) @OdaiAhmed99</li>
+<li>feat(dropbox): menambahkan tindakan atomik yang siap AI untuk berkas dan pekerjaan batch (#15661) @OdaiAhmed99</li>
+<li>feat(asana): tambahkan 65 tindakan agen AI untuk tugas, proyek, bagian dan tag (#15757) @OdaiAhmed99</li>
+<li>feat(obrolan): edit gambar yang sudah ada dalam percakapan (#15845) @hazemadelkhalel</li>
+<li>feat(ai): membaca tingkatan model dari berkas yang dipublikasikan, dengan daftar obrolan dan daftar alur (#15823) @Louai-Zokerburg</li>
+<li>feat(whatsapp): 19 tindakan baru, 4 pemicu webhook, skema keluaran dan Grafik v23.0 (#15585) @OdaiAhmed99, @claude</li>
+<li>feat(potongan): menambahkan atom AI-agent ke pipedrive dan mailer-lite (#15725) @OdaiAhmed99</li>
+<li>feat(microsoft-outlook): biarkan agen membaca, mengirim dan mengatur email (#15696) @OdaiAhmed99</li>
+<li>feat(mcp): arahkan halaman MCP ke server platform, dan lipat Potongan menjadi Alat (#15652) @othmanemad, @claude</li>
+<li>feat(mcp): biarkan anggota proyek menggunakan platform server MCP, yang dilindungi READ_MCP (#15649) @othmanemad, @claude</li>
+<li>feat(obrolan): menghasilkan gambar dengan penyedia AI Anda, tidak diperlukan kunci tambahan (#15841) @hazemadelkhalel</li>
+<li>feat(chat): cari web di setiap penyedia AI (#15837) @hazemadelkhalel</li>
+<li>feat(web): membangun kembali dialog peran seputar izin melihat/edit dan orang (#15698) @lina-alomari, @claude</li>
+<li>feat(web): mengganti nama tab peran dan membangun kembali kartu peran (#15697) @lina-alomari, @claude</li>
+<li>feat(date-helper): membangun kembali formulir langkah dengan salinan bahasa sederhana (#15281) @Talaljaber</li>
+<li>feat(gagasan): perbaiki bentuk langkah (#15397) @Talaljaber</li>
+<li>feat(whatsapp): pengaturan pesan yang lebih jelas, pratinjau templat dan dropdown yang diberi nomor halaman (#15752) @Talaljaber</li>
+<li>feat(tally): tingkatkan koneksi dan formulir langkah Pengiriman Baru (#15396) @Talaljaber</li>
+<li>feat(OpenRouter): formulir langkah (#15484) @Talaljaber</li>
+<li>feat(memeluk wajah): biarkan agen mencari Hub, membaca repo dan makalah, dan menjalankan obrolan dan penyematan (#15793) @OdaiAhmed99</li>
+<li>prestasi(potongan): menambahkan atom agen AI ke mastodon dan skema keluaran ke kripto (#15756) @OdaiAhmed99</li>
+<li>feat(gmail): tab penerima, isi teks kaya, pemilih pesan dan pembuat filter untuk Temukan Email (#15753) @Talaljaber</li>
+<li>feat(microsoft-onedrive): biarkan agen mengelola file, berbagi, versi dan album (#15781) @OdaiAhmed99</li>
+</ul>
+<h2>🐞 Perbaikan Bug</h2>
+<ul>
+<li>fix(ai): ekstrak data dan agen berfungsi kembali pada Claude Opus 5.5, Sonnet 5.5 dan Fable 5.1 (#17295) @hazemadelkhalel, @james-novino</li>
+<li>fix(platform): batasi setiap orang untuk memiliki satu platform di Cloud (#17242) @lina-alomari, @claude</li>
+<li>fix(trello): menjaga arsip kartu ketika Kartu Pembaruan (Agen) keluar dari Diarsipkan (#17078) @OdaiAhmed99</li>
+<li>fix(claude): biarkan Tanya Claude dan Ekstrak Data Terstruktur berfungsi setelah Anthropic menghentikan model lama (#17107) @OdaiAhmed99</li>
+<li>fix(tabel): mengedit sel rekaman sekarang memindahkan waktu pembaruan rekaman (#16527) @majewskibartosz, @MrChaker</li>
+<li>perbaikan(tabel): Catatan yang Diperbarui tidak lagi mengalir ketika pembaruan tidak mengubah apa pun (#16468) @majewskibartosz</li>
+<li>fix(api): menghentikan pengiriman ulang pekerjaan yang berulang kali direklamasi selamanya (#17187) @MrChaker</li>
+<li>fix(web): pertahankan bidang kartu orientasi pada satu baris (#17084) @AhmadTash</li>
+<li>fix(ai): jauhkan kunci dan token API dari jejak AI (#17244) @hazemadelkhalel</li>
+<li>fix(app-webhooks): pertahankan pendengar kejadian aplikasi yang masih menggunakan sumber pemicu lain (#17212) @othmanemad, @claude</li>
+<li>fix(test-trigger): mulai mendengarkan lagi pada setiap tes trigger click (#17211) @othmanemad, @claude</li>
+<li>fix(intinya): bagian yang tidak digunakan lagi, intinya sekarang menjadi Supadata (#17127) @OdaiAhmed99</li>
+<li>fix(todoist): tetap memfavoritkan proyek dan label ketika Is Favorite tidak diubah (#17079) @OdaiAhmed99</li>
+<li>fix(discord): jelaskan ketika saluran yang ditemukan tidak dapat melihat saluran karena izin Lihat Saluran tidak ada (#17090) @OdaiAhmed99</li>
+<li>perbaikan(koneksi): memperbarui koneksi global yang dihapus atau tidak diketahui jawaban tidak ditemukan alih-alih kesalahan server (#16489) @majewskibartosz</li>
+<li>fix(web): jalankan polyfill crypto.randomUUID sebelum potongan modul apa pun (#17233) @MrChaker, @claude</li>
+<li>fix(auth): letakkan kode yang dikirim melalui email pada platform undangan setelah langkah nama (#17225) @lina-alomari, @claude</li>
+<li>fix(google-slides): biarkan agen mengubah satu gaya teks tanpa menghapus huruf tebal, miring, garis bawah, atau coret (#17080) @OdaiAhmed99</li>
+<li>perbaikan (pekerja): kelompokkan kesalahan mesin berbentuk JSON berdasarkan kode dalam tanda tangan pekerjaan.gagal (#16777) @abuaboud, @amrdb, @claude, Mo AbuAboud</li>
+<li>perbaikan(mesin): menghapus cache langkah kode yang basi setelah penggunaan disk melampaui 80% (#17196) @MrChaker</li>
+<li>fix(mcp): alat peraga bagian menjaga masukan yang telah diteruskan oleh penelepon (#17201) @hazemadelkhalel</li>
+<li>fix(chat): pengguna pendiri mendapatkan kartu perusahaan ketika penelitian perusahaan selesai (#17199) @hazemadelkhalel</li>
+<li>fix(anggota): menambahkan pengguna platform yang ada ke proyek ketika semua kursi digunakan (#17198) @othmanemad</li>
+<li>perbaikan(sematkan): tautan persetujuan menggunakan subdomain penyematan platform (GIT-2025) (#17153) @lina-alomari, @claude</li>
+<li>perbaikan(berjalan): percobaan ulang massal dan pengarsipan tidak lagi gagal ketika memfilter berdasarkan langkah yang gagal (#15909) @majewskibartosz, @othmanemad</li>
+<li>fix(builder): tinggalkan tampilan proses ketika aliran Edit clicked dalam penyematan (#17181) @othmanemad, @claude</li>
+<li>fix(obrolan): percakapan lama dimuat saat Anda menggulir sidebar obrolan (#17178) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): mengubah peran Anda akan menyegarkan kasus penggunaan yang Anda sarankan (#17167) @hazemadelkhalel</li>
+<li>fix(koneksi): tahan kunci aliran untuk seluruh koneksi, ganti (#16972) @AbdulTheActivePiecer, @claude</li>
+<li>fix(flows): memfilter connectionExternalIds pada versi yang diterbitkan ketika versionState TERKUNCI (#16856) @AbdulTheActivePiecer, @claude</li>
+<li>fix(agen): mengedit alat bagian mempertahankan versi bagiannya (#17175) @hazemadelkhalel</li>
+<li>fix(chat): balasan yang gagal menunjukkan kesalahannya satu kali, dengan tombol coba lagi (#17174) @hazemadelkhalel</li>
+<li>fix(obrolan): obrolan yang sudah selesai dari tab lain ditampilkan sebagai belum dibaca (#17172) @hazemadelkhalel</li>
+<li>perbaikan(agen): pemanggilan alat yang gagal ditandai sebagai gagal di garis waktu agen (#17171) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): menghubungkan kembali server MCP akan membuka satu jendela masuk, bukan dua (#17169) @hazemadelkhalel</li>
+<li>perbaikan (obrolan): personalisasi yang dihapus tetap dihapus ketika penelitian lama selesai (#17168) @hazemadelkhalel</li>
+<li>perbaikan(agen): langkah agen AI tidak lagi gagal ketika pekerjanya terputus sebentar (#16896) @ziyadev, @claude, @hazemadelkhalel</li>
+<li>fix(deps): patch undici, MCP SDK, systeminformation, tiptap dan vite, dan batasi permintaan MCP (#17163) @KhaledR57</li>
+<li>fix(tabel): teks panjang dalam sel yang dipilih tetap berada di dalam selnya (#16655) @majewskibartosz, Bartosz Majewski, @MrChaker</li>
+<li>fix(api): mencegah eksekusi pemicu polling yang tumpang tindih per versi aliran (#17150) @MrChaker</li>
+<li>perbaikan(potongan): instans yang dihosting sendiri mendapatkan terjemahan bagian dari registri cloud lagi (#16968) @amrdb, Amr Elmohamady, @claude</li>
+<li>fix(chat): menekan Enter untuk memilih kata Cina, Jepang atau Korea tidak lagi mengirimkan pesan (#17134) @hazemadelkhalel</li>
+<li>fix(chat): melewatkan slider atau pertanyaan warna tidak lagi mengirimkan defaultnya sebagai jawaban Anda (#17135) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): pertanyaan pilihan yang ditampilkan sebagai ikon aplikasi memungkinkan Anda mengetik jawaban Anda sendiri atau melewatinya lagi (#17136) @hazemadelkhalel</li>
+<li>fix(chat): blok kode dalam balasan chat tidak lagi mendapat baris kosong sebelum setiap # komentar (#17137) @hazemadelkhalel</li>
+<li>fix(platform-admin): membuat halaman admin sesuai dengan layar ponsel (#17138) @othmanemad</li>
+<li>fix(sandbox): hentikan penghentian proses yang mesinnya sibuk selama 45 detik (#16698) @abuaboud, @amrdb, @claude, mo</li>
+<li>fix(builder): menjadikan nama aliran hanya-baca setiap kali pembuatnya hanya-baca (#17085) @lina-alomari, @claude</li>
+<li>perbaikan(terjemahan): pembaruan terjemahan tidak lagi macet atau hilang ketika perubahan utama selama sinkronisasi (#16796) @majewskibartosz</li>
+<li>fix(gmail): ucapkan dalam deskripsi AI Pesan Teruskan bahwa lampiran diteruskan (#17120) @kishanprmr, @claude</li>
+<li>perbaikan(otomatisasi): membuat halaman otomatisasi sesuai dengan layar kecil (#17083) @othmanemad</li>
+<li>fix(groq): jalankan lagi alur Tanya AI yang menggunakan model Groq yang dimatikan (#17123) @sanket-a11y, @claude</li>
+<li>fix(platform): buka proyek, bukan Obrolan, dari tabel proyek platform (#17082) @lina-alomari, @claude</li>
+<li>fix(agen): tampilkan percobaan ulang pada halaman Agen ketika agen Anda gagal memuat (#15938) @majewskibartosz, @hazemadelkhalel</li>
+<li>perbaikan(obrolan): tombol coba lagi pada pesan obrolan yang gagal sekarang mengirimnya ulang (#15899) @majewskibartosz</li>
+<li>perbaikan(obrolan): coba lagi setelah giliran yang gagal mengirimkan berkas terlampir lagi (#17095) @hazemadelkhalel</li>
+<li>fix(chat): tautan chat publik tidak lagi mengirim pengunjung sebelumnya untuk masuk (#17097) @hazemadelkhalel</li>
+<li>fix(agen): menghapus alat aliran tetap menghapusnya setelah menambahkan aliran lain (#17089) @hazemadelkhalel</li>
+<li>fix(agent): agen baru dapat menjawab di akun cloud baru (#17087) @hazemadelkhalel</li>
+<li>fix(auth): tampilkan &quot;Masuk email dinonaktifkan&quot; ketika kode yang dikirim melalui email ditolak (#17081) @lina-alomari, @claude</li>
+<li>fix(web): membuat item sebaris berfungsi dalam tampilan ramah pemilih data (#15971) @AhmadTash, @claude</li>
+<li>tugas(docker): tingkatkan roti ke 1.4.4 (#17064) @KhaledR57</li>
+<li>fix(chat): menghapus kenangan dengan cepat tidak lagi mengembalikan kenangan yang terhapus (#16989) @hazemadelkhalel</li>
+<li>fix(auth): menolak untuk mematikan metode masuk terakhir yang berfungsi di server (ENG-1053) (#17008) @lina-alomari, @claude</li>
+<li>fix(agent): menyimpan agen tidak lagi membatalkan perubahan yang dilakukan seseorang pada saat yang sama (#16990) @hazemadelkhalel</li>
+<li>fix(cloud): memulai persetujuan ketika pemeriksaan berjalan normal (#17017) @othmanemad</li>
+<li>fix(webhook): membersihkan nama header respon untuk mencegah proses crash (#17003) @MrChaker</li>
+<li>fix(zoom,notion,discord): hentikan tindakan pembaruan AI menyetel ulang setelan yang tidak disebutkan agen (#17000) @OdaiAhmed99</li>
+<li>fix(chat): panggilan alat yang gagal ditampilkan sebagai gagal dan tidak dikenakan biaya lagi (#16952) @hazemadelkhalel</li>
+<li>fix(obrolan): obrolan mengikuti label baca atau tulis milik suatu karya sebelum menjalankan suatu tindakan (#16962) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): obrolan bertanya sebelum serangkaian tindakan mengubah data Anda (#16951) @hazemadelkhalel</li>
+<li>fix(ai): panggilan AI pertama pada platform baru tidak lagi gagal dengan &quot;Pengguna tidak ditemukan&quot; (#16935) @hazemadelkhalel</li>
+<li>fix(millionverifier): mengembalikan hasil verifikasi dari Verify Email alih-alih halaman website (#16914) @majewskibartosz, @kishanprmr</li>
+<li>fix(agent): agen AI tidak lagi berjalan dua kali ketika tugasnya terlambat dikirimkan (#16898) @hazemadelkhalel</li>
+<li>fix(pekerja): pekerjaan tidak lagi macet setelah pekerja terhubung kembali (#16893) @hazemadelkhalel</li>
+<li>perbaikan(agen): Langkah-langkah agen AI tidak lagi gagal setelah pekerja terhubung kembali (#16880) @hazemadelkhalel, @claude, mo</li>
+<li>perbaikan(web): kolom tidak lagi terlihat dinonaktifkan, tooltips dapat dibaca, cincin antrian terlihat, kartu rencana hangat (#16714) @moaaz-ae, @claude</li>
+<li>perbaikan(pekerja): perlakukan AP_SANDBOX_MEMORY_LIMIT yang kosong sebagai tidak disetel (#16887) @othmanemad</li>
+<li>perbaikan (pemicu): menjaga status pemungutan suara melalui penerbitan ulang peningkatan bagian (#16719) @amrdb, amr, @claude, @kishanprmr</li>
+<li>fix(agen): letakkan lampiran gambar untuk model yang tidak dapat membaca gambar (#16816) @abuaboud, @claude, Mo AbuAboud, @ziyadev</li>
+<li>perbaikan(agen): kesalahan dari titik akhir AI Anda sendiri tidak lagi gagal dijalankan sebagai kesalahan sistem (#16821) @abuaboud, @claude, @hazemadelkhalel, Mo AbuAboud</li>
+<li>fix(potongan): meneruskan seluruh konteks ke pollingHelper di setiap pemicu polling (#16695) @amrdb, amr, @claude, @kishanprmr</li>
+<li>perbaikan(pemicu): biarkan pemicu jajak pendapat yang tidak berubah berjalan pada penerbitan ulang (#16543) @amrdb, amr, @claude</li>
+<li>fix(chat): membersihkan personalisasi menyembunyikan kartu perusahaan (#16859) @hazemadelkhalel</li>
+<li>fix(chat): bertanya sebelum tes langsung ketika pemeriksaan tulis tidak dapat berjalan (#16855) @hazemadelkhalel</li>
+<li>fix(mcp): mengedit langkah yang dilewati melalui obrolan membuatnya tetap dilewati (#16858) @hazemadelkhalel</li>
+<li>fix(chat): giliran chat perulangan sekarang berhenti pada batas penggunaannya (#16838) @hazemadelkhalel</li>
+<li>perbaikan(potongan): pulihkan terjemahan bahasa Jepang dan Prancis yang hilang di Gemini, Excel 365, Tally, Airtable, dan lainnya (#16795) @majewskibartosz, @AhmadTash</li>
+<li>fix(flow-runs): tolak percobaan ulang dari langkah yang gagal untuk proses yang tidak gagal (ENG-949) (#16707) @lina-alomari, @claude</li>
+<li>fix(google-docs): keluar dari pencarian Drive dan berhenti memuat setiap folder (#16450) @Talaljaber</li>
+<li>fix(embed): buat formulir Masukan Manusia dan tautan obrolan dari subdomain penyematan platform (#16744) @lina-alomari, @claude</li>
+<li>perbaikan (potongan): pertahankan status polling pada penerbitan ulang untuk gmail, kontak-google, dan wonderchat (#16694) @amrdb, amr, @claude, @kishanprmr</li>
+<li>perbaikan(agen): pengguna tidak dapat menetapkan nilai untuk alat potong di agen secara manual (#16722) @ziyadev, @AbdulTheActivePiecer, @claude</li>
+<li>fix(flows): pemicu jajak pendapat tidak lagi melewatkan item baru setelah penerbitan ulang (#16742) @hazemadelkhalel</li>
+<li>fix(builder): berhenti kehilangan hasil edit pada penyimpanan yang gagal, penerbitan cepat, atau keluar (#16495) @othmanemad, @claude</li>
+<li>perbaikan (koneksi): balasan token OAuth2 yang kosong tidak lagi memutus penyegaran koneksi (#16490) @majewskibartosz, @claude, @lina-alomari</li>
+<li>fix(core-utils): beri tahu pengguna bahwa hanya os.tmpdir() yang dapat ditulis ketika penolakan izin /tmp diaktifkan (#16718) @MrChaker</li>
+<li>fix(sendinblue): menjaga kontak tetap masuk daftar hitam dan templat tetap aktif ketika agen memperbaruinya (#16741) @kishanprmr</li>
+<li>fix(flows): pemicu jajak pendapat tetap pada tempatnya ketika penerbitan ulang disetujui (#16717) @hazemadelkhalel</li>
+<li>fix(clickup): menyimpan item terselesaikan, waktu dapat ditagih dan beberapa penerima tugas tetap aktif ketika agen mengeditnya (#16737) @kishanprmr</li>
+<li>fix(nocodb): menjaga kolom tetap terlihat ketika agen menyusun ulang kolom tersebut dalam tampilan (#16736) @kishanprmr</li>
+<li>fix(google-drive): menyimpan file yang diberi bintang ketika agen mengganti namanya (#16735) @kishanprmr</li>
+<li>fix(google-sheets): menyembunyikan baris, kolom, dan lembar kerja saat agen mengubah ukuran atau menata ulangnya (#16734) @kishanprmr</li>
+<li>fix(github): hentikan Perbarui Repositori (Agen) menjadikan repo pribadi menjadi publik (#16727) @ibrahim-abuznaid, @claude</li>
+<li>fix(chat): chat mencoba model lain ketika penyedia gagal secara aneh (#16668) @hazemadelkhalel</li>
+<li>perbaikan(aliran): menyalakan aliran tanpa pemicu kini gagal sepenuhnya alih-alih memublikasikannya setengah (#16514) @majewskibartosz, @claude, @lina-alomari</li>
+<li>fix(tabel): mematikan aliran sekarang menghapus pemicu Tabelnya bahkan ketika salinan tabel diimpor (#16465) @majewskibartosz, @hazemadelkhalel</li>
+<li>fix(flows): tampilkan kesalahan batas waktu ketika pemicu hang saat menghidupkan atau menguji aliran (#16482) @majewskibartosz, @lina-alomari</li>
+<li>fix(shopify): status produk, peralihan pelanggan, dan keandalan pemicu (#16507) @Talaljaber</li>
+<li>fix(core-utils): jangan gagal melewati kode penolakan yang terjadi setelah hasilnya (#16688) @MrChaker</li>
+<li>perbaikan(potongan): File Baru FTP tidak lagi mulai menjalankan file yang sama pada setiap polling (#16669) @hazemadelkhalel</li>
+<li>perbaikan (potongan): Pemicu File Baru FTP/SFTP sekarang melaporkan login yang gagal alih-alih diam-diam tidak menemukan file (#16467) @majewskibartosz, Hazem Adel</li>
+<li>fix(pekerja): membaca memori sandbox dengan pidtree + pidusage (#16562) @AbdulTheActivePiecer, @claude</li>
+<li>fix(pekerja): jalankan tini sebagai PID 1 sehingga zombi sandbox dapat dituai (#16561) @AbdulTheActivePiecer, @claude</li>
+<li>fix(wordpress): pertahankan kategori dan tag pada posting pembaruan ketika kolom kosong (#16622) @Talaljaber</li>
+<li>perbaikan (koneksi): koneksi OAuth2 terkelola yang gagal sekarang gagal dengan cepat dan catat alasan sebenarnya (#16040) @ibrahim-abuznaid, @claude</li>
+<li>perbaikan(templat): Eksplorasi dan Otomatisasi dimuat pada instance yang dihosting sendiri tanpa akses internet (#16480) @majewskibartosz, @hazemadelkhalel</li>
+<li>perbaikan(dampak): Dasbor dampak tidak lagi melewatkan proses yang terlambat disimpan atau berasal dari proyek yang dijeda (#16657) @hazemadelkhalel</li>
+<li>perbaikan(dampak): jumlah lari pada dasbor Dampak tidak lagi terpecah atau turun setelah penyegaran (#16466) @majewskibartosz</li>
+<li>fix(potongan): pemilih potongan dalam bahasa lain sekarang dimuat hampir secepat bahasa Inggris (#16626) @hazemadelkhalel</li>
+<li>fix(flows): tooltip ikon pemicu menyatakan apa arti jadwal (#16571) @AbdulTheActivePiecer, @claude</li>
+<li>perbaikan(migrasi): POSTGRES_MIGRATION_URL khusus untuk migrasi latar belakang (#16531) @amrdb</li>
+<li>fix(potongan): pemilih bagian memuat lebih cepat dalam bahasa selain bahasa Inggris (#16620) @hazemadelkhalel</li>
+<li>fix(flows): pengeditan yang dilakukan pada saat yang sama tidak lagi hilang (#16518) @hazemadelkhalel</li>
+<li>fix(chat): chat menunggu jawaban anda sebelum melakukan perubahan lainnya (#16519) @hazemadelkhalel</li>
+<li>fix(chat): chat selalu diakhiri gilirannya dengan balasan (#16517) @hazemadelkhalel</li>
+<li>fix(piece-set): filter Nama Set mencari setiap set, tidak hanya halaman yang dimuat (#16612) @lina-alomari, @claude</li>
+<li>fix(builder): titik label cabang, seret-pilih dan tambahkan tombol hover di Safari (#16611) @AbdulTheActivePiecer, @claude</li>
+<li>fix(potongan): upload file dan postingan formulir sebanyak 22 buah mencapai API utuh kembali (#16582) @kishanprmr</li>
+<li>fix(flows): menyalakan aliran yang tidak pernah dipublikasikan sekarang meminta untuk mempublikasikannya terlebih dahulu (#16481) @majewskibartosz, @AbdulTheActivePiecer, @claude</li>
+<li>perbaikan(tabel): Buat Catatan tidak lagi menyimpan baris yang sama dua kali setelah gangguan jaringan (#16464) @majewskibartosz, @AbdulTheActivePiecer</li>
+<li>perbaikan(obrolan): langkah-langkah tugas yang gagal ditampilkan sebagai gagal di panel tugas (#16556) @hazemadelkhalel</li>
+<li>fix(google-drive): Pemicu File Baru dan Folder Baru tidak lagi melewatkan item setelah diterbitkan ulang (#16550) @kishanprmr</li>
+<li>perbaikan (hari kerja): jalankan Dapatkan Laporan melalui RaaS, tambahkan koneksi Pengguna Sistem Integrasi, perbaiki tindakan yang rusak (#16526) @kishanprmr, @claude</li>
+<li>perbaikan(aplikasi): log menerima sinyal penghentian dan jeda di antara iterasi pembersihan berkas (#16516) @MrChaker</li>
+<li>fix(amazon-textract): unggah berkas PDF dan TIFF satu halaman secara langsung, tidak perlu S3 (#16538) @OdaiAhmed99</li>
+<li>fix(core-utils): pesan hasil deno sempit dengan perbandingan diskriminan eksplisit (#16515) @MrChaker</li>
+<li>perbaikan(templat): mencari galeri templat sekarang memfilter kartu templat (#15897) @majewskibartosz, @Louai-Zokerburg</li>
+<li>perbaikan(aliran): pemicu webhook dan polling yang gagal memulai proses sekarang catat alasannya (#15450) @majewskibartosz, @Louai-Zokerburg</li>
+<li>fix(builder): berikan pengaturan langkah tinggi panel penuh ketika tidak ada panel pengujian yang ditampilkan (#16506) @othmanemad</li>
+<li>fix(chat): koneksi pendek tidak lagi menggagalkan balasan dengan 'Agen sudah berjalan' (#16492) @hazemadelkhalel</li>
+<li>fix(engine): menghasilkan di antara iterasi loop dan menghentikan keluaran loop berjalan kembali untuk ukuran log (#16431) @amrdb, amr</li>
+<li>perbaikan(agen): agen menjalankan server ternyata tidak lagi muncul sebagai kegagalan sistem (#16452) @hazemadelkhalel</li>
+<li>fix(agent): agen pada Claude Opus 5.5 dan model Claude terbaru lainnya tidak lagi gagal (#16451) @hazemadelkhalel</li>
+<li>fix(mcp): langkah-langkah yang dibuat melalui obrolan dengan seluruh referensi dalam daftar atau bidang JSON sekarang terbuka (#16341) @alexandronic, @claude, @hazemadelkhalel, @ziyadev</li>
+<li>perbaikan (potongan): kesalahan mesin permukaan dari POST /v1/pieces/options (#14711) @amrdb, @claude, @Louai-Zokerburg</li>
+<li>fix(flows): chip tidak lagi menyembunyikan sisa ekspresi setelah variabel (#14937) @majewskibartosz, @Louai-Zokerburg</li>
+<li>perbaikan (kotak pasir): membangun kembali langkah-langkah kode dengan instalasi ketergantungan paksa yang dikunci pada disk (#16435) @MrChaker</li>
+<li>fix(ai): gpt-5.6 sekarang bekerja di agen dan obrolan, dan OpenAI dan Azure tidak lagi menyimpan percakapan (#16381) @Louai-Zokerburg</li>
+<li>fix(templat): mengedit rincian templat khusus tidak lagi menghapus alur kerjanya (#16415) @Louai-Zokerburg</li>
+<li>fix(engine): mencocokkan semantik memori per-mode lama untuk langkah-langkah kode deno (#16400) @MrChaker</li>
+<li>fix(ai): pengguna yang membatalkan sub mereka dapat menghapus kunci AI BYOK mereka, namun tidak dapat menambahkan atau mengeditnya (#15948) @majewskibartosz, @AbdulTheActivePiecer, @claude</li>
+<li>fix(mcp): jangan menolak ap_run_action ketika hanya kredit AppSumo yang habis (#16168) @AbdulTheActivePiecer, @claude</li>
+<li>fix(auth): jalankan gerbang penyalahgunaan pendaftaran pada pendaftaran Google juga, dan tolak domain mati (#15591) @AhmadTash</li>
+<li>fix(tabel): mengimpor berkas JSON yang salah tidak lagi mengosongkan tabel Anda (#15711) @majewskibartosz, @AbdulTheActivePiecer, @claude</li>
+<li>fix(chat): nama tindakan yang salah eja menemukan tindakan yang tepat (#16390) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): obrolan bertanya sekali ketika Anda membiarkan kartu tidak terjawab (#16394) @hazemadelkhalel</li>
+<li>fix(chat): chat panjang simpan alatnya (#16393) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): pencarian aplikasi hanya menjelaskan sepenuhnya tindakan yang cocok (#16389) @hazemadelkhalel</li>
+<li>fix(chat): aliran baru mengatakan mengapa setiap langkah tidak valid (#16388) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): rumus dalam alur yang dibuat oleh obrolan tidak lagi muncul sebagai langkah yang hilang (#16387) @hazemadelkhalel</li>
+<li>fix(chat): argumen tambahan tidak lagi menggagalkan panggilan alat chat (#16391) @hazemadelkhalel</li>
+<li>fix(obrolan): obrolan memuat keterampilan saat dibutuhkan dan membuat foldernya terlebih dahulu (#16392) @hazemadelkhalel</li>
+<li>fix(sandbox): coba lagi sucrase transpile dengan pernyataan kosong di depannya ketika crash (#16376) @MrChaker</li>
+<li>fix(pekerja): memasang bagian tidak lagi bergantung pada pekerja yang mencapai URL publik (#16037) @AhmadTash, @amrdb, @claude</li>
+<li>fix(google): tampilkan 401/403 asli Google alih-alih &quot;Tidak dapat menentukan ID client&quot; (#16314) @james-novino, @claude, @kishanprmr</li>
+<li>perbaikan(pembangun): tautan panjang di panel info langkah tidak lagi terpotong (#14933) @majewskibartosz, @MrChaker</li>
+<li>perbaikan (observabilitas): log yang dikirim ke Loki dicoba ulang dan bukannya hilang selama pemadaman singkat Loki (#15913) @majewskibartosz</li>
+<li>perbaikan (penagihan): baris per halaman sekarang mengubah berapa banyak proyek yang ditampilkan tabel penggunaan (#15915) @majewskibartosz, @MrChaker</li>
+<li>perbaikan (agen): perbaikan panggilan alat yang sadar skema, catatan orientasi yang di-cache, pelindung kartu koneksi (#16162) @ziyadev, @hazemadelkhalel</li>
+<li>fix(microsoft-copilot): Koneksi Microsoft 365 Copilot tidak lagi berhenti bekerja setelah sekitar 90 menit (#16221) @majewskibartosz</li>
+<li>perf(engine): menjalankan sesi skrip bersama dalam satu proses Deno yang persisten (#16208) @MrChaker</li>
+<li>fix(ai): menerapkan daftar model kunci pada waktu proses dan menjaga kemampuan serta kunci model yang diketik (#16207) @Louai-Zokerburg</li>
+<li>fix(openai): tandai Ask Assistant sebagai tidak digunakan lagi dan arahkan pengguna ke Ask ChatGPT (#16263) @kishanprmr</li>
+<li>fix(dev-pieces): pengeditan bagian akan berpengaruh pada langkah pengujian berikutnya tanpa memulai ulang server pengembang (#16043) @kishanprmr</li>
+<li>fix(builder): mengirimkan data sampel ke pemicu webhook tidak lagi berputar selamanya (#16139) @majewskibartosz</li>
+<li>fix(engine): tes langkah di cabang Kegagalan menyelesaikan pesan kesalahan induk (#16216) @othmanemad</li>
+<li>fix(flows): mengganti nama sebuah langkah tidak lagi menandainya sebagai memerlukan pengujian ulang (#15443) @majewskibartosz, @MrChaker</li>
+<li>fix(engine): memaksa menginstal ulang bagian ketika persyaratan gagal (#16106) @MrChaker</li>
+<li>fix(flows): impor dalam pembuat membersihkan setiap kueri aliran yang di-cache, termasuk data sampelnya (#15381) @majewskibartosz, @Louai-Zokerburg, @othmanemad</li>
+<li>fix(web): laman kerusakan menampilkan rincian kesalahannya lagi (#15778) @majewskibartosz, @MrChaker</li>
+<li>fix(projects): tampilkan ID Eksternal proyek dalam pengaturan proyek (#15776) @majewskibartosz</li>
+<li>perbaikan(mengalir): Pemicu Tes tetap clickable saat tes berjalan dan membuka kembali panel tes (#15475) @majewskibartosz, @MrChaker</li>
+<li>fix(builder): menguji webhook Auth Dasar dari Kirim Data Sampel sekarang berfungsi (#16138) @majewskibartosz, @MrChaker</li>
+<li>perbaikan(proyek): penggantian proyek tidak lagi melaporkan keberhasilan untuk aliran yang gagal dipublikasikan (#15769) @majewskibartosz</li>
+<li>fix(builder): &quot;Salin Kesalahan untuk AI&quot; tidak lagi menyalin kunci API yang disimpan di URL langkah (#15706) @majewskibartosz</li>
+<li>dokumen(variabel): tambahkan titik akhir variabel ke referensi API (#16161) @othmanemad</li>
+<li>fix(git-sync): sambungkan nama git mengapa koneksi ssh gagal (#16155) @othmanemad</li>
+<li>fix(ai): hentikan kebocoran kunci kredit AI yang dikelola di OpenRouter (#15704) @majewskibartosz, @othmanemad</li>
+<li>fix(helm): laporan pod hanya siap ketika Activepieces dapat mencapai basis datanya (#15947) @majewskibartosz, @MrChaker</li>
+<li>fix(pieces-common): memuat data formulir hanya ketika Panggilan API Kustom mengirimkan isi formulir (#16135) @OdaiAhmed99</li>
+<li>perbaikan(log): hentikan banjir peringatan pasca emisi dan pertahankan kesalahan yang terlambat (#14955) @majewskibartosz</li>
+<li>fix(builder): membuka langkah yang diimpor dengan koneksi yang hilang tidak lagi menghapus nilainya (#16131) @othmanemad</li>
+<li>fix(web): pertahankan cincin fokus dan status lari tetap netral alih-alih berwarna merek (#16117) @moaaz-ae</li>
+<li>perbaikan(obrolan): langkah-langkah yang dibuat oleh obrolan menjalankan bidang dinamisnya dengan nilai nyata (#16120) @hazemadelkhalel</li>
+<li>perbaikan(aliran): langkah-langkah di dalam induk yang dilewati tidak lagi memblokir penerbitan (#15951) @AbdulTheActivePiecer, @claude</li>
+<li>fix(chat): hentikan chat yang macet pada pengaturan yang sudah dihapus (#16111) @hazemadelkhalel</li>
+<li>fix(files): kirim nama file unggahan sebagai header aman ASCII (#15959) @amrdb, @claude, @Copilot</li>
+<li>fix(helm): Hamparan OpenShift, dan kelas penyimpanan default klaster ketika tidak ada yang disetel (#16033) @amrdb, amr, @claude</li>
+<li>perbaikan(koneksi): mencari izin OAuth2 memfilter daftar lagi (#15811) @majewskibartosz, @othmanemad</li>
+<li>perbaikan(koneksi): mengganti koneksi membuat pengeditan draf dan membiarkan aliran yang dinonaktifkan tetap dinonaktifkan (#15812) @majewskibartosz, @othmanemad</li>
+<li>perbaikan(obrolan): obrolan panjang tidak lagi gagal sementara pesan-pesan lama sedang diringkas (#16085) @hazemadelkhalel</li>
+<li>perbaikan(agen): penghentian pada penyedia AI Anda tidak lagi muncul sebagai kegagalan platform (#16086) @hazemadelkhalel</li>
+<li>fix(web): kencangkan salinan Peran &amp; Akses (#16082) @lina-alomari, @claude</li>
+<li>perbaikan(pekerja): pencatatan status pengoperasian dan kesalahan mesin pada kejadian job.execute (#15960) @amrdb, @claude</li>
+<li>fix(ai): berhenti menawarkan model Google yang tidak dapat digunakan oleh proyek Google baru (#16022) @hazemadelkhalel</li>
+<li>fix(builder): sebuah langkah menunjukkan nilai dropdown yang disimpan ketika nilai itu tidak lagi ditawarkan (#16018) @hazemadelkhalel</li>
+<li>fix(obrolan): menyimpan setiap pemanggilan alat belokan dalam riwayat, sehingga obrolan tidak pernah mengklaim perubahan yang tidak dibuatnya (#16021) @hazemadelkhalel</li>
+<li>fix(mcp): AI clients melihat label keamanan yang akurat pada alat pengeditan dan penerbitan alur (#16014) @hazemadelkhalel</li>
+<li>fix(agent): menghapus agen ketika aliran yang menggunakannya sedang dipublikasikan tidak lagi merusak aliran itu (#15932) @hazemadelkhalel</li>
+<li>fix(basis pengetahuan): file yang diunggah sekarang dapat dicari oleh agen (#15930) @hazemadelkhalel</li>
+<li>fix(event-streaming): menampilkan kesalahan alih-alih sukses ketika menyimpan atau menghapus tujuan gagal (#15893) @majewskibartosz</li>
+<li>perbaikan (aliran): migrasi database Oracle 0.1.11/0.1.12 ke 0.1.15 (skema aliran v28) (#15957) @AhmadTash</li>
+<li>fix(xml): pertahankan angka nol di depan dalam Konversi XML ke JSON (#15856) @OdaiAhmed99</li>
+<li>fix(chat): mengubah agen yang disimpan setelah chat membaca data Anda sekarang meminta persetujuan Anda (#15927) @hazemadelkhalel</li>
+<li>fix(sandbox): langkah-langkah kode dapat mengimpor node: builtins lagi (#15980) @MrChaker</li>
+<li>perbaikan: Kredit AI Activepieces sekarang hanya menjalankan model yang ditawarkan di pemilih (#15928) @hazemadelkhalel</li>
+<li>fix(obrolan): obrolan menyelesaikan pekerjaan yang panjang alih-alih berhenti di tengah jalan (#15925) @hazemadelkhalel</li>
+<li>perbaikan(obrolan): tunjukkan mengapa balasan gagal dan biarkan pengguna mencoba lagi (#15931) @hazemadelkhalel</li>
+<li>fix(chat): percakapan panjang tidak lagi gagal dengan kesalahan panjang konteks (#15923) @hazemadelkhalel</li>
+<li>perbaikan: dapatkan peringatan ketika pembaruan katalog model AI mingguan gagal (#15929) @hazemadelkhalel</li>
+<li>fix(chat): tanyakan sebelum menyalakan otomatisasi yang dibuatnya (#15926) @hazemadelkhalel</li>
+<li>fix(engine): mengklasifikasikan baris hasil yang terpotong oleh kematian proses sebagai jalan keluar, bukan hasil yang formatnya salah (#15918) @MrChaker</li>
+<li>perbaikan(agen): Langkah-langkah agen yang dibuat oleh AI hanya menggunakan model yang dapat dijalankan oleh kredit AI, dan menjelaskan kegagalan ketika mereka tidak dapat menjalankannya (#15885) @hazemadelkhalel</li>
+<li>fix(chat): data yang dibaca dalam satu pesan masih menjaga pesan berikutnya, dan memori tersimpan setelah permintaan baca terlebih dahulu (#15883) @hazemadelkhalel</li>
+<li>perbaikan (mesin): jalankan langkah-langkah kode CommonJS lama di bawah Deno melalui require fallback (#15877) @MrChaker</li>
+<li>fix(docker): hapus ketergantungan dev bagian inti mesin sebelum instalasi prune (#15882) @Louai-Zokerburg</li>
+<li>fix(chat): alat kode hanya membaca berkas dari percakapannya sendiri (#15878) @hazemadelkhalel</li>
+<li>fix(ai): dropdown model hanya menawarkan model yang dapat dipanggil oleh satu langkah (#15497) @othmanemad</li>
+<li>fix(chat): bertanya sebelum menghapus tabel, catatan, field atau aliran (#15881) @hazemadelkhalel</li>
+<li>fix(chat): menghentikan pesan ketika platform kehabisan kredit (#15869) @hazemadelkhalel</li>
+<li>fix(web): tampilkan lencana Tindakan Merusak dalam gaya netral yang sama seperti yang lain (#15843) @ibrahim-abuznaid, @claude</li>
+<li>fix(mcp): saklar alat sekarang mengikat setiap server MCP, dua arah (#15651) @othmanemad, @claude</li>
+<li>fix(server): nama peran proyek unik per platform (#15705) @lina-alomari, @claude</li>
+<li>fix(builder): catatan dapat ditambahkan lagi dan drag preview mengikuti kursor (#15760) @AhmadTash</li>
+<li>perbaikan (mesin): hapus LRU per bagian kotak pasir (#15786) @amrdb, @claude</li>
+</ul>
+<blockquote>
+<p>📌 <strong>Meningkatkan versi instance yang dihosting sendiri?</strong> Tinjau halaman <a href="https://www.activepieces.com/docs/install/reference/breaking-changes">Perubahan yang Dapat Mengganggu</a> untuk mengetahui tindakan apa pun yang diperlukan sebelum Anda meningkatkan versi.</p>
+</blockquote>
+<h2>Terima kasih ❤️</h2>
+<h2>@AbdulTheActivePiecer, @abuaboud, @AdamSelene, @AhmadTash, @alexandronic, @amrdb, @chiadayy, @Code-a-Genie, @danielpoonwj, @eliseukadesh67, @fabio-kozlowski, @hazemadelkhalel, @ibrahim-abuznaid, @james-novino, @JuampiHernandez, @KhaledR57, @kishanprmr, @lina-alomari, @Louai-Zokerburg, @majewskibartosz, @moaaz-ae, @MrChaker, @OdaiAhmed99, @othmanemad, @sanket-a11y, @Talaljaber, @ziyadev, <a href="https://github.com/apps/allcontributors">@allcontributors[bot]</a>, <a href="https://github.com/apps/mintlify">@mintlify[bot]</a>, amr, Amr Elmohamady, Bartosz Majewski, @claude, @Copilot, @cursoragent, Hazem Adel, mo, Mo AbuAboud, @odai-commits dan <a href="https://github.com/apps/greptile-apps">@greptile-apps[bot]</a></h2>
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/activepieces/activepieces">barang aktif/barang aktif</a> · <code>0.93.0</code> · 08-11-2026 · <a href="https://github.com/activepieces/activepieces/releases/tag/0.93.0">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/activepieces/0.87.3-hotfix.1"> <span class="k">Sebelumnya →</span> <span class="t">0.87.3-hotfix.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/activepieces/activepieces/releases/tag/0.93.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/activepieces/activepieces" target="_blank" rel="noopener"> <span>activepieces/activepieces</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>🔌 Potongan</a><a href="#" class>⛓️‍💥 Perubahan yang Mengganggu</a><a href="#" class>✨ Fitur Baru yang Menarik</a><a href="#" class>🐞 Perbaikan Bug</a><a href="#" class>Terima kasih ❤️</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/activepieces/0.93.0" aria-current="true"> <span class="v">0.93.0</span> <span class="d">26-11-08</span> </a> </li><li> <a href="/releases/activepieces/0.87.3-hotfix.1"> <span class="v">0.87.3-hotfix.1</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/activepieces/0.86.3-hotfix.3"> <span class="v">0.86.3-hotfix.3</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/activepieces/0.82.0-hotfix.2"> <span class="v">0.82.0-hotfix.2</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/activepieces/0.92.3-hotfix.2"> <span class="v">0.92.3-hotfix.2</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/activepieces/0.90.4-hotfix.1"> <span class="v">0.90.4-hotfix.1</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/activepieces/0.89.0-hotfix.1"> <span class="v">0.89.0-hotfix.1</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/activepieces/0.91.4-hotfix.1"> <span class="v">0.91.4-hotfix.1</span> <span class="d">26-10-27</span> </a> </li> </ul> <a href="/id/releases/activepieces" class="mono rail-all"> Lihat semua 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

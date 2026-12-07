@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>orca v1.4.261 — STAGS NextStack</title><meta name="description" content="Previous release: 1.4.259 — Major performance improvements, automatic cleanup and focused subagent views."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/orca/1.4.261/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="orca v1.4.261 — STAGS NextStack"><meta property="og:description" content="Previous release: 1.4.259 — Major performance improvements, automatic cleanup and focused subagent views."><meta property="og:url" content="https://www.stags.cn/id/releases/orca/1.4.261/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/orca/1.4.261/#article","headline":"orca v1.4.261 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/stablyai/orca"},"opinion":"要内存节省或更多代理选择的可升；无需求可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/orca/1.4.261/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/orca/orca_v1.4.261" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/orca/1.4.261/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/orca/1.4.261/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/orca/1.4.261/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/orca/1.4.261/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/orca/1.4.261/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/orca/1.4.261/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/orca/1.4.261/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/orca/1.4.261/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/orca/1.4.261/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/orca/1.4.261/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/orca/1.4.261/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/orca/1.4.261/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/orca/1.4.261/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/orca/1.4.261/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/orca/1.4.261/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/orca/1.4.261/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/orca/1.4.261/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/orca/1.4.261/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/orca/1.4.261/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/orca/1.4.261/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/orca/1.4.261/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/orca/1.4.261/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/orca/1.4.261/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/orca/1.4.261/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/orca/1.4.261/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/orca/1.4.261/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/orca/1.4.261/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/orca/1.4.261/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/orca/1.4.261/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/orca/1.4.261/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/orca/1.4.261/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/orca/1.4.261/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/orca/1.4.261/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/orca">orca</a> </nav> <h1 class="detail-title"> <span class="p">orca</span> v1.4.261 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>6095 kata-kata · 28 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>16 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener"> <span class="k">Sumber</span>stablyai/orca </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/orca/1.4.261/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/orca/1.4.261/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">要内存节省或更多代理选择的可升；无需求可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">浏览器内存节省</span><span class="tag">代理选择</span><span class="tag">实验工作区</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/stablyai/orca/pull/42212" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>orca v1.4.261</h1>
+<p><a href="https://github.com/stablyai/orca/releases/tag/v1.4.259">Rilis sebelumnya: 1.4.259</a> — Peningkatan kinerja besar, pembersihan otomatis, dan tampilan subagen yang terfokus.</p>
+<h2>Peningkatan kinerja besar, Obrolan Kursor &amp; menu + yang dapat disesuaikan ✨</h2>
+<p>Orca 1.4.261 membuat alur kerja Obrolan yang sibuk menjadi lebih responsif dan melepaskan memori dari halaman browser yang tidak Anda gunakan selama berjam-jam. Kursor bergabung dengan Obrolan, dan menu + yang dapat disesuaikan menjadikan cara pilihan Anda untuk membuka tab mudah dijangkau.</p>
+<ul>
+<li>⚡ <strong>Beralih di antara obrolan sibuk dengan lebih sedikit waktu tunggu:</strong> Percakapan panjang memuat riwayatnya di halaman, dan balasan di latar belakang lebih sedikit berfungsi di sidebar dan obrolan tersembunyi saat Anda berpindah percakapan.</li>
+<li>🌐 <strong>Menjaga tab browser tanpa memuat setiap halaman:</strong> Penghemat Memori membebaskan halaman yang memenuhi syarat setelah empat jam tidak terlihat secara default, lalu memuatnya kembali saat Anda kembali. Situs yang menggunakan cookie sesi juga dapat membuat Anda tetap masuk saat memulai ulang.</li>
+<li>🤖 <strong>Gunakan Kursor dalam Obrolan:</strong> Mulailah dengan login Kursor di komputer Anda, pilih model, upaya dan Cepat, setujui perintah, dan buka kembali percakapan nanti.</li>
+<li>➕ <strong>Jadikan menu + milik Anda:</strong> Gunakan roda gigi di samping baris ikon baru untuk menyusun ulang tindakan, menyembunyikan pilihan yang tidak digunakan, dan mengatur pintasan. Tindakan tersembunyi tetap tersedia melalui pencarian dan pintasannya.</li>
+<li>⌨️ <strong>Lanjutkan pekerjaan terminal secara akurat:</strong> Salin Konteks, Garpu, dan Lanjutkan pertahankan ruang yang digambar oleh program terminal. Edit → Tempel menargetkan panel terpisah yang sebenarnya memiliki fokus.</li>
+</ul>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Lebih banyak ruang untuk bekerja aktif:</strong> Penghemat Memori juga berlaku untuk tab browser pada host <code>orca serve</code> yang diperbarui. Tab desktop menyimpan judul, riwayat, cookie, dan data situs yang disimpan. Pengaturan → Browser memungkinkan Anda mengubah interval idle atau mematikan Penghemat Memori.</li>
+<li><strong>Pilihan agen lainnya:</strong> Obrolan Antigravitasi berfungsi di Windows, dan Pi Chat menampilkan subagen. Perintah Orca CLI biasa menghindari startup Electron pada Mac yang didukung; macOS 13.4 mempertahankan peluncur yang ada.</li>
+<li><strong>Sekilas ruang kerja:</strong> Kartu ruang kerja eksperimental menunjukkan aktivitas, hasil yang belum dibaca, kegagalan, dan host offline. Pilih Klasik atau Eksperimental dari opsi Ruang Kerja. Agen yang panelnya tertidur terus menampilkan Selesai.</li>
+<li><strong>Navigasi telepon:</strong> Antarmuka telepon yang dipasangkan mendapatkan grup proyek desktop dan preferensi browser bersama untuk obrolan dan tautan terminal, termasuk Tanya setiap saat. Di desktop, Ambil kembali semua kendali pengembalian tab browser yang digerakkan oleh ponsel.</li>
+</ul>
+<h2>Kompatibilitas &amp; peningkatan catatan</h2>
+<ul>
+<li><strong>Riwayat obrolan:</strong> Obrolan yang ada dikonversi ke toko baru di latar belakang atau saat pertama kali dibuka. File obrolan asli tetap ada di rilis ini. Setelah menurunkan versi dan meningkatkan lagi, obrolan yang dilanjutkan di versi lama akan dipulihkan; percakapan yang dikonversi sebelumnya dapat muncul di samping versi terbarunya sebagai obrolan kedua.</li>
+<li><strong>Browser memuat ulang:</strong> Halaman yang dibebaskan dimuat ulang di tempatnya; posisi gulir dan memori hanya halaman dapat diatur ulang. Penghemat Memori Desktop membiarkan halaman dimuat ketika mendeteksi suntingan yang belum disimpan atau tidak dapat menilainya dengan aman. Penghematan bergantung pada halaman mana yang memenuhi syarat.</li>
+<li><strong>Android:</strong> Aplikasi lama mengarahkan pengguna untuk menginstal <code>dev.orca.app</code> baru secara terpisah; itu tidak dapat diperbarui ke paket baru. Rilis desktop ini tidak menginstal aplikasi telepon.</li>
+<li><strong>Agen yang sudah selesai:</strong> Baris meninggalkan kartu ruang kerja, daftar Agen, dan dasbor saat proses keluar atau host SSH-nya terputus. Panel tidur mempertahankan status Selesai.</li>
+</ul>
+<hr />
+<h2>Apa yang Berubah</h2>
+<h3>📱 Telepon &amp; seluler</h3>
+<p><em>Obrolan telepon, tautan, pengalihan browser, grup proyek, dan perpindahan aplikasi Android.</em></p>
+<ul>
+<li>fix(files): membuka file dari ponsel tidak lagi mengalihkan tampilan desktop dengan @AmoabaKelvin di https://github.com/stablyai/orca/pull/42212</li>
+<li>feat(ponsel): mengirim pengguna aplikasi Android lama ke aplikasi Orca baru di Google Play oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42285</li>
+<li>feat(ponsel): kirimkan Android sebagai dev.orca.app di Google Play dan GitHub dengan satu build yang ditandatangani Play oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42295</li>
+<li>tugas (ponsel): bertemu 0.0.65 dan versi Android Kode 29 oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42551</li>
+<li>fix(mobile): cegah ruang ekstra di atas header sesi di iPhone Duo oleh @justinfjx di https://github.com/stablyai/orca/pull/42375</li>
+<li>perbaikan (seluler): mengambil kembali tab browser yang digerakkan oleh ponsel dengan Ambil kembali semua oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42785</li>
+<li>feat(ponsel): satu pengaturan tautan untuk obrolan dan tautan terminal, dengan Tanya setiap kali oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42802</li>
+<li>feat(ponsel): tampilkan grup proyek desktop di daftar ruang kerja oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42457</li>
+<li>feat(ponsel): gulir balasan obrolan ke awal dari ↑ di bawahnya oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42583</li>
+<li>feat(ponsel): kembali ke tab obrolan tempat Anda meninggalkan transkripnya oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42584</li>
+<li>perbaikan (seluler): terapkan area aman bilah tab beranda secara asli oleh @niconicohu di https://github.com/stablyai/orca/pull/41970</li>
+<li>feat(ponsel): tambahkan Ambil kembali semua ke spanduk browser yang digerakkan oleh ponsel oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42821</li>
+<li>feat(ponsel): kelola server MCP dari /mcp dalam obrolan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42224</li>
+</ul>
+<h3>💬 Obrolan &amp; riwayat sesi</h3>
+<p><em>Agen obrolan, penyimpanan obrolan SQLite baru, subagen, komposer, dan pemulihan obrolan tersimpan.</em></p>
+<ul>
+<li>Jadikan SQLite sebagai sumber kebenaran untuk obrolan asli oleh @brennanb2025 di https://github.com/stablyai/orca/pull/39256</li>
+<li>Simpan jurnal obrolan asli hingga pembaruan selanjutnya oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42479</li>
+<li>perbaikan (obrolan asli): simpan obrolan Orca lama setelah penurunan versi oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42783</li>
+<li>fix(native-chat): impor tabel yang rowidnya merupakan INTEGER PRIMARY KEY oleh @Jinwoo-H di https://github.com/stablyai/orca/pull/42630</li>
+<li>fix(native-chat): impor baris profil yang catatan obrolannya telah dihapus oleh toko lama oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42693</li>
+<li>fix(native-chat): membuka obrolan yang disimpan oleh jurnal yang ada sebelum tabel selanjutnya oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42696</li>
+<li>feat(native-chat): jalankan Kursor di Obrolan melalui server ACP-nya oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42193</li>
+<li>feat(native-chat): tampilkan permintaan masuk agen sebagai kartu dalam obrolan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42219</li>
+<li>feat(native-chat): kelola server MCP dari /mcp di obrolan Claude dan Codex oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42222</li>
+<li>feat(pi): tampilkan subagen di obrolan asli Pi oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42448</li>
+<li>feat(native-chat): tandai garpu dengan awalan Fork dan Fork dari pil oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42370</li>
+<li>fix(native-chat): /fork selama balasan bercabang melalui respons terbaru yang telah selesai oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42215</li>
+<li>fix(native-chat): /new memulai percakapan Codex baru seperti /clear oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42445</li>
+<li>fix(native-chat): Claude mengarahkan mengganggu pekerjaan latar depan dan tetap pada giliran yang sama dengan @brennanb2025 di https://github.com/stablyai/orca/pull/42520</li>
+<li>fix(native-chat): tampilkan obrolan Codex dengan pertanyaan asinkron terbuka yang menunggu Anda oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42459</li>
+<li>fix(native-chat): membuka kembali obrolan OpenCode di folder tempat OpenCode dipindahkan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42590</li>
+<li>fix(native-chat): cocokkan model spanduk Claude dengan titik persisnya yang dirilis oleh @Luoqiu1 di https://github.com/stablyai/orca/pull/42287</li>
+<li>fix(native-chat): menjaga agar jawaban tetap terlihat ketika Stop hook gagal oleh @Bensonluo di https://github.com/stablyai/orca/pull/42508</li>
+<li>fix(native-chat): tampilkan kesalahan Claude di bawah Detail ketika obrolan gagal dimulai oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42524</li>
+<li>fix(acp): tampilkan pesan intro formulir satu kali, bukan pada setiap pertanyaan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42571</li>
+<li>fix(native-chat): daftarkan skill Antigravity yang terpasang di pemetik tebasan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42572</li>
+<li>fix(native-chat): tampilkan keahlian plugin sebagai chip sebelum balasan pertama oleh @nwparker di https://github.com/stablyai/orca/pull/42754</li>
+<li>feat (obrolan asli): pratinjau file gambar, tautan balasan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42227</li>
+<li>fix(native-chat): pratinjau gambar yang ditempel yang target tautannya tidak memiliki ekstensi oleh @bubu-dudu-52hz di https://github.com/stablyai/orca/pull/41984</li>
+<li>Tampilkan model dan upaya obrolan saat ini di tooltip komposer oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42278</li>
+<li>fix(native-chat): buat Shift+Enter memulai paragraf baru di komposer oleh @upy di https://github.com/stablyai/orca/pull/42607</li>
+<li>fix(native-chat): pindahkan macOS Ctrl+A/Ctrl+E ke garis tanda sisipan di Shift+Enter jeda dengan @upy di https://github.com/stablyai/orca/pull/42409</li>
+<li>fix(native-chat): hentikan tawaran Tambahkan ke obrolan dari memblokir fokus komposer oleh @nwparker di https://github.com/stablyai/orca/pull/42729</li>
+<li>Simpan pratinjau pertanyaan di dalam ring fokus oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42317</li>
+<li>fix(native-chat): penawaran Kirim pada langkah pertanyaan terakhir setelah dilewati oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42268</li>
+<li>fix(native-chat): simpan alat terakhir subagen di barisnya di antara panggilan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42514</li>
+<li>Tipografi teks obrolan asli yang rapi oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42359</li>
+<li>perf(native-chat): menggunakan kembali identitas panel stabil selama streaming oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42529</li>
+<li>perf(native-chat): mengisolasi langganan sidebar dan panel tersembunyi oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42546</li>
+<li>perf(native-chat): publikasi status balasan latar belakang batch oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42550</li>
+<li>Pertahankan status obrolan yang belum dibuka selama penggusuran oleh @AmethystLiang di https://github.com/stablyai/orca/pull/43061</li>
+</ul>
+<h3>🤝 Pekerja &amp; koordinasi</h3>
+<p><em>Pengiriman pekerja, perintah orkestrasi, dan otomatisasi.</em></p>
+<ul>
+<li>fix(orkestrasi): menutup obrolan pekerja obrolan mengakhiri Pengirimannya oleh @Jinwoo-H di https://github.com/stablyai/orca/pull/42509</li>
+<li>perbaikan (orkestrasi): membuat petunjuk CLI yang menghadap agen menunjuk ke perintah yang berfungsi oleh @nwparker di https://github.com/stablyai/orca/pull/42745</li>
+<li>perbaikan (orkestrasi): tambahkan --run ke kotak masuk orkestrasi oleh @nwparker di https://github.com/stablyai/orca/pull/42747</li>
+<li>feat(otomatisasi): menyatukan halaman Otomatisasi (opsi D) oleh @AmethystLiang di https://github.com/stablyai/orca/pull/41620</li>
+<li>fix(automations): menjaga waktu Mulai berjalan setelah terminalnya dibersihkan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42226</li>
+</ul>
+<h3>🤖 Agen, model &amp; akun</h3>
+<p><em>Peluncuran agen, pilihan model, proses masuk, status, dan pelaporan penggunaan.</em></p>
+<ul>
+<li>Aktifkan Obrolan Antigravitasi di Windows oleh @brennanb2025 di https://github.com/stablyai/orca/pull/41021</li>
+<li>Perbaiki dua cacat Antigravitasi yang ditemukan di ulasan pasca-penggabungan #41021 oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42896</li>
+<li>fix(antigravitasi): tampilkan pilihan upaya untuk rangkaian model yang tidak berjalan oleh @jiahaoChen di https://github.com/stablyai/orca/pull/42282</li>
+<li>fix(antigravity): lewati skrip hook dan python3 di luar panel Orca oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42790</li>
+<li>fix(pi): terima --model/--effort untuk peluncuran agen Pi dan permulaan pekerja oleh @lucas-wu-wakakak di https://github.com/stablyai/orca/pull/42255</li>
+<li>perbaikan (catatan): biarkan tab Pi yang diluncurkan Orca menganggur dapat dipilih di Kirim catatan ke oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42797</li>
+<li>Lewati persiapan peluncuran Codex terkelola yang tidak diubah oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42225</li>
+<li>Berikan OpenCode perlengkapan komponen server MCP oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42208</li>
+<li>fix(rate-limits): tampilkan batas pembelanjaan individu Codex sebagai jendela penggunaan bulanan oleh @swaroop477 di https://github.com/stablyai/orca/pull/41791</li>
+<li>feat(status-bar): warna kesehatan dan Tombol Bekas/Kiri untuk digunakan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42466</li>
+<li>fix(status-bar): bilah penggunaan warna hanya di kartu detail penyedia oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42795</li>
+<li>perbaikan (penggunaan): membangun kembali catatan cache penggunaan per sumber yang rusak alih-alih menggagalkan setiap pemindaian oleh @ shani-singh1 di https://github.com/stablyai/orca/pull/42418</li>
+<li>perbaikan (statistik): pertahankan biaya penggunaan yang besar di dalam ubin ikhtisarnya oleh @iwosmu di https://github.com/stablyai/orca/pull/42725</li>
+<li>fix(ai-vault): simpan stempel waktu sesi Kimi v2 epoch-ms oleh @nwparker di https://github.com/stablyai/orca/pull/42712</li>
+<li>fix(cloud-auth): tampilkan hasil masuk sebenarnya di tab panggilan balik browser oleh @thefrikidude di https://github.com/stablyai/orca/pull/34207</li>
+<li>Hapus retensi agen yang sudah selesai oleh @brennanb2025 di https://github.com/stablyai/orca/pull/40774</li>
+<li>Biarkan agen yang sudah selesai ditandai Selesai saat panelnya tidur paling lambat @brennanb2025 di https://github.com/stablyai/orca/pull/41793</li>
+<li>Perubahan status agen berhenti memublikasikan ulang seluruh grafik sesi oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42104</li>
+<li>Jaga agar pemeriksaan penyelesaian tetap terlihat oleh agen yang belum dibaca oleh @AmethystLiang di https://github.com/stablyai/orca/pull/43065</li>
+</ul>
+<h3>🧹 Pembersihan &amp; siklus hidup ruang kerja</h3>
+<p><em>Arsipkan skrip, penghapusan, dan status ruang kerja yang dihapus.</em></p>
+<ul>
+<li>Jalankan skrip Arsip untuk ruang kerja folder grup proyek oleh @brennanb2025 di https://github.com/stablyai/orca/pull/41687</li>
+<li>fix(worktrees): mengalirkan probe submodul sehingga repo besar dapat dihapus oleh @Mystery01092000 di https://github.com/stablyai/orca/pull/42174</li>
+<li>fix(session): menghapus status sesi tersimpan ruang kerja yang dihapus oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42580</li>
+<li>Memperjelas penyematan pembersihan dan perlindungan file yang diabaikan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42616</li>
+</ul>
+<h3>🗂️ Ruang kerja, jendela &amp; navigasi</h3>
+<p><em>Kartu ruang kerja, menu +, tab, jendela, dan navigasi sidebar.</em></p>
+<ul>
+<li>feat(tab-bar): baris ikon yang dapat disesuaikan untuk menu + (#40359) oleh @nwparker di https://github.com/stablyai/orca/pull/42936</li>
+<li>fix(tab-bar): memberi peringkat agen bernama sebelum penyiapan model di omnibox tab baru oleh @nwparker di https://github.com/stablyai/orca/pull/42870</li>
+<li>style(tab-bar): cocokkan tinggi kotak entri tab baru dengan input standar 36px oleh @nwparker di https://github.com/stablyai/orca/pull/42873</li>
+<li>Tingkatkan kartu sidebar ruang kerja dan status aktivitas dengan @AmethystLiang di https://github.com/stablyai/orca/pull/41894</li>
+<li>Tambahkan peralihan gaya kartu ke opsi ruang kerja oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42313</li>
+<li>Jelaskan pembaruan pada kartu pohon kerja eksperimental oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42314</li>
+<li>Jatuhkan penanda bernomor dari ujung kartu pohon kerja oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42493</li>
+<li>Jelaskan titik biru yang belum dibaca di tip kartu pohon kerja oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42836</li>
+<li>fix(sidebar): hapus ruang detail kosong dari kartu ruang kerja oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42867</li>
+<li>Hindari duplikat titik yang belum dibaca pada kartu ruang kerja oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42810</li>
+<li>kinerja: kartu dasbor agen jendela oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/41372</li>
+<li>perf(pickers): jendela Automations and Skill install workspace pickers oleh @brennanb2025 di https://github.com/stablyai/orca/pull/41396</li>
+<li>feat(tab): tambahkan pintasan keikutsertaan untuk memindahkan tab aktif ke kiri dan kanan oleh @nwparker di https://github.com/stablyai/orca/pull/42661</li>
+<li>perbaikan (tab): menjaga tab clicks tetap berfungsi saat agen clicks di browser oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42663</li>
+<li>fix(sidebar): biarkan satu baris click mengetik tangan ke terminal yang dibuka lagi oleh @Jinwoo-H di https://github.com/stablyai/orca/pull/42806</li>
+<li>fix(window): batasi pendengar jendela utama menjadi 30 dan perbaiki dua kebocoran pendengar yang 'hancur' oleh @haydenflinner di https://github.com/stablyai/orca/pull/42595</li>
+<li>fix(window): muat ulang, Paksa Muat Ulang dan tutup, tunggu status jendela mencapai disk pada @brennanb2025 di https://github.com/stablyai/orca/pull/42596</li>
+<li>perf(tata letak): lewati laporan normalisasi yang tidak digunakan dalam perintah panel oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42615</li>
+</ul>
+<h3>⌨️ Terminal &amp; Papan cli</h3>
+<p><em>Input terminal, link, siklus hidup sesi, dan perilaku clipboard.</em></p>
+<ul>
+<li>fix(terminal): menyinkronkan pengamat yang diparkir dengan putusan taman saat ini, bukan render pertama oleh @registered2nd di https://github.com/stablyai/orca/pull/42021</li>
+<li>fix(terminal): rute Edit &gt; Tempel ke panel terpisah yang memiliki fokus oleh @Pr1p di https://github.com/stablyai/orca/pull/41585</li>
+<li>fix(terminal): buka tautan di click tengah alih-alih melepas atau menempel oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42579</li>
+<li>feat(terminal): tambahkan tombol salin ke terminal error toast oleh @nwparker di https://github.com/stablyai/orca/pull/42679</li>
+<li>feat(terminal): tambahkan pintasan Salin ID Sesi yang dapat diikat ulang oleh @OriginalByteMe di https://github.com/stablyai/orca/pull/31814</li>
+<li>fix(terminal): pertahankan celah posisi kursor di Copy Context, Fork dan Lanjutkan dengan @abruption di https://github.com/stablyai/orca/pull/38908</li>
+<li>fix(terminal): hapus peringatan resume dan judul tab dari dialog tutup oleh @nwparker di https://github.com/stablyai/orca/pull/42368</li>
+<li>fix(terminal): tutup shell login yang menganggur saat ditutup alih-alih menunggu izin SIGKILL oleh @thefrikidude di https://github.com/stablyai/orca/pull/42767</li>
+<li>fix(daemon): catat mengapa sesi terminal berakhir alih-alih kode kosong 0 oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42481</li>
+<li>feat(daemon): menangkap keputusan macOS ketika host terminal ditolak foldernya oleh @Jinwoo-H di https://github.com/stablyai/orca/pull/42153</li>
+<li>fix(mac): berikan host terminal UUID yang dapat dieksekusi sehingga Jaringan Lokal berfungsi di terminal oleh @nwparker di https://github.com/stablyai/orca/pull/42245</li>
+<li>Berikan terminal macOS host UUID aplikasi yang dapat dieksekusi (#21988) oleh @Jinwoo-H di https://github.com/stablyai/orca/pull/42270</li>
+<li>fix(cli): pertahankan $ dan backticks literal dalam perintah yang dicetak untuk PowerShell oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42656</li>
+</ul>
+<h3>🌐 Peramban &amp; pratinjau</h3>
+<p><em>Penghemat Memori, proses masuk tersimpan, profil, ekstensi, dan halaman berbasis agen.</em></p>
+<ul>
+<li>Halaman browser desktop tersembunyi gratis yang menganggur oleh @brennanb2025 di https://github.com/stablyai/orca/pull/40653</li>
+<li>feat (browser): melayani tab browser yang menganggur gratis di bawah Memory Saver dan mengembalikannya ketika digunakan lagi oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42686</li>
+<li>perbaikan (browser): pertahankan situs tetap masuk saat dimulai ulang dengan memulihkan cookie sesi oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42587</li>
+<li>feat(browser): pilih profil browser untuk setiap tab baru repo oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42803</li>
+<li>Tingkatkan ekstensi browser dengan @AmethystLiang di https://github.com/stablyai/orca/pull/41829</li>
+<li>fix(browser): memulai ekstensi profil browser dengan halaman pertamanya, bukan saat diluncurkan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42683</li>
+<li>kinerja: menghemat penyimpanan ekstensi browser dari thread utama oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42189</li>
+<li>perbaikan (browser): menghapus penyimpanan profil yang dihapus ketika pembongkaran ekstensi gagal oleh @bbingz di https://github.com/stablyai/orca/pull/41928</li>
+<li>fix(browser): menjaga desktop tetap di tempatnya ketika --environment click agen membuka tautan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42205</li>
+<li>fix(browser): menolak perintah exec yang meninggalkan halaman Orca; pertahankan orcad Chromium tanpa kepala oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42200</li>
+<li>perbaikan (browser): tetap mencetak dan dialog Windows Hello yang dimulai oleh agen untuk mengambil alih layar oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42209</li>
+<li>fix(browser): menjaga tab dan jendela yang ekstensinya terbuka untuk agen di luar pandangan pengguna oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42218</li>
+<li>perbaikan (browser): tolak --environment browser perintah yang tidak menyebutkan nama halaman atau pohon kerja oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42221</li>
+<li>fix(browser): jauhkan env dan konfigurasi agen-browser pengguna dari helper browser desktop Orca oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42231</li>
+<li>Jaga agar peringatan sertifikat browser jarak jauh dapat ditindaklanjuti oleh @brennanb2025 di https://github.com/stablyai/orca/pull/41235</li>
+<li>fix(browser): pertahankan garis miring terbalik literal di jalur file macOS/Linux yang dibuka di browser oleh @hsusul di https://github.com/stablyai/orca/pull/42257</li>
+<li>fix(browser): buat <code>orca cookie delete</code> hanya menghapus cookie bernama oleh @nwparker di https://github.com/stablyai/orca/pull/42279</li>
+<li>feat(cli): biarkan orca mengisi membaca nilainya dari stdin oleh @prateek di https://github.com/stablyai/orca/pull/29850</li>
+<li>perbaikan: pulihkan metadata browser setelah pemulihan tamu oleh @nwparker di https://github.com/stablyai/orca/pull/42494</li>
+<li>fix(browser): tetap menyediakan &quot;Hapus cookie default&quot;, dengan konfirmasi oleh @kaluli123123 di https://github.com/stablyai/orca/pull/15044</li>
+<li>fix(browser): selalu jawab permintaan mode ambil, dan lewati permintaan tersebut di halaman idle oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42664</li>
+<li>perbaikan (browser): render menyajikan halaman di luar layar sehingga tangkapan layar tanpa kepala menampilkan halaman oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42676</li>
+<li>perbaikan (browser): hentikan tangkapan layar satu halaman penuh dan skala yang ditiru yang mengulangi halaman dalam ubin oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42667</li>
+<li>fix(browser): jalankan tab browser servis yang belum ditonton pada frame rate rendah oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42660</li>
+<li>fix(browser): menghentikan halaman desktop berpasangan di latar belakang agar tidak menutupi tab yang dipilih oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42787</li>
+<li>perbaikan (browser): hitung clicks di dalam bingkai yang disematkan sebagai input halaman oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42823</li>
+</ul>
+<h3>🔀 Kontrol &amp; integrasi sumber</h3>
+<p><em>Operasi Git, polling PR, tugas GitHub, dan layanan terhubung.</em></p>
+<ul>
+<li>feat(github): Pengaturan irama penyegaran otomatis PR untuk membatasi polling PR/pemeriksaan latar belakang (STA-8667) oleh @AmethystLiang di https://github.com/stablyai/orca/pull/40541</li>
+<li>feat(tugas): memfilter tugas GitHub oleh beberapa penulis oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42450</li>
+<li>perbaikan (tugas): tampilkan baris GitHub yang di-cache pada perubahan filter dan pertahankan urutan nomor masalah oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42128</li>
+<li>fix(source-control): buka ruang kerja lain dari pemilih cabang seperti sidebar oleh @mancunianez di https://github.com/stablyai/orca/pull/41930</li>
+<li>fix(github): temukan push head yang dikonfigurasi tanpa klaim penggabungan yang tidak aman oleh @AmethystLiang di https://github.com/stablyai/orca/pull/41205</li>
+<li>fix(git): pesan komit kehormatan dibatalkan sebelum agen muncul oleh @AnddyAgudelo di https://github.com/stablyai/orca/pull/10937</li>
+<li>fix(github): masalah tetap tertaut melayang di repositori yang disimpan oleh @Katsuma-Takehisa di https://github.com/stablyai/orca/pull/25867</li>
+<li>fix(jira): memperlakukan situs yang dihosting Atlassian disimpan sebagai dihosting sendiri sebagai Cloud oleh @brthapa-maitri di https://github.com/stablyai/orca/pull/42728</li>
+<li>Hentikan anak-anak Git yang ditinggalkan sebelum memulai pekerjaan antri oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42562</li>
+</ul>
+<h3>📝 Editor &amp; file</h3>
+<p><em>Pembukaan file, pengeditan, penurunan harga, dan tampilan editor.</em></p>
+<ul>
+<li>fix(markdown): sorot materi depan YAML di editor sumber oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42169</li>
+<li>fix(editor): buka editor keluarga VS Code di baris clicked di macOS oleh @nwparker di https://github.com/stablyai/orca/pull/42613</li>
+<li>fix(editor): simpan ekstensi file tanpa judul pada Simpan pertama sebagai oleh @kiendle di https://github.com/stablyai/orca/pull/42658</li>
+<li>feat(editor): pintasan yang dapat diikat untuk mengaktifkan tampilan Edit/Perubahan oleh @innocarpe di https://github.com/stablyai/orca/pull/11144</li>
+<li>fix(editor): berhenti memperlakukan prosa setelah [label]: sebagai definisi tautan referensi oleh @fbartho di https://github.com/stablyai/orca/pull/19798</li>
+<li>feat(editor): tambahkan PowerShell ke bahasa blok kode penurunan harga yang kaya oleh @nwparker di https://github.com/stablyai/orca/pull/42753</li>
+<li>feat(tema): biarkan tema aplikasi mengatur warna pilihan editor kode oleh @nwparker di https://github.com/stablyai/orca/pull/42349</li>
+<li>feat(tema): Match Terminal melukiskan pilihan terminal dalam editor kode oleh @nwparker di https://github.com/stablyai/orca/pull/42685</li>
+<li>fix(themes): menjaga agar pilihan editor yang tidak fokus dapat dibaca oleh @nwparker di https://github.com/stablyai/orca/pull/42536</li>
+<li>perbaikan (perintah cepat): gulir badan editor dengan div sehingga Opsi lanjutan tetap dapat dijangkau oleh @nwparker di https://github.com/stablyai/orca/pull/42586</li>
+</ul>
+<h3>🎙️ Setelan, suara &amp; ekstensi</h3>
+<p><em>Pemberitahuan, preferensi, tema, plugin, keterampilan, dan pelokalan.</em></p>
+<ul>
+<li>feat (pemberitahuan): tambahkan opsi Suara senyap oleh @nwparker di https://github.com/stablyai/orca/pull/42497</li>
+<li>perbaikan (pemberitahuan): mematikan suara notifikasi yang diputar Orca selama macOS Focus oleh @nwparker di https://github.com/stablyai/orca/pull/42366</li>
+<li>perbaikan (pemberitahuan): hormati Windows Focus Assist untuk audio khusus oleh @nwparker di https://github.com/stablyai/orca/pull/42539</li>
+<li>fix(notifications): tahan notifikasi yang sudah selesai sementara tujuan Codex terus berjalan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42838</li>
+<li>perbaikan (pemberitahuan): memetakan kembali aksen/input/batas ke permukaan pemberitahuan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42207</li>
+<li>perbaikan (pengaturan): berikan kontrol Pengaturan yang tidak disebutkan namanya nama yang dapat diakses oleh @nwparker di https://github.com/stablyai/orca/pull/42216</li>
+<li>Simpan daftar pengaturan agen yang panjang di dalam kartu yang dapat digulir oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42211</li>
+<li>perbaikan (pengaturan): akhiri perekaman pintasan di click-away sehingga pintasan global dilanjutkan oleh @clarkchen di https://github.com/stablyai/orca/pull/42400</li>
+<li>perbaikan (macos): salinan roti panggang FDA + baris tindakan sebaris oleh @AmethystLiang di https://github.com/stablyai/orca/pull/41892</li>
+<li>perbaikan (tema): jendela pop-out ikuti tema aplikasi oleh @nwparker di https://github.com/stablyai/orca/pull/42347</li>
+<li>fix(theme): hormati aksen tema pada alat sidebar aktif dan pertahankan judul yang dipilih dengan kontras penuh oleh @im-adarsh di https://github.com/stablyai/orca/pull/36881</li>
+<li>perbaikan (keterampilan): berhenti menandai salinan penggunaan komputer milik pengguna di samping keahlian yang dibundel saat ini oleh @shubhamrawat-gh di https://github.com/stablyai/orca/pull/42472</li>
+<li>feat(plugins): memisahkan bahasa kode dari terjemahan di browser plugin oleh @nwparker di https://github.com/stablyai/orca/pull/42680</li>
+<li>prestasi (plugin): periksa panggilan host API terhadap Orca yang dirilis saat validasi oleh @nwparker di https://github.com/stablyai/orca/pull/42662</li>
+<li>fix(plugins): tanggal kemunculan dan lantai tipografi editor hingga rilisnya oleh @nwparker di https://github.com/stablyai/orca/pull/42691</li>
+<li>fix(plugins): mengembalikan konteks ruang kerja nol ketika tidak ada ruang kerja yang difokuskan oleh @bbingz di https://github.com/stablyai/orca/pull/42762</li>
+<li>feat(plugins): daftarkan agen ruang kerja mana pun dengan agen.list({ workspaceId }) oleh @crilofer di https://github.com/stablyai/orca/pull/40743</li>
+<li>fix(i18n): terjemahkan 1.302 string UI Jepang yang hilang oleh @the-jv-inc di https://github.com/stablyai/orca/pull/42028</li>
+<li>fix(i18n): mengisi kesenjangan cakupan bahasa Mandarin Sederhana dengan @x-Ai di https://github.com/stablyai/orca/pull/41954</li>
+<li>fix(i18n): menyelesaikan terjemahan bahasa Turki di Pengaturan umum oleh @emi-ran di https://github.com/stablyai/orca/pull/42782</li>
+<li>fix(i18n): terjemahkan Tambahkan menu proyek dan ciutkan semua tip tur ke dalam bahasa Mandarin Sederhana oleh @ gaokui2010 di https://github.com/stablyai/orca/pull/42106</li>
+<li>fix(i18n): selesaikan sisa pelokalan desktop dengan @OrcaWin di https://github.com/stablyai/orca/pull/36787</li>
+<li>Lokalkan pesan validasi skrip pengaturan oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42232</li>
+<li>fix(i18n): coba lagi katalog bahasa yang gagal ketika bahasa yang disimpan diambil lagi di Pengaturan oleh @Pr1p di https://github.com/stablyai/orca/pull/41538</li>
+<li>fix(i18n): memulihkan bahasa yang disimpan setelah katalog startup lambat oleh @nwparker di https://github.com/stablyai/orca/pull/42819</li>
+<li>Perbaiki terjemahan keluar dan alur kerja oleh @AmethystLiang di https://github.com/stablyai/orca/pull/41419</li>
+<li>perbaikan (keterampilan): lewati folder awal sinkronisasi Claude (.trash, .staging) selama penemuan keterampilan oleh @bbingz di https://github.com/stablyai/orca/pull/42610</li>
+</ul>
+<h3>⚡ Startup &amp; pekerjaan latar belakang</h3>
+<p><em>Startup CLI, orcad, pembaruan, penyimpanan, dan penggunaan sumber daya latar belakang.</em></p>
+<ul>
+<li>perf(cli): hindari startup Electron untuk perintah Mac biasa oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42259</li>
+<li>fix(cli): tampilkan nama perintah yang dipanggil (orca-ide) dalam bantuan dan saran di Linux oleh @nwparker di https://github.com/stablyai/orca/pull/42711</li>
+<li>Pindahkan pembacaan dan penulisan server tersimpan dari thread utama oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42253</li>
+<li>perbaikan (penyimpanan): mendapatkan kembali runtime terkelola yang sudah basi saat peluncuran dan sidecar sumber penggunaan gzip oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42807</li>
+<li>fix(updater): biarkan pembaruan macOS diinstal sementara orcad jarak jauh menjalankan pembantu browsernya oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42665</li>
+<li>fix(orcad): jauhkan server terkelola dari port runtime aplikasi desktop oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42668</li>
+<li>perbaikan (jaringan): perlakukan kegagalan jenis layanan soket sebagai upaya terbaik oleh @nwparker di https://github.com/stablyai/orca/pull/42700</li>
+</ul>
+<h3>🖥️ Simulator &amp; otomatisasi desktop</h3>
+<p><em>Kontrol desktop tanpa mencuri fokus, tangkapan layar, aksesibilitas, dan emulator.</em></p>
+<ul>
+<li>fix(cli): biarkan orca tetap terbuka dan izin komputer tidak mengambil latar depan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42166</li>
+<li>feat(komputer): peluncuran aplikasi memulai aplikasi desktop tanpa mengambil latar depan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42197</li>
+<li>fix(komputer): ketik ke dalam kotak teks Windows tanpa memajukan jendela dengan @AmoabaKelvin di https://github.com/stablyai/orca/pull/42165</li>
+<li>perbaiki (komputer): click, atur dan gulir tombol Windows, kotak teks, kotak kombo, dan daftar tanpa memajukan jendela oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42237</li>
+<li>fix(komputer): wait --enabled membaca status nonaktif dari host, bukan dari teks label oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42260</li>
+<li>perbaikan (penggunaan komputer): baca jendela macOS yang diperkecil, tersembunyi, dan Space lainnya tanpa --restore-window oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42182</li>
+<li>perbaikan (penggunaan komputer): kembalikan penunjuk setelah macOS --restore-window clicks, gulir dan seret dengan @AmoabaKelvin di https://github.com/stablyai/orca/pull/42643</li>
+<li>perbaikan (penggunaan komputer): biarkan agen macOS click jendela Orca sendiri dan baca aplikasi Gecko seperti Zotero oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42652</li>
+<li>perbaikan (komputer): click jendela macOS yang menolak fokus ketika --restore-window diizinkan oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42824</li>
+<li>perbaikan (penggunaan komputer): baca label SwiftUI dan beri nama tindakan khusus di macOS oleh @jxnxts di https://github.com/stablyai/orca/pull/42829</li>
+<li>feat(komputer): daftar aplikasi macOS tanpa ikon Dock saat aplikasi tersebut menampilkan jendela oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42786</li>
+<li>feat(komputer): tambahkan tanda untuk tangkapan layar yang lebih kecil di macOS, Windows dan Linux oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42801</li>
+<li>perbaikan (komputer): laporkan layar terkunci alih-alih Aksesibilitas yang hilang oleh @ Jinwoo-H di https://github.com/stablyai/orca/pull/42277</li>
+<li>perbaikan (komputer): kembali ke /usr/bin/python3 ketika PATH python3 tidak dapat memuat PyGObject di Linux oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42617</li>
+<li>perbaikan (komputer): laporkan bus aksesibilitas Linux yang tidak dapat dijangkau alih-alih mogok oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42642</li>
+<li>fix(tab baru): jangan selidiki pendengar modem emulator Android dengan @Pr1p di https://github.com/stablyai/orca/pull/42774</li>
+</ul>
+<h3>🛠️ Tes, CI &amp; pemeliharaan</h3>
+<p><em>Ketergantungan, organisasi internal, peralatan rilis, dan pemeliharaan rangkaian pengujian.</em></p>
+<ul>
+<li>perbaikan (rilis): buat Linux x64 di ubuntu-24.04 untuk mempertahankan garis dasar node-pty x86-64 oleh @nwparker di https://github.com/stablyai/orca/pull/42210</li>
+<li>tes: menghapus cakupan terminal, baki, dan pembaru bernilai rendah dengan @OrcaWin di https://github.com/stablyai/orca/pull/42213</li>
+<li>tes: menghapus startup bernilai rendah dan cakupan akun oleh @OrcaWin di https://github.com/stablyai/orca/pull/42206</li>
+<li>tes: hapus 88 CLI, terminal, dan kotak proyeksi bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42228</li>
+<li>tes: hapus 43 kasus runtime dan jembatan bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42234</li>
+<li>tes: hapus rangkaian katalog dan animasi serta kasus masukan berulang oleh @OrcaWin di https://github.com/stablyai/orca/pull/42238</li>
+<li>tes: menghapus kasus validasi plugin dan orientasi bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42243</li>
+<li>tes: hapus rangkaian kit pengujian plugin dan kasus konkurensi berulang oleh @OrcaWin di https://github.com/stablyai/orca/pull/42248</li>
+<li>tes: hapus rangkaian penjadwalan paket tiruan dan inventaris pernyataan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42250</li>
+<li>tes: hapus editor tiruan saja, status IPC, dan rangkaian startup oleh @OrcaWin di https://github.com/stablyai/orca/pull/42258</li>
+<li>tes: hapus notifikasi mock-only dan IPC suites oleh @OrcaWin di https://github.com/stablyai/orca/pull/42263</li>
+<li>tes: hapus rangkaian UI bernilai rendah dan tes penghapusan kosong oleh @OrcaWin di https://github.com/stablyai/orca/pull/42265</li>
+<li>tugas (e2e): gunakan reporter titik kompak ketika agen AI menjalankan Playwright oleh @nwparker di https://github.com/stablyai/orca/pull/42267</li>
+<li>tes: hapus sidebar bernilai rendah dan rangkaian UI oleh @OrcaWin di https://github.com/stablyai/orca/pull/42273</li>
+<li>tugas (tes): memuat konfigurasi Vitest sebagai ESM asli untuk menghilangkan peringatan configLoader oleh @nwparker di https://github.com/stablyai/orca/pull/42266</li>
+<li>pengujian: menghapus pengujian bersama dan ruang kerja bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42276</li>
+<li>tes: hapus rangkaian tiruan saja dan pernyataan harness rapuh oleh @OrcaWin di https://github.com/stablyai/orca/pull/42281</li>
+<li>tes: hapus rangkaian tiruan saja dan memanfaatkan entri teks asli oleh @OrcaWin di https://github.com/stablyai/orca/pull/42283</li>
+<li>tes: hapus relai bernilai rendah, ruang kerja, dan rangkaian UI oleh @OrcaWin di https://github.com/stablyai/orca/pull/42288</li>
+<li>tes: hapus browser yang berlebihan dan suite tiruan runtime oleh @OrcaWin di https://github.com/stablyai/orca/pull/42292</li>
+<li>tes: hapus UI bernilai rendah dan rangkaian proses oleh @OrcaWin di https://github.com/stablyai/orca/pull/42297</li>
+<li>tes: hapus penjadwal sintetis dan contoh perutean oleh @OrcaWin di https://github.com/stablyai/orca/pull/42299</li>
+<li>tes: hapus rangkaian batas dan utilitas bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42304</li>
+<li>refactor: mengatur dasbor dan modul popout oleh pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42302</li>
+<li>tes: hapus suite pembantu seluler dan transportasi oleh @OrcaWin di https://github.com/stablyai/orca/pull/42306</li>
+<li>Perbarui lencana unduhan README oleh @buf0-bot[bot] di https://github.com/stablyai/orca/pull/42311</li>
+<li>tes: menghapus runtime seluler dan rangkaian utilitas bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42315</li>
+<li>tes: hapus dasbor CLI bernilai rendah dan contoh browser oleh @OrcaWin di https://github.com/stablyai/orca/pull/42316</li>
+<li>tes: hapus contoh penghapusan peluncuran dan persistensi bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42318</li>
+<li>tes: menghapus navigasi bernilai rendah dan cakupan pemulihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42319</li>
+<li>refactor: mengatur dokumen editor dan modul penampil oleh @nwparker di https://github.com/stablyai/orca/pull/42310</li>
+<li>Perbarui tes E2E untuk menu proyek dan kesiapan startup oleh @AmethystLiang di https://github.com/stablyai/orca/pull/41923</li>
+<li>tes: hapus contoh asli, cache, dan trust bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42321</li>
+<li>refactor(editor): mengatur modul inti berdasarkan pemilik fitur oleh @nwparker di https://github.com/stablyai/orca/pull/42325</li>
+<li>pengujian: menghapus pohon kerja bernilai rendah, siklus hidup, dan meluncurkan pengujian oleh @OrcaWin di https://github.com/stablyai/orca/pull/42329</li>
+<li>refactor (sidebar): panel grup dan status tinjauan oleh pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42332</li>
+<li>refactor (proyek): proyek grup muncul berdasarkan pemilik fitur oleh @nwparker di https://github.com/stablyai/orca/pull/42339</li>
+<li>pengujian: hapus rangkaian asli, ekstensi, dan editor bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42333</li>
+<li>refactor (emulator): modul panel grup oleh pemilik fitur oleh @nwparker di https://github.com/stablyai/orca/pull/42340</li>
+<li>tes: hapus izin bernilai rendah dan rangkaian editor oleh @OrcaWin di https://github.com/stablyai/orca/pull/42341</li>
+<li>pengujian: menghapus kasus orientasi, editor, dan plugin bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42344</li>
+<li>tes: hapus terminal marginal, anotasi dan kasus PDF oleh @OrcaWin di https://github.com/stablyai/orca/pull/42348</li>
+<li>tes: hapus host marginal, luncurkan dan liputan Mermaid oleh @OrcaWin di https://github.com/stablyai/orca/pull/42352</li>
+<li>refactor(sesi): siklus hidup grup dan modul opsi oleh pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42353</li>
+<li>tes: menghapus IME marginal, titik akhir seluler, dan kasus daemon dengan @OrcaWin di https://github.com/stablyai/orca/pull/42354</li>
+<li>tes: menghapus sistem file marginal, review, dan cakupan penurunan harga oleh @OrcaWin di https://github.com/stablyai/orca/pull/42358</li>
+<li>tes: menghapus kasus Markdown, lipat, dan pembatalan bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42361</li>
+<li>refactor(native-chat): transkrip grup dan modul masukan oleh pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42362</li>
+<li>refactor(plugins): mengelompokkan modul backend dengan mendefinisikan pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42365</li>
+<li>tes: hapus git guard bernilai rendah dan kasus hidrasi terminal oleh @OrcaWin di https://github.com/stablyai/orca/pull/42364</li>
+<li>pengujian: menghapus skema katalog bernilai rendah dan pengujian platform oleh @OrcaWin di https://github.com/stablyai/orca/pull/42376</li>
+<li>Perbarui lencana unduhan README oleh @buf0-bot[bot] di https://github.com/stablyai/orca/pull/42381</li>
+<li>pengujian: menghapus rangkaian migrasi dan kontrak bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42379</li>
+<li>tes: hapus kartu obrolan asli dan rangkaian komposer yang terlalu besar oleh @OrcaWin di https://github.com/stablyai/orca/pull/42382</li>
+<li>refactor(cli): modul runtime grup berdasarkan tanggung jawab oleh @nwparker di https://github.com/stablyai/orca/pull/42378</li>
+<li>tes: menghapus pemulihan bernilai rendah, kasus seluler dan RPC oleh @OrcaWin di https://github.com/stablyai/orca/pull/42384</li>
+<li>tes: hapus kasus transkrip, port, dan tema ikon yang lemah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42387</li>
+<li>tes: hapus rangkaian diff, navigasi, dan format kunci bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42389</li>
+<li>refactor(ponsel): mengelompokkan modul obrolan asli dengan menentukan pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42388</li>
+<li>tes: menghapus mobile suite bernilai rendah dan pernyataan berlebihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42390</li>
+<li>tes: hapus editor bernilai rendah, cek dan rangkaian katalog oleh @OrcaWin di https://github.com/stablyai/orca/pull/42393</li>
+<li>refactor(ponsel): modul transkrip grup dengan menentukan pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42394</li>
+<li>tes: hapus presentasi bernilai rendah dan suite pembantu oleh @OrcaWin di https://github.com/stablyai/orca/pull/42395</li>
+<li>pengujian: menghapus pengujian tur, otomatisasi, dan artefak bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42399</li>
+<li>tes: hapus pemeriksaan proyeksi asli dan kait bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42401</li>
+<li>tes: menghapus kelas penolakan tangkapan layar Linux saja oleh @OrcaWin di https://github.com/stablyai/orca/pull/42405</li>
+<li>tes: hapus pemeriksaan penemuan Windows khusus metadata oleh @OrcaWin di https://github.com/stablyai/orca/pull/42411</li>
+<li>refactor(ponsel): mengelompokkan modul worktree dengan mendefinisikan pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42406</li>
+<li>tes: hapus 19 adaptor tipis dan rangkaian presentasi oleh @OrcaWin di https://github.com/stablyai/orca/pull/42414</li>
+<li>refactor (ponsel): mengatur tinjauan berbeda dan menarik pemilik permintaan oleh @nwparker di https://github.com/stablyai/orca/pull/42416</li>
+<li>tes: hapus tujuh adaptor tipis dan rangkaian proyeksi oleh @OrcaWin di https://github.com/stablyai/orca/pull/42419</li>
+<li>refactor(ponsel): pembuatan ruang kerja grup dan presentasi pohon kerja oleh @nwparker di https://github.com/stablyai/orca/pull/42420</li>
+<li>tes: hapus pemeriksaan dasar seluler dan beku bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42422</li>
+<li>tes: hapus suite tipis dan driver asap komputer yang lemah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42425</li>
+<li>refactor (ponsel): mengatur editor penurunan harga dan pemilik pratinjau oleh @nwparker di https://github.com/stablyai/orca/pull/42428</li>
+<li>tes: hapus suite bernilai rendah dan kasus berlebihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42429</li>
+<li>tes: hapus kasus startup, navigasi, dan kontrak bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42430</li>
+<li>refactor (ponsel): mengatur presentasi bersama pemilik oleh @nwparker di https://github.com/stablyai/orca/pull/42432</li>
+<li>tes: hapus tes pembungkus seluler dan traversal bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42434</li>
+<li>tes: hapus oracle rollback yang lemah dan perlengkapan yang berlebihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42440</li>
+<li>refactor (ponsel): mengatur jembatan halaman dan pemilik presentasi oleh @nwparker di https://github.com/stablyai/orca/pull/42439</li>
+<li>tes: hapus sampel yang berlebihan dan rangkaian contoh bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42444</li>
+<li>refactor (ponsel): mengatur mesin perekam dan adaptor domain oleh @nwparker di https://github.com/stablyai/orca/pull/42446</li>
+<li>tes: hapus CLI bernilai rendah dan kasus komposer oleh @OrcaWin di https://github.com/stablyai/orca/pull/42447</li>
+<li>Perbarui lencana unduhan README oleh @buf0-bot[bot] di https://github.com/stablyai/orca/pull/42453</li>
+<li>refactor(ponsel): mengatur kepemilikan shell asli oleh @nwparker di https://github.com/stablyai/orca/pull/42451</li>
+<li>tes: hapus suite lemah dan perlengkapan tes yang tidak digunakan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42452</li>
+<li>tes: hapus rangkaian kesiapan seluler tipis oleh @OrcaWin di https://github.com/stablyai/orca/pull/42454</li>
+<li>tes: hapus browser bernilai rendah dan suite shell aplikasi oleh @OrcaWin di https://github.com/stablyai/orca/pull/42458</li>
+<li>refactor: mengelompokkan modul bilah status berdasarkan kepemilikan fitur oleh @nwparker di https://github.com/stablyai/orca/pull/42456</li>
+<li>tes: hapus browser bernilai rendah, CLI, dan tes perhatian oleh @OrcaWin di https://github.com/stablyai/orca/pull/42461</li>
+<li>pengujian: menghentikan browser bernilai rendah, CLI, dan rangkaian UI oleh @OrcaWin di https://github.com/stablyai/orca/pull/42462</li>
+<li>tes: hapus tes host, pemanggil, dan UI bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42465</li>
+<li>tes: menghapus tes browser, pemulihan, dan Aktivitas bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42467</li>
+<li>tes: hapus browser bernilai rendah, CLI, dan rangkaian Aktivitas oleh @OrcaWin di https://github.com/stablyai/orca/pull/42468</li>
+<li>tes: hapus cookie, runtime, dan rangkaian sumber daya bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42469</li>
+<li>refactor: mengatur ruang kerja mengambang dan melompat modul palet oleh @nwparker di https://github.com/stablyai/orca/pull/42463</li>
+<li>tes: hapus cookie, penyajian, dan rangkaian penampilan bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42474</li>
+<li>tes: hapus Markdown yang berlebihan dan perbarui rangkaian asap Electron oleh @OrcaWin di https://github.com/stablyai/orca/pull/42477</li>
+<li>ci: isolasi rangkaian pelepasan keterampilan proses nyata oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42483</li>
+<li>pengujian: menghapus sampel parser, perutean, dan penyimpanan bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42485</li>
+<li>perbaikan (rilis): pulihkan 258 perbaikan alur kerja rilis (draf 403, isolasi rangkaian keterampilan) oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42343</li>
+<li>tes: menghapus templat, pengaturan, dan rangkaian browser bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42492</li>
+<li>tes: hapus ekstensi, pengaturan, dan rangkaian konfigurasi bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42495</li>
+<li>tes: hapus browser bernilai rendah, CLI, dan rangkaian harness oleh @OrcaWin di https://github.com/stablyai/orca/pull/42503</li>
+<li>Perbarui lencana unduhan README oleh @buf0-bot[bot] di https://github.com/stablyai/orca/pull/42505</li>
+<li>refactor: mengatur tamu browser, anotasi, dan pemilik chrome oleh @nwparker di https://github.com/stablyai/orca/pull/42478</li>
+<li>test(e2e): perbarui penyeleksi Pengaturan basi dan jajak pendapat kesiapan layanan Windows oleh @AmethystLiang di https://github.com/stablyai/orca/pull/41365</li>
+<li>dokumen (e2e): paritas tata letak terminal dan jalur skrip pemeriksa tata letak ruang kerja yang benar oleh @mia-ambr di https://github.com/stablyai/orca/pull/42427</li>
+<li>pengujian: menghapus rangkaian agen, seluler, dan perkakas bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42507</li>
+<li>tes: hapus sesi bernilai rendah, transkrip, dan rangkaian perkakas oleh @OrcaWin di https://github.com/stablyai/orca/pull/42521</li>
+<li>tes: hapus rangkaian skrip dan berbagi utama penyaji bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42533</li>
+<li>tes: hapus rangkaian skrip dan berbagi utama penyaji bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42541</li>
+<li>fix(test): pertahankan perlengkapan sesi tetap independen dari Vitest oleh @nwparker di https://github.com/stablyai/orca/pull/42543</li>
+<li>tes: hapus rangkaian skrip dan berbagi utama penyaji bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42548</li>
+<li>Perbarui lencana unduhan README oleh @buf0-bot[bot] di https://github.com/stablyai/orca/pull/42554</li>
+<li>tes: hapus konfigurasi transportasi seluler bernilai rendah dan rangkaian dokumen oleh @OrcaWin di https://github.com/stablyai/orca/pull/42552</li>
+<li>tes: hapus cloud renderer main dan e2e suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42560</li>
+<li>tes: hapus 79 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42564</li>
+<li>tes: hapus 54 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42569</li>
+<li>tes: hapus 48 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42573</li>
+<li>relay-edge: mode masuk dan verifikasi kredensial hanya-baca (gelap) oleh @nwparker di https://github.com/stablyai/orca/pull/42566</li>
+<li>test(e2e): ikuti menu penerimaan proyek saat ini oleh @nwparker di https://github.com/stablyai/orca/pull/42577</li>
+<li>tes: hapus 54 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42578</li>
+<li>tes: hapus 120 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42585</li>
+<li>tes: hapus 93 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42591</li>
+<li>tes: hapus 50 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42593</li>
+<li>tes: hapus 58 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42597</li>
+<li>Perbarui AGEN.md oleh @nwparker di https://github.com/stablyai/orca/pull/42599</li>
+<li>tes: hapus 54 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42600</li>
+<li>tes: hapus 58 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42603</li>
+<li>ci(rilis): arahkan android R2/cermin terbaru ke aplikasi Android baru oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42592</li>
+<li>refactor (bersama): host grup dan pemilik runtime berdasarkan domain oleh @nwparker di https://github.com/stablyai/orca/pull/42528</li>
+<li>tes: hapus 53 suite bernilai rendah dan potong kasus yang berlebihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42624</li>
+<li>tes: hapus 42 rangkaian pengujian bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42626</li>
+<li>tes: hapus 55 suite bernilai rendah dan potong kasus yang berlebihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42633</li>
+<li>tes: hapus 54 rangkaian pengujian bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42636</li>
+<li>tes: hapus 52 suite bernilai rendah dan potong sampel jurnal oleh @OrcaWin di https://github.com/stablyai/orca/pull/42640</li>
+<li>tes: hapus 47 rangkaian pengujian bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42648</li>
+<li>tes: hapus 287 suite bernilai rendah dari audit gabungan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42659</li>
+<li>tes: mencakup tenggat waktu respons pemindaian web yang berisiko oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42244</li>
+<li>refactor(backend): membagi orcad dan startup desktop menjadi modul bergerak oleh @brennanb2025 di https://github.com/stablyai/orca/pull/42537</li>
+<li>tes: hapus 31 suite bernilai rendah dari audit gabungan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42666</li>
+<li>tes: hapus 14 suite bernilai rendah dan satu driver mandiri dari audit gabungan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42670</li>
+<li>pengujian: hapus 4 rangkaian bernilai rendah dan kasus kebijakan artefak sempit dari audit gabungan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42672</li>
+<li>pengujian: hapus 4 rangkaian bernilai rendah dan kasus penyimpanan notifikasi sempit dari audit gabungan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42677</li>
+<li>pengujian: menghapus 11 suite bernilai rendah dan kasus kebijakan tema/NVM dari audit gabungan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42678</li>
+<li>tes: hapus tujuh suite bernilai rendah dan potong kasus sistem file dengan @OrcaWin di https://github.com/stablyai/orca/pull/42688</li>
+<li>refactor: agen bersama grup dan pemilik kontrak keterampilan oleh @nwparker di https://github.com/stablyai/orca/pull/42620</li>
+<li>refactor: grup browser bersama dan pemilik ucapan oleh @nwparker di https://github.com/stablyai/orca/pull/42702</li>
+<li>Perbarui lencana unduhan README oleh @buf0-bot[bot] di https://github.com/stablyai/orca/pull/42625</li>
+<li>refactor: mengatur kontrak telemetri, pendidikan, dan platform bersama oleh @nwparker di https://github.com/stablyai/orca/pull/42713</li>
+<li>refactor: proses grup dan modul platform berdasarkan kepemilikan oleh @nwparker di https://github.com/stablyai/orca/pull/42742</li>
+<li>refactor: mengatur modul proyek dan ruang kerja bersama oleh @nwparker di https://github.com/stablyai/orca/pull/42757</li>
+<li>refactor: mengatur input bersama dan protokol terminal oleh @nwparker di https://github.com/stablyai/orca/pull/42772</li>
+<li>dokumen: memperbaiki pembaruan Windows memanfaatkan dokumen dan memindahkan jalur skrip kontributor oleh @mia-ambr di https://github.com/stablyai/orca/pull/42766</li>
+<li>refactor: mengatur konkurensi bersama dan primitif teks oleh @nwparker di https://github.com/stablyai/orca/pull/42777</li>
+<li>refactor: mengatur akun agen bersama dan pemilik penggunaan oleh @nwparker di https://github.com/stablyai/orca/pull/42781</li>
+<li>perbaikan: arahkan impor status agen pada modul kesetaraan nilai struktural yang dipindahkan oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42793</li>
+<li>tes: hapus 16 rangkaian bernilai rendah dan potong kasus proses/aliran oleh @OrcaWin di https://github.com/stablyai/orca/pull/42805</li>
+<li>refactor: mengatur siklus hidup dan waktu proses bersama oleh @nwparker di https://github.com/stablyai/orca/pull/42792</li>
+<li>perbaikan: perbaiki build utama setelah modul pertanyaan Codex async dipindahkan oleh @ Jinwoo-H di https://github.com/stablyai/orca/pull/42818</li>
+<li>fix(native-chat): memperbaiki kegagalan serat proyeksi dan impor utama oleh @nwparker di https://github.com/stablyai/orca/pull/42817</li>
+<li>tes: hapus 34 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42822</li>
+<li>tes: hapus 32 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42831</li>
+<li>tes: hapus 57 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42851</li>
+<li>tes: hapus 55 suite bernilai rendah oleh @OrcaWin di https://github.com/stablyai/orca/pull/42858</li>
+<li>tes: hapus 55 suite bernilai rendah dan driver pernyataan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42605</li>
+<li>tes: hapus 78 suite bernilai rendah dan potong kasus yang berlebihan oleh @OrcaWin di https://github.com/stablyai/orca/pull/42621</li>
+</ul>
+<h3>↩️ Dikembalikan &amp; perubahan yang dikirimkan sebelumnya</h3>
+<p><em>Kredit yang disimpan untuk pekerjaan sudah dikirimkan di 1.4.259.</em></p>
+<ul>
+<li>perbaikan (pengaturan): hapus status pengalih aktivitas pembersihan untuk proses yang meninggalkan riwayat (sudah dikirimkan dalam 1.4.259) oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42251</li>
+<li>perf(workspace-cleanup): periksa ulang hanya ruang kerja yang dihapus (sudah dikirimkan dalam 1.4.259) oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42252</li>
+<li>fix(native-chat): lupakan subagen tab chat yang terbuka saat tab ditutup (sudah dikirimkan dalam 1.4.259) oleh @AmoabaKelvin di https://github.com/stablyai/orca/pull/42254</li>
+<li>tes (browser): setel ulang pemecah proxy pada batas perlengkapan (sudah dikirimkan dalam 1.4.259) oleh @ brennanb2025 di https://github.com/stablyai/orca/pull/42269</li>
+<li>Memulihkan penghapusan ruang kerja pada host server (sudah dikirimkan dalam 1.4.259) oleh @brennanb2025 di https://github.com/stablyai/orca/pull/41858</li>
+<li>Kembalikan &quot;perbaikan: jelaskan gabungan pembersihan ruang kerja dan jaga agar ulasan yang terlihat tetap segar (#41200)&quot; (sudah dikirimkan dalam 1.4.259) oleh @AmethystLiang di https://github.com/stablyai/orca/pull/42275</li>
+</ul>
+<h2>Kontributor</h2>
+<p>@abruption, @AmethystLiang, @AmoabaKelvin, @AnddyAgudelo, @bbingz, @Bensonluo, @brennanb2025, @brthapa-maitri, @bubu-dudu-52hz, @buf0-bot[bot], @clarkchen, @crilofer, @emi-ran, @fbartho, @gaokui2010, @haydenflinner, @hsusul, @im-adarsh, @innocarpe, @iwosmu, @jiahaoChen, @Jinwoo-H, @justinfjx, @jxnxts, @kaluli123123, @Katsuma-Takehisa, @kiendle, @lucas-wu-wakakak, @Luoqiu1, @mancunianez, @mia-ambr, @Mystery01092000, @niconicohu, @nwparker, @OrcaWin, @OriginalByteMe, @Pr1p, @prateek, @registered2nd, @shani-singh1, @shubhamrawat-gh, @swaroop477, @the-jv-inc, @thefrikidude, @uphy, @x-Ai.
+Kredit sumber tambahan: @dunzkoi, @Tobshub.</p>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@ gaokui2010 memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42106</li>
+<li>@swaroop477 memberikan kontribusi pertamanya di https://github.com/stablyai/orca/pull/41791</li>
+<li>@bubu-dudu-52hz memberikan kontribusi pertamanya di https://github.com/stablyai/orca/pull/41984</li>
+<li>@Mystery01092000 memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42174</li>
+<li>@ lucas-wu-wakakak memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42255</li>
+<li>@mia-ambr memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42427</li>
+<li>@upy memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42409</li>
+<li>@jiahaoChen memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42282</li>
+<li>@im-adarsh memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/36881</li>
+<li>@justinfjx memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42375</li>
+<li>@shubhamrawat-gh memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42472</li>
+<li>@clarkchen memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42400</li>
+<li>@haydenflinner memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42595</li>
+<li>@Katsuma-Takehisa memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/25867</li>
+<li>@brthapa-maitri memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42728</li>
+<li>@iwosmu memberikan kontribusi pertamanya di https://github.com/stablyai/orca/pull/42725</li>
+<li>@niconicohu memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/41970</li>
+<li>@emi-ran memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42782</li>
+<li>@the-jv-inc memberikan kontribusi pertama mereka di https://github.com/stablyai/orca/pull/42028
+<strong>Changelog Penuh</strong>: https://github.com/stablyai/orca/compare/v1.4.259...v1.4.261</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/stablyai/orca">stablyai/orca</a> · <code>v1.4.261</code> · 16-11-2026 · <a href="https://github.com/stablyai/orca/releases/tag/v1.4.261">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/orca/1.4.262"> <span class="k">← Berikutnya</span> <span class="t">v1.4.262</span> </a> <a href="/releases/orca/1.4.259"> <span class="k">Sebelumnya →</span> <span class="t">v1.4.259</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/stablyai/orca/releases/tag/v1.4.261" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener"> <span>stablyai/orca</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Peningkatan kinerja besar, Obrolan Kursor &amp; menu + yang dapat disesuaikan ✨</a><a href="#" class>Sorotan</a><a href="#" class>Kompatibilitas &amp; peningkatan catatan</a><a href="#" class>Apa yang Berubah</a><a href="#" class="lv3">📱 Telepon &amp; seluler</a><a href="#" class="lv3">💬 Obrolan &amp; riwayat sesi</a><a href="#" class="lv3">🤝 Pekerja &amp; koordinasi</a><a href="#" class="lv3">🤖 Agen, model &amp; akun</a><a href="#" class="lv3">🧹 Pembersihan &amp; siklus hidup ruang kerja</a><a href="#" class="lv3">🗂️ Ruang kerja, jendela &amp; navigasi</a><a href="#" class="lv3">⌨️ Terminal &amp; Papan cli</a><a href="#" class="lv3">🌐 Peramban &amp; pratinjau</a><a href="#" class="lv3">🔀 Kontrol &amp; integrasi sumber</a><a href="#" class="lv3">📝 Editor &amp; file</a><a href="#" class="lv3">🎙️ Setelan, suara &amp; ekstensi</a><a href="#" class="lv3">⚡ Startup &amp; pekerjaan latar belakang</a><a href="#" class="lv3">🖥️ Simulator &amp; otomatisasi desktop</a><a href="#" class="lv3">🛠️ Tes, CI &amp; pemeliharaan</a><a href="#" class="lv3">↩️ Dikembalikan &amp; perubahan yang dikirimkan sebelumnya</a><a href="#" class>Kontributor</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/orca/1.4.271"> <span class="v">v1.4.271</span> <span class="d">26-11-22</span> </a> </li><li> <a href="/releases/orca/1.4.269"> <span class="v">v1.4.269</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/orca/1.4.268"> <span class="v">v1.4.268</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/orca/1.4.267"> <span class="v">v1.4.267</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/orca/1.4.266"> <span class="v">v1.4.266</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/orca/1.4.265"> <span class="v">v1.4.265</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/orca/1.4.264"> <span class="v">v1.4.264</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/orca/1.4.263"> <span class="v">v1.4.263</span> <span class="d">26-11-18</span> </a> </li> </ul> <a href="/id/releases/orca" class="mono rail-all"> Lihat semua 39 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

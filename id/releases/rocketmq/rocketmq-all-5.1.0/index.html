@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>rocketmq rocketmq-all-5.1.0 — STAGS NextStack</title><meta name="description" content="[ISSUE #5069] polish the startup of proxy; can specify parameters on the command line of proxy · [ISSUE #5097] Fix illegal reflective access · Sync DLedger version in Bazel scripts · Sync commons-lang3 version for Bazel"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/rocketmq/rocketmq-all-5.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="rocketmq rocketmq-all-5.1.0 — STAGS NextStack"><meta property="og:description" content="[ISSUE #5069] polish the startup of proxy; can specify parameters on the command line of proxy · [ISSUE #5097] Fix illegal reflective access · Sync DLedger version in Bazel scripts · Sync commons-lang3 version for Bazel"><meta property="og:url" content="https://www.stags.cn/id/releases/rocketmq/rocketmq-all-5.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/rocketmq/rocketmq-all-5.1.0/#article","headline":"rocketmq rocketmq-all-5.1.0 release notes","datePublished":"2023-02-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/rocketmq"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/rocketmq/rocketmq_rocketmq-all-5.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/rocketmq/rocketmq-all-5.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/rocketmq">rocketmq</a> </nav> <h1 class="detail-title"> <span class="p">rocketmq</span> rocketmq-all-5.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>4436 kata-kata · 21 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--release">melepaskan</span> <span><span class="k">Diterbitkan</span>20 Feb 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/rocketmq </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/rocketmq/rocketmq-all-5.1.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/rocketmq/rocketmq-all-5.1.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>rocketmq rocketmq-semua-5.1.0</h1>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>[ISSUE #5069] memoles startup proxy; dapat menentukan parameter pada baris perintah proxy dengan @xdkxlk di https://github.com/apache/rocketmq/pull/5083</li>
+<li>[MASALAH #5097] Memperbaiki akses reflektif ilegal oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5098</li>
+<li>Sinkronkan versi DLedger dalam skrip Bazel oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5102</li>
+<li>Sinkronkan versi commons-lang3 untuk Bazel oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5103</li>
+<li>[ISSUE #5108] Bump checkstyle ke 3.2.0 oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5109</li>
+<li>Memperbaiki pencampuran tanda baca dalam dokumen berbahasa Inggris oleh @zhaowenshuai011 di https://github.com/apache/rocketmq/pull/5086</li>
+<li>[ISSUE #5104] Bersihkan properti PROPERTY_TIMER_DELAY_MS jika bukan pesan pengatur waktu oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5105</li>
+<li>Perbarui FileRegionEncoder.java oleh @lfz757077613 di https://github.com/apache/rocketmq/pull/5111</li>
+<li>[ISSUE #5106]Jadikan ProxyStartupTest portabel oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5107</li>
+<li>Perbarui pom.xml oleh @lfz757077613 di https://github.com/apache/rocketmq/pull/5115</li>
+<li>Perbarui deploy_guide.md oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5099</li>
+<li>Benjolan ularyaml dari 1.30 ke 1.31 oleh @dependabot di https://github.com/apache/rocketmq/pull/5084</li>
+<li>[MASALAH #5047]Ubah nilai default atribut MessageStoreConfig maxTopicLength sebesar @mxsm di https://github.com/apache/rocketmq/pull/5048</li>
+<li>[MASALAH #5100] Pulihkan optimalisasi permintaan tarik #2885 oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5101</li>
+<li>[MASALAH #5095] [Remoting-A] Mendukung pencatatan distribusi rpc dalam protokol jarak jauh oleh @lizhimins di https://github.com/apache/rocketmq/pull/5114</li>
+<li>[ISSUE #5116]Jadikan PlainAccessControlFlowTest portabel oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5117</li>
+<li>[ISSUE #5091] [Store-A] Mempercepat inisialisasi Broker dengan memuat ConsumeQueue oleh @lizhimins secara bersamaan di https://github.com/apache/rocketmq/pull/5093</li>
+<li>[ISSUE #5119]Proyek peningkatan infra: Memperbaiki kasus uji yang tersisa di modul ACL oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5120</li>
+<li>[ISSUE#5039] localHostName() macet saat membuat objek BrokerIdentity oleh @TheR1sing3un di https://github.com/apache/rocketmq/pull/5110</li>
+<li>[MASALAH #5124] Kembalikan tanda tangan metode publik di 'org.apache.rocketmq.namesrv.NamesrvStartup' oleh @caigy di https://github.com/apache/rocketmq/pull/5125</li>
+<li>[MASALAH #5089] Delegasikan konfigurasi penyimpanan plugin oleh broker oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5090</li>
+<li>[MASALAH #5132] Gunakan StandardCharsets.UTF_8 sebagai rangkaian karakter default untuk mendapatkan byte saat… oleh @renyansongno1 di https://github.com/apache/rocketmq/pull/5140</li>
+<li>[MASALAH #5134] Hapus contoh konsumen tarik yang tidak berguna oleh @azhsmesos di https://github.com/apache/rocketmq/pull/5139</li>
+<li>[ISSUE #5131] Tutup produser setelah pesan dikirim oleh @totalo di https://github.com/apache/rocketmq/pull/5142</li>
+<li>[ISSUE #5133] Gunakan StandardCharsets.UTF_8 sebagai rangkaian karakter default dalam demo produser satu arah oleh @selectbook di https://github.com/apache/rocketmq/pull/5145</li>
+<li>[ISSUE #5135] Format string ERROR_MESSAGE oleh @islongfei di https://github.com/apache/rocketmq/pull/5144</li>
+<li>[MASALAH #5136] hapus parameter yang tidak perlu oleh @RapperCL di https://github.com/apache/rocketmq/pull/5143</li>
+<li>[MASALAH #5130] Gunakan versi rocketmq terbaru sebagai contoh di file readme oleh @security00 di https://github.com/apache/rocketmq/pull/5146</li>
+<li>[MASALAH #5095] [Remoting-C] Mendukung informasi pengecualian thread keluaran ke log kesalahan oleh @lizhimins di https://github.com/apache/rocketmq/pull/5129</li>
+<li>[MASALAH #5149] hapus:org/apache/rocketmq/example/simple/TestProducer.java oleh @liyijuan di https://github.com/apache/rocketmq/pull/5155</li>
+<li>[MASALAH #4634] memperbaiki gaya kode di modul namerv oleh @PansonPanson di https://github.com/apache/rocketmq/pull/5159</li>
+<li>[MASALAH #5163] Perbarui deskripsi readme tentang SDK berbasis perintah jarak jauh oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5164</li>
+<li>Tingkatkan kuantitas operasi di Github Aksi basi oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5167</li>
+<li>Rilis 5.0.0 untuk sementara membuka penggabungan untuk mempertahankan rilis commitId oleh @odbozhou di https://github.com/apache/rocketmq/pull/5175</li>
+<li>[ISSUE #5168] Rilis 5.0.0 menggabungkan rilis-5.0.0 untuk dikembangkan oleh @odbozhou di https://github.com/apache/rocketmq/pull/5169</li>
+<li>[MASALAH #5095] [Remoting-D] Tidak menangani permintaan lagi ketika kemampuan menulis saluran diubah menjadi tidak dapat ditulis oleh @lizhimins di https://github.com/apache/rocketmq/pull/5176</li>
+<li>[ISSUE #5151]Kurangi loop for yang berlebihan oleh @RapperCL di https://github.com/apache/rocketmq/pull/5154</li>
+<li>[ISSUE #5177] Perbaiki NPE di AclUtils#combineBytes oleh @zhiliatom di https://github.com/apache/rocketmq/pull/5178</li>
+<li>[MASALAH #5179] Pemanggilan metode Math.abs() berlebihan, penilaian, dan penugasan berulang oleh @RapperCL di https://github.com/apache/rocketmq/pull/5181</li>
+<li>[MASALAH #5051]Hapus GroupCommitService#jalankan potongan kode yang disinkronkan oleh @mxsm di https://github.com/apache/rocketmq/pull/5052</li>
+<li>[ISSUE #5138] Jangan memberikan pengecualian pada demo produser pesanan oleh @alexcao2018 di https://github.com/apache/rocketmq/pull/5185</li>
+<li>[ISSUE 4902]fix-warmMappedFile：Tempatkan safepoint sebelum loop, efek pemrosesan lebih diutamakan daripada sleep oleh @isysc1 di https://github.com/apache/rocketmq/pull/4903</li>
+<li>[MASALAH #5126]Lakukan semua pengujian dalam modul ACL di Windows oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5127</li>
+<li>[MASALAH #5180] Mendukung resolusi domain untuk mendapatkan alamat server nama oleh @lizhimins di https://github.com/apache/rocketmq/pull/5189</li>
+<li>[MASALAH #5191] Perbarui lencana oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5192</li>
+<li>Nonaktifkan tombol gabung oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5190</li>
+<li>[ISSUE #5095] [Remoting-B] Mendukung proxy kaus kaki dalam remoting client oleh @lizhimins di https://github.com/apache/rocketmq/pull/5123</li>
+<li>[ISSUE #5198] Perbaiki NPE di ClusterList SubCommand oleh @lizhimins di https://github.com/apache/rocketmq/pull/5199</li>
+<li>[MASALAH #5122] Aktifkan checkstyle untuk kode pengujian (modul broker rocketmq) oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5193</li>
+<li>[ISSUE #5195] menulis data secara langsung ketika tidak ada topikDaftar penerbitan oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5196</li>
+<li>[MASALAH #5201]Gunakan permintaan tarik untuk mengganti target permintaan tarik oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5202</li>
+<li>[ISSUE #5121]Tambahkan GitHub Action Pipeline untuk mengotomatiskan rilis Snapshot RocketMQ oleh @tsunghanjacktsai di https://github.com/apache/rocketmq/pull/5118</li>
+<li>[MASALAH #5152] Ubah tingkat log kesalahan menjadi kesalahan oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5153</li>
+<li>[MASALAH #5206] Aktifkan gaya centang untuk kode pengujian （rocketmq-client） oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5211</li>
+<li>[MASALAH #5212] Aktifkan gaya centang untuk kode pengujian （rocketmq-common） oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5215</li>
+<li>[MASALAH #5210]Perbaiki dokumen mulai cepat pengontrol beberapa kesalahan perintah oleh @mxsm di https://github.com/apache/rocketmq/pull/5217</li>
+<li>[MASALAH #5216] Aktifkan gaya centang untuk kode pengujian （rocketmq-controller, rocketmq-remoting, dan rocketmq-proxy） oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5218</li>
+<li>[ISSUE #5219] Aktifkan checkstyle untuk kode pengujian (rocketmq-acl dan rocketmq-tools) oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5220</li>
+<li>[MASALAH #5214] penyimpanan rocketmq-mqtt yang kompatibel diimbangi oleh @DongyuanPan di https://github.com/apache/rocketmq/pull/5208</li>
+<li>[ISSUE #5221] Aktifkan checkstyle untuk kode pengujian (rocketmq-store) oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5222</li>
+<li>[ISSUE #5223] Aktifkan checkstyle untuk kode pengujian (rocketmq-test) oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5224</li>
+<li>[MASALAH #5162] Memperbaiki bug tentang penghitungan DefaultMessageStore maxFilterMessageCount oleh @Knowden di https://github.com/apache/rocketmq/pull/5171</li>
+<li>[MASALAH #5231] Optimalkan kode pesan reputasi. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5229</li>
+<li>[MASALAH #5236] memperbaiki kelas pemuatan ServiceProvider oleh @RapperCL di https://github.com/apache/rocketmq/pull/5237</li>
+<li>[MASALAH #5238] Memperbaiki masalah statistik tps yang salah pada node budak di bawah BCQ oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5239</li>
+<li>[MASALAH #4658] menghapus logika berlebihan oleh @zhiliatom di https://github.com/apache/rocketmq/pull/5245</li>
+<li>[MASALAH #5254] Pengoptimalan penutupan streaming oleh @RapperCL di https://github.com/apache/rocketmq/pull/5255</li>
+<li>[ISSUE #5095] Tambahkan beberapa tes jarak jauh oleh @lizhimins di https://github.com/apache/rocketmq/pull/5251</li>
+<li>[MASALAH #5020] Tambahkan fungsi find_java_home ke skrip alat oleh @Slideee di https://github.com/apache/rocketmq/pull/5024</li>
+<li>[ISSUE #5205] Aktifkan checkstyle untuk kode pengujian (rocketmq-logging) oleh @byj520-lang di https://github.com/apache/rocketmq/pull/5258</li>
+<li>[MASALAH #5265] Sesuaikan logika bersarang untuk mengurangi jumlah pemeriksaan queryMsg oleh @zhiliatom di https://github.com/apache/rocketmq/pull/5266</li>
+<li>[MASALAH #5267] memperbaiki kesalahan penguraian argumen baris perintah di mqbroker oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5269</li>
+<li>perbaikan (dtk): tingkatkan org.yaml:snakeyaml ke 1.32 oleh @vvsd di https://github.com/apache/rocketmq/pull/5264</li>
+<li>[ISSUE #5272]Perbaiki NPE di CI oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5273</li>
+<li>[MASALAH #5274] Perbaiki masalah AutoSwitchRoleIntegrationTest yang tidak stabil oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5277</li>
+<li>[ISSUE #5270] keluar dengan 1 ketika tidak ada proses untuk mematikan oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5271</li>
+<li>tambahkan label untuk hacktoberfest oleh @ShannonDing di https://github.com/apache/rocketmq/pull/5249</li>
+<li>[MASALAH #5276] Gunakan port pengambilan OS oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5280</li>
+<li>[MASALAH #5285] Mendukung argumen vm untuk menetapkan nilai useTLS. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5286</li>
+<li>[ISSUE #5278]Modifikasi MessageStoreConfig#isTransientStorePoolEnable dokumen komentar metode oleh @mxsm di https://github.com/apache/rocketmq/pull/5284</li>
+<li>[MASALAH #5281]Satukan parameter input baris perintah di semua program pengujian tekanan oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5283</li>
+<li>[MASALAH #5204] Aktifkan gaya centang untuk kode pengujian (semua modul) oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5297</li>
+<li>[MASALAH #5305] memperbaiki bug cache proxy TopicRouteService oleh @fuyou001 di https://github.com/apache/rocketmq/pull/5306</li>
+<li>[ISSUE #5298]Gaya kode Polandia untuk jdk8+ oleh @mxsm di https://github.com/apache/rocketmq/pull/5308</li>
+<li>[MASALAH #5291] Optimalkan NettyRemotingServer. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5299</li>
+<li>[ISSUE #5292] [RIP-48] Mendukung reset offset di sisi server untuk meningkatkan tingkat keberhasilan oleh @lizhimins di https://github.com/apache/rocketmq/pull/5293</li>
+<li>[MASALAH #5288] Memperbaiki mekanisme pemuatan default AccessValidator oleh @caigy di https://github.com/apache/rocketmq/pull/5289</li>
+<li>[ISSUE #5311] Tambahkan preShutdown untuk penghentian tenggang oleh @drpmma di https://github.com/apache/rocketmq/pull/5194</li>
+<li>[MASALAH 3799] tambahkan kebijakan penghapusan pemadatan oleh @ltamber di https://github.com/apache/rocketmq/pull/5260</li>
+<li>[ISSUE #5313] Optimalkan ReceiptHandleProcessor dan GrpcChannelManager oleh @drpmma di https://github.com/apache/rocketmq/pull/5275</li>
+<li>[5315]nonaktifkan komit offset jika tidak mengaktifkan komit otomatis oleh @lizhiboo di https://github.com/apache/rocketmq/pull/5316</li>
+<li>[MASALAH #5322] meningkatkan ketersediaan rute topik SDK oleh @fuyou001 di https://github.com/apache/rocketmq/pull/5323</li>
+<li>[MASALAH #3905] Mendukung bname dalam protokol untuk 5.0 client oleh @drpmma di https://github.com/apache/rocketmq/pull/5334</li>
+<li>[MASALAH #5227] Arahkan notifikasi github ke milis commit oleh @zhouxinyu di https://github.com/apache/rocketmq/pull/5341</li>
+<li>[MASALAH #5339] Memperbaiki kesalahan dokumen BrokerContainer oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5340</li>
+<li>Tingkatkan versi proto ke 2.0.1, dan adaptasi untuk mengurai informasi dlq. oleh @lollipopjin di https://github.com/apache/rocketmq/pull/5343</li>
+<li>[ISSUE #5332]Hapus printTimes bidang pribadi DefaultMessageStore yang tidak pernah digunakan oleh @mxsm di https://github.com/apache/rocketmq/pull/5336</li>
+<li>Tambahkan pengujian unit untuk ConsumerProcessor oleh @drpmma di https://github.com/apache/rocketmq/pull/5352</li>
+<li>[MASALAH #5324]Ganti kelas PosixParser yang tidak digunakan lagi dengan DefaultParser untuk CLI oleh @mxsm di https://github.com/apache/rocketmq/pull/5325</li>
+<li>[MASALAH ##5354] Menerapkan kerangka metrik broker oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5355</li>
+<li>[ISSUE #5348] [RIP-48] Mendukung manajemen offset sisi server dalam mode konsumsi siaran oleh @lizhimins di https://github.com/apache/rocketmq/pull/5349</li>
+<li>[ISSUE #5370]Tingkatkan commons-cli:commons-cli ke 1.5.0 oleh @mxsm di https://github.com/apache/rocketmq/pull/5371</li>
+<li>[MASALAH #5376] Memperbaiki penggunaan timer konfigurasi brokerMaxDelaySec oleh @SSS-K di https://github.com/apache/rocketmq/pull/5377</li>
+<li>[ISSUE #5374]Perbaiki pembatalan pendaftaran karena master baru dihapus. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5375</li>
+<li>[MASALAH #5372] hapus panggilan kedua pada metode pematian fileWatchService oleh @thezp di https://github.com/apache/rocketmq/pull/5379</li>
+<li>[ISSUE #5364] [RIP 51] Mendukung changeInvisibleTime untuk pop orderly oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5367</li>
+<li>[MASALAH #5012] mendukung pesan transaksional escaping oleh @caigy di https://github.com/apache/rocketmq/pull/5062</li>
+<li>[ISSUE #3799]proses pemadatan utama oleh @ltamber di https://github.com/apache/rocketmq/pull/5351</li>
+<li>[MASALAH #5381]Optimalkan komentar merge_rocketmq_pr.py di cabang pengembangan oleh @pipi18 di https://github.com/apache/rocketmq/pull/5389</li>
+<li>[ISSUE #5373]keluaran namarv bindaddress saat dimulai oleh @xiaoyifang di https://github.com/apache/rocketmq/pull/5369</li>
+<li>[MASALAH #5393] Memperbaiki masalah TransactionMessageIT yang tidak dapat melewati CI oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5394</li>
+<li>[MASALAH #5390] untuk tidak mencetak log yang tidak berguna di PopReviveService oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5391</li>
+<li>[ISSUE #5356] [RIP 48] Memperkenalkan konsep pesan siap dan dalam pesawat oleh @lizhimins di https://github.com/apache/rocketmq/pull/5357</li>
+<li>[MASALAH #5402] untuk tidak mendekompresi messageBody ketika mencoba ulang pesan di PopReviveService oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5403</li>
+<li>[ISSUE #5331]Perbaiki tidur stabil ConsumeQueueTest yang menyebabkan NPE. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5397</li>
+<li>[ISSUE #5386][RIP-50]Pesan Transaksi RocketMQ Peningkatan Pesan OP Batch oleh @Focus-rth di https://github.com/apache/rocketmq/pull/5386</li>
+<li>[ISSUE #5307] Hapus pernyataan if yang berlebihan oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5314</li>
+<li>[ISSUE #5408] dapat melewati ack ketika tidak dapat menemukan ck yang cocok untuk waktu yang lama oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5409</li>
+<li>[ISSUE #5354] [RIP-46] Menerapkan kerangka metrik proxy oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5407</li>
+<li>[MASALAH #5310]Pemeriksaan tanda tangan pesan kueri alat Admin gagal oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5319</li>
+<li>[MASALAH #5424]memperbaiki pengecualian null dan bug array overflow yang ada dalam metode getHalfMsg oleh @RapperCL di https://github.com/apache/rocketmq/pull/5425</li>
+<li>[MASALAH #5426] Perbaiki masalah format cetak hasil mqadmin updateTopic CLI oleh @mxsm di https://github.com/apache/rocketmq/pull/5427</li>
+<li>[MASALAH #5415]memperbaiki catatan duplikat oleh @RapperCL di https://github.com/apache/rocketmq/pull/5416</li>
+<li>[ISSUE #5413] Ubah atribut AutoSwitchHAClient currentReceivedEpoch tipe panjang menjadi int oleh @mxsm di https://github.com/apache/rocketmq/pull/5414</li>
+<li>[ISSUE #5365] [RIP 51] Tambahkan mekanisme notifikasi untuk pop orderly oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5387</li>
+<li>[MASALAH #5452] Label Perbaikan '@maven//:com_google_guava_guava' diduplikasi dalam atribut 'deps' dari aturan 'tes' untuk lulus CI oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5451</li>
+<li>[MASALAH #5443] Perbaiki laporan ServiceProvider NPE yang menyesatkan pengguna ketika tidak ada file sumber daya yang ditemukan oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5450</li>
+<li>menerapkan metrik statistik broker dan metrik permintaan oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5449</li>
+<li>[MASALAH #5453]Gabungkan informasi log kesalahan parseDelayLevel oleh @mxsm di https://github.com/apache/rocketmq/pull/5454</li>
+<li>[MASALAH #5344] Memperbaiki pipeline Windows dan Mac CI oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5345</li>
+<li>[ISSUE#5331] Memperbaiki windows tidak dapat memindahkan file saat dipetakan. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5434</li>
+<li>[ISSUE #5458] Aktifkan pemeriksaan pada Windows dan MacOS oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5459</li>
+<li>[MASALAH #5430] Hapus pemeriksaan null yang berlebihan oleh @fndejan di https://github.com/apache/rocketmq/pull/5467</li>
+<li>[ISSUE #5437] Tambahkan info log untuk konsumen push ketika eksekusi hook gagal oleh @humkum di https://github.com/apache/rocketmq/pull/5468</li>
+<li>[RIP-48] Mendukung reset offset di sisi server untuk pesan pop oleh @lizhimins di https://github.com/apache/rocketmq/pull/5457</li>
+<li>[MASALAH #5446]Ubah nama log ScheduleMessageService RocketmqStore menjadi RocketmqBroker oleh @mxsm di https://github.com/apache/rocketmq/pull/5447</li>
+<li>[ISSUE#5404] ubah nama variabel yangItemTerburuk menjadi randomItem untuk menyelesaikan ambiguitas dengan @jasonjavaYY di https://github.com/apache/rocketmq/pull/5436</li>
+<li>Deklarasikan versi ketergantungan di properti maven oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5489</li>
+<li>Perbaikan [MASALAH #5493] : npe yang disebabkan oleh pengambilan item dengan offset logika jika target logicQueueMappingItem kedaluwarsa oleh @humkum di https://github.com/apache/rocketmq/pull/5494</li>
+<li>[MASALAH #5490] tambahkan tampilan metrik &amp; perbaiki pengujian unit oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5491</li>
+<li>[MASALAH #5358]Perbaiki kesalahan url konsep inti oleh @GOODBOY008 di https://github.com/apache/rocketmq/pull/5253</li>
+<li>[ISSUE #5281]Optimalkan keluaran hasil tekanan oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5282</li>
+<li>[MASALAH #5482] Hapus metode ClientRequestProcessor#getRouteInfoByTopic penilaian logika yang tidak valid oleh @mxsm di https://github.com/apache/rocketmq/pull/5488</li>
+<li>[ISSUE #5449] [RIP-46] menerapkan metrik statistik jarak jauh oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5487</li>
+<li>[MASALAH #5481] Mengurangi kemungkinan konsumsi berulang pesan kedaluwarsa oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5483</li>
+<li>Hapus percobaan ulang yang tidak perlu di sendMessageBack oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5501</li>
+<li>[ISSUE #5449] [RIP-46] tambahkan koneksi client dan gunakan metrik lag oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5505</li>
+<li>membalikkan ketergantungan antara modul jarak jauh dan umum oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5503</li>
+<li>[ISSUE #5509]Gunakan Mockito untuk langsung membuang TimeoutException melalui pengaturan oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5510</li>
+<li>[ISSUE #5512] Lewati antarmuka jaringan yang tidak perlu. oleh @echooymxq di https://github.com/apache/rocketmq/pull/5513</li>
+<li>[MASALAH #5499]Hapus log atribut statis BrokerHousekeepingService yang tidak digunakan oleh @mxsm di https://github.com/apache/rocketmq/pull/5500</li>
+<li>[MASALAH #5294]memperbaiki pengoptimalan jalur ClassLoad oleh @RapperCL di https://github.com/apache/rocketmq/pull/5295</li>
+<li>[MASALAH #5506] Tambahkan buat topik di dokumen oleh @drpmma di https://github.com/apache/rocketmq/pull/5522</li>
+<li>[MASALAH #5511]Perbaiki permulaan Proxy melemparkan NullPointerException oleh @mxsm di https://github.com/apache/rocketmq/pull/5514</li>
+<li>[Masalah #5448] [RIP-46] Menerapkan metrik untuk penyimpanan pesan default oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5528</li>
+<li>[MASALAH #5526] Perbaikan : atribut topik akan diganti dengan null oleh @humkum di https://github.com/apache/rocketmq/pull/5527</li>
+<li>[ISSUE #5484] Ganti Modul Logging dengan Shaded Logback oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5524</li>
+<li>Perbaikan [MASALAH #5532]: Pengaturan DefaultMQAdminExt kaus kakiProxy tidak berpengaruh oleh @supercym di https://github.com/apache/rocketmq/pull/5533</li>
+<li>InterruptedException tidak boleh diabaikan oleh @asia-zengtao di https://github.com/apache/rocketmq/pull/5515</li>
+<li>Kembalikan &quot;[MASALAH #5484] Ganti Modul Logging dengan Shaded Logback (#55… oleh @zhouxinyu di https://github.com/apache/rocketmq/pull/5537</li>
+<li>[ISSUE #5157]Optimalkan protokol data AutoSwitchHAConnection HandShake oleh @mxsm di https://github.com/apache/rocketmq/pull/5182</li>
+<li>[ISSUE #5534]Tenang waktu tunggu BatchConsumeQueueTest oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5535</li>
+<li>[Masalah #4330]Perbaiki beberapa komentar di DefaultElectPolicy oleh @hzh0425 di https://github.com/apache/rocketmq/pull/5546</li>
+<li>Perbaikan [MASALAH #5536]: server nama versi baru harus kompatibel dengan broker versi lama oleh @humkum di https://github.com/apache/rocketmq/pull/5539</li>
+<li>[MASALAH #5544]Ganti metode DLedgerServer#getdLedgerLeaderElector yang tidak digunakan lagi dengan @mxsm di https://github.com/apache/rocketmq/pull/5545</li>
+<li>[ISSUE #5549] Pindahkan header pengontrol ke lapisan atas dengan @RongtongJin di https://github.com/apache/rocketmq/pull/5550</li>
+<li>[MASALAH #5542] Perbaiki masalah data race ConsumerProcessor lockBatchMQ di masa mendatang oleh @drpmma di https://github.com/apache/rocketmq/pull/5543</li>
+<li>[MASALAH #5484] Ganti modul logging dengan logback berbayang oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5540</li>
+<li>perbaikan (dtk): tingkatkan com.alibaba:fastjson ke 1.2.83 oleh @pen4 di https://github.com/apache/rocketmq/pull/5547</li>
+<li>[MASALAH #5471] Perbaiki AutoSwitchRoleIntegrationTest masih mengalami kegagalan acak oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5475</li>
+<li>Perbarui id grup dari rocketmq logging oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5564</li>
+<li>[Masalah #5558] Perbaiki kesalahan ketik di DLedgerController oleh @hzh0425 di https://github.com/apache/rocketmq/pull/5559</li>
+<li>[MASALAH #5566] Memperbaiki pengujian AutoSwitchHATest yang tidak stabil oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5567</li>
+<li>[ISSUE #5560]Parameter metode diteruskan dalam urutan yang salah oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5561</li>
+<li>[Masalah #5572]Hapus perkenalan yang tidak berguna di BrokerInfo oleh @hzh0425 di https://github.com/apache/rocketmq/pull/5573</li>
+<li>[ISSUE #5448] mengoptimalkan metrik dalam prosesor pop oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5580</li>
+<li>[ISSUE #5576]Optimalkan metode UtilAll#getPid oleh @mxsm di https://github.com/apache/rocketmq/pull/5582</li>
+<li>[MASALAH #5577] Optimalkan pembuatan sendMessageContext dan hindari penguraian permintaan berulang yang tidak perlu oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5578</li>
+<li>[MASALAH #5562]Setel ulang logika eksekusi konsumsiOffset di blok tangkapan, dan tidak dijalankan dalam keadaan normal oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5563</li>
+<li>[Masalah #5569]Mendukung pemilihan prioritas broker untuk mode pengontrol oleh @hzh0425 di https://github.com/apache/rocketmq/pull/5548</li>
+<li>[ISSUE #5531] Terapkan MDC dalam mode kontainer broker oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5587</li>
+<li>[MASALAH #5309] memperbaiki pengujian tidak stabil NormalMsgDelayIT oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5591</li>
+<li>[MASALAH #5593] Aktifkan AbortProcessException untuk mengganggu RPCHook oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5594</li>
+<li>[MASALAH #5602] Hapus atribut log yang tidak berguna dari BrokerConfig oleh @mxsm di https://github.com/apache/rocketmq/pull/5603</li>
+<li>Perbaiki masalah logging dleger oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5607</li>
+<li>[ISSUE #4487]TrackType salah saat konsumen berlangganan siaran. oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5609</li>
+<li>Perbaiki tes TimerMessageStoreTest testTimerFlowControl oleh @drpmma di https://github.com/apache/rocketmq/pull/5610</li>
+<li>[ISSUE #5605]Perkenalkan estimasi tag untuk perhitungan lag oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5606</li>
+<li>[MASALAH #5303]Menyelesaikan masalah autentikasi yang tidak valid dalam pengiriman pesan batch oleh @zhangjidi2016 di https://github.com/apache/rocketmq/pull/5608</li>
+<li>[MASALAH #5595] Tambahkan validasiSystemTopicWhenUpdateTopic oleh @drpmma di https://github.com/apache/rocketmq/pull/5596</li>
+<li>[MASALAH #5616] Perbaiki kesalahan ketik pengakses catatan pos pemeriksaan POP oleh @francisoliverlee di https://github.com/apache/rocketmq/pull/5597</li>
+<li>[MASALAH #5623]Perbaikan tidak dapat memuat org.sfl4j.LoggerFactory saat menggunakan mqnamesrv dimulai oleh @mxsm di https://github.com/apache/rocketmq/pull/5624</li>
+<li>[MASALAH #5621] Bazel: Aktifkan semua pengujian di modul toko oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5622</li>
+<li>[MASALAH #5617] Perbaiki peringatan &amp; ketergantungan Bazel oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5618</li>
+<li>Optimalkan antarmuka dan metode proxy dengan @drpmma di https://github.com/apache/rocketmq/pull/5628</li>
+<li>Tambahkan pegangan lain untuk pemberitahuan oleh @drpmma di https://github.com/apache/rocketmq/pull/5629</li>
+<li>[MASALAH #5634] Persist Consumer Offset tidak boleh dinonaktifkan ketika penerapan otomatis dimatikan oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5635</li>
+<li>[ISSUE #5626] Optimalkan DefaultMessageStore#getEarliestMessageTime dan DefaultMessag… oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5627</li>
+<li>[ISSUE #5637] Coba buat AutoSwitchRoleIntegrationTest lebih stabil dengan @RongtongJin di https://github.com/apache/rocketmq/pull/5638</li>
+<li>[ISSUE #5639] Tidak lagi menggunakan metode ambigu konsumen lite pull oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5640</li>
+<li>Optimalkan pegangan json dalam pesan pop oleh @lizhimins di https://github.com/apache/rocketmq/pull/5643</li>
+<li>[MASALAH #5647]Polandia PullMessageService beberapa nama parameter metode oleh @mxsm di https://github.com/apache/rocketmq/pull/5650</li>
+<li>[ISSUE #5568] Mendukung grup dan topik berdurasi panjang untuk konsumsi mode pop oleh @lizhimins di https://github.com/apache/rocketmq/pull/5611</li>
+<li>[MASALAH #5644] Memperbaiki bug yang membuat topik statis tidak dapat dilewati @RongtongJin di https://github.com/apache/rocketmq/pull/5645</li>
+<li>[MASALAH #5583] perbaikan pengujian ReceiptHandleProcessorTest#testRenewReceiptHandleWhenTimeout oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5652</li>
+<li>[ISSUE #5654] menghitung pesan dalam pesawat untuk pop oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5655</li>
+<li>[ISSUSE #5589] merekam langganan dari permintaan oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5590</li>
+<li>[MASALAH #5659] Hapus keluaran log kesalahan berlebihan oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5662</li>
+<li>[ISSUE #5644] Jadikan topik statis untuk dilewati @RongtongJin di https://github.com/apache/rocketmq/pull/5666</li>
+<li>[MASALAH #5651]Perbaikan tidak dapat mengirim pesan secara normal karena pemutusan HA oleh @mxsm di https://github.com/apache/rocketmq/pull/5667</li>
+<li>[ISSUE #5670]Tambahkan catatan pada contoh contoh TimerMessage oleh @mxsm di https://github.com/apache/rocketmq/pull/5671</li>
+<li>[ISSUE #5668]AutoSwitchHAClient Polandia dan AutoSwitchHAConnection Komentar oleh @mxsm di https://github.com/apache/rocketmq/pull/5669</li>
+<li>[ISSUE #5660] optimalkan LagCalculationIT oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5661</li>
+<li>[MASALAH #5392] [RIP-55] Mendukung protokol jarak jauh dalam modul proxy rocketmq oleh @drpmma di https://github.com/apache/rocketmq/pull/5575</li>
+<li>[MASALAH #5631]mengoptimalkan logika ReplicasInfoManager#registerBroker dengan @mxsm di https://github.com/apache/rocketmq/pull/5633</li>
+<li>[MASALAH #5676]Dukungan untuk Logging dinamis dalam modul proxy dan pengontrol oleh @mxsm di https://github.com/apache/rocketmq/pull/5677</li>
+<li>[MASALAH #5673]Tambahkan skrip platform windows sebagai pengontrol mulai cepat oleh @mxsm di https://github.com/apache/rocketmq/pull/5674</li>
+<li>[ISSUE #5686]Komentar ReplicasInfoManager Polandia dan atribut log statis oleh @mxsm di https://github.com/apache/rocketmq/pull/5687</li>
+<li>[ISSUE #5692]Header Pengontrol Polandia toString oleh @mxsm di https://github.com/apache/rocketmq/pull/5693</li>
+<li>[ISSUE #5695] Optimalkan startup broker oleh @lizhimins di https://github.com/apache/rocketmq/pull/5696</li>
+<li>[MASALAH #5688]Tambahkan file konfigurasi log xml ke direktori konfigurasi distribusi oleh @mxsm di https://github.com/apache/rocketmq/pull/5689</li>
+<li>[ISSUE #5701] [RIP-46] Memperkenalkan topik percobaan ulang dan estimasi lag untuk penghitungan lag. oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5702</li>
+<li>[MASALAH #5726] verifikasiDelay akan memutus perulangan ketika cocok dengan pesan tertunda dari @xiaoyifang di https://github.com/apache/rocketmq/pull/5727</li>
+<li>[ISSUE #5730]Terjemahkan dokumen Mandarin ke Inggris di API_Reference_DefaultMQProducer.md oleh @mxsm di https://github.com/apache/rocketmq/pull/5731</li>
+<li>[MASALAH #5732]Perbaiki tautan StaticTopic tidak ditemukan di cn README.md oleh @mxsm di https://github.com/apache/rocketmq/pull/5733</li>
+<li>[MASALAH #5724]Tambahkan modul proxy log xml ke direktori distribusi oleh @mxsm di https://github.com/apache/rocketmq/pull/5725</li>
+<li>Tentukan file konfigurasi logback dalam skrip startup oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5735</li>
+<li>[MASALAH #5712] Memperbaiki deteksi detak jantung yang tidak valid setelah pengontrol dialihkan oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5711</li>
+<li>[ISSUE #5754] [RIP-57] Tambahkan antarmuka asinkron ke MessageStore oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5755</li>
+<li>[MASALAH #5778] memperbaiki bug di compensationSubscribeData oleh @yuz10 di https://github.com/apache/rocketmq/pull/5777</li>
+<li>[MASALAH #5763] tambahkan metode tag berlangganan * default oleh @lybuestc di https://github.com/apache/rocketmq/pull/5764</li>
+<li>[ISSUE #5699] menghapus definisi kode duplikat UtilAll.isBlank oleh @xiaoyifang di https://github.com/apache/rocketmq/pull/5700</li>
+<li>[MASALAH #5783] Perbaiki peringatan kompilasi oleh @lizhanhui di https://github.com/apache/rocketmq/pull/5784</li>
+<li>[MASALAH #5780]Ganti metode getdLedgerLeaderElector DLedgerServer yang tidak digunakan lagi dengan getDLedgerLeaderElector oleh @mxsm di https://github.com/apache/rocketmq/pull/5781</li>
+<li>[MASALAH #5785]Pengontrol terjemahan menyebarkan.md dokumen berbahasa Mandarin ke dokumen berbahasa Inggris oleh @mxsm di https://github.com/apache/rocketmq/pull/5786</li>
+<li>[MASALAH #5776] Hapus duplikat pemeriksaan string kosong oleh @yx9o di https://github.com/apache/rocketmq/pull/5775</li>
+<li>Mendukung polling panjang di proksi rocketmq dalam protokol oleh @drpmma di https://github.com/apache/rocketmq/pull/5788</li>
+<li>[ISSUE #5770]Pengontrol terjemahan quick_start.md dokumen berbahasa Mandarin ke dokumen berbahasa Inggris oleh @mxsm di https://github.com/apache/rocketmq/pull/5771</li>
+<li>[ISSUE #5793]Penerjemahan QuorumACK.md dokumen berbahasa Mandarin ke dokumen berbahasa Inggris dan dokumen cn Polandia oleh @mxsm di https://github.com/apache/rocketmq/pull/5794</li>
+<li>[MASALAH #5791]Perbaiki tautan deployment.md dan quick_start.md pengontrol yang tidak benar oleh @mxsm di https://github.com/apache/rocketmq/pull/5792</li>
+<li>[ISSUE #5789]Pengontrol terjemahan design.md dokumen berbahasa Mandarin ke dokumen berbahasa Inggris oleh @mxsm di https://github.com/apache/rocketmq/pull/5790</li>
+<li>[MASALAH #5741]Tentukan file konfigurasi logback di baris perintah cmd untuk platform windows oleh @mxsm di https://github.com/apache/rocketmq/pull/5744</li>
+<li>[MASALAH #5714] Perbaiki masalah broker yang tidak dapat bekerja secara normal ketika transientStorePool=true dalam mode pengontrol oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5722</li>
+<li>[ISSUE #5802]Optimalkan HashMap dan HashSet memanggil metode pengubahan ukuran oleh @mxsm di https://github.com/apache/rocketmq/pull/5803</li>
+<li>[ISSUE #5809]Ganti disinkronkan dengan ReentrantReadWriteLock di AutoSwitchHAService oleh @mxsm di https://github.com/apache/rocketmq/pull/5810</li>
+<li>[MASALAH #5813] Memperbaiki kunci antrian topik yang tidak terbuka dalam mode konsumsi pop oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5815</li>
+<li>[MASALAH #5812] Memperbaiki masalah topik statis yang tidak dapat digunakan secara normal oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5811</li>
+<li>[MASALAH #5766] Memperbaiki kemungkinan NPE di client membersihkan pesan kadaluwarsa oleh @xiaoyifang di https://github.com/apache/rocketmq/pull/5769</li>
+<li>[ISSUE #5821] Hapus bahasa Mandarin yang tidak perlu di dokumen QuorumACK.md. oleh @ yx9o di https://github.com/apache/rocketmq/pull/5822</li>
+<li>[MASALAH #5819] memperbaiki pengujian yang tidak stabil PullRequestHoldServiceTest oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5820</li>
+<li>[MASALAH #5823] Tambahkan topik penghapusan di antarmuka penyimpanan pesan oleh @lizhimins di https://github.com/apache/rocketmq/pull/5824</li>
+<li>[MASALAH #5823] Perbaiki penghapusan topik di antarmuka penyimpanan pesan oleh @lizhimins di https://github.com/apache/rocketmq/pull/5828</li>
+<li>[MASALAH #5830] memperbaiki bug di GetMessageResult#getMessageCount oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5831</li>
+<li>Hapus kompilasi bazel dari pemeriksaan status yang diperlukan sementara oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5765</li>
+<li>[MASALAH #5829] memperbaiki url codecov di README oleh @mahaitao617 di https://github.com/apache/rocketmq/pull/5833</li>
+<li>[MASALAH #5704]Optimalkan permulaan server nama ketika aktifkanControllerInNamesrv dari NamesrvConfig salah oleh @mxsm di https://github.com/apache/rocketmq/pull/5707</li>
+<li>[ISSUE #5837] Penghentian MessageStore#checkInDiskByConsumeOffset oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5840</li>
+<li>memperbaiki perhitungan restNum dalam mode konsumsi pop oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5843</li>
+<li>[ISSUE #5839] Code.ILLEGAL_POLLING_TIME tidak kompatibel dengan gRPC Client &lt;=5.0.2 oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5841</li>
+<li>[MASALAH #5816] memperbaiki masalah Tidak ada respons yang dikembalikan ketika tidak ada parameter yang dikonfigurasi untuk perintah brokerStatus oleh @frinda di https://github.com/apache/rocketmq/pull/5818</li>
+<li>[MASALAH #5832] Perbaiki jumlah konsumen yang meningkat rapidly tanpa mengirim pesan melalui @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5834</li>
+<li>[MASALAH #5847] Perbaiki bangun di Prosesor Notifikasi oleh @drpmma di https://github.com/apache/rocketmq/pull/5848</li>
+<li>[MASALAH #5869] Hapus logika verifikasi yang tidak perlu dalam metode konsumenSendMsgBack oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5868</li>
+<li>[MASALAH #5862] menghapus grup produser offline di Proxy oleh @xdkxlk di https://github.com/apache/rocketmq/pull/5865</li>
+<li>[ISSUE #5507]Tingkatkan kecepatan penguraian AttributeParser#parseToMap oleh @mxsm di https://github.com/apache/rocketmq/pull/5508</li>
+<li>[ISSUE #5804]Optimalkan BrokerStatsManager#incTopicPutLatency membuat statsKey oleh @mxsm di https://github.com/apache/rocketmq/pull/5805</li>
+<li>[MASALAH #5708]Perbaiki NamesrvStartup tidak dapat mencetak konfigurasi saat menggunakan perintah -p oleh @mxsm di https://github.com/apache/rocketmq/pull/5709</li>
+<li>[ISSUE #5863] menerapkan metadata penyimpanan berjenjang oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5864</li>
+<li>[ISSUE #5872] Abaikan testChangeRoleManyTimes di AutoSwitchHATest karena distabilkan oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5871</li>
+<li>[MASALAH #5852] Jangan membuat PlainAccessValidator ketika mengaktifkan proxy dan aclEnable salah oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5854</li>
+<li>[RIP-48] Tidak melakukan offset ketika broker memiliki offset sisi server dalam pesan ack oleh @lizhimins di https://github.com/apache/rocketmq/pull/5878</li>
+<li>[MASALAH #5740] Perbaiki util.getIP terkadang memilih localhost daripada ip LAN. oleh @RagingSpud di https://github.com/apache/rocketmq/pull/5856</li>
+<li>[ISSUE #5880]Hapus atribut yang tidak berguna TOPIC_KEY_SPLITTER di kelas MessageClientIDSetter oleh @mxsm di https://github.com/apache/rocketmq/pull/5881</li>
+<li>[ISSUE #5874] mengimplementasikan antrian file untuk penyimpanan berjenjang oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5875</li>
+<li>[ISSUE #5847] Logika reflektor di NotificationProcessor oleh @drpmma di https://github.com/apache/rocketmq/pull/5888</li>
+<li>[MASALAH #5885]Perbaiki url FAQ kelas FAQurl yang salah oleh @mxsm di https://github.com/apache/rocketmq/pull/5886</li>
+<li>[MASALAH #5897] Info pengecualian Polandia ketika broker telah ditambahkan ke wadah broker oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5898</li>
+<li>[Masalah #5891] Mengimplementasikan antarmuka MessageStore untuk penyimpanan berjenjang oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5892</li>
+<li>[MASALAH #5859]Optimalkan String#format di DefaultMQProducerImpl oleh @mxsm di https://github.com/apache/rocketmq/pull/5870</li>
+<li>[MASALAH #5900] Memperbaiki masalah tidak dapat menghapus broker dengan sukses ketika kegagalan shutdown oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5901</li>
+<li>[MASALAH #5902] Perbaiki peringatan logback oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5903</li>
+<li>[MASALAH #5905] memperbaiki file konfigurasi hilang setelah vm crash oleh @yuz10 di https://github.com/apache/rocketmq/pull/5906</li>
+<li>[MASALAH #5876] memperbaiki kebocoran sumber daya di DefaultLitePullConsumerTest oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5877</li>
+<li>[MASALAH #5921] Mendukung resolusi domain untuk mendapatkan alamat pengontrol oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5922</li>
+<li>[MASALAH #5916] Perbaikan AvailableNamesrvAddrMap tidak dapat menghapus alamat server nama lama oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5917</li>
+<li>[ISSUE #5913] GetSyncStateSetSubCommand juga dapat mencetak bahwa broker tidak ada di SyncStateSet oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5935</li>
+<li>Perbarui rocketmq-logging ke 1.0.1 oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5946</li>
+<li>[ISSUE #5949]Hapus lisensi duplikat kelas TopicQueueMappingInfo oleh @mxsm di https://github.com/apache/rocketmq/pull/5950</li>
+<li>Tingkatkan versi plugin perakitan maven ke 3.4.2 oleh @lizhimins di https://github.com/apache/rocketmq/pull/5951</li>
+<li>[MASALAH #5929] Memperbaiki masalah broker mengirimkan detak jantung ke pengontrol yang sering menyebabkan pemblokiran thread ketika partisi jaringan oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5930</li>
+<li>[ISSUE #5953] menghitung coba lagi throughput pesan dalam mode konsumsi pop oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5954</li>
+<li>[MASALAH #5961]refactor: sederhanakan getPID dengan @xdshent di https://github.com/apache/rocketmq/pull/5962</li>
+<li>[MASALAH #5923] Tambahkan contoh penyedia layanan backend penyimpanan berjenjang oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5926</li>
+<li>[MASALAH #5963] Hapus kelas pengecualian yang tidak berguna: MQRedirectException oleh @socutes di https://github.com/apache/rocketmq/pull/5964</li>
+<li>Perbaiki inisialisasi lmqTopicQueueTable oleh @pingww di https://github.com/apache/rocketmq/pull/5968</li>
+<li>Perbaiki pencatatan dredger oleh @aaron-ai di https://github.com/apache/rocketmq/pull/5959</li>
+<li>[ISSUE #5860] tetapkan nilai pesanan saat membuat atau memperbarui topik oleh @Slideee di https://github.com/apache/rocketmq/pull/5861</li>
+<li>[ISSUE #5939]Sesuaikan tingkat cetak log blok kode tangkapan MQClientInstance#sendHeartbeatToAllBroker dari info untuk diperingatkan oleh @mxsm di https://github.com/apache/rocketmq/pull/5940</li>
+<li>[ISSUE #5924]Optimalkan metode UtilAll#sleep oleh @mxsm di https://github.com/apache/rocketmq/pull/5925</li>
+<li>[ISSUE #5986] mengoptimalkan kode kelas BrokerOuterAPITest oleh @hardyfish di https://github.com/apache/rocketmq/pull/5988</li>
+<li>[MASALAH #5971] Buat log internal yang terkait dengan ledger di pengontrol dicetak ke file secara terpisah oleh @RongtongJin di https://github.com/apache/rocketmq/pull/5972</li>
+<li>[MASALAH #5969] Hapus duplikat deleteUnusedStats di prosesor admin oleh @zhiliatom di https://github.com/apache/rocketmq/pull/5973</li>
+<li>[ISSUE #5847] Tambahkan checkBlock untuk hasMsgFromQueue oleh @drpmma di https://github.com/apache/rocketmq/pull/5981</li>
+<li>[ISSUE #5983] Jadikan kode kontrol aliran dukungan konsumen lebih baik dengan @RongtongJin di https://github.com/apache/rocketmq/pull/5984</li>
+<li>[ISSUE #5896] feat: tambahkan contoh konsumen pop oleh @mahaitao617 di https://github.com/apache/rocketmq/pull/5991</li>
+<li>[ISSUE #5942]Perbaiki jumlah produksi termasuk jumlah topik sistem oleh @Oliverwqcwrw di https://github.com/apache/rocketmq/pull/5943</li>
+<li>[ISSUE #5999]Perbaiki kesalahan ketik komentar TopicQueueMappingUtils oleh @mxsm di https://github.com/apache/rocketmq/pull/6000</li>
+<li>[ISSUE #5996]mengoptimalkan kode kelas RemotingSerializable oleh @hardyfish di https://github.com/apache/rocketmq/pull/5998</li>
+<li>[ISSUE #5994] [RIP-46] menambahkan metrik pop dan timer oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/5995</li>
+<li>[ISSUE #6012] ubah jenis queueId menjadi int PopCheckPoint oleh @xdkxlk di https://github.com/apache/rocketmq/pull/6013</li>
+<li>[MASALAH #5941] Perbaiki masalah acl yang tidak dimuat saat proxy dimulai oleh @zzjcool di https://github.com/apache/rocketmq/pull/5944</li>
+<li>[MASALAH #5975] Perbaiki impl getUserTopicConfig berisi topik sistem oleh @dingshuangxi888 di https://github.com/apache/rocketmq/pull/5976</li>
+<li>[MASALAH #6021] Memperbaiki peringatan konfigurasi logback server nama oleh @aaron-ai di https://github.com/apache/rocketmq/pull/6022</li>
+<li>Perbaiki readme penyimpanan berjenjang oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/6018</li>
+<li>[MASALAH #6010]refactor: hindari penilaian kondisi yang berlebihan dalam loop oleh @xdshent di https://github.com/apache/rocketmq/pull/6011</li>
+<li>[ISSUE #6007]Hapus penilaian yang tidak berguna dari @coderbruis di https://github.com/apache/rocketmq/pull/6008</li>
+<li>[ISSUE #6019] menyederhanakan metode parsing PlainAccessResource oleh @hardyfish di https://github.com/apache/rocketmq/pull/6020</li>
+<li>[MASALAH #5907]optimalkan coba tangkap untuk mencegah init ConcurrentHashMapUtils gagal oleh @mxsm di https://github.com/apache/rocketmq/pull/5908</li>
+<li>[MASALAH #6033] ubah metode TraceContext toString oleh @hardyfish di https://github.com/apache/rocketmq/pull/6034</li>
+<li>[MASALAH #5979]Perbaiki url FAQ yang salah di kelas FAQUrl oleh @mxsm di https://github.com/apache/rocketmq/pull/6035</li>
+<li>[ISSUE #6043] optimalkan kode metode DefaultLitePullConsumerImpl isSetEqual oleh @hardyfish di https://github.com/apache/rocketmq/pull/6044</li>
+<li>[MASALAH #6055]refactor: ganti loop dengan <code>putAll</code> dan kesalahan ketik diperbaiki oleh @xdshent di https://github.com/apache/rocketmq/pull/6056</li>
+<li>[MASALAH #6051] menghapus definisi variabel yang berlebihan oleh @hardyfish di https://github.com/apache/rocketmq/pull/6052</li>
+<li>[MASALAH #6045] Memperbaiki masalah endoffset entri yang diperoleh getBrokerEpoch salah oleh @RongtongJin di https://github.com/apache/rocketmq/pull/6049</li>
+<li>[MASALAH #5927]Tambahkan dokumen cn panduan penerapan Proxy oleh @mxsm di https://github.com/apache/rocketmq/pull/5928</li>
+<li>[ISSUE #6036]Optimalkan PULL_REQUEST_TEMPLATE.md oleh @mxsm di https://github.com/apache/rocketmq/pull/6037</li>
+<li>[MASALAH #5884] Periksa pesan CommitLog secara bersamaan oleh @nowinkeyy di https://github.com/apache/rocketmq/pull/5887</li>
+<li>[MASALAH #6063] Dokumen penerapan mode pengontrol Polandia oleh @RongtongJin di https://github.com/apache/rocketmq/pull/6064</li>
+<li>[ISSUE #6030] Bersiap untuk merilis Apache RocketMQ 5.0.1 oleh @drpmma di https://github.com/apache/rocketmq/pull/6065</li>
+<li>[RIP-41] Tambahkan tes E2E ke CI oleh @deepsola di https://github.com/apache/rocketmq/pull/6004</li>
+<li>[MASALAH #6047] Mendukung mode permisif TLS untuk 5.x client oleh @xdkxlk di https://github.com/apache/rocketmq/pull/6048</li>
+<li>[MASALAH #6069]Perbaiki url tautan Pengontrol DLedger README.md yang salah oleh @mxsm di https://github.com/apache/rocketmq/pull/6070</li>
+<li>[ISSUE #6030] Bersiap untuk merilis Apache RocketMQ 5.1.0 oleh @drpmma di https://github.com/apache/rocketmq/pull/6072</li>
+<li>Peningkatan kecil untuk log dan metrik oleh @ShadowySpirits di https://github.com/apache/rocketmq/pull/6066</li>
+<li>[MASALAH #6073] hapus referensi statis oleh @hardyfish di https://github.com/apache/rocketmq/pull/6074</li>
+<li>[MASALAH #6077] memperbaiki masalah yang membuat messageStore dapat dibatalkan oleh @hardyfish di https://github.com/apache/rocketmq/pull/6078</li>
+<li>[MASALAH #6080] hapus pemeriksaan null MQAdminImpl yang tidak berarti oleh @hardyfish di https://github.com/apache/rocketmq/pull/6081</li>
+<li>[ISSUE #6082] menyederhanakan MQClientAPIImpl prosesSendResponse kode oleh @hardyfish di https://github.com/apache/rocketmq/pull/6083</li>
+<li>[MASALAH #6084] memperbaiki kesalahan ketik oleh @WSYwsy22 di https://github.com/apache/rocketmq/pull/6075</li>
+<li>[MASALAH #6085] Perbaiki kesalahan ketik oleh @agoodjuice di https://github.com/apache/rocketmq/pull/6067</li>
+<li>[MASALAH #5941] Tambahkan proxyConfig aktifkanAclRpcHookForClusterMode oleh @drpmma di https://github.com/apache/rocketmq/pull/6079</li>
+<li>[ISSUE #5947]Optimalkan RouteInfoManager#pickupTopicRouteData membuat kode BrokerData dengan @mxsm di https://github.com/apache/rocketmq/pull/5948</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@renyansongno1 memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/5140</li>
+<li>@azhsmesos memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5139</li>
+<li>@selectbook memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5145</li>
+<li>@islongfei memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5144</li>
+<li>@RapperCL memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5143</li>
+<li>@ security00 memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5146</li>
+<li>@liyijuan memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5155</li>
+<li>@alexcao2018 memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5185</li>
+<li>@isysc1 memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/4903</li>
+<li>@nowinkeyy memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5193</li>
+<li>@DongyuanPan memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5208</li>
+<li>@Knowden memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5171</li>
+<li>@Slideee memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5024</li>
+<li>@byj520-lang memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/5258</li>
+<li>@vvsd memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5264</li>
+<li>@SSS-K memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5377</li>
+<li>@xiaoyifang memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5369</li>
+<li>@Focus-rth memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5386</li>
+<li>@fndejan memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5467</li>
+<li>@jasonjavaYY memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5436</li>
+<li>@ GOODBOY008 memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5253</li>
+<li>@asia-zengtao memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5515</li>
+<li>@pen4 memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/5547</li>
+<li>@lybuestc memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5764</li>
+<li>@yx9o memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/5775</li>
+<li>@mahaitao617 memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/5833</li>
+<li>@frinda memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5818</li>
+<li>@RagingSpud memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5856</li>
+<li>@socutes memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5964</li>
+<li>@zzjcool memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/5944</li>
+<li>@deepsola memberikan kontribusi pertamanya di https://github.com/apache/rocketmq/pull/6004</li>
+<li>@WSYwsy22 memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/6075</li>
+<li>@agoodjuice memberikan kontribusi pertama mereka di https://github.com/apache/rocketmq/pull/6067
+<strong>Changelog Penuh</strong>: https://github.com/apache/rocketmq/compare/rocketmq-all-5.0.0...rocketmq-all-5.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/apache/rocketmq">Apache/rocketmq</a> · <code>rocketmq-all-5.1.0</code> · 20-02-2023 · <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.1.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/rocketmq/rocketmq-all-4.9.5"> <span class="k">← Berikutnya</span> <span class="t">rocketmq-all-4.9.5</span> </a> <a href="/releases/rocketmq/rocketmq-all-5.0.0"> <span class="k">Sebelumnya →</span> <span class="t">rocketmq-all-5.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/rocketmq/releases/tag/rocketmq-all-5.1.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/rocketmq" target="_blank" rel="noopener"> <span>apache/rocketmq</span> <span class="d">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/rocketmq/rocketmq-all-5.5.1"> <span class="v">rocketmq-all-5.5.1</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.5.0"> <span class="v">rocketmq-all-5.5.0</span> <span class="d">26-04-10</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.4.0"> <span class="v">rocketmq-all-5.4.0</span> <span class="d">25-12-24</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.4"> <span class="v">rocketmq-all-5.3.4</span> <span class="d">25-11-27</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.3"> <span class="v">rocketmq-all-5.3.3</span> <span class="d">25-05-07</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.2"> <span class="v">rocketmq-all-5.3.2</span> <span class="d">25-03-08</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.1"> <span class="v">rocketmq-all-5.3.1</span> <span class="d">24-09-25</span> </a> </li><li> <a href="/releases/rocketmq/rocketmq-all-5.3.0"> <span class="v">rocketmq-all-5.3.0</span> <span class="d">24-07-17</span> </a> </li> </ul> <a href="/id/releases/rocketmq" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

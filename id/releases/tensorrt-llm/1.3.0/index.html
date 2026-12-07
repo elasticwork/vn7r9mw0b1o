@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TensorRT-LLM v1.3.0 — STAGS NextStack</title><meta name="description" content="Rubin Support (Preview) · Added preview support for NVIDIA Rubin (SM107), validated on Vera Rubin. · Added DeepSeek-V4 and Kimi K3 support on Vera Rubin. · Model Support"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/tensorrt-llm/1.3.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="TensorRT-LLM v1.3.0 — STAGS NextStack"><meta property="og:description" content="Rubin Support (Preview) · Added preview support for NVIDIA Rubin (SM107), validated on Vera Rubin. · Added DeepSeek-V4 and Kimi K3 support on Vera Rubin. · Model Support"><meta property="og:url" content="https://www.stags.cn/id/releases/tensorrt-llm/1.3.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/tensorrt-llm/1.3.0/#article","headline":"TensorRT-LLM v1.3.0 release notes","datePublished":"2026-11-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/NVIDIA/TensorRT-LLM"},"opinion":"本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/tensorrt-llm/1.3.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/TensorRT-LLM/TensorRT-LLM_v1.3.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tensorrt-llm/1.3.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tensorrt-llm/1.3.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tensorrt-llm/1.3.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tensorrt-llm/1.3.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tensorrt-llm/1.3.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tensorrt-llm/1.3.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tensorrt-llm/1.3.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tensorrt-llm/1.3.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tensorrt-llm/1.3.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tensorrt-llm/1.3.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tensorrt-llm/1.3.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tensorrt-llm/1.3.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tensorrt-llm/1.3.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tensorrt-llm/1.3.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tensorrt-llm/1.3.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tensorrt-llm/1.3.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tensorrt-llm/1.3.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tensorrt-llm/1.3.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tensorrt-llm/1.3.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tensorrt-llm/1.3.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tensorrt-llm/1.3.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tensorrt-llm/1.3.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tensorrt-llm/1.3.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tensorrt-llm/1.3.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tensorrt-llm/1.3.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tensorrt-llm/1.3.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tensorrt-llm/1.3.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tensorrt-llm/1.3.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tensorrt-llm/1.3.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tensorrt-llm/1.3.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tensorrt-llm/1.3.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tensorrt-llm/1.3.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tensorrt-llm/1.3.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/tensorrt-llm">TensorRT-LLM</a> </nav> <h1 class="detail-title"> <span class="p">TensorRT-LLM</span> v1.3.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>2664 kata-kata · 13 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>20 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span class="k">Sumber</span>NVIDIA/TensorRT-LLM </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tensorrt-llm/1.3.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/tensorrt-llm/1.3.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">见亮点分点</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>升级前阅读变更说明</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>TensorRT-LLM v1.3.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Melanggar — backend khusus PyTorch dan menghapus API (rencanakan migrasi, bukan upgrade drop-in)</strong> — v1.3.0 menghapus backend TensorRT seluruhnya: PyTorch adalah satu-satunya backend, dan <code>trtllm-build</code>, <code>TrtLlmArgs</code>, <code>BuildConfig</code>, <code>MedusaDecodingConfig</code>, <code>LookaheadDecodingConfig</code>, <code>trtllm-bench build</code>, dan <code>trtllm-bench --engine_dir</code> hilang. Juga dihapus: versi lama C++ <code>Executor</code>/runtime/batch-manager APIs dan <code>cpp_only</code>; Model backend Triton bermesin TensorRT (hanya model <code>llmapi</code> yang tersisa); <code>TRTLLMSampler</code> mendukung <code>TorchSampler</code> (memerlukan FlashInfer, <code>sampler_type</code> diabaikan dengan peringatan, <code>disable_flashinfer_sampling</code> dihapus); decoding spekulatif dua model (<code>eagle3_one_model</code>, <code>mtp_eagle_one_model</code>); dan AutoDeploy, Star Attention, dan backend WIDEEP MoE. Siapa pun yang menggunakan eksekutor C++, mesin TensorRT bawaan, atau spekulasi dua model harus melakukan porting sebelum melakukan upgrade — mulai dengan <code>legacy/tensorrt-backend-removal.md</code>.</li>
+<li><strong>Pelanggaran — default diam dan perubahan perilaku yang dapat mengubah penayangan secara diam-diam</strong> — Tanda CLI eksplisit untuk <code>trtllm-serve</code>/<code>trtllm-eval</code>/<code>trtllm-bench</code> kini menggantikan konfigurasi YAML; Transfer cache KV mendapatkan batas waktu default 60 detik (<code>cache_transceiver_config.kv_transfer_timeout_ms</code>); templat obrolan per permintaan diikutsertakan melalui <code>--allow_request_chat_template</code>; <code>logprobs</code>/<code>prompt_logprobs</code> di atas 100 menaikkan <code>ValueError</code>; <code>/perf_metrics</code> digantikan oleh header <code>X-TRTLLM-return-metrics: 1</code>; dan bidang spekulasi dinamis menjadi <code>acceptance_rate_window_size</code> / <code>acceptance_rate_threshold</code> (ambang batas sekarang menjadi [0,1]). Kompresi halaman dingin NVFP4 tetap nonaktif secara default, namun saat diaktifkan untuk DeepSeek-V4, RoPE berubah menjadi 2FP4 (<code>nvfp4_residual_dim=64</code>) — gunakan <code>skip_rope_quantization=True</code> atau <code>nvfp4_residual_dim=0</code> untuk memulihkan presisi sebelumnya. Audit ini bahkan jika Anda melewatkan migrasi backend besar-besaran.</li>
+<li><strong>Model dan perangkat keras baru — alasan utama untuk meningkatkan</strong> — Menambahkan dukungan pratinjau Rubin (SM107) yang divalidasi pada Vera Rubin, dengan DeepSeek-V4 dan Kimi K3 di sana dan di Blackwell (Kimi K3 multimodal/multi-node; DEP16 memerlukan memori kelas GB300), ditambah Qwen3.5 (Hopper/Blackwell/Rubin, MTP dan NVFP4 di Blackwell), Qwen3.6, Qwen3.8-Flash-Next, MiniMax-M3, GLM-5/5.2, Gemma 4, Nemotron Nano Omni dan Laguna, dan cache awalan untuk hibrida Mamba seperti Qwen3.5 dan Nemotron Super V3. Layak jika model ini atau Vera Rubin menjadi target Anda; lewati jika Anda stabil pada model Hopper saat ini.</li>
+<li><strong>Pelayanan dan kinerja — peningkatan throughput/fitur yang substansial bagi mereka yang selalu mengikuti perkembangan</strong> — Pesan Antropis Baru API (<code>/v1/messages</code>), Respons yang diperluas API, server gRPC, frontend HTTP multi-proses, metrik Prometheus, <code>/start_profile</code>/<code>/stop_profile</code>, <code>/v1/embeddings</code> dan <code>llm.encode()</code>, <code>trtllm-serve</code> menandai <code>--served_model_name</code>/<code>--kv_cache_dtype</code>/<code>--middleware</code>, <code>priority</code> per permintaan, dan fungsi bernama <code>tool_choice</code>. Secara internal: KV Cache Manager V2 diaktifkan secara default untuk sebagian besar keluarga, penjadwalan berbasis awalan diaktifkan secara default, prapemrosesan async/pencarian berkas bebas sinkronisasi, fusi kernel khusus model, backend MoE baru (<code>DENSEGEMM</code>, <code>MEGAMOE_DEEPGEMM</code>, <code>MEGAMOE_CUTEDSL</code>, <code>CUTEDSL_FC12</code> khusus Rubin, <code>MARLIN</code>, NCCL-EP) hingga 2048 ahli, <code>return_routed_experts</code> untuk RL, dan domain lokalitas Rubin NVFP4 diaktifkan secara default (<code>DISABLE_LOCALITY_DOMAINS=1</code> untuk tidak ikut serta).</li>
+<li><strong>VisualGen dan infrastruktur — perluasan permukaan yang besar dengan perubahan ketergantungan yang besar (periksa lingkungan Anda)</strong> — Memperkenalkan VisualGen untuk pembuatan gambar/video melalui <code>trtllm-serve</code> (FLUX.1/2, GLM-Image, Qwen-Image, Wan 2.2, LTX-2, HunyuanVideo 1.5, Cosmos3, MiniMax-H3), dengan dukungan <code>trtllm-eval</code>; peringatan: pos pemeriksaan FLUX.1 yang terkuantisasi secara statis dari NVIDIA Model Optimizer mungkin gagal diinisialisasi (<code>out_channels</code> null). Perubahan platform bersifat luas: gambar dasar <code>nvcr.io/nvidia/pytorch:26.09-py3</code> dan <code>nvcr.io/nvidia/tritonserver:26.09-py3</code>, CUDA 13.4.1, PyTorch 2.14.0, transformator 5.5.4, C++20, set roda dua (PyPI upstream vs <code>pypi.nvidia.com/trtllm_ngcpytorch/</code> untuk NGC), dan TensorRT, ModelOpt, dan ONNX dihilangkan sebagai dependensi. Backend <code>TRITON</code> MoE (<code>TritonFusedMoE</code>, <code>moe_config.backend=&quot;TRITON&quot;</code>) tidak digunakan lagi dan dihapus setelah 3 bulan. Jika Anda bergantung pada deps yang dihapus atau rasa wadah lama, lingkungan anggaran berfungsi; jika tidak, ini adalah peningkatan yang kuat.</li>
+</ul>
+<h3>Fitur Utama dan Peningkatan</h3>
+<ul>
+<li><strong>Dukungan Rubin (Pratinjau)</strong>
+<ul>
+<li>Menambahkan dukungan pratinjau untuk NVIDIA Rubin (SM107), divalidasi pada Vera Rubin.</li>
+<li>Menambahkan dukungan DeepSeek-V4 dan Kimi K3 pada Vera Rubin.</li>
+</ul>
+</li>
+<li><strong>Dukungan Model</strong>
+<ul>
+<li>Menambahkan dukungan DeepSeek-V4 di Blackwell dan Rubin (pratinjau).</li>
+<li>Menambahkan dukungan Kimi K3 pada Blackwell dan Rubin (pratinjau), termasuk penyajian multimodal dan multi-node. Paralelisme data perhatian (DEP16) memerlukan memori GPU kelas GB300.</li>
+<li>Menambahkan dukungan Qwen3.5 di Hopper, Blackwell dan Rubin (pratinjau), termasuk MTP dan NVFP4 di Blackwell, dan dukungan Qwen3.6 dan Qwen3.8-Flash-Next di Blackwell.</li>
+<li>Menambahkan dukungan MiniMax-M3 di Blackwell dan Rubin (pratinjau).</li>
+<li>Menambahkan dukungan GLM-5, GLM-5.2, Kimi-K2.5 dan Step-3.7-Flash di Blackwell.</li>
+<li>Menambahkan dukungan Nemotron Nano Omni pada Hopper dan Blackwell.</li>
+<li>Menambahkan dukungan Gemma 4 di Blackwell, termasuk multimodal.</li>
+<li>Menambahkan dukungan Laguna di Hopper dan Blackwell.</li>
+<li>Menambahkan cache awalan untuk model hybrid Mamba, seperti Qwen3.5 dan Nemotron Super V3.</li>
+</ul>
+</li>
+<li><strong>Fitur</strong>
+<ul>
+<li><strong>Performa:</strong>
+<ul>
+<li>DeepSeek-V4, DeepSeek-V3.2, Qwen3.5, Gemma 4, MiniMax-M3 dan Kimi K3 yang dioptimalkan dengan fusi kernel khusus model.</li>
+<li>Menambahkan lokalisasi domain lokalitas (uGPU) untuk NVFP4 MoE di Rubin, yang menjaga lalu lintas memori tetap lokal untuk setiap GPU mati. Ini diaktifkan secara default; atur <code>DISABLE_LOCALITY_DOMAINS=1</code> untuk menonaktifkannya.</li>
+<li>Mengurangi overhead host dengan prapemrosesan async dan pencarian berkas bebas sinkronisasi, dan mengurangi waktu startup dengan checkpoint read-ahead.</li>
+<li>Menambahkan perhatian kaskade dan pengiriman GEMM BF16 M rendah untuk SM10x.</li>
+</ul>
+</li>
+<li><strong>Pelayanan Terpilah:</strong>
+<ul>
+<li>Menambahkan penjadwalan generasi pertama, perutean afinitas percakapan, pencarian berkas, dan dukungan model hibrida.</li>
+<li>Menambahkan penyajian terpilah untuk Qwen3.8-Flash-Next.</li>
+</ul>
+</li>
+<li><strong>Penguraian Spekulatif:</strong>
+<ul>
+<li>Menambahkan draf DSpark, DFlash, Suffix Automaton, dan PARD.</li>
+<li>Menambahkan pohon dinamis EAGLE3, model draf Eagle 3.1, dan decoding spekulatif dengan LoRA.</li>
+<li>Menambahkan pengambilan sampel penolakan untuk jalur satu model dan penonaktifan otomatis berbasis tingkat penerimaan untuk spekulasi dinamis.</li>
+<li>Menambahkan bobot pemuatan MTP dari pos pemeriksaan mandiri.</li>
+</ul>
+</li>
+<li><strong>Paralelisme dan MoE:</strong>
+<ul>
+<li>Menambahkan DWDP (Paralelisme Data Berat Terdistribusi), memperluas paralelisme konteks Helix, dan router DP perhatian yang sadar cache KV.</li>
+<li>Menambahkan backend <code>DENSEGEMM</code>, <code>MEGAMOE_DEEPGEMM</code>, <code>MEGAMOE_CUTEDSL</code>, <code>CUTEDSL_FC12</code> (khusus Rubin) dan <code>MARLIN</code> MoE.</li>
+<li>Menambahkan backend NCCL-EP dan dukungan hingga 2048 pakar.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Menambahkan Router Replay (<code>return_routed_experts</code>) untuk mengembalikan perutean MoE per token untuk pelatihan RL.
+<ul>
+<li><strong>Tembolok KV:</strong>
+<ul>
+<li>KV Cache Manager V2 dipilih per model dan diaktifkan secara default untuk sebagian besar kelompok model.</li>
+<li>Menambahkan kompresi cache KV (kompresi halaman dingin TriAttention dan NVFP4), cache NVFP4 KV, dan cache disk.</li>
+<li>Menambahkan penggunaan kembali blok per percakapan dan hashing blok KV multimodal yang tepat.</li>
+<li>Menambahkan konektor FlexKV dan LMCache.</li>
+</ul>
+</li>
+<li><strong>Kuantisasi:</strong>
+<ul>
+<li>Menambahkan dukungan linier dan MoE MXFP8 (W8A8), termasuk pos pemeriksaan MXFP8 seperti MiniMax-M3.</li>
+<li>Menambahkan kuantisasi khusus bobot W4A16 NVFP4 melalui Marlin, sehingga pos pemeriksaan NVFP4 berjalan di Hopper dan Ada Lovelace.</li>
+<li>Menambahkan kuantisasi NVFP4 yang dapat disetel.</li>
+<li>Menambahkan dukungan untuk format konfigurasi kuantisasi lama dan ModelOpt 1.x.</li>
+</ul>
+</li>
+<li><strong>Sparse Attention:</strong> Menambahkan kernel decode DSA FP4/FP8, GVR Top-K, Skip Softmax Attention (dengan ketersebaran aktivasi opsional 2:4 di Rubin) dan MiniMax-M3 MSA.</li>
+<li><strong>Pelayanan dan API:</strong>
+<ul>
+<li>Menambahkan Pesan Antropis API (<code>/v1/messages</code>) dan memperluas Respons API.</li>
+<li>Menambahkan server gRPC dan frontend HTTP multi-proses.</li>
+<li>Menambahkan <code>priority</code> per permintaan dan fungsi bernama <code>tool_choice</code> ke API yang kompatibel dengan OpenAI.</li>
+<li>Menambahkan alat <code>auto</code> dan pemilihan parser penalaran, serta parser alat GLM-4.7, GLM-5 dan Laguna.</li>
+<li>Menambahkan metrik Prometheus dan titik akhir pembuatan profil <code>/start_profile</code> dan <code>/stop_profile</code>.</li>
+<li>Menambahkan opsi <code>trtllm-serve</code> <code>--served_model_name</code>, <code>--kv_cache_dtype</code> dan <code>--middleware</code>.</li>
+<li>Menambahkan logprob API Penyelesaian dan penerimaan <code>parallel_tool_calls</code>.</li>
+</ul>
+</li>
+<li><strong>Pengambilan Sampel dan LoRA:</strong>
+<ul>
+<li>Menambahkan <code>min_p</code>, <code>bad_words</code>, penalti pengulangan/frekuensi/kehadiran, opsi pencarian berkas penuh, dan logprob yang diproses ke TorchSampler.</li>
+<li>Menambahkan <code>thinking_token_budget</code> eksperimental untuk model penalaran.</li>
+<li>Menambahkan penyajian multi-LoRA dengan grafik CUDA, LoRA MoE per pakar, dan LoRA FP8 yang padat.</li>
+</ul>
+</li>
+<li><strong>Lainnya:</strong>
+<ul>
+<li>Menambahkan penjadwalan sadar awalan, diaktifkan secara default, untuk menghindari duplikat awalan bersama.</li>
+<li>Menambahkan dukungan Grafik CUDA yang dapat diisi ulang dan dapat dipecahkan, serta masker perhatian khusus di backend perhatian TRTLLM.</li>
+<li>Menambahkan cache encoder multimodal dan grafik CUDA untuk encoder multimodal.</li>
+<li>Menambahkan pembaruan bobot dalam pesawat untuk alur kerja RL.</li>
+<li>Menambahkan jalur cepat <code>/v1/embeddings</code> dan <code>llm.encode()</code> untuk model khusus encoder.</li>
+<li>Menambahkan pemuatan pos pemeriksaan ModelExpress prototipe.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Dokumentasi</strong>
+<ul>
+<li><strong>Panduan Migrasi:</strong> Menambahkan <a href="legacy/tensorrt-backend-removal.md">Panduan migrasi TensorRT Backend Dihapus</a>.</li>
+<li><strong>Panduan Penerapan:</strong> Menambahkan panduan penerapan untuk GLM-5, Kimi K3, MiniMax-M3, Nemotron 3, Qwen3.8-Flash-Next dan Qwen3.8/Qwen3.5.</li>
+<li><strong>Dokumentasi Fitur:</strong> Menambahkan panduan untuk kompresi cache KV, penyematan, ModelExpress, perutean sub-agen, dan model encoder-decoder, serta menyusun ulang panduan instalasi.</li>
+<li><strong>Panduan Pengembang:</strong> Panduan tambahan untuk perhatian yang jarang, kompresi cache KV, telemetri, dan kernel khusus.</li>
+<li><strong>Blog Teknologi:</strong> Blog yang diterbitkan di:
+<ul>
+<li>&quot;<a href="./blogs/tech_blog/blog16_Accelerating_Long_Context_Inference_with_Skip_Softmax_Attention.md">Mempercepat Inferensi Konteks Panjang dengan Skip Softmax Attention</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog17_Sparse_Attention_in_TensorRT-LLM.md">Perhatian Jarang di TensorRT LLM</a>&quot;</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>&quot;<a href="./blogs/tech_blog/blog18_Optimizing_MoE_Communication_with_One_Sided_AlltoAll_Over_NVLink.md">Mengoptimalkan Komunikasi MoE dengan One-Sided AlltoAll Over NVLink</a>&quot;
+<ul>
+<li>&quot;<a href="./blogs/tech_blog/blog19_DWDP_Distributed_Weight_Data_Parallelism_for_High_Performance_LLM_Inference_on_NVL72.md">DWDP: Paralelisme Data Bobot Terdistribusi untuk Inferensi LLM Kinerja Tinggi pada NVL72</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog20_Tuning_CUDA_Graph_Batch_Sizes_for_Higher_Output_Throughput.md">Menyetel Ukuran Batch Grafik CUDA untuk Throughput Output Lebih Tinggi</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog21_Temporal_Correlation_Meets_Sparse_Attention.md">Korelasi Temporal Bertemu Jarang Perhatian: Tebak-Verifikasi-Perbaiki Top-K untuk Blackwell</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog22_Helix_Parallelism_Scaling_Multi_Million_Token_Decoding_with_KV_Cache_Sharding.md">Paralelisme Helix di TensorRT-LLM: Menskalakan Decoding Multi-Juta Token dengan KV Cache Sharding</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog23_Joint_Optimization_of_Agent_Applications_and_TensorRT-LLM.md">Optimasi Bersama Aplikasi Agen dan TensorRT-LLM</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog24_MoE_as_Dense_GEMM.md">MoE sebagai Dense GEMM: Mengoptimalkan Inferensi MoE Latensi Rendah pada NVIDIA Blackwell</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog26_DeepSeek_V4_on_NVIDIA_Blackwell_Model_Specific_and_Agentic_Workload_Optimizations_in_TensorRT-LLM.md">DeepSeek-V4 di NVIDIA Blackwell: Optimasi Beban Kerja Khusus Model dan Agentik di TensorRT LLM</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog27_Evaluating_Agentic_Serving_with_Trace_Replay_and_Job_Level_Metrics.md">Mengevaluasi Pelayanan Agentik dengan Trace Replay dan Metrik Tingkat Pekerjaan</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog29_GVR_V2_Self_Sampling_Exact_TopK_for_Sparse_Attention.md">GVR V2: Pengambilan Sampel Mandiri dan Multi-Thresholding untuk Top-K Tepat Lebih Cepat</a>&quot;</li>
+<li>Blog teknologi 1–9 diubah namanya menjadi <code>blog01</code>–<code>blog09</code>, dan tautan ke nama file lama telah diperbarui.</li>
+</ul>
+</li>
+</ul>
+<h3>VisualGen</h3>
+<p>VisualGen adalah solusi vertikal baru di TensorRT-LLM untuk model pembuatan gambar dan video. Ini disajikan melalui <code>trtllm-serve</code> bersama dengan inferensi LLM. Lihat <a href="models/visual-generasi.md">dokumentasi VisualGen</a> untuk detailnya.</p>
+<ul>
+<li><strong>Model</strong>
+<ul>
+<li>Menambahkan model pembuatan gambar: FLUX.1, FLUX.2, GLM-Image dan Qwen-Image, termasuk Qwen-Image-Edit dan Qwen-Image-Layered.</li>
+<li>Menambahkan model pembuatan video: Wan 2.2 (termasuk 5B TI2V dan FastWan), LTX-2, HunyuanVideo 1.5, Cosmos3 dan MiniMax-H3.</li>
+</ul>
+</li>
+<li><strong>Fitur</strong>
+<ul>
+<li>Menambahkan titik akhir pembuatan gambar, pengeditan gambar, dan pembuatan video di <code>trtllm-serve</code>.</li>
+<li>Menambahkan tensor, konteks dan paralelisme CFG, kuantisasi NVFP4 dan FP8, grafik CUDA, dan runtime LoRA.</li>
+<li>Menambahkan cache TeaCache dan Cache-DiT, perhatian yang jarang, dan backend perhatian FlashAttention 4, FlashInfer dan cuDNN.</li>
+<li>Menambahkan pipa <code>trtllm-eval</code> untuk model VisualGen.</li>
+</ul>
+</li>
+<li><strong>Dokumentasi</strong>
+<ul>
+<li><a href="https://nvidia.github.io/TensorRT-LLM/examples/visual_gen_examples.html">Contoh VisualGen</a></li>
+<li>Blog teknologi yang diterbitkan di:
+<ul>
+<li>&quot;<a href="./blogs/tech_blog/blog25_Scaling_Video_Generation_Across_NVL72_Rack_with_TensorRT-LLM.md">Menskalakan Pembuatan Video di Rak NVL72 dengan TensorRT-LLM</a>&quot;</li>
+<li>&quot;<a href="./blogs/tech_blog/blog28_Accelerating_Video_Generation_with_GEMM_Quantization_Attention_Quantization_and_Skip_Softmax_Attention_in_TensorRT-LLM.md">Mempercepat Pembuatan Video dengan Kuantisasi GEMM, Kuantisasi Perhatian, dan Lewati Perhatian Softmax di TensorRT-LLM</a>&quot;</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Masalah Umum</strong></li>
+<li>Pos pemeriksaan FLUX.1 yang dikuantisasi secara statis dan diekspor oleh NVIDIA Model Optimizer mungkin gagal diinisialisasi karena konfigurasi transformator yang diekspor menyetel <code>out_channels</code> ke nol.</li>
+</ul>
+<h3>Perubahan Infrastruktur</h3>
+<ul>
+<li>Gambar dasar Docker untuk TensorRT-LLM diperbarui menjadi <code>nvcr.io/nvidia/pytorch:26.09-py3</code>.</li>
+<li>Gambar dasar Docker untuk TensorRT-LLM Backend diperbarui ke <code>nvcr.io/nvidia/tritonserver:26.09-py3</code>.</li>
+<li>Versi CUDA Toolkit yang bergantung diperbarui ke 13.4.1.</li>
+<li>Versi PyTorch publik yang bergantung diperbarui ke 2.14.0.</li>
+<li>Python 3.10 dan 3.12 didukung.</li>
+<li>TensorRT LLM kini menyediakan dua set roda Python siap pakai, masing-masing kompatibel dengan build PyTorch berbeda:
+<ul>
+<li>PyTorch publik hulu: roda dihosting di PyPI.</li>
+<li>Kontainer NGC PyTorch: roda dilepaskan melalui https://pypi.nvidia.com/trtllm_ngcpytorch/.</li>
+</ul>
+</li>
+<li>TensorRT, NVIDIA ModelOpt, dan ONNX tidak lagi bergantung pada TensorRT-LLM.</li>
+<li>Versi trafo dependen diperbarui ke 5.5.4.</li>
+<li>Versi dependen flashinfer-python diperbarui ke 0.6.18.</li>
+<li>Versi triton dependen diperbarui ke 3.8.0.</li>
+<li>Versi NCCL yang bergantung diperbarui ke 2.31.2.</li>
+<li>Versi NIXL yang bergantung diperbarui ke 1.4.0.</li>
+<li>Versi UCX yang bergantung diperbarui ke 1.22.</li>
+<li>Versi CUTLASS yang bergantung diperbarui ke 4.4.2.</li>
+<li>Versi xgrammar yang bergantung diperbarui ke 0.1.32.</li>
+<li>Standar C++ diperbarui ke C++20.</li>
+</ul>
+<h3>API Perubahan</h3>
+<ul>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] backend TensorRT dihapus.</strong>&lt;/span&gt; PyTorch adalah satu-satunya backend. <code>trtllm-build</code>, <code>TrtLlmArgs</code>, <code>BuildConfig</code>, <code>MedusaDecodingConfig</code>, <code>LookaheadDecodingConfig</code>, <code>trtllm-bench build</code> dan <code>trtllm-bench --engine_dir</code> dihapus. Lihat <a href="legacy/tensorrt-backend-removal.md">panduan migrasi</a>.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] API Executor dan runtime C++ lama dihapus.</strong>&lt;/span&gt; C++ <code>Executor</code> API, API runtime dan batch-manager lama, serta opsi build <code>cpp_only</code> dihapus.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Model backend Triton bermesin TensorRT dihapus.</strong>&lt;/span&gt; Hanya model Triton <code>llmapi</code> yang tersisa.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] TRTLLMSampler dihapus.</strong>&lt;/span&gt; <code>TorchSampler</code>, yang memerlukan FlashInfer, adalah satu-satunya sampler. Argumen <code>sampler_type</code> diabaikan dengan peringatan, dan <code>disable_flashinfer_sampling</code> dihapus.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Dekode spekulatif dua model dihapus.</strong>&lt;/span&gt; Bidang <code>eagle3_one_model</code> dan <code>mtp_eagle_one_model</code> dihapus; menggunakan implementasi satu model.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] AutoDeploy, Star Attention, dan WIDEEP dihapus.</strong>&lt;/span&gt; AutoDeploy dan Star Attention dihapus, dan backend WIDEEP MoE tidak dapat dipilih lagi.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Flag CLI menggantikan konfigurasi YAML.</strong>&lt;/span&gt; Flag <code>trtllm-serve</code>, <code>trtllm-eval</code>, dan <code>trtllm-bench</code> eksplisit kini lebih diutamakan daripada nilai konfigurasi YAML.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Batas waktu transfer cache KV defaultnya adalah 60 detik.</strong>&lt;/span&gt; Sebelumnya tidak ada batas waktu; atur dengan <code>cache_transceiver_config.kv_transfer_timeout_ms</code>.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Templat obrolan per permintaan dapat disertakan.</strong>&lt;/span&gt; Aktifkan dengan <code>trtllm-serve --allow_request_chat_template</code>.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Logprob dibatasi hingga 100.</strong>&lt;/span&gt; Nilai <code>logprobs</code> atau <code>prompt_logprobs</code> yang lebih besar akan menaikkan <code>ValueError</code>.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] <code>/perf_metrics</code> endpoint dihapus.</strong>&lt;/span&gt; Gunakan header permintaan <code>X-TRTLLM-return-metrics: 1</code> sebagai gantinya.</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Bidang spekulasi dinamis diganti namanya.</strong>&lt;/span&gt; Gunakan <code>acceptance_rate_window_size</code> dan <code>acceptance_rate_threshold</code>; ambang batas sekarang menjadi tingkat penerimaan di [0, 1].</li>
+<li>&lt;span style=&quot;color: red&quot;&gt;<strong>[BREAKING CHANGE] Opsi yang tidak berlaku dihapus.</strong>&lt;/span&gt; Ini termasuk Eagle <code>choices</code> dan <code>trtllm-serve --fail_fast_on_attention_window_too_large</code>.</li>
+<li>Kompresi halaman dingin NVFP4 tetap ikut serta dan dinonaktifkan secara default. Saat diaktifkan untuk DeepSeek-V4, NoPE menggunakan NVFP4 dan RoPE sekarang defaultnya adalah 2FP4 (<code>nvfp4_residual_dim=64</code>). Atur <code>skip_rope_quantization=True</code> untuk menjaga RoPE pada presisi aslinya, seperti sebelumnya, atau <code>nvfp4_residual_dim=0</code> untuk menggunakan NVFP4 tunggal. Jenis cache KV GPU aktif tidak berubah. Lihat <a href="">contoh kompresi halaman dingin NVFP4</a>.</li>
+<li><strong>[DEPRECATION]</strong> Backend TRITON MoE (<code>TritonFusedMoE</code>, <code>moe_config.backend=&quot;TRITON&quot;</code>) tidak digunakan lagi mulai TensorRT-LLM 1.3 (2026-09) dan akan dihapus setelah periode migrasi 3 bulan. Perannya yang tersisa hanyalah keunggulan performa sederhana untuk GPT-OSS di Hopper dengan <code>W4A16_MXFP4</code> — konfigurasi tunggal <code>AUTO</code> ditetapkan menjadi TRITON, dan format yang digunakan oleh pos pemeriksaan MXFP4 GPT-OSS pada SM90. Seiring dengan berkembangnya rangkaian model dan platform yang didukung, jalur MoE dengan satu skenario tidak lagi sebanding dengan biaya pemeliharaannya. <code>moe_config.backend=&quot;CUTLASS&quot;</code> menggantikannya secara fungsional di Hopper: ia melayani <code>W4A16_MXFP4</code> di SM90 bersama dengan jalur per-tensor BF16 dan FP8 yang tidak terkuantisasi, dan resolusi backend MoE sudah menurun secara otomatis ketika TRITON mendeclines sebuah lapisan. Selama periode migrasi, TRITON terus bekerja dan mencatat peringatan satu kali. Lihat <a href="https://github.com/NVIDIA/TensorRT-LLM#deprecation-policy">kebijakan penghentian penggunaan</a>.</li>
+<li><strong>[DEPRECATION]</strong> Opsi <code>trtllm-serve</code> <code>--backend</code>, <code>--moe_cluster_parallel_size</code> dan <code>--metrics-log-interval</code>, serta opsi <code>trtllm-eval</code> <code>--backend</code>, tidak digunakan lagi.</li>
+<li><strong>[DEPRECATION]</strong> <code>TorchCompileConfig.enable_piecewise_cuda_graph</code> dan <code>capture_num_tokens</code>, <code>MTPDecodingConfig.num_nextn_predict_layers</code>, dan <code>perf_metrics_max_requests</code> tidak digunakan lagi.</li>
+<li><strong>[DEPRECATION]</strong> Penyajian terpilah tanpa <code>internal_request_auth_key</code> tidak digunakan lagi. Tetapkan kunci yang sama di konfigurasi server terpilah dan setiap konfigurasi pekerja.</li>
+<li>Telemetri penggunaan diaktifkan secara default. Untuk menyisih, setel <code>TRTLLM_NO_USAGE_STATS=1</code> atau <code>DO_NOT_TRACK=1</code>, teruskan <code>--no-telemetry</code> ke CLI, atau setel <code>telemetry_config=TelemetryConfig(disabled=True)</code> di LLM API. Lihat <a href="developer-guide/telemetry.md">panduan telemetri</a>.</li>
+<li>GPT-OSS default ke backend TRTLLM MoE di Blackwell.</li>
+<li><code>TorchCompileConfig.max_num_streams</code> sekarang defaultnya adalah 3, bukan 1.</li>
+</ul>
+<h3>Memperbaiki Masalah</h3>
+<ul>
+<li><strong>Pelayanan Terpilah:</strong>
+<ul>
+<li>Memperbaiki masalah paralelisme pipa konteks dan paralelisme tensor pembangkitan, masalah umum di 1.2.</li>
+<li>Memperbaiki hang dengan penggunaan kembali blok setelah penggusuran dan transfer KV asinkron khusus gen.</li>
+<li>Memperbaiki kesalahan pada satu peringkat yang menyebabkan semua peringkat generasi mogok.</li>
+</ul>
+</li>
+<li><strong>Perhatian:</strong>
+<ul>
+<li>Memperbaiki akses memori ilegal ketika <code>max_seq_len</code> melebihi <code>max_position_embeddings</code>.</li>
+<li>Memperbaiki kondisi balapan XQA, akurasi penurunan perhatian, dan jendela geser akses memori ilegal.</li>
+<li>Memperbaiki akurasi FP8 dengan Skip Softmax Attention.</li>
+<li>Memperbaiki akses memori ilegal DeepSeek-V3.2 dengan grafik CUDA dan pembongkaran cache KV host.</li>
+</ul>
+</li>
+<li><strong>Dekode Spekulatif:</strong> Memperbaiki kerusakan EAGLE3 pada Qwen3-235B-A22B NVFP4 dan kerusakan MTP pada Nemotron Super di Hopper.</li>
+<li><strong>KV Cache:</strong> Memperbaiki kehilangan akurasi dengan VSWA dan penggunaan kembali blok, serta penghitung blok bebas korupsi dengan offload host.</li>
+<li><strong>Paralelisme Saluran Pipa:</strong> Memperbaiki hang dengan MTP, decoding terpandu, dan penghentian eksekutor.</li>
+<li><strong>MoE:</strong> Memperbaiki DeepEP hang yang disebabkan oleh pengumpulan sampah non-deterministik.</li>
+<li><strong>Kernel:</strong> Memperbaiki akurasi presisi campuran Qwen2.5, akurasi AllReduce dua-shot, dan output GEMM NaN skala blok FP8.</li>
+<li><strong>Pengambilan Sampel:</strong> Memperbaiki <code>ignore_eos</code> yang menyembunyikan token yang salah di TorchSampler, dan parameter pengambilan sampel NaN kini ditolak.</li>
+<li><strong>Umum:</strong> Memperbaiki kerusakan pencarian berkas encoder-decoder dan kesalahan kehabisan memori pada banyak adaptor LoRA atau selama prefetch pos pemeriksaan.</li>
+</ul>
+<h3>Masalah Umum</h3>
+<ul>
+<li>Kimi-K3 NVFP4 mungkin gagal memuat tokenizernya dengan versi transformator yang dibundel.</li>
+<li>Dalam penyajian terpilah dengan decoding spekulatif DSpark, rancangan cache KV tidak ditransfer ke pekerja pembangkitan, sehingga menurunkan tingkat penerimaan. Penyajian gabungan tidak terpengaruh.</li>
+<li>GLM-5.2 NVFP4 pada GB200 (TP=8, DP perhatian dinonaktifkan) mungkin mengalami segfault selama pemanasan ketika <code>max_num_tokens</code> lebih besar dari 4096. Pertahankan <code>max_num_tokens</code> pada 4096 atau lebih rendah.</li>
+<li>Penyajian terpilah Nemotron-3-Super-120B-A12B FP8 pada B300 mungkin gagal ketika konkurensi melebihi ukuran batch maksimum.</li>
+<li>Penyajian Qwen3-32B-FP8 yang terpilah pada B300 dapat menghasilkan output yang salah.</li>
+<li>Titik akhir <code>/v1/responses</code> memiliki kesenjangan kompatibilitas dengan beberapa format input, acara streaming, kelanjutan percakapan, dan panggilan alat (Qwen3, GPT-OSS).</li>
+<li>Model encoder-decoder dengan cache FP8 KV dapat menguasai kumpulan cache KV cross-attention, menyebabkan akses memori ilegal atau output salah.</li>
+<li>Qwen3-32B dengan TP=4 di AWS p4d (A100) dapat melakukan segfault selama pemanasan autotuner ketika plugin <code>aws-ofi-nccl</code> diaktifkan.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/NVIDIA/TensorRT-LLM">NVIDIA/TensorRT-LLM</a> · <code>v1.3.0</code> · 20-11-2026 · <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/tensorrt-llm/1.2.1"> <span class="k">Sebelumnya →</span> <span class="t">v1.2.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span>NVIDIA/TensorRT-LLM</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class="lv3">Fitur Utama dan Peningkatan</a><a href="#" class="lv3">VisualGen</a><a href="#" class="lv3">Perubahan Infrastruktur</a><a href="#" class="lv3">API Perubahan</a><a href="#" class="lv3">Memperbaiki Masalah</a><a href="#" class="lv3">Masalah Umum</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/tensorrt-llm/1.3.0" aria-current="true"> <span class="v">v1.3.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.1"> <span class="v">v1.2.1</span> <span class="d">26-04-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.0"> <span class="v">v1.2.0</span> <span class="d">26-03-12</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.1.0"> <span class="v">v1.1.0</span> <span class="d">25-12-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.0.0"> <span class="v">v1.0.0</span> <span class="d">25-09-24</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.21.0"> <span class="v">v0.21.0</span> <span class="d">25-08-04</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.20.0"> <span class="v">v0.20.0</span> <span class="d">25-06-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.19.0"> <span class="v">v0.19.0</span> <span class="d">25-05-09</span> </a> </li> </ul> <a href="/id/releases/tensorrt-llm" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

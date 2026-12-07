@@ -1,0 +1,835 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice. open_session for a remote create, open, or fork now goes on the endpoint dialer (a fresh connection per call, closed once it settles), instead of sharing…"><meta property="og:url" content="https://www.stags.cn/id/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.73/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.73/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.73/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.73/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.73/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.73/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.73/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.73/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.73/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.73/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.73/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.73/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.73/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.73/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.73/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.73/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.73/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.73/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.73/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.73/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.73/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.73/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.73/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.73/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.73/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.73/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.73/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.73/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.73/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.73/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.73/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.73/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.73/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>12323 kata-kata · 57 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>16 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Sumber</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-openagent/5.1.73/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/oh-my-openagent/5.1.73/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-agen terbuka saya v5.1.73</h1>
+<p><strong>Tampilan sesi jarak jauh berhenti menerima setiap delta yang dialirkan dua kali.</strong> <code>open_session</code> untuk pembuatan, pembukaan, atau fork jarak jauh kini berjalan di dialer titik akhir (koneksi baru per panggilan, ditutup setelah selesai), alih-alih berbagi koneksi berumur panjang yang digunakan <code>session.attach</code> berikutnya; pembukaan pada koneksi bersama telah melampirkan koneksi mesin yang didelegasikan host ke sesi tersebut juga, sehingga mesin menulis setiap delta dua kali. Koneksi yang dipinjamkan oleh penelepon sekarang disebut dipinjam, sehingga satu koneksi bersama CLI tetap bertahan saat terbuka. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>, mengadopsi <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a> oleh @surlymochan)
+<strong>Sesi pertama pada perangkat yang baru diaktifkan kini memulai sinkronisasi memori.</strong> Sinkronisasi biasanya dimulai sebelum repositori memori ada, gagal menulis pengikatan spasi, mencatat &quot;sinkronisasi memori gagal dimulai&quot; dan tidak pernah mencoba lagi; sekarang menunggu repositori dan memulai dengan sendirinya setelah penulisan memori pertama membuatnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>, perbaikan #13486) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Sinkronisasi memori menghapus akun desktop yang diganti dengan bersih.</strong> Saat desktop dipindahkan ke akun lain tanpa mengumumkan penghentian, mesin membuka akun baru tetapi membiarkan akun lama tetap hidup: ia terus mendengarkan di saluran desktop dan sesi sinkronisasi terbukanya tidak berakhir. Akun lama sekarang berakhir segera setelah mesin melihatnya tidak lagi aktif, yang juga mengakhiri sesinya. Dalam Pekerja sesi, operasi dimulai tepat sebelum desktop dihentikan, akunnya tidak dapat lagi mengembalikan pegangan dari akun lama. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>, tindak lanjut dari #13327 dan #13329) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO siap dimuat di sisi alat dari sesi terpisah: gerbang startup cat pertama dideklarasikan untuk sisi loop agen, sehingga sisi alat tidak pernah mendaftarkan penangan tersebut, dan di sisi alat, pekerjaan startup yang ditangguhkan akan langsung dijalankan alih-alih menunggu cat yang tidak pernah datang; sesi lokal mendaftar persis seperti sebelumnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Penggunaan komputer siap untuk sisi alat dari sesi terpisah: kontrol latar depan dicabut, dan sesi mesin berakhir, ketika jalannya sesi yang menahannya berakhir atau sesi tersebut ditutup, melalui siklus hidup sesi itu sendiri, bukan peristiwa loop; sesi lokal berperilaku persis seperti sebelumnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Menambahkan bukti yang dapat dieksekusi bahwa penggunaan komputer mengembalikan satu tangkapan layar per panggilan alat, di bawah batasan pengambilan hari ini dan tidak berubah di seluruh sisi alat pada sesi terpisah; tidak ada perubahan perilaku. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Penggunaan komputer siap untuk sisi alat dari sesi terpisah: di sana, kontrol latar depan mengikuti pengaturan exec perangkat itu sendiri (ditolak sampai exec diaktifkan pada perangkat itu, kemudian diberikan ke sesi mana pun tanpa konfirmasi per sesi); sesi lokal menyimpan konfirmasi hari ini dengan tepat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Penggunaan komputer siap untuk sisi alat dari sesi terpisah: sesi berbagi satu perangkat mengambil latar depannya satu per satu, dan hanya pemegangnya yang dapat melepaskannya; sesi lokal berperilaku persis seperti sebelumnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Penggunaan komputer siap untuk sisi alat dari sesi terpisah: izin OS yang hilang (Perekaman Layar, Aksesibilitas) yang muncul dilaporkan ke sesi yang memiliki panggilan, satu kali per izin, tanpa penanda sesi di sisi itu; sesi lokal berperilaku persis seperti sebelumnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Penggunaan komputer v3: kontrak hasil menolak tanda terima berdasarkan pengiriman yang belum diverifikasi dan jenis alasan penolakan.</strong> <code>ActionReport</code> yang membawa tanda terima konsumsi berdasarkan <code>not_delivered</code>, <code>delivered_unverified</code>, atau <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a>) kini ditolak, baik saat dibuat maupun saat diurai dari kabel. Alasan penolakan backend adalah tipe <code>Reason</code> tertutup, jadi alasan salah ketik adalah kesalahan kompilasi. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: tugas regresi bangku penggunaan komputer membandingkan bangku desktop dengan basis dan gagal pada regresi p50 di atas 30%; ini berjalan setiap malam terhadap tag rilis terbaru dan pada pengiriman manual, bukan pada permintaan penarikan. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+<strong>Pertanyaan atau persetujuan yang diajukan sesi jarak jauh kini menjangkau setiap <code>omo remote attach</code> yang ada di dalamnya, tidak hanya yang mengirim perintah.</strong> UI terminal menampilkan permintaan dan mengirimkan jawaban Anda kembali berdasarkan id permintaannya, seperti yang telah terjadi pada perintah yang Anda kirimkan sendiri, dan menolaknya ketika perangkat lain menjawabnya terlebih dahulu. Input rahasia atau persetujuan hibah masih ditampilkan hanya di terminal yang promptnya memunculkannya. Permintaan yang telah menunggu ketika Anda memasang, atau diajukan ketika tautan relai tidak aktif, ditampilkan juga, dan permintaan yang diselesaikan selama jeda relai diabaikan setelah penyambungan kembali (#13474). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Templat dan referensi rencana ulw-plan, langkah dekomposisi ulw-execute, dan agen referensi dan rencana ulw-loop edisi Codex tidak lagi mengatakan &quot;target 5-8 per gelombang; kurang dari 3 berarti pemisahan yang kurang&quot;. Gelombang disesuaikan dengan tugas-tugas yang independen satu sama lain. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>Deskripsi daftar keterampilan massal-ulw sekarang mengatakan bahwa ukuran grafik disesuaikan dengan permintaan dengan satu putaran per fase, cocok dengan badan keterampilan yang ditulis ulang; tidak lagi dikatakan bahwa setiap tahapan fase ditentukan terlebih dahulu dalam satu kali proses. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>ulw-loop tidak lagi memberi tahu sasaran HEAVY untuk menargetkan 5-8 tugas per gelombang atau menganggap kurang dari 3 sebagai pembagian yang kurang; gelombang disesuaikan dengan tugas-tugas yang independen satu sama lain. Riset massal memberikan node utama file handoff dan penandaan sumber yang sama dengan node panen, dan kedua edisi ulw-research menjadikan pengurang irisan bersyarat seperti yang dilakukan referensi perencanaan massal-ulw. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>mass-ulw sekarang mengukur grafik alur kerja sesuai permintaan: grafik kecil secara default, node verifikasi hanya ketika pemeriksaan akhir terlalu panjang untuk dijalankan secara inline, rantai per item alih-alih node tinjauan antar gelombang, dan penelitian massal yang dimulai dari sudut yang dimiliki topik, bukan lantai sudut 60. Keterampilan dan referensi perencanaannya ditulis ulang dan lebih pendek sekitar seperempat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>Internal: mesin palsu dan rangkaian pengujian layanan desktop sekarang menjadi ekspor paket <code>./testing</code> dari <code>senpi-desktop-service</code>, dan pengujian penggunaan komputer di <code>omo-senpi</code> dan <code>senpi-desktop-tool</code> mengimpornya dari sana alih-alih jalur relatif ke pohon pengujiannya. Tidak ada perubahan bagi pengguna. (perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>Sinkronisasi memori: pengujian sekarang mencakup head jarak jauh yang tiba di aliran saat siklus sinkronisasi sedang berjalan dan tidak diterapkan olehnya, sehingga mesin harus menjalankan tepat satu siklus lagi untuk mengambilnya; bangun yang hilang di sana sekarang gagal dalam ujian. Tidak ada perubahan perilaku. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>Sesi jarak jauh kini diaktifkan secara default. Saat <code>omo login</code> selesai, ia akan mengaktifkannya untuk perangkat ini dan menyatakannya dalam satu baris (&quot;Remote aktif untuk perangkat ini: perangkat lain yang masuk dapat menjangkaunya. Matikan: omo nonaktifkan jarak jauh&quot;), dan setiap omo memulai membuat perangkat tetap siap. <code>omo remote disable</code> mematikannya dan mengingatnya, jadi <code>omo login</code> selanjutnya atau permulaan omo tidak menyalakannya lagi; <code>omo remote enable</code> menyalakannya kembali (#13594). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>pengujian API lokal-layanan-inti perangkat gagal ketika omo mulai mengirim jenis permintaan yang tidak memiliki baris balasan dalam pengujian decoding LA21 atau yang pemilik pengujian kesesuaian masih mencantumkan sebagai belum terlayani (#13491). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code>, alat thread dan sinkronisasi memori menggunakan lokal-API client milik layanan perangkat, vendored byte demi byte dari omo-relay-daemon (utama setelah #1115, ditambah toleransi sisi baca dari omo-relay-daemon#1130), bukan salinan yang diedit secara manual; pengujian penjagaan menjaga client dan pabrik koneksi di belakang lapisan layanan perangkat (#13475). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Fanout yang gagal secara keseluruhan (target tidak diketahui atau ambigu, opsi tidak valid, target duplikat di bawah <code>dedup: &quot;reject&quot;</code>) dan target yang berjalan melewati <code>timeoutMs</code> mendapatkan kesalahan ketik yang sama, dan <code>resultOf</code> yang gagal memberi nama permintaan alih-alih memperlakukan op id-nya sebagai perangkat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Akun perangkat yang dikirimkan, layanan perangkat, sinkronisasi memori, bangun, thread client dan bundel bunshin, serta modul masuk peluncur omo-ai (<code>omo login</code> / <code>logout</code> / <code>whoami</code>), dibangun kembali dari sumbernya saat ini, sehingga plugin dan peluncur yang dirilis tidak lagi ketinggalan kode yang digabungkan ke dalam dev. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>Bundel thread client dan thread SDK yang dikirimkan sekarang membawa perubahan model hanya sesi dari #13494, jadi mengganti model sesi jarak jauh tidak lagi menulis ulang model default perangkat target dalam build yang dirilis. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>Memori: pesaing yang memulihkan kunci dari pemilik yang mati tidak lagi gagal ketika file kunci tersebut sudah hilang pada saat ia menghapusnya (terlihat di Windows, di mana pengawas refleksi memori kemudian gagal masuk). Kesalahan penghapusan lainnya masih muncul. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>Operasi perangkat yang dijalankan melalui armada SDK yang dibundel (<code>bunshin</code> dalam sel eval) sekarang gagal dengan kesalahan yang diketik, <code>{ code, message, next_action }</code> seperti alat thread, bukan kalimat transportasi internal. Pesan tersebut memberi nama operasi dan perangkat, dan kode tersebut memberitahukan argumen yang salah (<code>invalid_arguments</code>) selain perangkat offline (<code>device_offline</code>), penolakan kebijakan (<code>scope_denied</code>), dan koneksi yang terputus (<code>transport_closed</code>). Kode hasil operasi relai tidak berubah dan membawa <code>uncertain</code> ketika perangkat mungkin telah menjalankan operasi. Kesalahan &quot;tidak ada transportasi&quot; dan koneksi yang gagal sekarang menunjukkan apa yang harus dilakukan selanjutnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>Penggunaan komputer di X11 tidak lagi melaporkan latar belakang click, gulir, seret, ketik, atau akord kunci seperti yang dikirimkan saat aplikasi target menghilangkan input sintetis (aplikasi GTK 3/4, Qt, LibreOffice, Chromium, Electron, dan Firefox yang kelas jendelanya tidak menyebutkan toolkit, dan xterm, yang pengaturan <code>allowSendEvents</code>-nya tidak dapat dibaca oleh aplikasi lain). Input latar belakang sekarang hanya masuk ke aplikasi yang toolkitnya diketahui menerimanya (aplikasi Xt dan Motif selain xterm, Tk); aplikasi lain mana pun ditolak sebelum apa pun dikirim, dengan tindakan elemen dan pengiriman latar depan ditawarkan sebagai langkah berikutnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>, alamat <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>Pada Windows, input keyboard latar belakang yang menahan Ctrl, Alt, Shift, atau Win saat tombol lain turun kini ditolak dengan <code>BackgroundUnavailable</code> dan tidak ada yang terkirim, alih-alih dilaporkan terkirim saat aplikasi hanya menerima kunci kosong. Ini mencakup akord kunci seperti <code>ctrl+k</code>, tombol terikat dan penahan mouse dengan tombol tersebut, dan satu karakter yang tipe tata letak keyboardnya dengan Shift atau AltGr (misalnya <code>K</code>, atau <code>@</code> pada tata letak Jerman). Kirimkan dengan <code>delivery: &quot;foreground&quot;</code> atau gunakan tindakan aksesibilitas. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>Di Linux, <code>desktop.elementAt(x, y)</code> alat komputer kini mengembalikan elemen di bawah titik, seperti tombol Tekan jendela GTK, dan bukan akar jendela tanpa judul <code>filler</code> di setiap titik. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>Dengan jawaban uji coba nyata, pemeriksaan bahwa suatu elemen tidak tercakup sebelum tindakan aksesibilitas sekarang juga berfungsi di Linux: elemen lain dari jendela yang sama di pusat target menolak tindakan dengan <code>occluded</code>, seperti pada macOS. Turunan target itu sendiri, seperti baris daftar yang lebih lebar dari area pandang daftar, tidak pernah dihitung sebagai menutupinya, pada platform mana pun tempat backend dapat membandingkan elemen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)</li>
+<li>Memori yang sudah disimpan oleh dua perangkat sebagai teks yang sama, misalnya file default di setiap memori dimulai, tidak lagi muncul dua kali setelah perangkat mulai menyinkronkan satu ruang. Perangkat yang bergabung dengan suatu ruang kini menggabungkan salinan filenya sendiri ke dalam baris demi baris yang dibagikan, menjaga setiap baris dari keduanya dan baris yang dibagikan satu kali. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>Spesifikasi peluncuran yang tidak mencantumkan ekstensi kini memberi hostnya id build runtime yang sama seperti prediksi <code>omo host ensure</code>. Biner yang dikompilasi masih menambahkan folder pluginnya sendiri ke baris perintah host tersebut, sehingga kedua id tidak setuju untuk spesifikasi seperti itu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>Memori dalam folder tanpa git remote, dan memori dari sesi di luar proyek apa pun, kini disinkronkan antara perangkat yang Anda masuki melalui satu ruang default akun alih-alih tetap berada di perangkat yang menulisnya. Repositori yang memiliki ruang per perangkatnya sendiri berpindah ke ruang akun satu kali dan mengirimkan memorinya ke sana. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)</li>
+<li>Host biner <code>omo</code> yang dikompilasi mulai sekarang melaporkan id build runtime yang sama dengan <code>omo host ensure</code> yang memulainya. Biner menambahkan folder pluginnya sendiri ke baris perintah host di atas spesifikasi peluncuran, jadi tanpa spesifikasi, atau dengan salinan spesifikasi, host dan CLI tidak setuju: aplikasi desktop menilai mesinnya sendiri memiliki ketidakcocokan build dan setiap host pengganti serah terima keluar. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>Rangkaian pengujian trust omo-asli tidak lagi gagal ketika <code>TMPDIR</code> dari pelari pengujian dapat ditulis oleh grup: masing-masing rangkaian sekarang dijalankan dengan direktori sementara privat yang diterima tahap trust (#13697). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li><code>omo remote open --model</code> sekarang menyetel model pada sesi yang baru saja dibuat meskipun ID tahan lamanya berbeda dari kunci daftar relainya. Kirim, modelkan, interupsi, tutup, dan lampirkan, terima ID tahan lama yang dikembalikan oleh <code>open --json</code> dan <code>&lt;device&gt;/&lt;session&gt;</code>; ID tahan lama adalah identitas kanonik yang terdokumentasi. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li><code>omo remote</code> sekarang mencetak pesan penyimpanan kredensial itu sendiri ketika tidak dapat membaca proses masuk Anda, seperti petunjuk <code>omo account forget</code> untuk proses masuk yang disimpan tidak valid atau catatan bahwa penyimpanan kredensial OS terkunci atau tidak dapat dijangkau, bukan hanya pemberitahuan umum. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li><code>omo remote wake --help</code> sekarang memberikan nilai default sebenarnya dari sakelar: bangun menyala kecuali Anda mematikannya. Dikatakan &quot;mati kecuali dihidupkan&quot;, yang tidak pernah cocok dengan layanan perangkat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>Sebuah host sesi mulai tidak lagi waktunya habis ketika penyelianya atau anak hostnya harus menjalankan ulang mesin langkah trust: menjalankan kembali menjaga pipa permulaan yang dibaca oleh peluncur, daripada kehilangannya dan melaporkan batas waktu <code>supervisor_bootstrap</code> / <code>host_bootstrap</code> untuk host yang sehat (#13622). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>Gerbang thread: daemon omo mendaftarkan direktori agen perangkat ini saat start-up bahkan ketika senpi melaporkan registri titik akhirnya sebagai jalur relatif atau tidak normal. Ia jatuh kembali ke direktori agen peluncur dengan satu peringatan alih-alih tidak mendaftarkan apa pun (#13604). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Memori tetap bekerja setelah hot reload ekstensi, misalnya ketika <code>SKILL.md</code> yang ditonton berubah (#13098). Ekstensi yang dimuat ulang tidak lagi gagal mendaftarkan memori dengan <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>omob dev membangun bundel satu mesin senpi lagi: pembangunan menghubungkan mesin yang dibuat sumber hanya pada root sementara omo-native, omo-senpi, senpi-task dan omo-opencode menyimpan salinan registri, sehingga hand-off trust hilang dan setiap waktu mulai host sesi terkoordinasi habis di <code>supervisor_bootstrap</code> (#13620). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li><code>thread_set_model</code>, <code>omo remote model</code> dan <code>omo remote open --model</code> mengubah model default perangkat target bersama dengan sesinya. Rekor mesin sekarang membawa <code>scope: &quot;session&quot;</code>, jadi hanya sesi yang ditangani yang beralih model. <code>thread_set_reasoning</code> juga tidak lagi menulis ulang level yang diingat perangkat untuk modelnya; itu hanya mengubah level sesi itu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li><code>omo remote send</code> yang menunggu tidak lagi melaporkan gilirannya sebagai terputus karena proses sebelumnya pada sesi yang sama terganggu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li><code>omo remote send</code> yang menunggu tidak lagi mencetak jawaban giliran dua kali ketika jawabannya dialirkan dan sudah disimpan dalam transkrip: transkrip yang dibaca tidak dicetak setelah aliran mencetak teks giliran ini. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li><code>omo remote send</code> yang menunggu tidak lagi mencetak jawaban pesan identik sebelumnya sebagai miliknya ketika proses sebelumnya selesai tepat sebelum pengiriman dijawab: hanya penyelesaian yang mengikuti perintah pengiriman ini yang mengakhiri penantiannya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li><code>omo remote send</code> yang menunggu tidak lagi mencetak jawaban pesan identik sebelumnya ketika pesan sebelumnya tidak membawa id pesan client (pengiriman tanpa <code>--wait</code>, teks diketik di TUI), dan pengiriman yang giliran terputusnya diikuti oleh pesan berikutnya masih mencetak sebagian jawabannya setelah teks giliran berikutnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li><code>omo remote send</code> yang menunggu ke mesin yang tidak menyimpan id pesan client mencetak giliran yang selesai sebelum pengiriman dijawab dan keluar, alih-alih menunggu hingga sesi ditutup; giliran terputus yang sebagian jawabannya hanya dialirkan sebagian akan mencetak sisanya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li><code>omo remote send</code> pertama yang menunggu ke dalam sesi yang pesan identik sebelumnya diketik di TUI atau dikirim tanpa <code>--wait</code> tidak lagi mencetak jawaban pesan sebelumnya tersebut ketika mesin tidak menyimpan id pesan client: pesan yang sudah ada di sesi sebelum pengiriman tidak pernah diambil sebagai milik pengiriman (pesan identik yang disimpan antara permulaan pengiriman dan pendaratan cepatnya masih tidak dapat dibedakan, oh-my-openagent#13580). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Saat akun OmO ditutup, <code>omo logout --help</code> dan <code>omo whoami --help</code> mencetak bantuan mereka sendiri dan keluar 0, seperti yang dilakukan <code>omo login --help</code>, alih-alih penolakan login; argumen lainnya masih ditolak. (#13466, perbaikan #13461) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>Dalam biner omo yang berdiri sendiri, pemeriksaan kill guard (<code>omo __kill-guard check ...</code>, dijalankan oleh penjaga sebelum <code>kill</code>, <code>pkill</code>, atau <code>killall</code>) sekarang mencapai juri mesin alih-alih dibaca sebagai prompt obrolan, sehingga penjaga mengizinkan atau menolak sinyal seperti yang terjadi di instalasi npm. (#13460, perbaikan #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li><code>thread_list</code> dan <code>omo thread list</code> sekarang mencantumkan rangkaian pesan di semua perangkat akun di setiap panggilan, tidak hanya dengan <code>all_scope</code>. Thread yang sudah berakhir di perangkat lain ditampilkan sebagai dapat dilanjutkan, bukan live. Hasilnya mencakup perangkat akun: nama, platform, jenis, status online, terakhir dilihat, jumlah rangkaian pesan, dan apakah daftar ini menjangkau mereka, sehingga perangkat yang tidak menjawab akan diberi nama alih-alih hilang secara diam-diam. <code>omo thread list --json</code> sekarang mencetak seluruh hasil sebagai satu objek (<code>threads</code>, <code>devices</code>, <code>remote_unavailable</code>) alih-alih array thread kosong, dan daftar biasa memberi nama perangkat thread masing-masing perangkat lainnya dan mencetak satu baris per perangkat. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>, perbaikan <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>Penggunaan komputer v3 (backend palsu): <code>inject()</code> sekarang menolak kegagalan skrip yang kode dan alasannya tidak memiliki baris dalam tabel kesalahan, periksa hal yang sama dengan penerapan pemuat skenario, alih-alih gagal nanti. Tangkapan yang luasnya berada di bawah satu piksel utuh (ukuran atau wilayah kosong, atau panjang apa pun yang skalanya kurang dari 1 piksel), atau yang skalanya nol atau negatif, atau yang ukuran atau wilayahnya negatif, kini menolak <code>CaptureFailed</code> sebelum mengalokasikan alih-alih mengembalikan bingkai 0x0 atau, untuk ukuran negatif dikalikan skala negatif, yang positif. Penjaga sumber palsu sekarang juga melarang pembacaan lingkungan, termasuk impor modul <code>use std::{...}</code> yang dikelompokkan (dalam satu baris atau terbagi antar baris) dan jalur apa pun ke dalamnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>proses langsung cu-eval sekarang memulihkan dan menghapus setiap tugas di setiap jalur keluar, menutup aplikasi sebelum menghapus file awal, dan mencantumkan langkah pemulihan apa pun yang gagal di <code>restoreErrors</code> baris. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Transportasi relai yang dijual ulang di #13744 juga menghadirkan permukaan publik yang baru: <code>createRelayTransport</code> menggunakan <code>retryUnreachableMs</code> (berapa lama perangkat yang deskripsinya gagal dicantumkan tidak didukung sebelum diminta lagi, default 30 detik), dan pengangkutan yang dikembalikannya memiliki <code>uploadArtifact(bytes)</code> dan <code>fetchArtifact</code>, yang membawa arsip <code>pushTree</code> / <code>pullTree</code> melalui relai. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Thread baru dapat dimulai dengan modelnya, tingkat berpikir, mode persetujuan, dan pesan pertama dalam satu langkah, di perangkat ini atau di perangkat Anda yang lain: <code>thread_create</code> menggunakan <code>model</code>, <code>reasoning</code>, <code>permission_preset</code>, <code>prompt</code> dan <code>delivery</code>, dan <code>omo remote open</code> menggunakan <code>--model</code>, <code>--thinking</code>, <code>--worktree</code> (dengan <code>--branch</code> dan <code>--base</code>) dan <code>--prompt</code>. Model yang tidak dapat dijalankan oleh perangkat sekarang menolak pembuatan dan tidak meninggalkan sesi apa pun, alih-alih membuka sesi pada model default; agen dapat mempertahankan atau mempersempit mode persetujuannya sendiri untuk thread yang dibuatnya, tidak pernah memperluasnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>ID sesi <code>omo remote open</code> yang dicetak sekarang langsung berfungsi dengan setiap kata kerja <code>omo remote</code> lainnya. <code>send</code>, <code>model</code>, <code>interrupt</code>, <code>close</code> dan <code>attach</code> menerima <code>thread_id</code> yang tahan lama sendiri (perangkatnya dapat ditemukan di daftar akun) atau sebagai <code>&lt;device&gt;/&lt;session&gt;</code>, dan sesi yang dibuka beberapa saat yang lalu tidak lagi dijawab &quot;tidak ada sesi&quot;. Thread yang dibuat dengan pesan pertama menerima pesan tersebut bahkan sebelum perangkatnya mencantumkan sesi baru. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>Agen dapat dibangunkan oleh sesi di perangkat lain di akun Anda: <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code> melaporkan perubahan status dan giliran berakhir saat terjadi, dan setelah relai terputus, layanan perangkat dimulai ulang, atau mesin dihidupkan ulang, agen melaporkan apa yang berubah sementara itu, satu kali. <code>&lt;session&gt;</code> dapat berupa id thread yang ditampilkan <code>thread_list</code>, alias, atau kunci sesi; <code>&lt;device&gt;/*</code> mengikuti setiap sesi di perangkat itu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li><code>thread_read</code> mengambil <code>wait_ms</code>: untuk thread di perangkat lain, ia menunggu terlebih dahulu, hingga batasan tersebut, hingga ia melihat akhir thread (bukan idle sesaat), kemudian mengembalikan transkrip dengan bagaimana penantiannya berakhir (<code>settled</code> dengan <code>turn_id</code> yang dilihatnya berakhir, <code>timeout</code>, <code>cancelled</code> atau <code>ended</code>). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li><code>/remote</code> di dalam TUI: daftar perangkat dan sesi akun ini, buka sesi di perangkat lain, kirimkan pesan dan lihat balasannya, hentikan atau tutup, ubah modelnya, dan nyalakan atau matikan jarak jauh, tanpa meninggalkan OmO. <code>/remote</code> yang telanjang memandu Anda dari perangkat ke sesi hingga apa yang harus dilakukan dengannya. <code>/remote attach</code> memberi nama perintah untuk dijalankan di terminal baru. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>Sinkronisasi memori sekarang dapat mengurai, memperoleh, dan menyunting kunci frasa pemulihan: pengkodean bahasa Inggris BIP39 24 kata sebanyak 32 byte acak, kunci yang diturunkan dengan HKDF-SHA-256 yang terikat ke akun, dan vektor pengujian tetap. Belum ada yang membuat kunci frase; mengaktifkan sinkronisasi dengan frasa pemulihan akan terjadi pada perubahan selanjutnya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Sinkronisasi memori dapat membuat perangkat pertama dengan frasa pemulihan: mengaktifkan sinkronisasi memerlukan metode (kunci sandi atau frasa pemulihan), menampilkan pemberitahuan kosong yang bertahan dari kerusakan saat frasa yang ditampilkan tidak disimpan, dan mengirimkan header kemampuan sinkronisasi. Membuat frase tetap berada di belakang bendera client dan pemeriksaan lantai layanan sampai sisi layanan siap. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Sinkronisasi memori dapat dipulihkan dengan frase pemulihan dan mendaftarkan, memutar atau menghapus kunci frase dari perangkat anggota; membuat frase tetap berada di belakang bendera client dan pemeriksaan lantai layanan. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS live QA: skenario pengetikan dua jendela Chrome memeriksa bahwa pengetikan latar belakang mendarat di jendela kedua dan membiarkan jendela pertama tidak tersentuh dan dikunci. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>QA macOS live: skenario observasi jendela padat memeriksa bahwa halaman dengan 5.000+ node aksesibilitas mengembalikan sebagian snapshot pada tenggat waktu, menelusuri pemotongan, dan mempertahankan kerangka default sesuai anggaran tokennya. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Bendera <code>--list</code> driver macOS QA langsung mencetak setiap nama skenario di host mana pun. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Bendera <code>--dense-rows &lt;n&gt;</code> driver macOS QA langsung menetapkan berapa banyak baris yang dirender halaman jendela padat (default 2.000). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Mesin desktop: batasan ukuran permintaan, batasan bingkai, dan idle flush menjaga sesi yang panjang tetap terbatas (P12b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Penggunaan komputer v3: spike SP-B mengirimkan buku besar probe yang mengklasifikasikan sepuluh celah hosting bunshin sebagai tertutup, terbuka dengan baris rencana, atau memerlukan perubahan penginstal, dan mencatat host mana yang berhutang pada setiap kondisi yang tidak dapat diukur. Tidak ada perubahan kode mesin dan tidak ada perubahan yang terlihat oleh pengguna. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>Penggunaan komputer v3: probe lonjakan SP-T untuk macOS berada di bawah <code>crates/omo-computer-backend-macos/probes/</code>. Ini adalah penyelidikan Bun dengan pembantu shell dan buku besar, dan menanyakan proses mana yang dikenakan biaya TCC untuk peluncur penggunaan komputer, <code>client_type</code> mana yang mencatat hibah, apakah hibah bertahan dalam pertukaran generasi dan pembangunan kembali, dan di sesi peluncuran mana peluncur berada. Setiap baris buku besar masih belum diukur, menunggu host macOS 26 dengan akun QA dan seseorang di sesinya. Tidak ada kode mesin dan tidak ada perubahan yang terlihat oleh pengguna. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>Penggunaan komputer v3: backend palsu yang dapat skrip mendarat di <code>omo-computer-backend-fake</code>. Ini menyediakan satu format skenario dengan penolakan penunjuk JSON yang diketik untuk kunci yang tidak diketahui, root non-objek, jendela yang menjuntai dan pasangan kode kesalahan yang tidak dimiliki tabel; wastafel rekaman yang menulis setiap efek samping tingkat OS sebagai satu baris; jam palsu yang hanya digerakkan oleh <code>OMO_COMPUTER_FAKE_CLOCK</code>; jadwal pemuatan indikator, peristiwa pengamat, dan masukan pengguna; FIFO kesalahan yang penolakannya diselesaikan melalui tabel <code>COMPUTER_*</code>; dan persona <code>macos</code>, <code>x11</code>, <code>wayland</code> dan <code>win32</code>. Setiap bidang skenario memiliki perlengkapan dan kontrol nol. Belum ada perubahan yang terlihat oleh pengguna; mesin desktop yang ada tidak tersentuh. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>Bangku latensi dan evaluasi tugas 7 untuk penggunaan komputer v2 (P13b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(publish): gate-reuse menerima tanda terima basis CI pengelola untuk kepala rilis yang telah disiapkan (#13886)</li>
+<li>402ffaaa31 Gabungkan permintaan tarik #13800 dari kode-yeongyu/fix/12643-secret-service-none-bus</li>
+<li>aca6ed8280 Gabungkan permintaan tarik #13848 dari kode-yeongyu/docs/13842-mass-ulw-listing-description</li>
+<li>10a7e3692e Gabungkan permintaan tarik #13832 dari kode-yeongyu/rt-u4/s3-on-dev</li>
+<li>8b7fc88cd8 Gabungkan permintaan tarik #13813 dari kode-yeongyu/fix/13406-review-lows</li>
+<li>7b81414589 Permintaan penarikan gabungan #13826 dari kode-yeongyu/fix/13484-parity-pair-test-code-only</li>
+<li>7bc6f43333 Gabungkan permintaan tarik #13730 dari kode-yeongyu/fix/memory-sync-adopt-history-less-13725</li>
+<li>96ecdd62ae Gabungkan permintaan tarik #13791 dari kode-yeongyu/rt-u4/13771-lows</li>
+<li>Tes 9ed7fbc7a8 (jarak jauh): S3 mencantumkan dua permukaan utas baru dev (attach-pool.ts, remote-watch.ts) untuk U5</li>
+<li>ab6d027725 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke rt-u4/s3-on-dev</li>
+<li>7e0c6da7a0 Gabungkan permintaan tarik #13743 dari kode-yeongyu/feat/sesi jarak jauh-tunggu</li>
+<li>tes b24d16770b (jarak jauh): S3 menampung /remote (komponen/jarak jauh/tui) TUI sebagai permukaan; impor antar file permukaan bukan lapisan; aturan menyatakan cakupannya (#13832 ulasan M1, L1, L2)</li>
+<li>7e14985d44 Gabungkan cabang 'dev' ke dalam fix/13484-parity-pair-test-code-only</li>
+<li>085b855736 Gabungkan permintaan tarik #13852 dari kode-yeongyu/ci/pr-bots-review-lows</li>
+<li>db18c69ac3 Gabungkan permintaan tarik #13843 dari kode-yeongyu/fix/13801-review-lows</li>
+<li>tes b0825e9929 (eq): membawa kalimat daftar massal-ulw ke dalam darwin-arm64 EQ.omo goldens</li>
+<li>tes fa6c467e67 (eq): rekam ulang darwin-arm64 EQ.omo goldens di dev 9af8d30ba8 dengan direktori suhu fisik</li>
+<li>871a80863d Gabungkan permintaan tarik #13120 dari kode-yeongyu/feat/cu-v3-row14-fake-backend</li>
+<li>5a7c887ab3 Gabungkan permintaan tarik #13833 dari kode-yeongyu/ci/platform-red-writer-no-drop</li>
+<li>Tes 97c5194a96 (eq): bawa emas darwin-arm64 EQ.omo ke intisari keterampilan computer.md yang digabungkan</li>
+<li>d6a7e0deb7 test(eq): rekam emas linux-x64 EQ.omo untuk deskripsi daftar massal-ulw</li>
+<li>b69f5a2bd3 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke docs/13842-mass-ulw-listing-description</li>
+<li>18e650b3f8 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke ci/platform-red-writer-no-drop</li>
+<li>90a79b7694 tugas (fmt): simpan empat keluaran generate-assets.ts dari bun fmt (fmt: centang merah pada dev b9be6e581e)</li>
+<li>9af8d30ba8 Permintaan tarik gabungan #13851 dari kode-yeongyu/docs/13846-wave-size-floors</li>
+<li>d1f028ea87 ci(pr-bots): lipat dalam ulasan RENDAH dari #13841 dan #13845 (#13840)</li>
+<li>Tes 1cf026a09a (inti-layanan-perangkat): pertahankan pola pengiriman PR ini melalui penggabungan dev (penggabungan tersebut memerlukan tipe permintaan-kirim yang lebih lama dari dev)</li>
+<li>Tes 0160ca651a (eq): catat emas darwin-arm64 EQ.omo untuk deskripsi daftar massal-ulw</li>
+<li>b747ebbc32 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke local/13791-dev</li>
+<li>e96f0c2465 Gabungkan permintaan tarik #13845 dari kode-yeongyu/ci/fold-pr-bots</li>
+<li>577f3a478c Gabungkan permintaan tarik #13841 dari kode-yeongyu/ci/bot-runs-per-pr-concurrency</li>
+<li>0533b3786a Gabungkan permintaan tarik #13771 dari kode-yeongyu/rt-u4/13491-lows</li>
+<li>b775c1e985 test(eq): rekam ulang darwin-arm64 EQ.omo goldens di dev 0543add10f</li>
+<li>8b7d29c926 docs (mass-ulw): jumlah file yang dipanen berdasarkan indeks node yang sedang dijalankan</li>
+<li>214e0d3764 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke docs/13846-wave-size-floors</li>
+<li>5622d72c30 Gabungkan permintaan tarik #13847 dari kode-yeongyu/docs/13834-review-lows</li>
+<li>46bcd4eeba docs(perubahan): beri nama fragmen changelog setelah #13851</li>
+<li>dokumen b8208c1e26 (perubahan): tambahkan fragmen changelog untuk #13850</li>
+<li>5901f88a71 Gabungkan asal/dev ke dalam fix/13801-review-lows</li>
+<li>88f0eac9f0 Gabungkan asal/dev (b9be6e581e, 5.1.73 #13627) menjadi feat/sesi jarak jauh-tunggu</li>
+<li>dokumen b82f67d480 (keterampilan): gelombang rencana ukuran ke pekerjaan di ulw-plan, ulw-execute dan Codex ulw-loop</li>
+<li>tugas a9b332f3ba (sinkronisasi memori): buat ulang bundel sinkronisasi memori omo untuk delta PR ini sendiri</li>
+<li>6430114195 test(device-service-core): pemindaian permintaan terkirim mengurutkan daftar yang belum dipindai, sehingga hasilnya tidak bergantung pada urutan readdir</li>
+<li>22fa153e18 Gabungkan asal/dev ke dalam fix/memory-sync-adopt-history-less-13725</li>
+<li>885c2769a2 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/13406-review-lows</li>
+<li>b9be6e581e Gabungkan permintaan tarik #13627 dari kode-yeongyu/chore/omo-5173-train</li>
+<li>24cb52cd2d docs (perubahan): tambahkan fragmen changelog untuk #13848</li>
+<li>9decf4ffaa docs (mass-ulw): membuat deskripsi daftar keterampilan cocok dengan grafik berukuran permintaan</li>
+<li>30283b84ec docs (perubahan): tambahkan fragmen changelog untuk #13847</li>
+<li>160f150826 dokumen (keterampilan): lipat temuan ulasan #13834 menjadi mass-ulw, ulw-loop, ulw-research, dan frontend</li>
+<li>bf84999324 Gabungkan dev 0543add10f (termasuk 5775869b93, #13801 G1 perbaikan penjaga impor jarak jauh) ke dalam baris 14 (gabung saja)</li>
+<li>0543add10f Gabungkan permintaan tarik #13834 dari kode-yeongyu/docs/mass-ulw-request-sized-graphs</li>
+<li>afb4c34121 revert(remote): hilangkan editan komentar remote-session-verbs.ts dari tindak lanjut ini (#13843 ulasan M1)</li>
+<li>ea718d2acc Mengembalikan perbaikan format runtime-dependency-solving.test.ts; #13843 pemiliknya</li>
+<li>tugas def196b1ed (sinkronisasi memori): tinjau RENDAH di 7b073ca6</li>
+<li>23b700c65f Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam w135/omo-5173-train</li>
+<li>tugas d579ab1835 (rilis): membuat ulang bundel pada dev d9ccd6420d untuk 5.1.73</li>
+<li>bddac67a2f Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke local/13771-dev</li>
+<li>fd4b11be6a Gabungkan dev d9ccd6420d (gelombang 2: #13810 membuat dev dihasilkan-bersih) ke dalam baris 14 (hanya penggabungan)</li>
+<li>e6249a4990 Gabungkan cabang 'dev' menjadi fix/13484-parity-pair-test-code-only</li>
+<li>ad6d439ef7 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke local/13832-dev</li>
+<li>8d31716821 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/remote-session-wait</li>
+<li>b321aa9e5c Gabungkan origin/dev (d9ccd6420d, wave 2 #13810) menjadi feat/remote-session-wait</li>
+<li>Tugas 2bd6f4bddc (jarak jauh): tinjau RENDAH #13801 dan #13761 (uji lampiran duplikat, komentar, konst mati)</li>
+<li>b8a3e630b3 Permintaan tarik gabungan #13801 dari kode-yeongyu/fix/13761-remote-cli-dial</li>
+<li>63c6babbf8 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/13406-review-lows</li>
+<li>1a7c81ecaf Gabungkan asal/dev menjadi tugas/omo-5173-train</li>
+<li>d9ccd6420d Gabungkan permintaan tarik #13810 dari kode-yeongyu/chore/regen-bundles-wave2</li>
+<li>2ecce78060 docs(mass-ulw): jelaskan peringatan awal tanpa menyebutkan mana yang ada</li>
+<li>dokumen cf0deedbf1 (perubahan): arahkan fragmen #13834 ke permintaan penarikannya sendiri</li>
+<li>92d48de825 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam docs/mass-ulw-request-sized-graphs</li>
+<li>dokumen e0fe89ec61 (perubahan): beri nama fragmen changelog setelah #13834</li>
+<li>tugas 7d4d078c43 (bundel): tetapkan anggaran omo.js dari regen puncak kereta yang dipulihkan (1.497.747 B + 4 KiB)</li>
+<li>ea791d561f ci(platform-red-tracker): tidak ada grup konkurensi yang dapat menghapus rincian proses merah (#13802)</li>
+<li>Tugas 70bb6cbbe4 (rilis): membuat ulang bundel pada dev 050c1879cb untuk 5.1.73</li>
+<li>dokumen d84da7a654 (perubahan): tambahkan fragmen changelog untuk #13833</li>
+<li>Perbaikan 7b073ca6ce (sinkronisasi memori): hapus batch pertama yang tidak pernah terkirim saat kuncinya bergabung</li>
+<li>2a3b6ca797 dokumen (keterampilan): menyelaraskan ulw-execute, ulw-loop, dan ulw-research dengan grafik massal-ulw berukuran permintaan</li>
+<li>6cbf0c6066 docs (mass-ulw): mengukur grafik alur kerja sesuai permintaan dan membuat verifikasi sebagai pemeriksaan, bukan node</li>
+<li>d5cb453479 Gabungkan permintaan tarik #13811 dari kode-yeongyu/ci/pr-linux-only-13802</li>
+<li>038c469558 Gabungkan origin/dev ke dalam tugas/omo-5173-train</li>
+<li>tes c731edd619 (jarak jauh): Baris S3 dan S2 seperti pada dev: tata letak thread belum dipindahkan, jadi S2 mempertahankan barisnya dan S3 mencantumkan 15 permukaan dev (U5/U6 menghapusnya)</li>
+<li>7862411a3a Gabungkan permintaan tarik #13809 dari kode-yeongyu/fix/localpath-test-isolation</li>
+<li>89df41d1bf fix(rpc): tes pasangan paritas yang cocok pada TypeScript AST yang diurai, bukan pada teks yang dipindai (#13826 ulasan L1-L3)</li>
+<li>36667ee2d3 test(remote): Aturan G1 S3, batas impor #13414: permukaan mencapai lapisan jarak jauh hanya melalui komponen/remote/index.ts</li>
+<li>f8a6b6cef8 Gabungkan komit '4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2' ke dalam rt-u4/13771-reworded</li>
+<li>050c1879cb Gabungkan permintaan tarik #13491 dari kode-yeongyu/test/device-service-core-13475-lows</li>
+<li>Tes 5775869b93 (jarak jauh): tes pin lampiran menunggu penghapusan titik akhirnya dan menyebutkan apa yang dibuktikannya (#13801 ulasan M1, L1)</li>
+<li>c747b846e2 Gabungkan permintaan tarik #12876 dari kode-yeongyu/cu-v2/task-38-on-e</li>
+<li>e202a3fcd5 Gabungkan permintaan tarik #13732 dari kode-yeongyu/fix/is6-x11-hit-test</li>
+<li>perbaikan c208512c15 (rilis): hapus filter status khusus pengangkat yang mati dan duplikat #13482 release notes (ulasan L1, L2)</li>
+<li>e47b5d59c2 Gabungkan origin/dev (2bc17a2830) menjadi feat/remote-session-wait</li>
+<li>0978963546 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi chore/regen-bundles-wave2</li>
+<li>94f3dcf04e fix(rpc): pengujian berpasangan hanya dihitung ketika tipe rekaman muncul dalam kode, tidak pernah di dalam komentar, string atau pada $type (#13484 ulasan L1)</li>
+<li>216a9bf331 test(remote-import-guard): membekukan import() perlengkapan penempatan browser tangan seperti perlengkapan saudaranya</li>
+<li>e60b3a798d test(device-service-core): knip ekspor-cek sent-request-types.ts sebagai entri eksplisit alih-alih mencantumkannya tidak dicentang (#13491 ulasan M1)</li>
+<li>2a028f70e8 Gabungkan asal/dev ke dalam fix/13761-remote-cli-dial</li>
+<li>6e1a29f13a Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/13406-review-lows</li>
+<li>70e4e490c1 Permintaan tarik gabungan #13484 dari kode-yeongyu/docs/13478-rpc-relay-parity</li>
+<li>1c122fcf99 Gabungkan permintaan tarik #13734 dari kode-yeongyu/fix/is6-win-bg-chord-truth</li>
+<li>2bc17a2830 Gabungkan permintaan tarik #13807 dari kode-yeongyu/fix/omob-provision-race</li>
+<li>c3b41dff60 Gabungkan permintaan tarik #13748 dari kode-yeongyu/rt/create-options-model-prompt</li>
+<li>dokumen ec3f9beec8 (perubahan): beri nama modul masuk peluncur dan bundel bunshin di fragmen #13810 (ulasan RENDAH)</li>
+<li>6577e6e84b Gabungkan permintaan tarik #13745 dari kode-yeongyu/fix/11644-stale-owner-enoent</li>
+<li>tugas b1a9f01449 (bundel): membuat ulang bunshin-ts sdk setelah menggabungkan dev 17c48ba996</li>
+<li>8d4fba2892 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi chore/regen-bundles-wave2</li>
+<li>17c48ba996 Gabungkan permintaan tarik #13736 dari kode-yeongyu/fix/is6-x11-bg-input-truth</li>
+<li>bbbc6edb9c Gabungkan permintaan tarik #13806 dari kode-yeongyu/fix/thread-list-qa-message-on-dev</li>
+<li>Perbaikan 7972966fed (sinkronisasi memori): adopsi file gabungan dilakukan dalam siklus yang sama</li>
+<li>7c87052797 tugas (rilis): membuat ulang bundel di dev e478744796 untuk 5.1.73</li>
+<li>535173a7ae Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi fix/13406-review-lows</li>
+<li>Perbaikan 08419497ee (penjaga): G1 mencantumkan createDeviceServiceSessions-cli.ts jarak jauh; cu-eval mengimpor desktop SDK dengan jalur literal</li>
+<li>46706254d7 Gabungkan permintaan tarik #13744 dari kode-yeongyu/fix/13406-typed-device-errors</li>
+<li>tes c4d13054bf (device-service-core): pemeriksaan entri-ekspor diimpor melalui jalur non-literal, jadi knip terus memeriksa ekspor entri paket</li>
+<li>6f6e94f847 tugas (knip): REMOTE_COMMAND_USAGE adalah file-lokal (dev #13412 membiarkannya diekspor dan tidak digunakan; knip: centang merah pada dev 2e5a0215 juga)</li>
+<li>11d84d87d5 dokumen (perubahan): fragmen untuk dev regen wave 2 (#13810)</li>
+<li>Tugas 8888fcf3c6 (bundel): membuat ulang setiap file yang dihasilkan pada dev 2e5a0215a7 (regen wave 2)</li>
+<li>9a637cba7f Gabungkan origin/dev ke dalam rt/create-options-model-prompt (kedua)</li>
+<li>Tugas 1b7b429c0f (rilis): simpan fragmen changelog dev di kereta 5.1.73</li>
+<li>2e02d2c4dc Gabungkan asal/dev (e478744796) menjadi tugas/omo-5173-train</li>
+<li>291e0c3e26 Gabungkan asal/pengembangan menjadi feat/sesi jarak jauh-tunggu</li>
+<li>2e5a0215a7 Gabungkan permintaan tarik #13741 dari kode-yeongyu/feat/13412-remote-tui</li>
+<li>bd2f7250bb Gabungkan cabang 'dev' ke docs/13478-rpc-relay-parity</li>
+<li>tes ea7631e0ce (inti layanan perangkat): pin ekspor spec-proto juga membaca ekspor setelah ; pada baris yang sama</li>
+<li>Tes 504d4fbb9c (inti layanan perangkat): pemindaian pengiriman melaporkan setiap argumen pertama non-literal (M1) dan argumen tipe bersarang (L2); pin spec-proto melihat formulir deklarasi dan daftar ekspor (L1)</li>
+<li>f9b1a7f324 fix(qa): pesan kegagalan ditahan lalu keluar menghitung rangkaian daftar (#13789 / #13394 ulasan RENDAH)</li>
+<li>e478744796 Gabungkan permintaan tarik #13786 dari kode-yeongyu/chore/regen-bundles-after-13494</li>
+<li>75f073a162 Permintaan tarik gabungan #13789 dari kode-yeongyu/fix/thread-list-merged-devices-on-dev</li>
+<li>b8739edd73 Gabungkan permintaan tarik #13143 dari kode-yeongyu/spike/cu-v3-row9-tcc</li>
+<li>150cf33979 fix(omo-native): mengisolasi penyediaan yang dapat dieksekusi secara bersamaan (#13795)</li>
+<li>193837882e Gabungkan permintaan tarik #12750 dari kode-yeongyu/feat/persetujuan jarak jauh</li>
+<li>perbaikan c09a616319: simpan catatan pengujian probe dev dan ketik tingkat pemikiran sebagai literalnya setelah penggabungan dev</li>
+<li>perbaikan a2f2868890 (omo-native): pemasangan CLI jarak jauh menggunakan bentuk DeviceServiceDial baru (pemeriksaan ketik dev berwarna merah setelah #13761)</li>
+<li>Tes 0bf8752ef8 (jarak jauh): dilampirkan dengan ID tahan lama meminjam koneksi CLI dan membiarkannya terbuka (#13761)</li>
+<li>Perbaikan 4cb21d9036 (komputer): kenali xterm melalui tautan /proc exe-nya juga, sehingga xterm yang diganti namanya ditolak di latar belakang (tinjau RENDAH di c57bfd61a4)</li>
+<li>Tes 16b6d03d6b (komputer): xterm yang hanya diketahui melalui tautan exe-nya harus ditolak di latar belakang (tinjau RENDAH di c57bfd61a4)</li>
+<li>138d77a76b Gabungkan permintaan tarik #13475 dari kode-yeongyu/feat/device-service-core-vendor-local-api</li>
+<li>034c5890be Gabungkan komit '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' ke rt-u4/13491</li>
+<li>9e7b4e15ab Gabungkan permintaan tarik #13726 dari kode-yeongyu/fix/memory-sync-account-default-space-13720</li>
+<li>Tes 80d5decdba (inti layanan perangkat): pin ekspor spec-proto mencakup setiap formulir ekspor; pemindaian kirim membaca permintaan yang diketik&lt;...&gt;() panggilan (#13771 LOWs)</li>
+<li>8505581a17 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi chore/regen-bundles-after-13494</li>
+<li>5b1e88fed8 Gabungkan asal/dev ke dalam perangkat fix/daftar-utas-penggabungan</li>
+<li>e58ce21728 Gabungkan permintaan tarik #13761 dari kode-yeongyu/adopt/12777-remote-view-double-delta</li>
+<li>0b1843ad3b Gabungkan asal/dev ke rt/buat-pilihan-model-prompt</li>
+<li>c799c37b0f Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi chore/regen-bundles-after-13494</li>
+<li>43233d01a3 tugas (inti-layanan-perangkat): sematkan kembali API client lokal yang di-vendor ke omo-relay-daemon main edd2ee49 (relay-daemon#1354 digabung sebagai squash; byte identik dengan 04288f85)</li>
+<li>a7de4fcc8e Gabungkan permintaan tarik #13135 dari kode-yeongyu/fix/13099-guards-lstat-parent</li>
+<li>7471c3da76 Terapkan kembali &quot;chore(bundles): bawa service-auth.generated.js ke sini (diselesaikan dengan #13766)&quot;</li>
+<li>90a9f781a3 Permintaan tarik gabungan #13156 dari kode-yeongyu/spike/cu-v3-row11-bunshin</li>
+<li>c8b075451f Kembalikan &quot;tugas(bundel): bawa service-auth.generated.js ke sini (diselesaikan dengan #13766)&quot;</li>
+<li>2c9de05152 tugas (bundel): bawa service-auth.generated.js di sini (diselesaikan dengan #13766)</li>
+<li>Perbaikan 3cc0c3a9eb (sinkronisasi memori): memundurkan hanya pengambilan pertama yang sebenarnya, dan memulihkan pemutaran mundur yang rusak</li>
+<li>996064c945 tugas (bundel): serahkan service-auth.generated.js ke #13766</li>
+<li>dokumen c50ceb268a (perubahan): fragmen untuk regen bundel pasca-#13494 (#13786)</li>
+<li>41cdefb5d3 Gabungkan komit '8327954099b6c4969f5afe2b4420eeb8cfd342d8' ke rt-u4/13491-lows</li>
+<li>43f443be65 Gabungkan komit '8327954099b6c4969f5afe2b4420eeb8cfd342d8' ke rt-u4/13491-lows</li>
+<li>6bf353f78b Gabungkan cabang pelacakan jarak jauh 'origin/fix/13406-typed-device-errors' menjadi fix/13406-review-lows</li>
+<li>Perbaikan 8327954099 (device-service-core): vendor ulang local-api di omo-relay-daemon 04288f85 (relay-daemon#1354): tidak ada Bun global, sehingga client berjalan di bawah Node</li>
+<li>be1ef0beb8 Gabungkan permintaan tarik #13494 dari kode-yeongyu/fix/thread-set-model-session-scope</li>
+<li>f261b92c2d Gabungkan permintaan tarik #13729 dari kode-yeongyu/fix/13700-lows</li>
+<li>67c3f2ee1c Gabungkan permintaan tarik #13385 dari kode-yeongyu/t1x/test-audit-omo-2</li>
+<li>tes c57bfd61a4 (komputer): skenario xterm capture-click clicks di latar depan (latar belakang ditolak untuk xterm)</li>
+<li>perbaikan c6de204c6e (jarak jauh): hanya rekaman konten proses yang menunjukkan proses; menangani penolakan arloji di kedua jalur (#13743 ulasan M1, L1)</li>
+<li>Tes 945ec25fd4 (jarak jauh): MERAH - catatan sesi diam tidak dijalankan; penolakan jam tangan terlambat ditangani (#13743 ulasan di 89c5463)</li>
+<li>0602e9ce93 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cf-13135</li>
+<li>tugas a32254ef2b (bundel): tetapkan anggaran omo.js dari pengukuran hasil penggabungan (+7,946 B untuk /jarak jauh)</li>
+<li>3dc66046e7 Gabungkan permintaan tarik #13466 dari kode-yeongyu/fix/closed-auth-logout-whoami-help</li>
+<li>cbe1afb5c9 Gabungkan permintaan tarik #13460 dari kode-yeongyu/fix/13449-compiled-kill-guard-dispatch</li>
+<li>4c03fcc568 Gabungkan permintaan tarik #13637 dari kode-yeongyu/fix/remote-wake-default-wording</li>
+<li>3af4577c78 Gabungkan permintaan tarik #13632 dari kode-yeongyu/fix/trust-exec-keeps-startup-pipe</li>
+<li>8d6a1ac2b0 Gabungkan permintaan tarik #13666 dari kode-yeongyu/fix/remote-open-model-session-id</li>
+<li>2c4c023090 fix(computer): backend palsu membangun penolakannya dari Reason yang diketik yang diperkenalkan oleh dev #13137 (Refusal::new mengambil Reason; tidak ada .wire() di situs panggilan; pengujian dibandingkan dengan Some(Reason::...)); tidak ada perubahan perilaku</li>
+<li>568ef3cc5e Gabungkan permintaan tarik #13656 dari kode-yeongyu/test/11778-mid-cycle-rerun</li>
+<li>b8c0ad6eb0 Gabungkan permintaan tarik #13698 dari kode-yeongyu/fix/trust-tests-private-tmpdir</li>
+<li>ce7e624ee7 Gabungkan permintaan tarik #13481 dari kode-yeongyu/fix/13272-stale-stop-reason</li>
+<li>c1a446a9ba Gabungkan permintaan tarik #13712 dari kode-yeongyu/fix/13614-desktop-service-testing-export</li>
+<li>perbaikan ef9ec6cdb7 (komputer): menolak input latar belakang X11 ke xterm, yang memungkinkanSendEvents tidak dapat dibaca oleh client (tinjau RENDAH di 1878d94bbd)</li>
+<li>df093732d8 Gabungkan dev (a6901c2ebc, dengan #13137 ketik Alasan dan #13259) ke baris 14 (W2 D1: satu lagi pengambilan dev di baris 14, gabung saja)</li>
+<li>tes fc17de8cc4 (komputer): input latar belakang xterm ditolak apa pun sumber dayanya yang terlihat (ulasan RENDAH, 1878d94bbd)</li>
+<li>Perbaikan 4a226a80f1 (inti layanan perangkat): sematkan kembali API client lokal yang di-vendor ke daemon relai utama 42078b7c; pin ekspor spec-proto.ts (#13475 RENDAH)</li>
+<li>Perbaikan 228cb11305 (inti-layanan-perangkat): sematkan ulang API client lokal yang dijual ke omo-relay-daemon main 42078b7c; pin ekspor spec-proto.ts (#13475 RENDAH)</li>
+<li>a6901c2ebc Gabungkan permintaan tarik #13259 dari kode-yeongyu/ci/computer-live-macos-tier</li>
+<li>perbaikan f1a6ccc888 (desktop): induk yang tidak terbaca tidak pernah membuat hit turunan dihitung sebagai penutup (#13296)</li>
+<li>Perbaikan 6446bbe8ee (jarak jauh): catatan yang dialamatkan oleh id tahan lama memberi nama kunci tempat sesi tersebut dilampirkan</li>
+<li>Tes 62235fe033 (inti layanan perangkat): pemindaian permintaan terkirim juga melaporkan panggilan kosong request(); pemeriksaan entri menyatakan apa yang diperiksa (#13491 LOWs)</li>
+<li>Perbaikan 3a91f3cbef (jarak jauh): setiap rekaman yang sedang berjalan menunjukkan proses yang berjalan; hanya peristiwa status yang mengesampingkan garis dasar (#13743 ulasan M1, L1)</li>
+<li>24403f4933 test(remote): RED - proses yang dimulai sebelum waktu tunggu terlampir tidak diselesaikan oleh jendela tenang (#13743 ulasan M1)</li>
+<li>55d1b6eda0 docs(perubahan): nama yang ditahan dan karakter yang diubah tata letaknya di fragmen #13734</li>
+<li>perbaikan b4398314b0 (komputer): tolak kunci pengubah penahan mouse di latar belakang sebelum memetakan titiknya</li>
+<li>Tes 7ec816b4d3 (komputer): penahan mouse di latar belakang dengan ctrl+k ditolak sebagai akor pengubah, dan akord khusus pengubah lolos</li>
+<li>perbaikan e7457dde98 (jarak jauh): id tahan lama yang lokasinya gagal mempertahankan kegagalan itu, tidak pernah diketahui_sesi (ulasan M1/L1 dari 6ce7397)</li>
+<li>Perbaikan 3b8aa0497c (jarak jauh): mulai batas waktu tunggu dan batalkan sebelum lampiran; hentikan arloji yang terbuka terlambat (#13743 ulasan M1, L1)</li>
+<li>Tes 71fe91a37b (jarak jauh): MERAH - batas waktu tunggu dan batalkan penutup lampiran jam tangan (#13743 ulasan M1, L1)</li>
+<li>3fbbc17e1a Gabungkan permintaan tarik #13137 dari kode-yeongyu/fix/cu-v3-13118-contract-hardening</li>
+<li>perbaikan b9ecc90511(service-auth): pengujian probe bus pribadi menggunakan bus yang tidak dapat mengaktifkan layanan (#12643)</li>
+<li>6e56cb78ad test(service-auth): menjalankan pemeriksaan bus pribadi di samping Dinas Rahasia yang dapat diaktifkan dan tidak pernah menjawab (#12643)</li>
+<li>tugas ff68e56aea (bundel): naikkan anggaran omo.js untuk /remote di TUI (+6.8 KB, #13412)</li>
+<li>11ba0c9519 fix(remote): potong string wait_ms sehingga omo.js tetap berada di dalam anggaran byte-nya (#13743)</li>
+<li>Tugas 6ce7397be3 (bundel): naikkan anggaran omo.js untuk opsi peluncuran thread_create (+4.0 KB)</li>
+<li>perbaikan b383ba6f11 (jarak jauh): jangan pernah mengirim id tahan lama ke session.attach; temukan terlebih dahulu (relay-daemon#1350)</li>
+<li>25e22cb6e3 docs(changelog): nama fragmen #12777 #13761, yang mengadopsi #13075</li>
+<li>920c16f177 tugas (omo-native): membuat ulang bundel autentikasi layanan untuk perbaikan menunggu (#13743)</li>
+<li>0b14d45bb7 Gabungkan komit '83d42fed42d148abc46550ce8ed71c547860fffa' ke dalam rt-u4/13491</li>
+<li>Tes 83d42fed42 (skrip): lantai cakupan pisau berhenti menghitung vendor lokal-API client (ditinjau penurunan)</li>
+<li>786bbd9f1b build(remote): membuat ulang service-auth.generated.js untuk koneksi CLI yang dipinjam dan dialer open_session (#12777)</li>
+<li>gaya d4fae1b810 (utas): memformat tes jawaban pencarian gabungan palsu</li>
+<li>perbaikan ddd7614f6a (utas): hanya open_session yang menggunakan koneksi berumur pendeknya sendiri; setiap catatan titik akhir lainnya menggunakan kembali catatan yang dibagikan (#12777)</li>
+<li>Tes 6bd4dc05ac (skrip): penjaga inti bersama memungkinkan penulis DACL Windows yang dipindahkan oleh omo dengan jalur yang tepat</li>
+<li>8ed7ba3306 Mengembalikan regen service-auth.generated.js; perbaikan dasar mendarat di PR pengembangnya sendiri (#13484)</li>
+<li>1a7cb5a7e7 fix(remote): thread_read wait_ms menetap di ujung belokan yang diamati; snapshot yang menganggur bukan satu (#13417)</li>
+<li>69cd9c77b3 test(remote): MERAH - penantian diselesaikan pada akhir giliran yang diamati, tidak pernah pada saat snapshot menganggur (#13417)</li>
+<li>tugas dbc45b415e (service-auth): membuat ulang service-auth.generated.js; dev 3975913beb melakukan basi terhadap skrip/build-service-auth.ts</li>
+<li>80a5e9b888 Gabungkan dev ke dalam cu-v2/task-38-on-e</li>
+<li>587f207165 Gabungkan permintaan tarik #12849 dari kode-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Perbaikan 0571de8b25 (jarak jauh): setiap kata kerja jarak jauh menerima id sesi terbuka yang dicetak (tahan lama atau terdaftar, telanjang atau memenuhi syarat perangkat)</li>
+<li>f4c3a5313f fix(remote): memberi cap pada rekaman yang diteruskan dengan label target monitor (#13743 bukti langsung)</li>
+<li>73336b4587 test(remote): MERAH - rekaman jarak jauh yang dipantau membawa label target, bukan id perutean mesin (#13743 bukti langsung)</li>
+<li>perbaikan ec675da6ed (utas): prompt pertama pembuatan mengalamatkan sesi jarak jauh baru dengan kunci relai yang diberi nama terbuka</li>
+<li>aa9d674a40 Gabungkan #13475 head 3c38fd70 (dev + re-vendor di relay-daemon eda08c78) menjadi #13491</li>
+<li>3c38fd709c Gabungkan asal/dev ke dalam feat/device-service-core-vendor-local-api: vendor ulang local-api di omo-relay-daemon eda08c78 (relay-daemon#1345)</li>
+<li>68d6294781 tugas(perubahan): beri nama fragmen berdasarkan PR-nya (#13748)</li>
+<li>perbaikan a6da1d8079 (omo-native): daftar utas omo --json mencetak utas, perangkat, dan remote_unavailable; daftar biasa memberi nama setiap perangkat (#13392)</li>
+<li>Tes 8ab4ed76c8 (omo-native): daftar thread omo mencetak seluruh daftar dengan perangkat akun (#13392; RED)</li>
+<li>30ff3e818e tugas (omo-native): membuat ulang paket autentikasi layanan (#13743)</li>
+<li>perbaikan b152d6e2df (komputer): penahan tombol latar belakang memerlukan penolakan pengubah yang sama seperti akord</li>
+<li>36b2e4d880 test(remote): open --model owner test mengikuti kontrak satu terbuka (#13409)</li>
+<li>e9c9d28735 docs(perubahan): beri nama fragmen setelah bilangan asli PR (#13745)</li>
+<li>926b4eecc0 dokumen (perubahan): fragmen untuk #13744</li>
+<li>7c52f52267 feat(thread): membuat thread dengan model, alasan, mode persetujuan, worktree dan prompt pertama dalam satu panggilan</li>
+<li>57cc5c8ad1 dokumen (perubahan): membangunkan dan menunggu jarak jauh (#13743)</li>
+<li>tes d168af91cd (utas): perintah titik akhir non-terbuka menggunakan koneksi bersama; hanya open_session yang memanggil sendiri (#12777)</li>
+<li>3659b4eee4 Gabungkan asal/dev ke dalam fix/12777-remote-view-double-delta</li>
+<li>4dca6c02e9 dokumen (perubahan): /remote di TUI (#13741)</li>
+<li>Perbaikan 1878d94bbd (komputer): trust dan pid X-Resource hanya ketika server melihat mesin ini di bawah pidnya sendiri (ulasan L2)</li>
+<li>16429edf7e feat(remote): aktifkan dan tunggu sesi di perangkat lain - tonton v2, pantau rpc &lt;perangkat&gt;/&lt;sesi&gt;, thread_read wait_ms (#12719, #13417)</li>
+<li>Tes 34985e9931 (jarak jauh): MERAH - tonton v2, pantau target jarak jauh rpc, thread_read wait_ms (#12719, #13417)</li>
+<li>tes e317d298ba (komputer): pid X-Resource dari namespace pid lain tidak boleh berupa trust (ulasan L2)</li>
+<li>Perbaikan 7e1ed14e3c (komputer): periksa client jendela tempat peristiwa penunjuk latar belakang masuk, tidak hanya tingkat atas (tinjau L3)</li>
+<li>678d313e10 fix(remote): dialog tertunda sebelum lampiran atau melintasi celah relai dapat dijawab dari lampiran (perbaikan #13474)</li>
+<li>Perbaikan 8700cf0892 (jarak jauh): permukaan malas melewati filter perangkat sesi</li>
+<li>Tes 0de89fdddb (jarak jauh): daftar satu perangkat melalui permukaan malas tetap menjadi satu perangkat (MERAH)</li>
+<li>8754256eeb fix(thread): thread_list menurun menjadi thread lokal ketika pembacaan id perangkat ini gagal atau kosong (#13610)</li>
+<li>perbaikan d4b7e785de (sinkronisasi memori): memundurkan tangkapan pertama yang belum terkirim yang memenuhi salinan ruang</li>
+<li>61ef113018 fix(komputer): selesaikan xterm AllowSendEvents per Xrm untuk target client, hanya menerima jika setiap entri yang cocok benar (tinjau L1)</li>
+<li>f571da390c docs(rpc): --check gagal pada baris uji berpasangan yang rusak; tes berpasangan harus menggunakan metodenya sebagai tipe rekaman (#13484 ulasan L1, L2)</li>
+<li>1c9fa67c72 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/persetujuan jarak jauh</li>
+<li>32ef1612ea test(thread): thread_list ketika pembacaan id perangkat ini gagal atau kosong (#13394 ulasan L1, L2; RED)</li>
+<li>b572386986 Gabungkan asal/dev ke dalam perangkat fix/daftar-utas-penggabungan</li>
+<li>tes cd8c1caef4 (komputer): xtermallowSendEvents harus mengikuti Xrm untuk target client (ulasan L1)</li>
+<li>Perbaikan 2ea5aa7e6f (desktop): keturunan target tidak pernah menutupinya dalam pemeriksaan oklusi (#13296)</li>
+<li>cd01ad202b Gabungkan cabang 'dev' ke docs/13478-rpc-relay-parity</li>
+<li>69361aa445 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/thread-set-model-session-scope</li>
+<li>307bafaa0a test(service-auth): diberikan login perangkat tertutup lewati pengaturan jarak jauh pasca-login (layanan perangkat sebenarnya diinstal ke HOME pengujian dan dibuat ulang setelah penghapusan di macOS CI)</li>
+<li>Tes fc47a5f681 (desktop): bandingkan serangan langsung dengan peran target yang dilaporkan</li>
+<li>perbaikan edbc6406f5(memori-inti): memperlakukan ENOENT pada tautan yang dipagari dari kunci pemilik yang mati sebagai yang diklaim kembali (#11644)</li>
+<li>Tes 448a66cbeb(memori-inti): kunci pemilik mati yang hilang sebelum tautan yang dipagari masih diambil kembali (#11644)</li>
+<li>32fe58b8c1 Gabungkan dev 3975913beb ke dalam feat/cu-v3-row14-fake-backend (ambil dev sekali)</li>
+<li>Tes 18d623db45 (komputer): beri nama setiap kelompok toolkit berdasarkan perpustakaannya; Fragmen changelog untuk #13736</li>
+<li>Perbaikan 83acd27aec (komputer): baca pengaturan izinkanSendEvents terakhir dari belakang (clippy)</li>
+<li>dokumen c2aa14a7bd (perubahan): fragmen untuk #13734</li>
+<li>perbaikan e4d6fbf046 (komputer): Input latar belakang X11 dikirim hanya ke clients yang diketahui menerima kejadian sintetik (#9109)</li>
+<li>cf6b72e455 refactor (komputer): mengembalikan penolakan modifier-chord sebelum menyelesaikan jendela fokus</li>
+<li>5c7ec7b830 dokumen (perubahan): fragmen untuk #13732</li>
+<li>perbaikan ca7df9c9b3 (komputer): tolak akord latar belakang Windows yang memiliki pengubah</li>
+<li>perbaikan fe9f1f982a (desktop): X11 elementAt turun ke elemen terdalam di bawah titik (#13296)</li>
+<li>2d2871c553 test(desktop): X11 elementAt harus memberi nama elemen terdalam di bawah titik (#13296)</li>
+<li>tes d7d15c1aed (komputer): kunci pengubah latar belakang pada Windows harus ditolak sebelum apa pun diposting</li>
+<li>Tes 8f709e2cd0 (komputer): Input latar belakang X11 dengan tanda terima yang tidak diketahui tidak boleh dilaporkan terkirim (#9109)</li>
+<li>ae9a9a7e8b Gabungkan dev 3975913beb ke ci/computer-live-macos-tier</li>
+<li>c047f62138 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cf-13137</li>
+<li>46bda809d6 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cf-13135</li>
+<li>0846fd8bbd docs(perubahan): fragmen untuk #13730</li>
+<li>perbaikan a7472f496c (sinkronisasi memori): perangkat yang bergabung dengan suatu ruang mengadopsi file tanpa riwayat yang hanya disisipkan</li>
+<li>31d47d5650 tugas (perubahan): fragmen dinamai PR #13729</li>
+<li>Gaya 421b8f440e (omo-native): memformat tes id runtime host baru</li>
+<li>5336d94402 tugas (perubahan): fragmen untuk #13728</li>
+<li>08fdc0f56e Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke fix/13700-lows</li>
+<li>3975913beb Gabungkan permintaan tarik #13700 dari kode-yeongyu/fix/7604-compiled-host-launch-profile</li>
+<li>13bd127575 fix(omo-native): spesifikasi yang tidak mencantumkan ekstensi menyimpan id hostnya; mencakup setiap perintah host yang diberikan pembungkusnya pada spesifikasi (#13700 ulasan RENDAH)</li>
+<li>dokumen ccb92f9b4e (perubahan): fragmen untuk #13726</li>
+<li>Perbaikan 6f909940f2 (sinkronisasi memori): setiap memori tanpa jarak jauh yang tidak disebutkan namanya disinkronkan melalui satu ruang default akun</li>
+<li>Perbaikan 07cca166cc (layanan-auth): login uji omo tidak pernah menginstal atau menautkan layanan perangkat pada host suite (cli-pulang pergi membocorkan layanan peluncuran nyata di macOS CI); membuat ulang layanan-auth.generated.js</li>
+<li>52fdce2a9e Gabungkan pengembangan ke dalam cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Perbaikan 6047c76d36 (jarak jauh): lewati pengaturan perangkat pasca-login di Windows untuk 5.1.73</li>
+<li>5a921fed57 tugas(knip): ekspor-periksa pembantu TMPDIR pribadi suite trust (#13698 CI)</li>
+<li>tugas bf2c5c0e57 (perubahan): beri nama fragmen dengan PR #13712</li>
+<li>Tes 5ce3752b91 (layanan desktop): mengekspos mesin palsu dan harness melalui ekspor ./testing (Perbaikan #13614)</li>
+<li>Tes 818f408d55 (omo-native): menjaga argumen spesifikasi peluncuran alih-alih menegaskannya</li>
+<li>Tes 5359da06c8(omo-native): pembantu private-TMPDIR menilai leluhur dengan tampilan namespace produk (#13698 ulasan L1)</li>
+<li>Tes 095bf459e3 (jarak jauh): pemeriksaan mode 0600 pada catatan opt-out hanya berlaku pada POSIX (Windows tidak memiliki bit mode; #13602 pada Windows)</li>
+<li>951c683622 tugas(perubahan): beri nama fragmen setelah permintaan penarikannya (#13700)</li>
+<li>perbaikan f2cde592c1 (omo-native): host biner yang dikompilasi mulai melaporkan id runtime CLI</li>
+<li>dokumen a44c5bd506 (perubahan): suite trust dijalankan dengan TMPDIR pribadi (#13698)</li>
+<li>Tes 6eb4bfadb1 (omo-native): rangkaian trust dijalankan dengan TMPDIR pribadi (#13697)</li>
+<li>e61752b04e Gabungkan permintaan tarik #13644 dari kode-yeongyu/fix/13638-remote-account-error-lines</li>
+<li>Tugas 22a629e45d (rilis): membuat ulang bundel di puncak kereta omo-5173 (dev d84b9c2411 + anggaran + instalasi yang ditekan senyap)</li>
+<li>Perbaikan 9d2a7c8043 (jarak jauh): instalasi layanan perangkat yang disembunyikan membuat proses masuk omo menjadi tenang (tindak lanjut #13602)</li>
+<li>f79a7c382b Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam tugas/omo-5173-train</li>
+<li>Tes 0af4ef3c9c (sinkronisasi memori): jalankan ulang sebelum menunggu lainnya dalam kasus #11778 (ulasan RENDAH)</li>
+<li>d84b9c2411 Gabungkan permintaan tarik #13630 dari kode-yeongyu/rilis/v5.1.72-source-state</li>
+<li>kereta c342c71842 (omo-5173): anggaran omo.js -&gt; 1,489,433 (regen puncak kereta berukuran 1,485,337 B; diukur + 4 KiB, aturan utama)</li>
+<li>9a492adb77 docs(changelog): mencatat perbaikan kontrak ID sesi jarak jauh (#13666)</li>
+<li>Perbaikan 33783d3fab(jarak jauh): menerima ID sesi tahan lama di seluruh verba CLI (#13010)</li>
+<li>45a05f5dff train (omo-5173): urutkan baris knip A3, hapus baris FIXTURES yang sekarang digunakan, perbaiki entri basiignFiles dan komentar baris (tinjau L1-L3), dari t3fn</li>
+<li>574112135b dokumen (perubahan): fragmen untuk #13656</li>
+<li>kereta d898650308 (omo-5173): baris rajutan untuk tumpukan frasa A3 (perlengkapan sebagai entri; barel baru/ekspor terdaftar), dari t3fn (pemilik #13336)</li>
+<li>dokumen c9798e9495 (perubahan): fragmen untuk #13644</li>
+<li>Tugas 5e77f8c81b (rilis): membuat ulang bundel di puncak kereta omo-5173 (22 anggota)</li>
+<li>tes c65eb8ea85(sinkronisasi memori): menyematkan pemutaran ulang untuk head yang diiklankan saat siklus berjalan (#11778)</li>
+<li>Perbaikan 3b81111f60 (omo-native): omo remote melaporkan baris kesalahan penyimpanan akun pada stderr (#13638)</li>
+<li>tes a630ef21c4 (omo-native): pembacaan akun jarak jauh melaporkan baris kesalahan toko (#13638)</li>
+<li>perbaikan e6c13ffddd (omo-asli): peluncur yang menunggu menyampaikan SIGUSR1; uji fds pribadi dengan pipa permulaan (#13632 ulasan L1, L2)</li>
+<li>8e29220e4a docs(perubahan): fragmen untuk #13637</li>
+<li>Perbaikan 849e2fdd0d (omo-native): penggunaan omo remote wake memberikan layanan default nyata pada perangkat (aktif)</li>
+<li>d722ec2f33 ci(desktop): mencetak kesalahan basis yang hilang ketika tidak ada tag rilis yang terselesaikan</li>
+<li>8a7f8027be train(omo-5173): pindahkan blok log perubahan #13334 setelah teks CHANGELOG dan hilangkan kalimat regenerasi yang sudah basi (ulasan H1, L1)</li>
+<li>a1e1fda54f train(omo-5173): hapus baris #12779 dari flip (ditarik per Q, tidak ada komputer QuickJS yang dijalankan)</li>
+<li>5b3d2898e9 dokumen (perubahan): trust re-exec menyimpan pipa startup (#13632)</li>
+<li>perbaikan d5da11a25c (omo-native): eksekusi ulang trust dari start mesin yang terkoordinasi mempertahankan pipa startupnya (#13622)</li>
+<li>def19acebb Kembalikan &quot;Gabungkan cabang pelacakan jarak jauh 'origin/m-12779' menjadi tugas/omo-5173-train&quot;</li>
+<li>edfb0851ba ci(desktop): menjalankan bangku setiap malam dan saat pengiriman, tidak pada setiap permintaan tarik</li>
+<li>9b4c309100 train(omo-5173): lipat fragmen anggota menjadi 13627.md; hilangkan kalimat regenerasi basi dari baris #13609 (ulasan L2, #13618)</li>
+<li>b2cc84d1a2 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam tugas/omo-5173-train</li>
+<li>84464fc8c4 Gabungkan cabang pelacakan jarak jauh 'origin/m-12807' menjadi tugas/kereta omo-5173</li>
+<li>6abb0835b1 Gabungkan cabang pelacakan jarak jauh 'origin/m-12823' menjadi tugas/kereta omo-5173</li>
+<li>4cbe4fe63b Gabungkan cabang pelacakan jarak jauh 'origin/m-12849' menjadi tugas/kereta omo-5173</li>
+<li>8490d35c0f Gabungkan cabang pelacakan jarak jauh 'origin/m-12779' menjadi tugas/kereta omo-5173</li>
+<li>42022b1664 Gabungkan cabang pelacakan jarak jauh 'origin/m-10519' menjadi tugas/kereta omo-5173</li>
+<li>ad1f2816b6 Gabungkan cabang pelacakan jarak jauh 'origin/m-12450' menjadi tugas/omo-5173-train</li>
+<li>5a07569fbd Gabungkan cabang pelacakan jarak jauh 'origin/m-12339' menjadi tugas/kereta omo-5173</li>
+<li>90e3194a66 Gabungkan cabang pelacakan jarak jauh 'origin/m-12332' menjadi tugas/kereta omo-5173</li>
+<li>60a6fc3e2e Gabungkan cabang pelacakan jarak jauh 'origin/m-12337' menjadi tugas/kereta omo-5173</li>
+<li>641a1dbcf3 Gabungkan cabang pelacakan jarak jauh 'origin/m-12328' menjadi tugas/omo-5173-train</li>
+<li>e10e54fbb2 Gabungkan cabang pelacakan jarak jauh 'origin/m-12329' menjadi tugas/omo-5173-train</li>
+<li>e336118404 Gabungkan cabang pelacakan jarak jauh 'origin/m-13101' menjadi tugas/kereta omo-5173</li>
+<li>8e2ab5f7f9 Gabungkan cabang pelacakan jarak jauh 'origin/m-13334' menjadi tugas/kereta omo-5173</li>
+<li>3e987f4ac7 Gabungkan cabang pelacakan jarak jauh 'origin/m-13493' menjadi tugas/kereta omo-5173</li>
+<li>e23d79e696 Gabungkan cabang pelacakan jarak jauh 'origin/m-13336' menjadi tugas/kereta omo-5173</li>
+<li>3e49d16bcb Gabungkan cabang pelacakan jarak jauh 'origin/m-13335' menjadi tugas/omo-5173-train</li>
+<li>a517f21b04 Gabungkan cabang pelacakan jarak jauh 'origin/m-13330' menjadi tugas/kereta omo-5173</li>
+<li>ea9647659e Gabungkan cabang pelacakan jarak jauh 'origin/m-13481' menjadi tugas/omo-5173-train</li>
+<li>3be8e7d1cc Gabungkan cabang pelacakan jarak jauh 'origin/m-13482' menjadi tugas/kereta omo-5173</li>
+<li>3382e5a226 Gabungkan cabang pelacakan jarak jauh 'origin/m-12750' menjadi tugas/kereta omo-5173</li>
+<li>945abeac4e Gabungkan cabang pelacakan jarak jauh 'origin/m-13609' menjadi tugas/kereta omo-5173</li>
+<li>38f318cf6f Gabungkan cabang pelacakan jarak jauh 'origin/m-13602' menjadi tugas/kereta omo-5173</li>
+<li>1ecf6125f3 Gabungkan cabang pelacakan jarak jauh 'origin/m-13621' menjadi tugas/omo-5173-train</li>
+<li>perbaikan c52e5ee3ec(sinkronisasi memori): menunggu komit pertama repo memori dan berhenti membaca ulang akun sambil menunggu (#13486)</li>
+<li>cac5ce192b Gabungkan dev facd9fa7ea ke dalam cu-v2/task-33-p12b-resource-caps-and-idle-flush</li>
+<li>c57d2495a0 Gabungkan dev facd9fa7ea ke dalam cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>468351fc71 Gabungkan dev facd9fa7ea ke dalam fix/docs-chromium-background-input</li>
+<li>e1c1a29b31 Gabungkan dev facd9fa7ea ke dalam cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid</li>
+<li>12989c371f Gabungkan dev facd9fa7ea ke dalam cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>gaya d41e5bc054: bun dari file O14</li>
+<li>c7b9685f5d Gabungkan dev facd9fa7ea ke dalam feat/o1d-computer-use-per-call-screenshot</li>
+<li>Perbaikan 169919eaa2 (layanan perangkat): ulasan #13609 RENDAH</li>
+<li>3fb668f0c8 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/13098-memory-sync-provider-reload</li>
+<li>Tes 4cf8cbafa3 (memori): memuat generasi pemuat akun-runtime melalui satu pembantu yang diketik</li>
+<li>f19272fdef Gabungkan dev facd9fa7ea ke dalam feat/o14-loopless-composition</li>
+<li>742ee97e03 Gabungkan feat/a3-phrase-enable (ditumpuk ulang di dev facd9fa7ea) menjadi feat/a3-phrase-recovery</li>
+<li>28d748fc0c Gabungkan feat/a3-phrase-parse-derive (7e801b9de0, dev facd9fa7ea) menjadi feat/a3-phrase-enable</li>
+<li>gaya eb79fd0b8a: bun fmt file O1a setelah menggabungkan dev</li>
+<li>3560a10202 Gabungkan dev facd9fa7ea menjadi feat/o1a-computer-use-scope-revoke</li>
+<li>gaya d921f312d7: bun fmt file O12 setelah menggabungkan dev</li>
+<li>gaya a53fae5519: bun fmt file O1c setelah menggabungkan dev</li>
+<li>Gaya 7af60652c9: buat file O1b setelah menggabungkan dev</li>
+<li>033e19eb60 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/13325-rollover-lows</li>
+<li>gaya ed7c5a624c(sinkronisasi memori): format pemecah sesi perangkat (#13486)</li>
+<li>7e801b9de0 Gabungkan origin/dev (facd9fa7ea) menjadi feat/a3-phrase-parse-derive</li>
+<li>1ab85efcff Gabungkan origin/dev ke dalam fix/memory-sync-first-session-repo</li>
+<li>7f36912aa4 Gabungkan dev facd9fa7ea menjadi feat/o12-computer-use-hand-permission-report</li>
+<li>8802e8dc65 Gabungkan dev facd9fa7ea menjadi feat/o1c-computer-use-foreground-lease</li>
+<li>a3705528fe Gabungkan dev facd9fa7ea ke dalam feat/o1b-computer-use-device-exec-policy</li>
+<li>e1751c30df Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/persetujuan jarak jauh</li>
+<li>2fa57f61b8 dokumen (perubahan): fragmen untuk #13609</li>
+<li>2509616fbd Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/13604-review-lows</li>
+<li>Perbaikan 6d337d46a2(jarak jauh): pemberitahuan pilihan yang belum disimpan untuk penonaktifan menyatakan bahwa jarak jauh tidak aktif hanya jika sudah (#13594)</li>
+<li>perbaikan ea342c7ad6 (jarak jauh): penonaktifan tetap ada jika penyisihan tidak dapat disimpan; ~/.omo yang tertaut pengguna dihormati (#13594)</li>
+<li>Perbaikan 8cefe72f32(jarak jauh): tulis catatan penyisihan tanpa mengikuti symlink (#13594)</li>
+<li>Perbaikan 9698c0cf02(jarak jauh): login omo menerapkan penyisihan yang direkam alih-alih hanya mencetaknya (#13594)</li>
+<li>Perbaikan 7fb3e20637(jarak jauh): nonaktifkan mencatat penyisihan bahkan ketika layanan perangkat tidak dapat dijangkau (#13594)</li>
+<li>005949332a feat(jarak jauh): sesi jarak jauh diaktifkan secara default; omo login mengaktifkannya dan berkata demikian (#13594)</li>
+<li>perbaikan c1eb98c3d4 (layanan perangkat, perubahan): ulasan #13599 RENDAH (#13604)</li>
+<li>336d2ba60c docs(jarak jauh): nyatakan cakupan sebenarnya dari jaminan tanpa-id (#13481 ulasan RENDAH)</li>
+<li>Perbaikan 9ce5c6100a (jarak jauh): pengiriman yang menunggu tidak pernah mengambil prompt yang disimpan sebelum dikirim sebagai miliknya (#13481 delta)</li>
+<li>Perbaikan 81e33dc9ad (jarak jauh): pengiriman yang membawa id masih mencetak putaran mesin tanpa id selesai sebelum sasaran (#13481 ulasan)</li>
+<li>perbaikan b0b9a912e2 (jarak jauh): pengiriman dengan id hanya memiliki promptnya sendiri, dan pengiriman pengganti yang terputus akan mempertahankan jawabannya (#13481 ulasan)</li>
+<li>26bf15f94e Gabungkan pengembangan ke dalam feat/persetujuan jarak jauh, dan sebutkan fungsi sebenarnya dari catatan dialog</li>
+<li>3105102079 tes(lampirkan): cover grantSelect dan pendingQuestions melalui get_state (#13482 ulasan RENDAH)</li>
+<li>Perbaikan 93ac3e6832 (lampirkan): jauhkan frame khusus pengangkat dari keadaan yang dibaca TUI (ulasan #13482)</li>
+<li>perbaikan e948afe2bf (jarak jauh): penyelesaian proses sebelumnya tidak pernah mengakhiri penantian pengiriman ini (#13481 ulasan)</li>
+<li>perbaikan eb3ae5a9ae(lampirkan): menampilkan dialog dan pertanyaan snapshot yang tertunda sebagai catatan cermin (#13482 ulasan)</li>
+<li>98cfbc9f58 fix(attach): menampilkan dialog yang sudah tertunda ketika lampiran dimulai (#13482)</li>
+<li>perbaikan af079a7413(jarak jauh): pengiriman yang menunggu tidak lagi mencetak jawaban giliran dua kali (#13481)</li>
+<li>dokumen ec841f3f4b(perubahan): fragmen untuk pemeriksaan tipe permintaan terkirim inti layanan perangkat (#13491)</li>
+<li>Tes 01bbe97ee4 (omo-native): membuktikan agen masih hidup; cakupan komentar pengiriman ke rute ini (#13449)</li>
+<li>3cdfb839df docs(perubahan): beri nama fragmen setelah PR #13494</li>
+<li>tes dad35e24fe(device-service-core): bandingkan tipe pemindaian yang dikirim dengan daftar dengan tipe lebih luas yang diterima (#13487)</li>
+<li>perbaikan b52aaca9e2(sinkronisasi memori): tunda sinkronisasi sesi pertama hingga penyimpanan memori ada (#13486)</li>
+<li>709748e6d4 dokumen(perubahan): fragmen untuk thread tercakup set_model (#9999999)</li>
+<li>perbaikan c86ee46963 (utas): cakupan set_model ke sesi dan alasan untuk sesi saja</li>
+<li>tes ce1c21848a (inti layanan perangkat): Peta balasan LA21 lengkap mengenai jenis permintaan yang dikirimkan omo; pemeriksaan drop-out daftar yang belum terlayani</li>
+<li>76671b24ac docs (rpc): periksa tes pasangan yang dikurasi dan bentuk file baris; tandai lokal sebagai tidak diukur (#13484 ulasan)</li>
+<li>Perbaikan 2fd3986fc5 (utas): satu pembacaan info perangkat per thread_list; judul tes memberi nama bidang yang tidak ada (#13394 ulasan RENDAH)</li>
+<li>6c9bb0fe14 docs(rpc): menghasilkan tabel paritas lokal versus relai dari tabel metode mesin (#13478)</li>
+<li>Tes 142bee6dd9 (jarak jauh): dialog yang muncul sebelum pemasangan atau selama jeda relai ditampilkan (MERAH, #13474)</li>
+<li>perbaikan d8f211d8da (jarak jauh): alasan penghentian proses sebelumnya tidak menandai proses pengiriman ini (#13272 ulasan)</li>
+<li>8f9a36241a perangkat-layanan-inti: sematkan ulang local-api ke omo-relay-daemon main 4ed58920</li>
+<li>7d3686adce fix (service-auth): satu peta bantuan tertutup; susunan kata fragmen yang dilihat pengguna (#13466)</li>
+<li>952e4b66b1 Gabungkan asal/dev menjadi feat/a3-phrase-parse-derive</li>
+<li>Tes 234b584dfe (inti-layanan-perangkat): LA21 cocok dengan bidang balasan yang ditentukan client yang disediakan vendor</li>
+<li>52e5525ce4 dokumen (perubahan): fragmen untuk vendor lokal-api client dan penjaga G1 (#13475)</li>
+<li>0e9c09f476 inti layanan perangkat: sematkan ulang local-api ke relay-daemon main + #1130; tambahkan penjaga impor jarak jauh G1</li>
+<li>0d065ee012 test(omo-native): menjalankan kasus penolakan di Linux dan macOS (#13449)</li>
+<li>dokumen c67256c82f (perubahan): fragmen untuk logout tertutup/whoami --help fix (#13466)</li>
+<li>aeca522926 fix(service-auth): logout dan jawaban whoami --help saat akun ditutup (#13461)</li>
+<li>2ffe162d93 Gabungkan dev 83373dcbb5 menjadi feat/cu-v3-row14-fake-backend</li>
+<li>58d2f5c2f0 docs(perubahan): fragmen untuk perbaikan pengiriman kill-guard yang dikompilasi (#13460)</li>
+<li>Perbaikan 3179eaba3c(omo-native): jawab pemeriksaan __kill-guard dari kill guard sebelum boot yang dikompilasi (#13449)</li>
+<li>3ba81e706b refactor (device-service-core): vendor relay-daemon local-api client byte untuk byte</li>
+<li>e38406bbe6 fix(thread): lipat #13394 ulasan RENDAH; daftarkan perangkat ini di perangkat[]</li>
+<li>perubahan f60e254acc: fragmen untuk #13394</li>
+<li>Perbaikan 0cabdf12ab (utas): gabungkan perangkat lain ke dalam setiap thread_list, laporkan baris yang berakhir dapat dilanjutkan, beri nama perangkat dan yang belum terjawab</li>
+<li>726cab58d1 tugas (knip): hilangkan baris basi yang sudah ada dan tidak terpakai untuk descend.ts#x25519PublicKey</li>
+<li>Perbaikan 901fc947d1 (skrip): --residu memberi nama setiap jalur penghapusan yang tidak dapat diperiksa, selain temuan lainnya, dan gagal ditutup (tinjau L1 dari #13135)</li>
+<li>453941aa2a test(script): RED - --residue melaporkan setiap jalur penghapusan yang tidak terbaca di samping temuan lainnya, berdasarkan klasifikasinya sendiri (tinjauan L1 dan L2 dari #13135)</li>
+<li>Tes 5691c83b24 (omo-opencode): drop hooks/pemutaran ulang prompt-async-gate bersama dari tes utils</li>
+<li>711960b17c Gabungkan komitmen '83373dcbb545ae2336e58abb46af028e9ad29a9e' ke dalam prestasi/persetujuan jarak jauh</li>
+<li>13b1bd01ad Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>Perbaikan 638868aeba (inti memori): lipat pemeriksa #13330 (format input garam, penolakan nonce async, kunci nol pada turunan yang gagal)</li>
+<li>eef7bbde28 Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>30a426adb7 Gabungkan cabang 'a3-pr1' menjadi a3-pr2a</li>
+<li>7f3471cd7f Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>tugas a0a21f1dd6 (inti memori): sematkan kembali vektor frasa yang divendorkan ke layanan omo utama setelah #1068 digabungkan</li>
+<li>a3cb9cda78 Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>tes e52d8e7a96 (memori-inti): menyematkan pemberitahuan batal yang tidak terkirim menghentikan pendaftaran sebelum tanda client dibaca</li>
+<li>perbaikan a5e0abab0f (inti memori): temuan pemeriksa lipat pada #13336 (pengakuan, fmt, lint yang tidak dapat diverifikasi)</li>
+<li>Gaya 96d8660c4a (skrip): bun dari tes penjaga komputer-v3 (fmt: centang #13135)</li>
+<li>080df28a6d Gabungkan dev ke dalam fix/cu-v3-13118-contract-hardening (ambil dev, gabung saja)</li>
+<li>8ed322ccfd Gabungkan dev ke fix/13099-guards-lstat-parent (ambil dev, gabung saja)</li>
+<li>4fccde4fdd Gabungkan dev 4a26ea1181 ke ci/computer-live-macos-tier</li>
+<li>perbaikan dbf96deb44 (komputer): penjaga sumber palsu membaca impor std yang dikelompokkan melintasi baris; nama komentar tangkapan yang bagian penolakannya menahan beban</li>
+<li>Tes 856b7329aa (komputer): penjaga sumber palsu harus menangkap impor env yang dikelompokkan yang dibagi menjadi beberapa baris</li>
+<li>781dd7df0a Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi omo-13120-take-dev</li>
+<li>Perbaikan 4b4b6eb4a7 (inti-memori): kalikan RENDAH pada jalur peralihan penolakan layanan (#13335 @ 9b1f3c9f, #13337 @ 6e726034)</li>
+<li>cb93057a80 Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>b9c13ac2d7 Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>Tes 9b1f3c9fba (inti memori): mendorong baris penerimaan-penolakan melalui jembatan frasa</li>
+<li>4c886355f0 fix(memory-core): lipat #13335 review LOWs (pengalihan akun hanya pada rantai kosong, penolakan masuk, tes menunggu)</li>
+<li>91cabffeff Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>Perbaikan 9f9734a872 (inti memori): lipat # 13336 ulasan (pendaftaran/putar batal yang dapat diterima, pemeriksaan id rotasi, jembatan yang dapat dibatalkan)</li>
+<li>0125449afd Gabungkan cabang 'a3-pr2a' menjadi a3-pr2b</li>
+<li>75f47e1145 Gabungkan komit 'b4f98dadf7863e6ac62cbff028c7365ec3845baa' ke dalam a3-13336</li>
+<li>b4f98dadf7 fix(memory-core): membaca lantai layanan dari Accepts_phrase_keys (omo-service #1070 ganti nama)</li>
+<li>7aff56268e Gabungkan komit '364bbf7cced5d1b6494647b138158acf761a7a9d' ke a3-pr2a</li>
+<li>364bbf7cce refactor(memory-core): lipat #13330 ulasan RENDAH (rp_id tunggal, awalan khusus bersama)</li>
+<li>9950492e93 dokumen (perubahan): fragmen untuk #13336</li>
+<li>8027ad8f3b Gabungkan cabang pelacakan jarak jauh 'origin/fix/13325-refusal-reads-signed-out' menjadi fix/13325-rollover-lows</li>
+<li>663531d97f Gabungkan cabang pelacakan jarak jauh 'origin/fix/13325-account-rollover-live-channel' menjadi fix/13325-rollover-lows</li>
+<li>9e9325b2b9 feat (inti memori): pemulihan frasa, pendaftaran, rotasi, dan penghapusan (A3 bagian 2b)</li>
+<li>3441e5de99 docs(changes): pindahkan entri log paket #13334 ke dalam blok log perubahan fragmennya</li>
+<li>dokumen c4f043e42c(perubahan): fragmen untuk #13335</li>
+<li>dokumen e76fee4e13 (perubahan): fragmen untuk #13334</li>
+<li>Gaya 1ae227f121 (sinkronisasi memori): bun dari tes rollover (#13327 ulasan RENDAH)</li>
+<li>71c0338cb5 Gabungkan cabang pelacakan jarak jauh 'origin/feat/a3-phrase-parse-derive' menjadi feat/memsync-phrase-genesis-core</li>
+<li>Tes 6702c4c673 (inti memori): kenari bocor cocok dengan seluruh kata; penolakan anggota lama dibaca pada rantai sinkronisasi (A3 bagian 2a)</li>
+<li>perbaikan b3b06aac5c (sinkronisasi memori): akun desktop yang diganti berakhir; seorang Pekerja yang memulai masa pensiunnya tidak memiliki apa-apa (#13327 ulasan RENDAH)</li>
+<li>75fa8dc994 test(memory-sync): RED - deskripsi yang ditolak adalah null pada kedua thread, akun yang diganti berakhir, permulaan persilangan pensiun tidak memiliki apa-apa (#13327 ulasan RENDAH)</li>
+<li>ad2ee67d08 Gabungkan cabang pelacakan jarak jauh 'origin/fix/13325-refusal-reads-signed-out' menjadi fix/13325-rollover-lows</li>
+<li>Tes 08ec33aa91 (inti memori): gunakan PHRASE_RECOVERY_RP_ID kanonik dalam dukungan pengujian frasa (knip)</li>
+<li>e4149fca23 feat (memori-inti): asal usul frasa pemulihan diaktifkan, dengan penanda kekosongan yang tahan lama (A3 bagian 2a)</li>
+<li>2cd0221b9f docs(perubahan): fragmen untuk #13330</li>
+<li>5e648627d2 feat (memori-inti): mengurai, memperoleh, dan menyunting kunci frasa pemulihan (A3 bagian 1)</li>
+<li>Tes 2cf7e2d465 (jarak jauh): jawaban terhadap dialog yang tidak pernah ditampilkan atau diselesaikan tidak membawa uiRequestId (tinjauan keamanan #12750)</li>
+<li>bbafd8274e Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke t5-13101</li>
+<li>51a4e1b268 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/persetujuan jarak jauh</li>
+<li>7edae09f57 Gabungkan dev ke ci/computer-live-macos-tier (take-dev, 97 di belakang; knip.jsonc mempertahankan kedua baris entri saudara)</li>
+<li>20c8781945 docs (komputer): catat pekerjaan label tamu di macOS live tier sebagai penurunan untuk saat ini</li>
+<li>88db1cbdb3 ci(komputer): kumpulan tamu macOS yang dimiliki untuk tingkat langsung (bagian 1)</li>
+<li>58a7df355c Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/persetujuan jarak jauh</li>
+<li>4f85a441e3 test(eq): rekam ulang baseline linux-x64 E21-E24 setelah menggabungkan dev 8b2916e152 (baris 33, #12807)</li>
+<li>ad767f4485 Kembalikan &quot;test(eq): rekam ulang linux-x64 E21-E24 setelah menggabungkan dev 8b2916e152 (skill digest)&quot;</li>
+<li>gaya de4952a356: terapkan bun fmt ke file gabungan dev yang belum diformat</li>
+<li>Gaya 71590d02e2: terapkan bun fmt ke file gabungan dev yang belum diformat</li>
+<li>3f88fc35f5 baris 38: gabungkan basis #12849 (fmt lipat) sehingga tumpukan membawa kepalanya</li>
+<li>Gaya 31eb4a8607: terapkan bun fmt ke file gabungan dev yang belum diformat</li>
+<li>Gaya 99fd1963c2: terapkan bun fmt ke file gabungan dev yang belum diformat</li>
+<li>Perbaikan 6843059b5b (komputer): SP-T setiap nilai keluar berasal dari EXIT, diperiksa secara struktural; Dokumen README --measure/--row kode keluar</li>
+<li>Tes 8c790ee0f3 (komputer): mutan kode keluar SP-T untuk setiap formulir dan kode keluar README --measure/--row (MERAH)</li>
+<li>perbaikan e44cf6dd44 (komputer): garis tap SP-T harus berupa objek JSON; README mendokumentasikan kode keluar --cleanup, diperiksa dengan kode tersebut</li>
+<li>Tes 4378bf09b5 (komputer): Tes mandiri tingkat kelas SP-T untuk garis tap non-objek dan kode keluar README (MERAH)</li>
+<li>tes a3647cf375 (komputer): SP-B penuh --write dibuat ulang; bunshinSrc dan batas waktu pembantu mengeras</li>
+<li>perbaikan bdb3103cab (komputer): SP-T membaca file tap hanya ketika selesai, dan --cleanup keluar 1 pada tanda terima yang gagal</li>
+<li>Tes 1759ea2ae8 (komputer): Tes mandiri tingkat kelas SP-T untuk file tap yang tidak lengkap dan kode keluar --cleanup (MERAH)</li>
+<li>tes b19c743af0 (komputer): Pemeriksaan SP-B membuktikan temuan hanya dari nilai yang dikembalikan</li>
+<li>Perbaikan 6cc55f9eba (komputer): SP-T file tap yang belum dibaca, pemeriksaan hibah yang tidak dapat dilaporkan, dan pembacaan pembersihan yang gagal tidak pernah negatif</li>
+<li>Tes b5735ecd9a (komputer): Kasus uji mandiri SP-T untuk file tap yang belum dibaca, pemeriksaan hibah tanpa laporan, dan pembersihan yang berhenti lebih awal (MERAH)</li>
+<li>perbaikan bee80230f9 (komputer): Pembaca SP-T tidak pernah mengubah perintah yang gagal menjadi negatif (tccLog, tccDb, pgrep, helpers)</li>
+<li>Tes f9152d792e (komputer): Kasus uji mandiri SP-T untuk kesalahan tccLog, tccDb, dan pgrep yang tertelan (MERAH)</li>
+<li>Tes c7ef5296da (komputer): Pemeriksaan SP-B tidak pernah mengubah kesalahan menjadi keputusan</li>
+<li>Perbaikan 4b38bd5d52 (komputer): Perbaikan tinjauan delta SP-T - kondisi pemeriksaan cepat, bukti verifikasi terpisah, pemeriksaan ulang tccutil, rute sebelum orang, direktori hasil milik QA, tidak ada eval di kaki GUI, jajak pendapat cepat terbatas dan --self-test</li>
+<li>Tes 340ce84b8a (komputer): Probe SP-B mengukur masing-masing host-death watch saja dan menyimpan putusan di repo</li>
+<li>tes a7cbf72c3d (komputer): menyapu tanda terima tidak diketahui/tidak diketahui; fragmen menyatakan aturan lengkapnya (#13147)</li>
+<li>dokumen dbef14e26e (perubahan): fragmen untuk #13156</li>
+<li>a16f1f8982 baris 38: gabungkan basis #12849 (mobil 35) - pertahankan perbaikan pemulihan/pembongkaran dan run.mjs pisah dengan penambahan baris 38</li>
+<li>18fdac8295 tugas (changelog): menyelaraskan fragmen #12849 dengan cabang dasarnya (stack gate)</li>
+<li>4b6ddb98b0 baris 33: gabungkan dev cabdb895e6</li>
+<li>0a22fbd539 baris 32: gabungkan dev cabdb895e6</li>
+<li>9a3c81a54f baris 38: gabungkan dev cabdb895e6</li>
+<li>tes be5ade71cf (komputer): jalankan probe SP-B sebagai entri knip</li>
+<li>7726943a00 baris 35: gabungkan dev cabdb895e6</li>
+<li>Perbaikan 2d1295a494 (komputer): menolak tanda terima dengan alasan tidak diketahui/tidak diketahui (keputusan LEAD R13, #13147)</li>
+<li>Tes 6187dd9d7b (komputer): tanda terima dengan syarat tidak diketahui/tidak diketahui ditolak (MERAH, LEAD keputusan R13, #13147)</li>
+<li>Tes 93d305a6f9 (komputer): lipat #13137 delta-review nits; pin tidak diketahui/resi tidak diketahui tertunda #13147</li>
+<li>perbaikan ff923f8205 (komputer): perbaikan tinjauan SP-T - peluncuran keran melalui gerbang orang dan jalur, jauhkan gantungan kunci T3 dari daftar pencarian, setel ulang baris prompt pada akhirnya</li>
+<li>7ddad082f8 dokumen (model ancaman): alasan kesalahan proses crash pekerja mogok, cocok dengan kode (penemuan CI sebelum penerbangan)</li>
+<li>perbaikan 2fb19d192e (komputer): penangkapan menolak skala non-positif atau ukuran negatif sebelum mengalikan; penjaga sumber menangkap impor env yang dikelompokkan</li>
+<li>Tes 21ab5ba9f1 (komputer): MERAH - luasan tangkapan sub-piksel dan skala negatif, mengelompokkan impor env di penjaga sumber</li>
+<li>78398b67fc docs (perubahan): lipat #13133 ke dalam fragmen #13120</li>
+<li>tugas a049b460ee (perubahan): fragmen untuk #13143</li>
+<li>Tes cc95f96eeb (komputer): Baris buku besar SP-T menunggu host macOS 26 dengan akun QA</li>
+<li>a3df36a9e0 Gabungkan permintaan tarik #13133 dari kode-yeongyu/fix/cu-v3-13121-fake-followups</li>
+<li>perbaikan ce12ee0026 (memori): beri nama pembaruan di tempat dan mulai ulang perbaikan ketika versi omo lama memegang penyedia (#13101 ulasan RENDAH)</li>
+<li>301b33f503 baris 34: gabungkan dev 29847d45c6</li>
+<li>bf434f1435 Gabungkan asal/dev ke dalam fix/12777-remote-view-double-delta</li>
+<li>Tes a48ab6873d (komputer): Baris SP-T yang perlu dibaca orang TUNGGU-PERSON</li>
+<li>Tes bb846f3550 (komputer): buku besar probe untuk SP-T</li>
+<li>474a2feb00 test(script): jalur penghapusan yang tidak terbaca (ELOOP) dilaporkan sebagai temuan yang menamainya (#13135 review LOW)</li>
+<li>07fe926e4d Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>Tes c2b8990e8f (komputer): buku besar probe untuk SP-B</li>
+<li>4d99fae9dc baris 33: gabungkan dev 29847d45c6</li>
+<li>Tes 9ff759e398 (komputer): penerimaan unit yang mendarat berada dalam laporan parsial yang tidak pasti (keputusan LEAD 11-11-2026, #13118)</li>
+<li>49ce61b7a3 dokumen (perubahan): fragmen untuk #13137</li>
+<li>dokumen cfa102703c(perubahan): #13133 fragmen mencakup penolakan tingkat kosong</li>
+<li>tes e09b1c0612 (komputer): pindahkan dua tes palsu baru dari modul porting-test</li>
+<li>Perbaikan 5bbc9b3628 (komputer): penangkapan palsu menolak tingkat nol atau negatif, seperti yang tidak terbatas</li>
+<li>Tes 894fccc8fb (komputer): penangkapan palsu harus menolak tingkat nol atau negatif</li>
+<li>Perbaikan 17532e73ad (skrip): --residue menganggap jalur penghapusan pada induk berkas sebagai tidak ada (#13099 tindak lanjut)</li>
+<li>4923a763ec docs(perubahan): fragmen untuk #13133</li>
+<li>a9d7bceeda fix(komputer): ketik Refusal.reason dengan kosakata Alasan tertutup (#13118)</li>
+<li>a141eb5b37 Gabungkan cabang pelacakan jarak jauh 'origin/feat/cu-v3-row14-fake-backend' menjadi fix/cu-v3-13121-fake-followups</li>
+<li>tes ceea65b550 (komputer): alasan penolakan di luar kosakata tertutup tidak dapat dikompilasi (RED, #13118)</li>
+<li>perbaikan f6cfcd0b94 (komputer): menolak tanda terima di bawah not_delivered atau delivery_unverified (#13118)</li>
+<li>Perbaikan 0848acd960 (komputer): penjaga sumber palsu melarang pembacaan lingkungan</li>
+<li>Tes f0e0c4a757 (komputer): penjaga sumber palsu harus menangkap pembacaan lingkungan</li>
+<li>8cef02f516 fix(computer): fake inject() menolak pasangan gagal tanpa baris tabel kesalahan, seperti yang dilakukan loader</li>
+<li>Tes 13a3b37e0e (komputer): tanda terima di bawah not_delivered atau delivered_unverified ditolak (RED, #13118)</li>
+<li>tes f0fb135141 (komputer): injeksi harus menolak pasangan yang gagal tanpa baris tabel kesalahan</li>
+<li>eda4c5fb73 baris 38: gabungkan dev 04e22c0b6b (posting bun-fmt)</li>
+<li>be48ad7d1c baris 35: gabungkan dev 04e22c0b6b (posting bun-fmt)</li>
+<li>832f58d7b7 baris 34: gabungkan dev 04e22c0b6b (posting bun-fmt; sumber mobil diformat ulang)</li>
+<li>10e2c94dea baris 33: gabungkan dev 04e22c0b6b (posting bun-fmt; sumber mobil diformat ulang)</li>
+<li>tes a8bc42ef03 (layanan desktop): kasus batas panggilan yang dijembatani diakhiri dengan batas, bukan jam berjalan 5 detik</li>
+<li>55b9054e37 baris 32: gabungkan dev 04e22c0b6b (posting bun-fmt; sumber mobil diformat ulang)</li>
+<li>f6a7f12069 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/persetujuan jarak jauh</li>
+<li>perbaikan fb4689a3db (komputer): menolak pengambilan palsu yang tidak terbatas dan menyimpan id rekaman fokus</li>
+<li>perbaikan e183279e43 (ci): jaga agar privateDir rig uji lampiran tidak diekspor</li>
+<li>86460083c5 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/persetujuan jarak jauh</li>
+<li>81daf8160e fix(ci): ekspor-periksa rig pengujian dialog lampirkan dan tulis ringkasan pekerjaan kontrak asli</li>
+<li>Tes 614b640865 (komputer): nilai v2 mencakup identitas 101 dan daftar efek lengkap; rekaman fokus-baca digantikan oleh AC-70</li>
+<li>Tes a577202f84 (komputer): tes pengambilan berukuran besar hanya melaporkan ukuran bingkai</li>
+<li>Perbaikan 3bc219ca91 (komputer): penangkapan palsu menolak komposit over-cap sebelum mengalokasikan</li>
+<li>Tes 6a2dfbbf9e (komputer): garis paritas porting mengutip tes yang gagal untuk perilaku lama</li>
+<li>6f66e5dbd3 docs (perubahan): tambahkan fragmen baris 14</li>
+<li>868372c47f Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>5c21dcf160 baris 38: gabungkan dev 8b2916e152</li>
+<li>Tes 51dc257efb (eq): rekam ulang linux-x64 E21-E24 setelah menggabungkan dev 8b2916e152 (skill intisari)</li>
+<li>7407de76b7 baris 33: gabungkan dev 8b2916e152</li>
+<li>ef0eb90784 baris 34: gabungkan dev 8b2916e152</li>
+<li>b4e72190b4 baris 34: gabungkan dev ade9aa69f3</li>
+<li>9e073b79fd baris 33: gabungkan dev ade9aa69f3</li>
+<li>308944e388 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>d12cb4ed2f baris 35: gabungkan dev ade9aa69f3</li>
+<li>626e994a73 baris 35: gabungkan dev c70f66f84a</li>
+<li>fb767bb14f refactor(komputer): palsu menggunakan inti Refusal::bare dan row(); batalkan solusi tanpa alasan</li>
+<li>b7ae338a17 Gabungkan cabang 'feat/cu-v3-row13-core-contract' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>832b596c97 feat(komputer): penolakan palsu melalui tabel EngineCode tertutup; tulisan AX yang belum terjawab adalah AxUnconfirmed</li>
+<li>0aa2360599 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam fix/10519-assets</li>
+<li>607b336676 Gabungkan cabang 'feat/cu-v3-row13-core-contract' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>65ef2b374f Gabungkan cabang 'feat/cu-v3-row12-core-protocol' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>Tugas 6fdbd8cd92 (omo-native): membuat ulang paket autentikasi layanan untuk cermin dialog lampirkan</li>
+<li>Tes 3ee57c1e38 (komputer): memasukkan tes backend palsu yang lama ke dalam manifes paritas; penolakan referensi pin</li>
+<li>628d018a9b Gabungkan cabang 'feat/cu-v3-row12-core-protocol' menjadi feat/cu-v3-row14-fake-backend</li>
+<li>tes c02049357c (eq): rekam ulang linux-x64 E21-E24 setelah menggabungkan dev 89deb5358e (skill intisari)</li>
+<li>39f016942b docs(perubahan): catat dialog jarak jauh untuk setiap lampiran (#12750)</li>
+<li>c4f1cb9d0c feat(remote): omo lampiran jarak jauh menampilkan dialog client lain yang dimunculkan dan menjawabnya dengan uiRequestId (#12749)</li>
+<li>tes c58907b5fd (jarak jauh): pemirsa yang tidak memunculkan dialog melihat dan menjawabnya di omo remote lampirkan (MERAH)</li>
+<li>f05f27c358 baris 32: gabungkan dev 89deb5358e</li>
+<li>dokumen af80df8e68 (changelog): jelaskan hanya perbaikan duplikat-delta di fragmen #13075</li>
+<li>6d59090611 baris 32: gabungkan dev ff3097f21d</li>
+<li>perbaikan a1658f2d9c (komputer): root skenario palsu harus berupa objek; berutang konformance_replay ke baris 28</li>
+<li>71366a0dac tugas(changelog): jatuhkan fragmen #12737 yang sudah dikirimkan di v5.1.69 (kereta F)</li>
+<li>dokumen ebb6bc95dd (perubahan): catat perbaikan registrasi hot-reload memori (#13101)</li>
+<li>c41cad1b96 baris 34: gabungkan dev 6dca74badd</li>
+<li>perbaikan a393fd921d(memori): menjaga proses penjagaan penyedia sinkronisasi memori di seluruh proses pemuatan ulang yang panas (#13098)</li>
+<li>464782021f tugas (komputer): jatuhkan garis kaki C1 yang ditangguhkan kembali (baris 12 memilikinya)</li>
+<li>8456d3bcce baris 33: gabungkan dev 6dca74badd</li>
+<li>558ee0479f feat (komputer): backend palsu skrip v3</li>
+<li>e0d44dd56f baris 35: gabungkan dev 6dca74badd</li>
+<li>tes a49f693894 (komputer): MERAH - tes backend palsu v3 (hanya stub tanda tangan)</li>
+<li>perbaikan aca0e27b63 (cu-eval): memulihkan dan menghapus tugas aktif di setiap jalur keluar (ulasan #12849)</li>
+<li>1f25d28042 baris 32: gabungkan dev 6dca74badd</li>
+<li>Perbaikan 90703680b0 (layanan desktop): hilangkan argumen yang tidak terdefinisi di batas kotak pasir sehingga quickjs cocok dengan vm (#12779 ulasan)</li>
+<li>Perbaikan 60262c8e07 (jarak jauh): menjaga koneksi layanan perangkat bersama CLI tetap terbuka di seluruh open_session</li>
+<li>23085ff0cc baris 35: gabungkan dev c40c98690d</li>
+<li>dae30bf94c baris 32: gabungkan dev 17f633cb43</li>
+<li>fede5bea23 baris 32: gabungkan dev a68fc1b0dd</li>
+<li>b65429ca71 baris 33: gabungkan dev a68fc1b0dd</li>
+<li>b530e2b446 docs(changelog): fragmen untuk #13075</li>
+<li>c5503548ea fix(thread): kirim open_session jarak jauh pada koneksi berumur pendek (#12777)</li>
+<li>992c5e739d baris 35: gabungkan dev f177a773b1</li>
+<li>28629ed003 baris 33: gabungkan dev e0fc0ff4f3</li>
+<li>c3490e68a8 baris 38: gabungkan dev e0fc0ff4f3</li>
+<li>6edcd23bae baris 38: gabungkan dev def0749b63</li>
+<li>b28779965e baris 34: gabungkan dev def0749b63</li>
+<li>f318539887 baris 32: gabungkan dev def0749b63</li>
+<li>7c37d1476c baris 33: gabungkan dev def0749b63</li>
+<li>0b4887cbcc baris 35: gabungkan dev def0749b63</li>
+<li>Tugas 10afe96d1e (perubahan): jatuhkan 4 fragmen rilis v5.1.66 yang sudah digunakan pada dev</li>
+<li>51ca5a1574 baris 35: sejajarkan 4 jalur dengan kepala yang ditinjau 1e4cf94e56 (dihasilkan + emas + fragmen)</li>
+<li>686a4e2684 baris 35: membuat ulang bundel pada basis pengembang asli</li>
+<li>tes e8efe1005f (eq): rekam ulang linux-x64 E21-E24 setelah menggabungkan dev a96a51d8fc (skill intisari)</li>
+<li>97a4fafa65 fix(cu-eval): buktikan realStateUntouched dengan intisari sha256, bukan panjangnya (baris 35)</li>
+<li>perbaikan f9b30a000b (cu-eval): amati status Oracle sebelum pembongkaran memulihkan permukaan (baris 35)</li>
+<li>8d7db3c534 docs(perubahan): beri nama fragmen untuk #12849</li>
+<li>b8eb5160d0 fix(qa): merutekan peluncur cu-eval dan mesin yang muncul melalui withTelemetryOptOut</li>
+<li>3ff545d3d7 dokumen (perubahan): fragmen untuk baris rencana 35 (nomor pengganti; diganti namanya menjadi nomor PR setelah ada)</li>
+<li>00e5057d8e baris 38: gabungkan dev 5a582a49e1</li>
+<li>01f4c8facc baris 34: gabungkan dev 5a582a49e1</li>
+<li>Tes 9833415b9e (eq): rekam ulang linux-x64 E21-E24 setelah menggabungkan dev a96a51d8fc (skill intisari)</li>
+<li>0e5a6e85ee baris 32: gabungkan dev a96a51d8fc</li>
+<li>cd7b7715ac baris 33: gabungkan dev a96a51d8fc</li>
+<li>1dbaf6c56e Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam HEAD</li>
+<li>e131e1fb96 docs(perubahan): beri nama fragmen untuk #12876</li>
+<li>72c60057f4 baris 38: menggabungkan baris 35 80668d320c (lipat + latih E)</li>
+<li>4da93248f8 baris 38: gabungkan kereta E 7461ea5f23 (pemindahan ekstensi GNOME, perbaikan penempatan, placeholder perlengkapan)</li>
+<li>d8226b55af baris 33: bundel yang dihasilkan regen setelah penggabungan kereta E</li>
+<li>95cb26521c baris 33: gabungkan kereta E 7461ea5f23 (pemindahan ekstensi GNOME, perbaikan penempatan, placeholder perlengkapan)</li>
+<li>4716a95884 baris 32: gabungkan kereta E 7461ea5f23 (pemindahan ekstensi GNOME, perbaikan penempatan, placeholder perlengkapan)</li>
+<li>62a570efd9 baris 34: gabungkan kereta E 7461ea5f23 (pemindahan ekstensi GNOME, perbaikan penempatan, placeholder perlengkapan)</li>
+<li>6de9a53a15 baris 35: gabungkan kereta E 7461ea5f23 (pemindahan ekstensi GNOME, perbaikan penempatan, placeholder perlengkapan)</li>
+<li>Tugas 0b406607d9 (regen): membangun kembali bundel yang dihasilkan untuk lipatan ulasan baris-32</li>
+<li>Tes e337d08388 (layanan desktop): mencakup sisa kasus jembatan baris-32 (baris 32)</li>
+<li>Perbaikan 87e2400bc2 (layanan desktop): kesalahan yang dijembatani membawa kode, engineRestart, dan metode ke dalam badan quickjs (baris 32)</li>
+<li>dokumen c48e801abc (kotak pasir): nama model ancaman resultSize dan tabel pegangan per proses (baris 32)</li>
+<li>perbaikan bcfdf3eafa (layanan desktop): panggilan yang dijembatani yang mengembalikan tidak terdefinisi mencapai isi quickjs sebagai tidak terdefinisi (baris 32)</li>
+<li>perbaikan a7b3c2669d (sesi desktop): mengecualikan sesi v1 dari batas bingkai, seperti yang dilakukan oleh idle flush (baris 33)</li>
+<li>66e50ebe43 fix (desktop-engine): jawab request_too_large dengan id permintaan sehingga clients melihatnya (baris 33)</li>
+<li>818e86dd15 fix(cu-eval): buktikan realStateUntouched dengan intisari sha256, bukan panjangnya (baris 35)</li>
+<li>f27a4e67be fix(cu-eval): amati status Oracle sebelum pembongkaran memulihkan permukaan (baris 35)</li>
+<li>224a8f217e docs(perubahan): beri nama fragmen untuk #12807</li>
+<li>c1f39a495d docs(perubahan): beri nama fragmen untuk #12779</li>
+<li>f353203501 dokumen (perubahan): tambahkan fragmen baris 38 (placeholder PR baru)</li>
+<li>efc076c054 ci(desktop): alur kerja regresi bangku penggunaan komputer (path-gated, base vs head)</li>
+<li>4886b06250 docs(perubahan): beri nama fragmen untuk #12849</li>
+<li>30e38b3738 dokumen (perubahan): fragmen untuk batas sumber daya P12b dan idle flush</li>
+<li>64ea701c7d feat (mesin desktop): permintaan, bingkai, dan tutup ref dengan idle flush</li>
+<li>Tugas 7d180ea9fc (regen): membangun kembali bundel yang dihasilkan di kereta E untuk P5b-ii</li>
+<li>3749333b92 dokumen (perubahan): fragmen untuk komputer P5b-ii/menegaskan jembatan host</li>
+<li>perbaikan aae2e9c5f2 (layanan desktop): SANDBOX_MAX_HANDLES tetap bersifat modul-pribadi</li>
+<li>02b378c5bd feat (layanan desktop): menjembatani komputer dan menegaskan ke dalam sel yang dijalankan QuickJS</li>
+<li>7e43522b3e docs (perubahan): beri nama fragmen baris 35 dengan placeholder PR baru</li>
+<li>477675a756 baris 35: naik kereta E ganti nama cbd44b9736</li>
+<li>40fb3e8be9 fix(qa): mendeklarasikan desktop sdk di samping paket desktop saudaranya (baris 34)</li>
+<li>1d5bc73694 Gabungkan cabang pelacakan jarak jauh 'origin/dev' 8af3fae188 ke dalam tumpukan baris 35</li>
+<li>8c8c28293b baris 35: tumpukan di kereta E 7314d7fc6f</li>
+<li>a50a256a67 Gabungkan cabang pelacakan jarak jauh 'origin/dev' 8af3fae188 ke dalam tumpukan baris 34</li>
+<li>b99fe53692 Gabungkan cabang pelacakan jarak jauh 'origin/dev' 1954eabe87 ke dalam tumpukan baris 34</li>
+<li>a0b97833c0 fix(qa): lipat ulasan nits pada skenario macOS live (baris 34)</li>
+<li>a63241e782 baris 34: tumpuk pada #12737 c453e40928</li>
+<li>c54219ee05 baris 34: tumpukan di kereta E 7314d7fc6f</li>
+<li>29157a555f Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>f865f21be1 docs(perubahan): beri nama fragmen untuk #12823</li>
+<li>9801654657 tugas (knip): hapus baris skenario komputer-kontrol-hidup-macos yang sekarang digunakan oleh mobil ini</li>
+<li>712d113540 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bea1bb798c Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>dokumen bd69caea43 (penggunaan komputer): tanda tangan penolakan X11 yang benar dan paksaan macOS right-click</li>
+<li>Tes 49f6b88709 (persamaan): rekam ulang emas darwin-arm64 E21-E24 untuk intisari keterampilan yang dipindahkan</li>
+<li>95371e8682 fix (desktop-macos): mengikat dan mengklasifikasikan pembacaan fokus priming, log layer 1</li>
+<li>Tes 974ba0e51b (eq): rekam ulang emas linux EQ.omo untuk hash keterampilan penggunaan komputer</li>
+<li>005d9018d9 docs(perubahan): beri nama fragmen untuk #12737</li>
+<li>318f73ebd6 Gabungkan cabang pelacakan jarak jauh 'origin/dev' ke dalam cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8</li>
+<li>797769c533 fix(qa): merutekan peluncur cu-eval dan mesin yang muncul melalui withTelemetryOptOut</li>
+<li>0abc2cf237 fix(qa): merutekan probe persetujuan penangkapan dan skenario luar angkasa melalui withTelemetryOptOut</li>
+<li>40af05deae fix(qa): merutekan probe persetujuan penangkapan dan skenario luar angkasa melalui withTelemetryOptOut</li>
+<li>83cc52e2a4 fix(qa): merutekan probe persetujuan penangkapan dan skenario luar angkasa melalui withTelemetryOptOut</li>
+<li>0485d70601 dokumen (perubahan): fragmen untuk baris rencana 35 (nomor pengganti; diganti namanya menjadi nomor PR setelah ada)</li>
+<li>dokumen fb142084d8 (perubahan): fragmen untuk baris rencana 34 (nomor pengganti; diganti namanya menjadi nomor PR setelah ada)</li>
+<li>7d0dcfa434 dokumen (perubahan): fragmen untuk baris rencana 16 (nomor pengganti; diganti namanya menjadi nomor PR setelah ada)</li>
+<li>5945057d9a docs (penggunaan komputer): tambahkan cakupan platform Windows/X11, catat penolakan macOS right-click, dan buat ulang aset</li>
+<li>Tes 0aee1df3a7 (penggunaan komputer): perbarui perlengkapan COMPUTER_DOCUMENTATION sha256 untuk #10410</li>
+<li>be3d2a91be build (penggunaan komputer): menyinkronkan aset plugin yang dipentaskan dan menghapus duplikat keterampilan bersama</li>
+<li>dokumen c846a314ab (penggunaan komputer): dokumen penolakan input latar belakang Chromium (#10410)</li>
+<li>tugas c732f00319 (bundel): membuat ulang ekstensi O12 setelah sinkronisasi dev</li>
+<li>sinkronisasi dev eff2db93d6: gabungkan dev f2a520fff5 ke dalam feat/o12-computer-use-hand-permission-report</li>
+<li>Tugas 0d0a023ebf (bundel): membuat ulang ekstensi O12 setelah sinkronisasi dev #12598</li>
+<li>Sinkronisasi dev 5e2fcd4bfa: gabungkan dev efd4734e48 ke dalam feat/o12-computer-use-hand-permission-report</li>
+<li>Tugas 65ee58164d (bundel): membuat ulang ekstensi O12 setelah sinkronisasi dev</li>
+<li>Sinkronisasi dev 061ea8dac6: gabungkan dev b4e373cd0a ke dalam feat/o12-computer-use-hand-permission-report</li>
+<li>29576a3980 Gabungkan origin/dev menjadi feat/o14-loopless-composition</li>
+<li>8e85cfe874 Gabungkan origin/dev menjadi feat/o14-loopless-composition</li>
+<li>9f9294692d test(audit): mengizinkan perlengkapan proses anak penempatan browser tangan (#12329)</li>
+<li>16c00f3d44 Gabungkan origin/dev menjadi feat/o14-loopless-composition</li>
+<li>366b1e9256 tugas (bundel): membuat ulang ekstensi O12 setelah sinkronisasi dev</li>
+<li>e8cbee7ad2 Gabungkan cabang pelacakan jarak jauh 'origin/dev' menjadi feat/o12-computer-use-hand-permission-report</li>
+<li>1b169b9402 tugas (perubahan): fragmen untuk #12450</li>
+<li>1fd4562fd0 feat (penggunaan komputer): melaporkan penolakan izin OS dari lingkup eksekusi tangan (O12)</li>
+<li>Tes 2dd0429c8c (penggunaan komputer): penolakan izin OS dilaporkan dari lingkup eksekusi tangan (O12, RED)</li>
+<li>Tugas 83d12fdfd5 (perubahan): fragmen untuk #12339</li>
+<li>4b2b8ce568 tugas (perubahan): fragmen untuk #12337</li>
+<li>Tes 91c3e2f9d9 (layanan desktop): penanda layar mesin palsu yang berubah di antara pengambilan (O1d, W3)</li>
+<li>Tes 0253d5adfa (penggunaan komputer): satu tangkapan layar per panggilan bertahan melalui kabel tangan, di bawah batas hari ini (O1d, RED)</li>
+<li>85e620ba97 tugas (perubahan): fragmen untuk #12332</li>
+<li>944d66c047 tugas (perubahan): fragmen untuk #12329</li>
+<li>Tugas 8007c7968a (perubahan): fragmen untuk #12328</li>
+<li>7bf1f3ab2b feat (penggunaan komputer): sewa latar depan yang dikunci oleh (penerbit, cakupan) untuk sesi yang ditempatkan secara manual (O1c)</li>
+<li>Tes 93b6d5f58a (penggunaan komputer): satu sewa latar depan antar sesi pada perangkat (O1c, RED)</li>
+<li>816b21eeab feat (penggunaan komputer): kebijakan eksekutif perangkat memutuskan kontrol latar depan di tangan (O1b, C3 (b))</li>
+<li>Tes 9267973a37 (penggunaan komputer): kontrol latar depan tangan mengikuti pengaturan eksekutif perangkat (O1b, RED)</li>
+<li>5601b71001 feat (penggunaan komputer): mencabut dan menutup sumber siklus hidup sesi holding (O1a)</li>
+<li>Tes 323ffbde1b (penggunaan komputer): pencabutan hibah mengikuti siklus hidup sesi penyelenggaraan, termasuk cakupan tangan (O1a, RED)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.73</code> · 16-11-2026 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74"> <span class="k">← Berikutnya</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72"> <span class="k">Sebelumnya →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class="lv3">Berubah</a><a href="#" class="lv3">Diperbaiki</a><a href="#" class="lv3">Ditambahkan</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/id/releases/oh-my-openagent" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

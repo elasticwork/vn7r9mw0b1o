@@ -1,0 +1,727 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>deer-flow v2.2.0 — STAGS NextStack</title><meta name="description" content="DeerFlow 2.2 turns the 2.1 super-agent harness into a deployment-grade platform with a focus on operating at scale and delegating with trust: scheduled tasks grow into goal-driven workflows with fair multi-owner…"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/deer-flow/2.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="deer-flow v2.2.0 — STAGS NextStack"><meta property="og:description" content="DeerFlow 2.2 turns the 2.1 super-agent harness into a deployment-grade platform with a focus on operating at scale and delegating with trust: scheduled tasks grow into goal-driven workflows with fair multi-owner…"><meta property="og:url" content="https://www.stags.cn/id/releases/deer-flow/2.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/deer-flow/2.2.0/#article","headline":"deer-flow v2.2.0 release notes","datePublished":"2026-11-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/bytedance/deer-flow"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/deer-flow/2.2.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/deer-flow/deer-flow_2.2.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/deer-flow/2.2.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/deer-flow/2.2.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/deer-flow/2.2.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/deer-flow/2.2.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/deer-flow/2.2.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/deer-flow/2.2.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/deer-flow/2.2.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/deer-flow/2.2.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/deer-flow/2.2.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/deer-flow/2.2.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/deer-flow/2.2.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/deer-flow/2.2.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/deer-flow/2.2.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/deer-flow/2.2.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/deer-flow/2.2.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/deer-flow/2.2.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/deer-flow/2.2.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/deer-flow/2.2.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/deer-flow/2.2.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/deer-flow/2.2.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/deer-flow/2.2.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/deer-flow/2.2.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/deer-flow/2.2.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/deer-flow/2.2.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/deer-flow/2.2.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/deer-flow/2.2.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/deer-flow/2.2.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/deer-flow/2.2.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/deer-flow/2.2.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/deer-flow/2.2.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/deer-flow/2.2.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/deer-flow/2.2.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/deer-flow/2.2.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/deer-flow">deer-flow</a> </nav> <h1 class="detail-title"> <span class="p">deer-flow</span> v2.2.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>5486 kata-kata · 25 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>4 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener"> <span class="k">Sumber</span>bytedance/deer-flow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/deer-flow/2.2.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/deer-flow/2.2.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>aliran rusa v2.2.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Bukan larangan — ini adalah rilis platform tingkat penerapan</strong> — v2.2.0 sangat penting (1.068 PR gabungan), mengubah pemanfaatan agen super 2.1 menjadi platform skala/penerapan: tugas terjadwal menjadi alur kerja tujuan yang terikat pemilik, saluran IM dan alur kerja dijalankan di beberapa instans Gateway, plugin tumpukan penuh tersedia, pengambilan pengetahuan menjadi tidak bergantung pada penyedia dengan kutipan yang dapat diverifikasi, dan model/memori/saluran mendapatkan permukaan manajemen. Tingkatkan versi jika Anda menjalankan multi-instans, bot IM, atau produksi; konten pengguna lokal contoh tunggal dengan 2.1 dapat ditunda.</li>
+<li><strong>Pemblokir migrasi — beberapa perubahan gagal ditutup saat startup</strong> — operator multi-instance harus bertindak terlebih dahulu: menyetel <code>DEER_FLOW_CREDENTIALS_KEY</code> khusus env (Fernet, dipisahkan koma untuk rotasi) atau penerapan dengan <code>channel_connections</code> / OAuth token penyegaran menolak untuk memulai; <code>GATEWAY_WORKERS &gt; 1</code> (atau <code>deployment.multi_instance: true</code> / <code>WEB_CONCURRENCY</code>) sekarang memerlukan jembatan aliran Redis (jembatan memori tidak akan memulai multi-proses), dan <code>channels.leader_lease</code> harus tetap diaktifkan dengan saluran IM non-GitHub. Kredensial bot IM berpindah dari <code>channels/runtime-config.json</code> ke tabel <code>channel_runtime_configs</code> (diimpor sekali pada permulaan pertama; penurunan versi memerlukan memasukkan kembali bot yang dikonfigurasikan UI). Pengembang lokal sekarang hanya mengikat loopback — atur <code>BIND_HOST=0.0.0.0</code> untuk mengekspos tumpukan.</li>
+<li><strong>CliZent-facing contract break</strong> — Kesalahan <code>/api/scheduled-tasks*</code> sekarang menggunakan amplop <code>{&quot;detail&quot;: {&quot;code&quot;, &quot;message&quot;, &quot;params&quot;}}</code> (baca <code>detail.message</code>), pemilik tutup <code>scheduler.max_concurrent_runs_per_user</code> (default 2), dan waktu dinding <code>once</code> yang dilewati DST menghasilkan 422; penghapusan thread mengalir ke proses/acara/umpan balik; badan proses yang formatnya salah mengembalikan 422/400 alih-alih 500 dan resume yang dikunci gagal ditutup (503) untuk RunStores yang tidak dapat mempertahankan identitas permintaan. Perbarui juga penelepon: menu komposer <code>/</code> hanya mencantumkan <code>/goal</code> dan <code>/compact</code> (keterampilan berpindah ke <code>@</code> sebaris), filter <code>event_types</code> kosong yang eksplisit tidak cocok dengan apa pun, bidang konfigurasi bilangan bulat menolak boolean YAML, dan <code>--print</code>/<code>--json</code> keluar 1 pada fallback kesalahan LLM.</li>
+<li><strong>Keamanan yang gagal ditutup dan perubahan jalur mengubah perilaku</strong> — backend <code>web_fetch</code>/<code>web_capture</code> yang didelegasikan (Browserless, Crawl4AI, Firecrawl, fastCRW) menolak loopback/default pribadi hingga dikonfirmasi, penjaga SSRF sekarang memblokir <code>100.64.0.0/10</code> (tailnet memerlukan <code>allow_private_addresses: true</code>), kegagalan parse IM <code>allowed_users</code> menolak semua orang di Pesan Slack/DingTalk/QQ/Telegram, dan <code>system</code>/<code>developer</code> eksternal ditolak dengan 400. Penghapusan <code>write_file</code> yang digantikan sekarang ikut serta (<code>tool_output.elide_superseded_writes</code>, default false) untuk menjaga cache prompt penyedia, keterampilan <code>allowed-tools</code> hanya metadata, dan alat middleware (mode rencana <code>write_todos</code>, alat ekstensi) sekarang mencapai otorisasi Lapisan-1 — kebijakan dengan daftar <code>tools</code> eksplisit yang menghilangkannya berhenti mengikatnya. Nama perangkat yang dicadangkan Windows ditolak di seluruh unggahan/kotak pasir/keterampilan, dan catatan konversi yang tidak memiliki stempel waktu harus diunggah ulang.</li>
+<li><strong>Intinya</strong> — lewati jika Anda merupakan instance tunggal tanpa saluran IM dan tidak memerlukan alur kerja sasaran atau penskalaan multi-Gateway, karena rotasi kredensial, persyaratan jembatan Redis, dan kontrak yang lebih ketat harganya lebih mahal daripada membeli; jika tidak, ini adalah peningkatan yang bermanfaat dan telah dilakukan dengan baik. Kemenangan pemutakhiran: jadwal yang ditentukan oleh sasaran dengan slot per pemilik yang adil dan peristiwa siklus hidup yang tahan lama, failover IM multi-replika dengan masa pagar, telemetri panggilan per-LLM ditambah peristiwa <code>run.terminal</code> yang otoritatif, penyimpanan blob yang ditujukan pada konten untuk Gateway dengan beban seimbang, kutipan RAGFlow yang bertahan dalam pemutaran ulang, dan peningkatan kinerja yang menonjol (pemadatan melewati panggilan ringkasan yang berlebihan, caching alat MCP, alat komunitas non-pemblokiran).</li>
+</ul>
+<h1>DeerFlow 2.2.0</h1>
+<p>DeerFlow 2.2 mengubah pemanfaatan agen super 2.1 menjadi platform tingkat penerapan
+dengan fokus pada <strong>beroperasi dalam skala besar dan mendelegasikan dengan trust</strong>: dijadwalkan
+tugas berkembang menjadi alur kerja yang berorientasi pada tujuan dengan eksekusi multi-pemilik yang adil
+subsistem dari saluran IM hingga alur kerja berjalan di beberapa Gateway
+Misalnya, platform ekstensi mengirimkan plugin full-stack, data
+pengambilan menjadi penyedia independen dengan kutipan dan model yang dapat diverifikasi,
+memori dan saluran mendapatkan manajemen tingkat produksi — diperkuat dengan penutupan yang gagal
+default, enkripsi kredensial saat tidak aktif, serta unggahan dan jalur yang jauh lebih ketat
+lapisan.
+Rilis ini menutup <a href="https://github.com/bytedance/deer-flow/milestone/3">pencapaian 2.2.0</a>
+dengan <strong>1068 PR gabungan</strong> sejak rilis 2.1.0.</p>
+<blockquote>
+<p>📖 Catatan lengkap: <a href="../CHANGELOG.md">CHANGELOG.md</a> · <a href="../CHANGELOG_zh.md">中文版</a></p>
+</blockquote>
+<hr />
+<h2>⚠️ Perubahan yang mengganggu</h2>
+<ul>
+<li><strong>Local dev binds loopback</strong> — <code>make dev</code> / <code>make start</code> tidak lagi mendengarkan
+semua antarmuka; port 2026/8001/3000 dan <code>/setup</code> tetap di luar LAN/VPN. Tetapkan
+<code>BIND_HOST=0.0.0.0</code> di <code>.env</code> untuk mengekspos tumpukan, dan perhatikan nilainya
+nginx akan salah membaca (<code>0</code>, <code>1.2.3</code>, IPv6 dalam tanda kurung) sekarang ditolak sebelumnya
+layanan apa pun berhenti. ([#6587], [#6635])</li>
+<li><strong>Kredensial yang disimpan dienkripsi saat tidak digunakan</strong> — hanya untuk lingkungan baru
+<code>DEER_FLOW_CREDENTIALS_KEY</code> (Fernet, dipisahkan koma untuk rotasi) melindungi
+Kredensial saluran IM dan token penyegaran MCP OAuth; multi-contoh
+penerapan dengan <code>channel_connections</code> atau token penyegaran OAuth menolaknya
+mulai tanpa itu. Kredensial bot IM berpindah dari teks biasa
+<code>channels/runtime-config.json</code> ke dalam <code>channel_runtime_configs</code> bersama
+tabel — bot yang ada diimpor satu kali pada permulaan pertama, dan penurunan versi harus dilakukan
+masukkan kembali bot yang dikonfigurasi UI. ([#6611], [#7207], [#6988])</li>
+<li><strong>Gerbang multi-proses lebih ketat</strong> — <code>GATEWAY_WORKERS &gt; 1</code> (atau
+<code>deployment.multi_instance: true</code>, atau <code>WEB_CONCURRENCY</code>) sekarang memerlukan
+jembatan aliran Redis; jembatan memori tidak lagi memulai multi-proses. Itu
+bagian <code>channels.leader_lease</code> baru harus tetap diaktifkan ketika IM non-GitHub
+saluran dikonfigurasi. ([#6328], [#6746], [#6252])</li>
+<li><strong>Kontrak penjadwal berubah</strong> — Kesalahan <code>/api/scheduled-tasks*</code> kembali a
+amplop <code>{&quot;detail&quot;: {&quot;code&quot;, &quot;message&quot;, &quot;params&quot;}}</code> terstruktur (baca
+<code>detail.message</code>); <code>scheduler.max_concurrent_runs_per_user</code> baru (default
+2) membatasi jadwal berjalan satu pemilik secara bersamaan; Pemberitahuan IM jujur,
+dilokalisasi, dan dikirim paling banyak satu kali per kejadian; Dinding <code>once</code> yang dilewati DST
+kali ditolak dengan 422. ([#6378], [#6393], [#7281])</li>
+<li><strong>Kaskade penghapusan thread</strong> — menghapus thread kini juga menghapus proses yang berjalan,
+menjalankan acara dan umpan balik, sehingga thread yang dihapus tidak dapat lagi dibaca atau
+diwarisi oleh id thread yang dibuat ulang. ([#5535])</li>
+<li><strong>Riwayat terikat model tetap hanya tambahan</strong> — menggantikan payload <code>write_file</code>
+elision menjadi ikut serta (<code>tool_output.elide_superseded_writes</code>, default
+false) karena elision menulis ulang segmen permintaan sebelumnya dan menjadi tidak valid
+cache prompt penyedia; keterampilan <code>allowed-tools</code> hanya metadata kompatibilitas
+dan tidak lagi menyembunyikan atau memblokir alat. ([#7319], [#7455], [#6935])</li>
+<li><strong>Otorisasi alat mencakup alat middleware</strong> — mode rencana <code>write_todos</code> dan
+alat middleware ekstensi sekarang melewati otorisasi Layer-1 seperti yang lainnya
+alat; penerapan dengan kebijakan <code>tools</code> eksplisit yang menghilangkannya dihentikan
+mengikat mereka. ([#6105])</li>
+<li><strong>Default keamanan yang gagal ditutup</strong> — <code>web_fetch</code>/<code>web_capture</code> yang didelegasikan
+backend (Browserless, Crawl4AI, Firecrawl, fastCRW) menyaring URL dasarnya
+dan menolak loopback/default pribadi sampai dikonfirmasi; penjaga SSRF menolak
+rentang CGNAT <code>100.64.0.0/10</code> (kebutuhan jaring ekor
+<code>allow_private_addresses: true</code>); Parsing IM <code>allowed_users</code> gagal ditutup
+Slack, DingTalk, QQ dan Telegram (daftar yang tidak valid sekarang menyangkal semua orang
+bukannya diam-diam mengizinkan); pesan <code>system</code>/<code>developer</code> eksternal adalah
+ditolak dengan 400; pemeriksaan izin sekarang mencakup rute yang sebelumnya dimiliki
+autentikasi saja, dan <code>USER.md</code> dicakup per pengguna.
+([#6531], [#6202], [#6230], [#6742], [#6730], [#5651], [#4989])</li>
+<li><strong>Unggahan dan jalur menjadi ketat</strong> — Nama perangkat yang dicadangkan Windows (termasuk
+superskrip <code>COM¹</code>–<code>COM³</code> dan <code>CONIN$</code>/<code>CONOUT$</code>) ditolak di seluruh
+unggahan, penulisan kotak pasir, dan file keterampilan; unggahan dengan nama yang sama mengklaim yang berikutnya
+akhiran <code>_N</code> bukannya terpotong; teman Markdown yang bertobat tidak pernah
+ganti file yang ada; lampiran yang ditolak dicatat dalam
+<code>skipped_files</code> dan <code>success</code> berarti setidaknya satu file disimpan; garis besar/pratinjau
+catatan yang tidak memiliki stempel waktu ditolak — unggah ulang untuk memulihkan konversi.
+([#6102], [#6148], [#6279], [#6149], [#7388], [#7054], [#7165], [#6165])</li>
+<li><strong>Menu garis miring komposer dikurangi</strong> — <code>/</code> kini hanya mencantumkan yang bawaan
+<code>/goal</code> dan <code>/compact</code>; pilih keterampilan sebagai referensi <code>@</code> sebaris.
+([#6154])</li>
+<li><strong>Bentuk API mengencang</strong> — bentuk run body yang salah menghasilkan 422/400, bukan 500;
+Titik akhir <code>wait</code> mengembalikan amplop kesalahan yang kompatibel dengan SDK untuk diselesaikan
+gagal berjalan; filter <code>event_types</code> kosong yang eksplisit tidak cocok dengan apa pun; dikunci
+resume gagal ditutup (503) untuk RunStores yang tidak dapat mempertahankan identitas permintaan;
+koneksi MCP editor web menjadi per pengguna; URI SQLite <code>file:</code> adalah
+ditolak; bidang konfigurasi integer menolak boolean YAML; Model keluarga <code>gpt-6</code>
+default ke Responses API; <code>--print</code>/<code>--json</code> keluar 1 pada kesalahan LLM
+mundur. ([#7362], [#6217], [#7352], [#6571], [#6499], [#5966], [#6069],
+[#6017], [#6171], [#6863], [#6056])</li>
+</ul>
+<h2>✨ Sorotan</h2>
+<ul>
+<li><strong>Tugas terjadwal berkembang menjadi alur kerja yang berorientasi pada tujuan</strong> — alat percakapan
+membuat dan mengelola jadwal terikat pemilik dengan sasaran per putaran, kondisi penghentian
+dan tutup pengaman ([#6229], [#6378]); siklus hidup dan batasannya seimbang
+melintasi halaman, REST dan obrolan, dengan kartu tugas langsung di obrolan web ([#6378]);
+slot eksekusi yang adil membatasi setiap pemilik (<code>max_concurrent_runs_per_user</code>) dan
+antrian menunggu menguras pemilik demi pemilik ([#6393]); peristiwa siklus hidup dicatat
+tahan lama dalam pembuatan obrolan ([#6393]); Pemberitahuan IM bersifat jujur, terlokalisasi dan
+mandiri ([#6393]); tugas dapat dicari berdasarkan judul atau perintah ([#5355]),
+dan agen berhenti, jeda otomatis dan sasaran meleset dijelaskan dalam bahasa yang sederhana
+dengan tautan ke proses penentuan. ([#6326])</li>
+<li><strong>Kesiapan multi-instance</strong> — Saluran IM dijalankan di beberapa instance Gateway
+melalui sewa pemimpin per penyedia dengan masa pagar dan failover otomatis
+([#6843], [#6746]); Helm dan komposisi, dapatkan cerita multi-replika dengan berbagi
+Rahasia JWT, peluncuran lonjakan-lalu-pengurasan dan PodDisruptionBudgets ([#6347]);
+replika penyedia menjaga pembuatan sandbox tetap hidup melalui restart ([#6543]);
+ekstensi alur kerja berkoordinasi di seluruh Gateway melalui Postgres bersama
+dengan <code>ExecutionFence</code> ([#7138]) dan pemulihan mulai ulang yang diautentikasi
+([#7075]); dan <code>make dev-multi</code> mem-boot cluster dua Gateway secara lokal.
+([#6613])</li>
+<li><strong>Platform ekstensi sudah matang</strong> — plugin full-stack mendaftarkan browser
+halaman, tindakan percakapan, dan alat model dalam satu namespace ([#5647]) dengan
+manifes berversi dan grafik modul ES yang diberi kredensial ([#5685]); plugin bisa
+kontribusikan komposer <code>@</code> sebutkan penyedia ([#6189]) dan dorong Agen lengkap
+berjalan melalui penerimaan normal Gateway ([#6190]); ekstensi yang dikemas
+dapat memanggil model host berdasarkan batas yang diberikan operator ([#5796]); tim agen
+memungkinkan Agen Kustom berkolaborasi sebagai sebuah tim melalui sebutan <code>@</code>, dengan berbagi
+umpan aktivitas dan status tim yang tahan lama ([#6243], [#7611]); a default-dinonaktifkan
+Urutan ekstensi alur kerja skrip dan cabang Agen berjalan di a
+subproses QuickJS dengan kemampuan terbatas ([#6858], [#6920]); contoh Jev baru
+plugin memangkas konteks lama, mengklasifikasikan teks, dan menandai instruksi yang dimasukkan
+([#5731], [#5735], [#5833]); ekstensi API memajukan 0.2.2 → 0.2.7 dengan
+pembaca bukti lari, artefak <code>PluginToolResult</code> terstruktur dan dilindungi
+host evolusi keterampilan API ([#5727], [#6861], [#5645]); dan Kemampuan
+Galeri pusat mengirimkan katalog ekstensi yang dibundel. ([#6188])</li>
+<li><strong>Pengambilan pengetahuan tidak bergantung pada penyedia</strong> — penyedia hanya-baca
+katalog dipisahkan dari RAGFlow melalui registrasi ekstensi-API
+([#6904]); hasil pengambilan, kemampuan dan sumber bukti disatukan
+di LightRAG dan RAGFlow, dan kutipan bertahan dari anggaran, delegasi, dan
+putar ulang ([#6716]); Hasil RAGFlow membawa dukungan kutipan inline yang dapat diverifikasi
+dengan kutipan asli yang dibatasi ([#5551]); obrolan agen khusus dapat mencakup pengambilan
+per pesan dengan daftar yang diizinkan gagal ditutup ([#5238]); dan WeKnora baru dan
+ekstensi platform pengetahuan menambahkan penyerapan terkelola dan hierarki
+ruang logis dengan peran yang diwariskan. ([#6950], [#7293], [#7417])</li>
+<li><strong>Model berada di bawah pengelolaan</strong> — administrator mengelola model bersama dari
+Pengaturan → Model dengan katalog terenkripsi, pemeriksaan revisi optimis dan
+preset penyedia ([#5596], [#6757]); kemampuan penalaran deklaratif
+kontrak (<code>thinking</code>, <code>dialect</code>, peta upaya) menormalkan kebijakan pemikiran
+melintasi agen utama, subagen, dan pembantu serta menggerakkan menu upaya frontend
+([#5780]); kontrol model tercakup menyelesaikan pemilihan model bahasa alami
+per tugas/giliran/percakapan, dengan hingga 16 alias per model dan per anak
+menimpa ([#7249]); dan preset serta penyedia baru hadir: Kimi K3.1
+([#7566]), Opper ([#6399]), Rute API ([#6579]), You.com ([#6515]), Webz
+Berita ([#5880]), Buka penjelajahan ([#5981]), ditambah titik akhir yang kompatibel dengan Exa melalui
+<code>EXA_BASE_URL</code>. ([#7306])</li>
+<li><strong>Saluran menjadi tingkat operasi</strong> — saluran QQ baru dijalankan melalui saluran Tencent
+WebSocket Platform Terbuka resmi tanpa URL panggilan balik publik ([#6081]);
+WeChat memasangkan dengan memindai kode QR dari UI web ([#5582]); proaktif
+pemberitahuan digeneralisasikan ke Feishu, QQ dan WeCom dengan penyelesaian proses keikutsertaan,
+pemberitahuan kegagalan dan masukan manusia dari kotak keluar yang tahan lama ([#6903], [#6850],
+[#4843]); Feishu menjadikan klarifikasi sebagai kartu tombol interaktif ([#6670]);
+<code>/model</code> mengganti model percakapan IM ([#6534]); <code>/connect</code>
+binding berpindah ke dialog persisten dengan kode yang dapat disalin ([#7591]); dan aku
+berjalan selamat Gateway restart dengan <code>on_disconnect: continue</code> dan idempoten
+pengiriman ulang. ([#6876], [#7104])</li>
+<li><strong>Memori dipertajam</strong> — <code>user.cognitiveStyle</code> menyimpan preferensi kolaborasi
+terpisah dari konteks pribadi ([#3182]); ikut serta dalam peringkat relevansi leksikal
+memadukan cakupan kueri berbobot IDF dengan percaya diri menggunakan bigram CJK
+tokenizer ([#5251]); Penyimpanan penurunan harga yang toleran memulihkan kerusakan atau sebagian
+file tertulis alih-alih membuat agen crash ([#5545]); manajemen API
+dan alat <code>memory_get</code> baru yang berfungsi per bucket agen ([#5565], [#6443]); ikut serta
+Pra-penyaringan TypeSafe dapat melewati panggilan ekstraksi dan mengklasifikasikan
+sinyal penguatan/koreksi ([#5906]); dan ekstraksi tanda air
+bertahan selama restart sehingga putaran yang sudah diekstraksi tidak dijalankan kembali. ([#7205])</li>
+<li><strong>Ruang Kerja</strong> — Pusat Kemampuan menyatukan MCP, plugin, Lark CLI dan
+keterampilan dalam katalog yang dapat dicari dengan formulir konfigurasi ([#5497]); itu
+komposer mendapatkan referensi <code>@</code> sebaris untuk keterampilan, dokumen proyek, dan lainnya
+percakapan, hingga 16 per pesan ([#6063]); jalur yang dihasilkan alat, URL dan
+id tugas menjadi pegangan artefak <code>art_xxx</code> pendek dan stabil yang bertahan dalam konteks
+pemadatan ([#4929]); toolbar jawaban menunjukkan keterampilan mana yang dijalankan,
+dengan snapshot yang dapat diperiksa ([#5758]); Ekspor/impor Agen Kustom sebagai portabel
+paket ([#6127]); dan proyek mendapatkan <code>search_project_documents</code> yang dianggarkan
+alat ([#7286]) dan ikut serta dalam ringkasan LLM di rak dokumen. ([#6581])</li>
+<li><strong>Waktu proses &amp; kemampuan observasi</strong> — peristiwa pelacakan <code>run.terminal</code> yang resmi
+segel selesai dijalankan ([#7134]); menjalankan acara membawa telemetri per panggilan LLM —
+kategori penelepon, penyedia, model, alasan berhenti, jumlah token ([#6236]);
+<code>inspect_run_status</code> memberi agen penggunaan bebas konten dan isi konteks
+cuplikan ([#7297]); Petunjuk konteks client dan lokal UI web masuk ke dalamnya
+dijalankan sebagai konteks khusus permintaan yang telah disanitasi ([#7051], [#7294]); dan subagen
+kumpulan mendapatkan tinjauan hasil browser dengan bukti yang dikutip ([#7006]),
+Inspeksi <code>read_batch_result</code> ([#6416]), cuplikan bukti RAG ([#6413]),
+dan kriteria penerimaan <code>csv-columns</code>/<code>json-valid</code>. ([#6714], [#5947])</li>
+<li><strong>Persistence</strong> — layanan retensi pos pemeriksaan memangkas jejak
+cuti hanya durasi sambil melindungi kepala resume ([#5308]); sebuah
+penyimpanan blob dengan alamat konten (terverifikasi sha256, ikut serta) memungkinkan penyeimbangan muatan
+Gateway memulihkan hasil alat yang dieksternalisasi dan melihat gambar dari yang dibagikan
+byte alih-alih mengenai jalur lokal yang rusak. ([#5361], [#6159], [#6160])</li>
+<li><strong>Auth &amp; pagar pembatas</strong> — penangguhan akun diberlakukan di setiap platform autentikasi
+dengan laman Pengguna admin baru ([#6566], [#6641]); peran RBAC khusus adalah
+dapat dialihkan melalui admin API ([#6382]); kebijakan <code>skills</code> yang berlaku
+visibilitas pada permukaan daftar tanpa keberadaan Oracle ([#5489]); ikut serta
+redaksi PII deterministik menulis ulang konteks terikat model dengan stabil
+placeholder ([#5527]); gerbang risiko TypeSafe yang ikut serta menolak panggilan alat di a
+ambang batas yang dapat dikonfigurasi ([#5712]); dan tindakan plugin dan rute manajemen
+memiliki gerbang otorisasi. ([#5842])</li>
+</ul>
+<h2>🚀 Performa</h2>
+<ul>
+<li>Pemadatan melewatkan panggilan LLM ringkasan saat prompt dirender dengan tepat
+sebelumnya menghasilkan ringkasan yang tidak berubah. ([#6318])</li>
+<li>Keikutsertaan sandbox prewarm tumpang tindih dengan akuisisi resmi dengan model pertama
+respons untuk eksekusi asinkron terkelola dan subagen asli. ([#6998])</li>
+<li>Alat MCP di-cache per server tidak berubah dan hanya konfigurasi yang hilang/diubah
+apakah redis tercakup ([#6795]); pengeditan konfigurasi hanya menghentikan stdio yang terpengaruh
+sesi melalui sidik jari koneksi. ([#6487])</li>
+<li>Alat komunitas berhenti memblokir loop acara: You.com, GroundRoute,
+Pencarian gambar InfoQuest, Tavily, Firecrawl dan DuckDuckGo menjadi coroutine
+atau membongkar ke pekerja ([#7186], [#7183], [#5782], [#5784], [#5786],
+[#5788]); config dibaca, rute autentikasi, dan resolusi izin rute dimuat
+pekerja alih-alih stat+sha256 per permintaan. ([#7580], [#7576], [#7557])</li>
+<li>Saluran: Kartu AI DingTalk menggunakan token yang dibatasi saluran, bukan a
+memblokir panggilan SDK yang menghentikan setiap streaming ([#7597]); Feishu menyimpan benang
+alias satu kali per balasan alih-alih menulis ulang penyimpanan per bagian ([#7593]);
+saluran <code>stop()</code> meruntuhkan benang SDK dari loop. ([#6134])</li>
+<li>Gateway: jalankan pembuatan penyelesaian pabrik agen melalui kumpulan perakitan sehingga a
+cold import tidak lagi menghentikan semua permintaan ([#6206]); ekspor batch subagen
+membaca 10 baris per halaman dan daftar item mengembalikan pratinjau, memotong ratusan
+MB per permintaan ([#6706], [#6781]); keterampilan, profil pengguna, dan penghapusan thread
+merutekan pemindaian direktori pembongkaran dan rmtree ke pekerja. ([#5945], [#5935],
+[#6319])</li>
+<li>Respons SSE mengirimkan <code>Cache-Control: no-cache, no-transform</code> sehingga terkompresi
+proxy menghentikan buffering menjalankan aliran menjadi semburan. ([#6393])</li>
+<li>Batas injeksi ulang <code>view_image</code> pada empat gambar / 28 MiB per permintaan, jadi
+melihat kembali gambar lama tidak lagi mengirim ulang seluruh riwayat gambar.
+([#6828], [#6829])</li>
+<li>Dokumen konversi offload pada setiap ukuran sumber ([#6924], [#5830]); malas
+konversi dokumen rak menulis di luar kunci tulis SQLite. ([#6305])</li>
+<li>Algoritme linier dan muatan terbatas: <code>strip_think_blocks</code> ([#5854]) dan
+ekstraksi tautan tinjauan keterampilan ([#5884]) kehilangan jalur kuadratnya;
+pratinjau keluaran alat terstruktur menghormati anggaran kutipan ([#6422]); satu tembakan
+model obrolan dibangun secara off-loop ([#7484]); penyimpanan pra-ringkasan memori dijalankan di a
+pekerja ([#7530]); Rekonsiliasi E2B menghentikan penyelidikan <code>connect()</code>
+([#5562]); sidik jari kesegaran tampilan keterampilan thread mengakhiri penyalinan ulang NFS penuh
+per perolehan. ([#7333])</li>
+</ul>
+<h2>🔒 Keamanan</h2>
+<ul>
+<li><strong>Penyaringan SSRF di mana saja</strong> — setiap penyedia <code>web_search</code> menyaring hasilnya
+URL melalui kebijakan URL publik bersama ([#7037]); InfoQuest organik,
+hasil berita dan gambar disaring ([#7031]); pencarian gambar berbagi satu
+kebijakan di DuckDuckGo, Brave dan Serper dengan Unicode-host, NAT64 dan
+jangkauan multicast ([#6740], [#6819]); kisaran CGNAT <code>100.64.0.0/10</code> adalah
+ditolak di seluruh alat web, browser dan MCP ([#6202]); browser agen
+merutekan TCP melalui proksi SOCKS5 per sesi yang menyelesaikan DNS di bawah SSRF
+kebijakan, mengalahkan rebinding ([#6201]); dan Buka penelusuran redaksi yang diautentikasi
+<code>finalUrl</code>s dari respons kesalahan. ([#7399])</li>
+<li><strong>Kesenjangan otorisasi ditutup</strong> — pemeriksaan izin kini mencakup rute yang sebelumnya
+autentikasi saja, dan <code>USER.md</code> dicakup per pengguna ([#4989]); Hidup
+WebSocket Peramban memerlukan <code>threads:write</code> ([#5621]); <code>view_image</code> membutuhkan
+<code>sandbox:execute</code> ([#5799]); titik akhir saran menerapkan <code>model:use</code>
+([#5816]); aktivasi keterampilan diizinkan pada pertemuan, termasuk melalui
+<code>read_file</code> dari <code>SKILL.md</code> ([#4541]); diperlukan gumpalan gambar yang dilihat
+<code>threads:read</code> yang diperiksa pemilik ([#7604]); dan alat yang dideklarasikan middleware bergabung
+Otorisasi alat lapisan-1. ([#6105])</li>
+<li><strong>Negara milik server tidak dapat diarahkan</strong> — referensi sandbox yang dipulihkan adalah
+dicakup ke pengguna dan thread yang diautentikasi, dan <code>input.sandbox</code> eksternal
+ditolak ([#5736]); pembacaan host gambar yang dilihat dicakup ke thread saat ini
+([#5824]); pesan <code>system</code>/<code>developer</code> eksternal ditolak sebelumnya
+pos pemeriksaan menulis ([#5651]); Unggahan client tidak lagi menulis melalui symlink
+dan konversi dokumen membaca salinan yang didukung deskriptor pribadi ([#5578],
+[#5611]); dan pembersihan pos pemeriksaan Redis lolos dari karakter meta glob yang menjadi kebiasaan
+awalan tidak dapat menghapus namespace lain. ([#6709])</li>
+<li><strong>Kredensial &amp; jalan keluar</strong> — token <code>sk-</code> modern, PAT halus GitHub, dan
+Kunci Google API terdeteksi di SkillScan dan dihapus dari IM keluar
+pemberitahuan ([#6394], [#6423]); Log MCP berhenti mengeluarkan kredensial
+([#6794]); 500 detail tidak lagi mencerminkan jalur host untuk unggahan, keterampilan,
+agen khusus dan tugas terjadwal ([#7217], [#7255], [#7155]); urllib3
+coba lagi/header dumps edit URL yang ditandatangani ([#5745]); dan kredensial saluran IM
+mendapatkan enkripsi saat istirahat yang dikunci oleh <code>DEER_FLOW_CREDENTIALS_KEY</code>. ([#6611])</li>
+<li><strong>SkillScan mencocokkan bentuk, bukan ejaan</strong> — bom garpu dicocokkan
+struktur ([#6689]); bawaan <code>.</code> diperlakukan sebagai eksekusi <code>source</code>
+konteks, termasuk formulir substitusi proses ([#7247]); <code>curl | sudo -u</code>
+varian tertangkap ([#6372], [#6312]); sihir biner diendus hingga
+Padding 63 byte dan BOM di seluruh preflight, penjaga ekstraksi, pemindaian dan
+pemeriksaan zip bersarang ([#7081]); klasifikasi konten yang dapat dieksekusi menggunakan
+aturan <code>is_code_file</code> bersama ([#7088]); Akhiran skrip Windows dihitung
+dimana-mana ([#6321]); aturan rahasia mengurai Python melalui AST, memotong yang salah
+positif ([#5648], [#6297], [#6428], [#6247], [#6276]); ditanam 300 MB
+file tidak dapat lagi OOM pemindai ([#6359]); dan regex penemuan alat adalah
+dibatasi terhadap ReDoS. ([#6676])</li>
+<li><strong>Konfigurasi gagal-tertutup</strong> — IM <code>allowed_users</code> diurai secara ketat
+Telegram, Slack, DingTalk, QQ dan Buzz ([#6230], [#6742], [#6730], [#6811]);
+Redaksi PII mencakup muatan memori yang antri, <code>invalid_tool_calls</code>, dan
+masukan penilai <code>/goal</code> ([#5577], [#6387], [#6556]); admin pertama
+klaim bersifat atomik dalam konkurensi ([#5776]); <code>image/svg</code> diklasifikasikan sebagai
+konten aktif ([#5594]); dan tautan langkah alat bergaya <code>ms-msdt:</code> yang ditulis model
+dilindungi oleh daftar skema yang diizinkan. ([#5526])</li>
+</ul>
+<h2>🐛 Perbaikan penting</h2>
+<ul>
+<li><strong>Berjalan &amp; streaming</strong> — lintas pekerja membatalkan pengambilalihan mensintesis END melalui
+<code>orphan_recovered</code> alasan berhenti ([#6674]); konsumen pulih ketika produsen
+mati antara persistensi terminal dan aliran END ([#7093]); menghilang
+Aliran Redis dan kursor di depan retensi menandakan jeda pemutaran ulang
+detak jantung selamanya ([#6951], [#6605], [#6812]); penutupan saluran air berjalan dengan
+status terminal bertahap namun belum terikat ([#6620]); detak jantung tetap sewa
+melalui penulisan terminal yang ditangguhkan ([#6263]); proses yang terputus tetap ada
+streaming teks asisten ([#7153]); resume mode delta menolak sementara
+pos pemeriksaan menahan eksekusi yang tertunda ([#7441]); Toko JSONL selamat dari robekan
+baris terakhir dan ingat tanda air urutan yang dihapus ([#6520], [#6546]);
+Id pesan yang dikeluarkan gateway memungkinkan penggabungan kembali clients dedupe ([#7349]); dan sebuah
+tanda air tinggi kejadian per-utas mencegah penggunaan kembali urutan. ([#6477])</li>
+<li><strong>Penyedia Sandbox</strong> — penutupan penyedia dapat dicoba lagi di AIO, E2B,
+BoxLite, Tenki dan OpenSandbox ([#6231], [#6244], [#6317], [#6283],
+[#7001]); <code>sandbox.bash_command_timeout</code> diterapkan dengan hard sisi server
+batas waktu ([#5634], [#5662], [#6782]); pembuatan sesi AIO yang ambigu adalah
+dilempari batu nisan bukannya diputar ulang ([#5711]); Skrip penyelidikan AIO dijalankan di a
+subkulit sehingga tidak dapat mengganjal cangkang persisten ([#5546]); terpencil
+glob/grep/read mencapai paritas LocalSandbox — catatan hanya baris baru, <code>-F</code>
+pola literal, dikutip <code>--include</code>, pemeriksaan batas tepat ([#6585], [#6573],
+[#6952], [#6529], [#6969], [#5534]); penjaga jalan setempat tutup
+<code>$HOME</code>-prefix dan awk-program bypass ([#6930], [#7023]); Jalur PowerShell
+escaping bertahan dari spasi, <code>$</code> dan tanda kutip ([#7245]); CRLF/LF dan UTF-8
+fidelity hold pada Windows dan Git Bash ([#6343], [#6548], [#5905], [#6727]);
+E2B memulihkan ruang kerja yang bertahan sebelum paparan dan melepaskan slot ketika
+VM hilang ([#6824], [#6547]); dan OpenSandbox mencerminkan keluaran sebelum hangat
+parkir. ([#6699])</li>
+<li><strong>Saluran</strong> — Jalur kartu/token DingTalk berhenti menghentikan perulangan peristiwa
+([#7597]); saluran berhenti muncul di permukaan <code>ChannelStopTimeout</code> dan tetap hidup
+pekerja alih-alih menjadikan mereka yatim piatu ([#6798], [#6215], [#6333]); siklus hidup
+mutasi dibuat bersambung per saluran dengan pembaruan berversi zaman ([#6304],
+[#6503], [#6521]); penyimpanan multi-pekerja tidak lagi menimpa bot satu sama lain
+([#6844]); Pengiriman ulang IM membawa kunci idempotensi ([#7104]); Slack mengakui
+Pesan <code>file_share</code> dan Discord menerima pesan hanya file ([#6855],
+[#6857]); Telegram dibagi berdasarkan unit kode UTF-16 sehingga balasan emoji tidak mencapai 400
+([#6067], [#6174]); Dekode entitas kendur dipulihkan ([#6045]); bersamaan
+nama file klaim unggahan lampiran dengan <code>O_EXCL</code> ([#6476]); dan
+File masuk Feishu/DingTalk mendapatkan izin yang dapat dibaca sandbox. ([#5998])</li>
+<li><strong>Model</strong> — Penanda cache cepat Claude ditempatkan pada salinan dan dikecualikan
+blok pemikiran, memperbaiki kematian thread HTTP 400 ([#5892], [#6339]);
+anggaran yang berpikiran luas tervalidasi terhadap kendala nyata ([#6060]);
+Penanganan Coba Lagi-Setelah disatukan, termasuk penguraian tanggal HTTP dan
+kesalahan streaming tanpa status ([#7295], [#7151], [#6455], [#6897]);
+Penggunaan penulisan cache DeepSeek/Moonshot dipulihkan ([#7428]); MiniMax terus
+<code>reasoning_content</code> ([#6071]); Codex selesai pada <code>response.completed</code> dan
+mentolerir penggunaan nol dan id panggilan alat kosong ([#6155], [#6335], [#6234]);
+MindIE mengekstrak panggilan alat XML sebelum mendekode baris baru yang lolos ([#6334],
+[#6030], [#6478]); vLLM kembali ke kolom penalaran lama ([#6048]);
+pemuatan kredensial menoleransi sumber yang salah formatnya alih-alih kehilangan validnya
+fallback ([#7140], [#6323], [#5591], [#5601], [#6277]); dan sirkuit
+pemecah pagar pemukiman dari generasi ke generasi dengan pemulihan yang monoton. ([#5602],
+[#6806])</li>
+<li><strong>MCP</strong> — sesi persisten menghancurkan penghapusan thread dan Gateway
+mematikan ([#5956], [#5961]); peluncuran notifikasi bersifat atomik dengan
+surat mati untuk penolakan deterministik ([#5965], [#6693]); tugas tahan lama
+klaim diperbarui melalui detak jantung dan pagar penulis basi ([#6780], [#6859],
+[#4966]); pengikatan stdio membawa zaman dan domain kepemilikan sehingga sama dengan server
+nama tidak dapat menggunakan kembali sesi yang salah ([#6435], [#6133]); pembatalan cache
+hanya diaktifkan pada perubahan konfigurasi yang efektif, dan log kesalahan menghilangkan kredensial
+([#5750]); korelasi jalur relatif ruang kerja menangani spasi putih dan
+Pemisah Windows ([#5819], [#5815], [#5522]); dan hasil <code>ResourceLink</code>
+menjadi placeholder yang terjaga keamanannya dengan penyembuhan waktu baca dari thread beracun.
+([#6606])</li>
+<li><strong>Scheduler</strong> — pass rekonsiliasi menyelesaikan kejadian yang barisnya dijalankan
+sudah terminal, jadi hook penyelesaian yang gagal tidak lagi menghentikan jadwal
+([#7269]); uji coba manual tidak lagi menggunakan kursor berulang atau menghapus
+sewa klaim ([#7209], [#6512]); Penggantian DST menjalankan cron jam tetap satu kali dan
+pengeditan satu kali mempertahankan instan yang disimpan ([#6066], [#6756], [#5330]);
+perlombaan pengiriman dan penyewaan ditutup pada kunci basis data ([#5860], [#5777],
+[#6975]); dan hanya konflik nyata yang dicoba ulang - 409 biasa gagal
+dengan alasannya tetap ada. ([#7196])</li>
+<li><strong>Frontend</strong> — urutan pesan tetap stabil dalam jangka panjang dan terhubung kembali
+melalui penahan ulang urutan jurnal ([#6128], [#6074]); pengiriman gagal simpan
+draf, kutipan dan lampiran ([#6412], [#6407]); menyambung kembali bergabung kembali dengan siaran langsung
+menjalankan dan memutar ulang celah dengan aman ([#5536], [#6400], [#6662], [#6800]); HTML
+pratinjau hanya menghormati elemen <code>&lt;base&gt;</code> asli ([#6176]); Sampel CSV/TSV
+memisahkan CRLF tidak lagi menolak baris lengkap ([#6180]); artefak disimpan
+kunci pada identitas berkas sehingga penggantian berukuran sama disegarkan ([#6195]);
+<code>Dockerfile</code>/<code>Makefile</code> terbuka sebagai sumber yang dapat diedit ([#6091]); draf yang belum disimpan
+bertahan per akun, percakapan, dan jalur ([#6700]); pratinjau HTML terisolasi
+dapatkan sumber daya statis yang diautentikasi ([#6701]); pencarian dokumen mengirimkan pin
+indeks pencarian halaman ([#6715]); pemotongan menghitung poin kode sehingga emoji bertahan
+([#7503], [#7452], [#7474]); dan Escape/Enter tetap dengan IME selama
+komposisi. ([#5741], [#6768])</li>
+<li><strong>Memori</strong> — format muatan Mem0/Honcho yang salah mengikuti pembacaan yang dikonfigurasi
+kebijakan alih-alih menghentikan proses ([#7561], [#7307], [#7202]); teks perencanaan
+membawa maksud pemanggilan alat tidak lagi menjadi isi memori ([#6379]); gratis
+kategori fakta bentuk seperti <code>personal</code> dipertahankan ([#6733]); eksplisit
+Peringkat <code>confidence: 0.0</code> di bawah default ([#5586]); membaca dari
+fakta yang dihapus sejak dicantumkan tidak lagi 500 ([#6255]); tokenisasi jieba turun
+token hanya tanda baca ([#6388]); ringkasan yang dikarantina melestarikan
+byte asli ([#7076]); dan fakta serta ringkasan yang diawali BOM dimuat.
+([#7084], [#7116])</li>
+<li><strong>Keterampilan</strong> — bentuk diagnostik permukaan keterampilan khusus yang salah di Kemampuan
+Tengah bukannya menghilang ([#6623]); siklus symlink tidak lagi menyebabkan
+pemindaian ulang beberapa detik ([#5921]); penemuan keterampilan terkelola berhenti di
+Batas paket <code>SKILL.md</code> ([#5890]); matikan keterampilan berfungsi tanpa
+<code>extensions_config.json</code> yang ada dan reset cache pada setiap replika
+([#7048], [#6495], [#7099]); generasi ppt memperbaiki orientasi EXIF dan
+latar belakang alfa ([#7193], [#7312]); ekspor analisis data ditangani dengan telanjang
+nama file, NaN, kolom duplikat dan Markdown escaping ([#7132], [#7456],
+[#7163], [#7305]); podcast, video, dan bagan CLI keluar bukan nol dengan stderr
+diagnostik ([#7236], [#7340], [#7395]); dan penelitian github menyaring PR
+daftar terbitan dan penomoran halaman secara lengkap. ([#7516])</li>
+<li><strong>Persistensi &amp; penyimpanan</strong> — Gateway menulis pengurasan melalui pembatalan jadi a
+client yang terputus tidak dapat secara diam-diam membatalkan penerapan, di seluruh agen, yang dikelola
+model, subagen, memori, MCP, proyek dan saluran ([#6023], [#6024],
+[#6087], [#6092], [#6093], [#6198]); Bootstrap Postgres bertahan
+ras basis data duplikat dan mempertahankan byte kueri DSN ([#7489], [#5978]);
+jajak pendapat mengunci penasehat agar waktu migrasi tidak habis ([#6306]); suhu yang dipentaskan
+file didaftarkan untuk pembersihan sebelum konten ditulis ([#7504], [#7485]);
+peringatan penyimpangan skema membandingkan ejaan database yang terhubung ([#6865]);
+peringkat pertama secara bersamaan naik bukannya 500 ([#6852]); dan bilangan bulat
+filter metadata cocok tanpa meluap. ([#6000])</li>
+<li><strong>Sasaran</strong> — sasaran aktif diekspos ke agen yang dibatasi dan lolos
+([#5917]); bukti evaluator mencakup panggilan alat asisten, hasil alat
+dan jawaban Kartu Masukan Manusia ([#6068], [#6082]); tujuan yang memuaskan akan bertahan
+pengiriman artefak gagal ([#5980]); <code>loop_capped</code> menghentikan kelanjutan sementara
+mempertahankan tujuan ([#7167]); kunci sidik jari tidak ada kemajuan yang diamati
+operasi alih-alih teks evaluator ([#7271]); kegagalan evaluator tetap ada
+alasan ([#6073]); dan penulisan sasaran yang tidak valid ditolak dengan 400. ([#6685])</li>
+<li><strong>TUI &amp; CLI</strong> — komposer menjadi editor multibaris yang terus menempelkannya
+kode ([#6168]); pesan yang ditolak tetap berada di komposer untuk diedit ([#6666],
+[#6219]); setiap proses memiliki tanda pembatalan dan identitas pengirimannya ([#6302],
+[#6249]); Label pemilih <code>/threads</code> dan <code>/model</code> dirender seperti yang tertulis ([#7631]);
+<code>--print</code>/<code>--json</code> tanpa kepala gagal mencetak kesalahan, bukan penelusuran balik
+([#5963]); dan delta yang dialirkan ditambahkan saat dikirim sehingga token berulang dirender
+dengan benar. ([#7325])</li>
+<li><strong>Ekstensi &amp; alur kerja</strong> — Penantian menganggur QuickJS berhenti bertukar bingkai jajak pendapat
+yang mencapai batas putaran setelah ~209 detik ([#7024]); kunci tim agen dan
+isolasi pekerja per tim ([#6754], [#6298]); keterampilan lark, peluncur dan shim
+terbitan bersifat atomik ([#6683], [#6671], [#6618]); dan ekstensi gagal
+rollback mengembalikan <code>pyproject.toml</code>/<code>uv.lock</code>/<code>config.yaml</code> secara atom dengan
+menangkap bit izin. ([#6366])</li>
+</ul>
+<h2>📦 Terapkan &amp; operasi</h2>
+<ul>
+<li><strong>Docker</strong> — nginx disematkan ke <code>nginx:1.31.2-alpine</code> di kedua file penulisan,
+menghindari penolakan detik 1.2.6 <code>pwritev2</code> yang diulang ulang
+container pada rilis Docker yang lebih lama ([#7643]); host tanpa permulaan IPv6
+([#5900]); unggahan dokumen proyek mendapatkan lokasi streaming 100 MB sendiri
+([#5934]); rute catch-all dan skill <code>/api/</code> memungkinkan waktu 600 detik ([#5524]);
+Entri <code>env_file</code> bersifat opsional sehingga checkout baru menjalankan <code>make up</code> tanpa a
+<code>.env</code> ([#6370]); <code>DEER_FLOW_COMPOSE_ENV_FILE</code> memilih akar dotenv
+secara eksplisit ([#6522]); dan jalur peluncuran produksi <code>exec</code> server jadi
+SIGTERM dimatikan dengan baik. ([#6836])</li>
+<li><strong>Kubernetes</strong> — Helm dan penulis, dapatkan cerita multi-replika: dibagikan
+<code>AUTH_JWT_SECRET</code>, <code>DEER_FLOW_MULTI_INSTANCE</code>, peluncuran surge-then-drain dan
+Anggaran PodDisruption ([#6347]); <code>provisioner.replicas</code> menyimpan kotak pasir
+pembuatan hidup melalui pengaktifan ulang penyedia ([#6543]); sebuah <code>databaseUserSecret</code>
+helper menyatukan prioritas nama Rahasia ([#7291]); penyedia menerima
+<code>DEER_FLOW_HOST_BASE_DIR</code> untuk proyeksi keterampilan PVC bersama ([#5625]); burung-cli
+gambar dapat dikonfigurasi ([#5835]); dan PVC data pengguna dideklarasikan satu kali per
+pod kotak pasir dan digunakan kembali melalui subPaths. ([#7274])</li>
+<li><strong>Kesehatan &amp; kesiapan</strong> — <code>/health/ready</code> melaporkan 503 sedangkan aliran Redis
+jembatan tidak dapat dijangkau. ([#6447])</li>
+<li><strong>Konfigurasi</strong> — <code>DEER_FLOW_ENV_FILE</code> memilih satu file dotenv eksplisit
+([#6227]); vars env kosong diperlakukan sebagai tidak disetel alih-alih membuat startup mogok
+([#5840], [#5801]); Kehormatan <code>make config-upgrade</code> dan <code>make doctor</code>
+penggantian <code>DEER_FLOW_CONFIG_PATH</code> dan <code>.env</code> ([#5991], [#5987], [#6934]);
+setiap Gateway yang berbagi satu <code>extensions_config.json</code> melihat proses lain'
+Perubahan MCP/keterampilan ([#6386]); bidang konfigurasi numerik mendapatkan batas jangkauan dan
+penolakan boolean ([#6026], [#6009], [#6172]); dan konfigurasi operator dapat ditoleransi
+BOM UTF-8 terkemuka. ([#5983], [#7112])</li>
+<li><strong>Peningkatan</strong> — migrasi baru membawa pengikatan thread saluran, terenkripsi
+kredensial saluran, token MCP OAuth, identitas permintaan resume, akun
+penangguhan, urutan kejadian per-thread, kondisi penghentian terjadwal, dan
+sewa eksekusi alur kerja ([#6558], [#6988], [#7207], [#6499], [#6566],
+[#6477], [#6378], [#7138]); File read-only Windows tidak lagi terjepit
+penghapusan atau pembersihan sampah ([#7446], [#7499]); dan <code>migrate_user_isolation.py</code>
+membaca pemilik dari database yang dikonfigurasi. ([#6450])</li>
+<li><strong>CI &amp; perkakas</strong> — tugas CI <code>skill-tests</code> menjalankan regresi keterampilan publik
+suite secara terpisah dari peninjauan paket ([#7350]); CI memeriksa ekstensi yang dibundel
+kemasan ([#6788]); <code>make test</code> menjalankan empat pecahan dengan durasi yang seimbang
+([#6324]); <code>verify_versions.sh</code> menolak <code>uv.lock</code> yang basi ([#6588]); <code>membuat dev</code>/<code>start</code> parse <code>.env</code> gaya dotenv sehingga nilai tidak dapat menjalankan perintah
+([#7606]); <code>make clean</code> menolak untuk dijalankan saat Docker Gateway aktif dipasang
+<code>backend/.deer-flow</code> ([#6351]); port dev diambil kembali di seluruh saudaranya
+pohon kerja dengan spasi di jalurnya ([#5856]); <code>make doctor</code> memvalidasi nyata
+Kredensial CLI ([#5567]); dan wizard pengaturan menetapkan Anthropic secara default
+<code>claude-sonnet-5-5</code>, menggantikan id model yang sudah pensiun. ([#7585])</li>
+</ul>
+<h2>🙌 Terima kasih</h2>
+<p>Terima kasih yang sebesar-besarnya kepada 213 kontributor yang mendapatkan 1.068 PR gabungan di 2.2.0
+pencapaian, dan kepada semua orang yang mengajukan masalah, menguji build, dan membagikannya
+umpan balik. DeerFlow 2.2 tidak akan ada tanpa Anda.
+Dalam urutan abjad:</p>
+<ul>
+<li>@0xzkslr-ai</li>
+<li>@2017955725 — jiujiu</li>
+<li>@67-keberuntungan — Keberuntungan</li>
+<li>@97Tiga — keyakinan</li>
+<li>@ajayr</li>
+<li>@alanhuangyoo</li>
+<li>@Aldenshile — BaiHeng Peng</li>
+<li>@Aling33</li>
+<li>@Amazingjun-j — Juni</li>
+<li>@AnnaSuSu — Wenchao An</li>
+<li>@Aoisop — Naga ze</li>
+<li>@asts-top — ast</li>
+<li>@auge2u — Agustin M.</li>
+<li>@axsapronov — Aleksandr Sapronov</li>
+<li>@bbudaedu — TAI-YUAN GUO</li>
+<li>@Bdysj — Bob</li>
+<li>@bieh — Paul Hunkin</li>
+<li>@BlueX888 — Hakimi</li>
+<li>@BXL1015 — Bxl</li>
+<li>@camcalaquian — Carl Calaquian</li>
+<li>@ cangen185-sudo</li>
+<li>@Wortel-Ve — Palsu1baru</li>
+<li>@ChaoDiDiaoAA — chaodidiao</li>
+<li>@Chaoqi31 — Chaoqi</li>
+<li>@chauvuusvn — Chau Vu</li>
+<li>@ KodeAlex52</li>
+<li>@conghua1013</li>
+<li>@ Cordis798</li>
+<li>@CorgiBoyG — RongJie G</li>
+<li>@CSXizhang</li>
+<li>@dakjdakd — Lucien</li>
+<li>@DaoyuanLi2816 — Daoyuan Li</li>
+<li>@dcaldr — Dan Caldr</li>
+<li>@DennyHo0917</li>
+<li>@DerrickJc — derekLzw</li>
+<li>@destire-mio</li>
+<li>@drakeo338 — Younes Beriane</li>
+<li>@Eilen6316 — Eilen Shin</li>
+<li>@fallintoplace — Minh Vu</li>
+<li>@fancyboi999 — Xinmin Zeng</li>
+<li>@FanouZeng-TT</li>
+<li>@Felixkw12 — Felix</li>
+<li>@gdut4140 — sepotong demi sepotong</li>
+<li>@ggnnggez — Nan Gao</li>
+<li>@gmll-star — Gusanitas</li>
+<li>@GodBlf — Xuehao Xu</li>
+<li>@Gujiasssh — Ryanba</li>
+<li>@Gumayusy</li>
+<li>@Guo-Yixin</li>
+<li>@hackermengzhi — Insinyur desain BUG</li>
+<li>@haomint — haochen</li>
+<li>@haotianqi666</li>
+<li>@hata33 — hataa</li>
+<li>@he-yufeng — Yufeng Dia</li>
+<li>@hehe764 — ShiYuan Xiong</li>
+<li>@heranliu — Heran Liu
+-@Huang-404-Q</li>
+<li>@huangzz</li>
+<li>@Hugo-DDT — DDT</li>
+<li>@ huidongchen148 — timurT-T</li>
+<li>@huiq777 — Jin</li>
+<li>@huyengiang101086-spesifikasi</li>
+<li>@hyeonsang010716 — Hyeonsang Cho</li>
+<li>@inchang-ing</li>
+<li>@indexGin — ChengFa</li>
+<li>@Inferensi1 — Inferensi_</li>
+<li>@Insecshin</li>
+<li>@jamespud — kentang</li>
+<li>@JasonBuildAI — Jason Kucing</li>
+<li>@ jasontd92 — Jason Draper</li>
+<li>@Jaxon1216 — EastonJiang</li>
+<li>@Jay0130-a — lukyturnflow</li>
+<li>@jayfeng7 — jay</li>
+<li>@Jerry2003826 — Jiarui Li</li>
+<li>@Jholly2008 — Jholly</li>
+<li>@jiangjiang248</li>
+<li>@jianyx1</li>
+<li>@Jinzhengxu — Zhengxu (Joshua) Jin</li>
+<li>@jswSpace</li>
+<li>@Jun516 —Qiu
+-@JY-M666</li>
+<li>@kassdinzheng123 — Zheng Haoran</li>
+<li>@kbkb628</li>
+<li>@KennyMcSimpson — KennySimpson</li>
+<li>@KevinAndrewDong — Kevin Dong</li>
+<li>@Kiko0301</li>
+<li>@kunkun403</li>
+<li>@kwsYegar — Yeager0204</li>
+<li>@lachy3433 — Lachlan Allen</li>
+<li>@lakers-abing</li>
+<li>@ LancerLee428 — Li Jing</li>
+<li>@lau0708</li>
+<li>@laundry2 — binatu</li>
+<li>@lekt9</li>
+<li>@Lesereingrape — Grapette.L</li>
+<li>@lester076</li>
+<li>@Li-john1021</li>
+<li>@lihongyuan99</li>
+<li>@lin-nan366 — N</li>
+<li>@LingYi-Liang — LingYi</li>
+<li>@Linxiushen — 林JADI</li>
+<li>@lisir202446 — Li Gang / Bryan Li</li>
+<li>@lisry-1</li>
+<li>@litescraper</li>
+<li>@liu584</li>
+<li>@liunianxuxie</li>
+<li>@liwenjie200543 — kuse</li>
+<li>@llb555</li>
+<li>@louisss1016 — Louiss</li>
+<li>@Lts1sds</li>
+<li>@ undian paling beruntung</li>
+<li>@KeberuntunganVd</li>
+<li>@McgAtom — Jumlah</li>
+<li>@mikamikasuki — mika</li>
+<li>@mmhh256 — Wang Xinming</li>
+<li>@MsNBBc3R</li>
+<li>@nanhanq1 — NanHan Qing</li>
+<li>@ningkexin96</li>
+<li>@nothingyuancando — Tsai Yuan</li>
+<li>@ooiuuii</li>
+<li>@OUAO-FRANK — zhouh</li>
+<li>@pclin1212 — pclin</li>
+<li>@PeaceMaker-terbaik</li>
+<li>@PerryLink</li>
+<li>@poijygfdyy — NanPan</li>
+<li>@ppdiedie — hal</li>
+<li>@pwd11 — wd_pan</li>
+<li>@quifox</li>
+<li>@ranjianghong526-hash</li>
+<li>@roli-lpci — Roli Bosch</li>
+<li>@ruirui6946 — yang rui</li>
+<li>@RXQ6 — XuRuuuy</li>
+<li>@RykerFeng — Ryker_Feng</li>
+<li>@sadddddboi — Jie Ji</li>
+<li>@sclfcz — IronMurphy</li>
+<li>@ShallAbby</li>
+<li>@ShaoLOWu</li>
+<li>@ShenAC-SAC — AochenShen99</li>
+<li>@sherxlg-gif — PERLU</li>
+<li>@shi-felix — Felix Shi</li>
+<li>@Sial</li>
+<li>@simpleqt — Chen Zhiqian</li>
+<li>@sisyfy-Zhang — sisyfyZhang</li>
+<li>@siye566 — 四野</li>
+<li>@Senyum tanpa terjatuh</li>
+<li>@stanGSA</li>
+<li>@Starchaser1024</li>
+<li>@Stella-xixi</li>
+<li>@StormTian — Badai</li>
+<li>@ subhash7476</li>
+<li>@sun-sh — Sun Shihao</li>
+<li>@matahari04222</li>
+<li>@SuperSgdk — Linyao Du</li>
+<li>@sxh313 — sxh</li>
+<li>@ sxl-lucky7</li>
+<li>@Teater-ahyeon — teater</li>
+<li>@tiammomo</li>
+<li>@TINGyu123644</li>
+<li>@tomyan007</li>
+<li>@Tong-bit-art — makhluk biasa</li>
+<li>@tonydzi — Anton Dziatkovskii</li>
+<li>@torrresagus — Agustin Torres</li>
+<li>@Totoro-qaq — Totoro</li>
+<li>@transparent21 — yijun Lin</li>
+<li>@treasuresyq</li>
+<li>@trent87</li>
+<li>@Tsubaki-01 — Weng Qiang</li>
+<li>@TYY-2005</li>
+<li>@uhhgxg</li>
+<li>@Undermoon1412</li>
+<li>@valueadd-lgtm — Nilai Tambah</li>
+<li>@Vanzeren — Zeren Wang</li>
+<li>@vency-799</li>
+<li>@vicfei</li>
+<li>@wannT-1</li>
+<li>@wcy12378 — Kris</li>
+<li>@wgwfn3</li>
+<li>@WillemJiang — Willem Jiang</li>
+<li>@Winoren</li>
+<li>@wjl8636 — Wan Jialiang</li>
+<li>@wswsadadbaba123 — zzr</li>
+<li>@wuwenbo0626 — WuWenbo</li>
+<li>@wuyi-github</li>
+<li>@wxhking — Ikan</li>
+<li>@wyi184246-creator — 王一帆</li>
+<li>@wzxsdf — Tupai</li>
+<li>@X77tujuh — X77</li>
+<li>@xbzz1018 — kuku</li>
+<li>@xiaodu55</li>
+<li>@xiaoyuCR7 — Evan</li>
+<li>@xihongshichaojidan8 — lilei</li>
+<li>@xjsns346 — ilusi</li>
+<li>@XY-kode1 — XY</li>
+<li>@xyi74976-del — pengkodean yi</li>
+<li>@XZQ173 — X</li>
+<li>@yang0228 — JasonH</li>
+<li>@yangfucheng123</li>
+<li>@yc2bgr8</li>
+<li>@yetuge</li>
+<li>@ yinx65588-boop</li>
+<li>@YongxinFu</li>
+<li>@yu-xin-c — Ikan yang luar biasa</li>
+<li>@yu1128-L</li>
+<li>@YxinMiracle</li>
+<li>@zaoshangduziteng — Sakit perut di pagi hari</li>
+<li>@zeng-bohan</li>
+<li>@zhangbububu — Keswyk Cheung</li>
+<li>@zhangwei-cara</li>
+<li>@zHaooJ — zenghao</li>
+<li>@Zhouyang66639 — ZHOU YANG</li>
+<li>@Zhuo2021</li>
+<li>@Zicheng-Xie — Zicheng (Axelsen) Xie</li>
+<li>@ZJPex
+Lihat penulis lengkap dan daftar PR di
+<a href="https://github.com/bytedance/deer-flow/milestone/3">halaman tonggak sejarah</a>.</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/bytedance/deer-flow">bytedance/deer-flow</a> · <code>v2.2.0</code> · 04-11-2026 · <a href="https://github.com/bytedance/deer-flow/releases/tag/v2.2.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/deer-flow/2.1.0"> <span class="k">Sebelumnya →</span> <span class="t">v2.1.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/bytedance/deer-flow/releases/tag/v2.2.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/bytedance/deer-flow" target="_blank" rel="noopener"> <span>bytedance/deer-flow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>⚠️ Perubahan yang mengganggu</a><a href="#" class>✨ Sorotan</a><a href="#" class>🚀 Performa</a><a href="#" class>🔒 Keamanan</a><a href="#" class>🐛 Perbaikan penting</a><a href="#" class>📦 Terapkan &amp; operasi</a><a href="#" class>🙌 Terima kasih</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/deer-flow/2.2.0" aria-current="true"> <span class="v">v2.2.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/deer-flow/2.1.0"> <span class="v">v2.1.0</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/deer-flow/2.0.0"> <span class="v">v2.0.0</span> <span class="d">26-06-25</span> </a> </li> </ul> <a href="/id/releases/deer-flow" class="mono rail-all"> Lihat semua 3 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

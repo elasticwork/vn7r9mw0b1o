@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>llama_index v0.14.24 — STAGS NextStack</title><meta name="description" content="fix: close HotpotQA evaluator file handles (#22113) · fix(core): preserve oversized leaf nodes in CodeSplitter (#22119) · fix: preserve multiblock chat history writes (#22124)"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/llama-index/0.14.24/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="llama_index v0.14.24 — STAGS NextStack"><meta property="og:description" content="fix: close HotpotQA evaluator file handles (#22113) · fix(core): preserve oversized leaf nodes in CodeSplitter (#22119) · fix: preserve multiblock chat history writes (#22124)"><meta property="og:url" content="https://www.stags.cn/id/releases/llama-index/0.14.24/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/llama-index/0.14.24/#article","headline":"llama_index v0.14.24 release notes","datePublished":"2026-08-19","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/run-llama/llama_index"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/llama-index/0.14.24/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/llama-index/llama-index_0.14.24" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/llama-index/0.14.24/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/llama-index/0.14.24/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/llama-index/0.14.24/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/llama-index/0.14.24/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/llama-index/0.14.24/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/llama-index/0.14.24/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/llama-index/0.14.24/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/llama-index/0.14.24/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/llama-index/0.14.24/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/llama-index/0.14.24/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/llama-index/0.14.24/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/llama-index/0.14.24/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/llama-index/0.14.24/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/llama-index/0.14.24/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/llama-index/0.14.24/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/llama-index/0.14.24/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/llama-index/0.14.24/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/llama-index/0.14.24/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/llama-index/0.14.24/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/llama-index/0.14.24/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/llama-index/0.14.24/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/llama-index/0.14.24/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/llama-index/0.14.24/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/llama-index/0.14.24/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/llama-index/0.14.24/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/llama-index/0.14.24/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/llama-index/0.14.24/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/llama-index/0.14.24/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/llama-index/0.14.24/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/llama-index/0.14.24/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/llama-index/0.14.24/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/llama-index/0.14.24/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/llama-index/0.14.24/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/llama-index">llama_index</a> </nav> <h1 class="detail-title"> <span class="p">llama_index</span> v0.14.24 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>1296 kata-kata · 6 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>19 Agu 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener"> <span class="k">Sumber</span>run-llama/llama_index </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/llama-index/0.14.24/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/llama-index/0.14.24/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>llama_index v0.14.24</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Kebenaran penyerapan &amp; pengambilan inti</strong> — Sekumpulan perbaikan menghilangkan kehilangan data senyap dan jalur jawaban salah dalam alur RAG: <code>IngestionPipeline</code> upsert sekarang menyimpan semua node per dokumen (#22133), <code>MetadataFilters.condition</code> defaultnya adalah <code>AND</code> ketika <code>None</code> (#22155), <code>mmr_threshold=0</code> dihormati (#22126), dan setiap kutipan <code>CitationQueryEngine</code> simpul mendapatkan id dan offsetnya sendiri (#22537). Penguraian simpul juga diperketat — simpul daun yang terlalu besar bertahan di <code>CodeSplitter</code> (#22119), simpul kosong dilewati di <code>HTMLNodeParser</code> (#22125), dan penghapusan stopword menggunakan tokenisasi kata (#22167). Tingkatkan versi di sini jika kesetiaan penyerapan/pengambilan penting bagi Anda.</li>
+<li><strong>Cakupan model saat ini</strong> — Anthropic dan Bedrock Converse mendapatkan dukungan Claude Sonnet 5 (#22202 / #22201) dan Opus 5 (#22451); Anthropic mengoreksi jendela konteks Opus 4.6 menjadi 1M (#22555); OpenAI menambahkan GPT-5.6 (#22385); Bedrock Converse mendukung tipe pemikiran <code>disabled</code> (#22534); <code>llama-index-llms-google-genai</code> 0.10.0 menjadikan Gemini 3.7 Flash sebagai default di lib dan dokumen (#22734). Bermanfaat jika Anda memerlukan model ini — perhatikan bahwa peralihan model default Google GenAI adalah perubahan perilaku nyata bagi penelepon yang mengandalkan model default lama.</li>
+<li><strong>Pelanggaran — migrasi MCP 2.x dan perilaku AG-UI</strong> — <code>llama-index-tools-mcp</code> melompati 0.4.0 → 0.5.0 dengan bermigrasi ke <code>mcp</code> 2.x (#22557); pengguna yang memasang pin harus meningkatkan ketergantungan MCP mereka dan menguji ulang alur alat. Secara terpisah, AG-UI sekarang memunculkan <code>ValueError</code> alih-alih membuat <code>tool_call_id</code> (#22103), sehingga penelepon yang bergantung pada ID yang dibuat secara otomatis akan rusak. Baca keduanya sebelum memutakhirkan jika Anda menggunakan salah satu integrasi.</li>
+<li><strong>Kompatibilitas ketergantungan dan integrasi</strong> — Pinecone client v8 dan v9 didukung (#22511); kompatibilitas qdrant-client 1.19.0 dipulihkan dan nilai <code>shard_identifier</code> yang salah (misalnya <code>0</code>) tidak lagi dihilangkan di <code>aquery()</code> (#22630 / #22169); <code>aioboto3</code> kini opsional dalam penyematan Batuan Dasar dan LLM (#21915 / #21916); Penyimpanan grafik properti FalkorDB mendapat koreksi skema, peringkat vektor, filter dan pengelompokan di 0.6.0 (#22522); Dukungan Vertex AI V2 API diperluas (#22085). Jika Anda diblokir di perpustakaan client yang lebih baru, rilis ini akan membebaskan Anda.</li>
+<li><strong>Pengerasan dan pembersihan — aman untuk dilakukan, bukan larangan pengoperasian</strong> — Dekompresi bagian HWP dibatasi terhadap bom dekompresi di <code>llama-index-readers-file</code>/<code>readers-hwp</code> (#22106), MinIO tidak lagi melakukan hardcode <code>verify=False</code> untuk S3 TLS (#22530), pegangan file dan koneksi HTTP ditutup di beberapa pembaca (#22529), dan integrasi Couchbase mendapatkan telemetri (#22473). Ini adalah rilis perbaikan/fitur asli, bukan penambahan tag ulang atau hanya metadata: sebagian besar pengguna harus meningkatkan versi untuk mendapatkan perbaikan yang benar dan keamanan, sementara hanya tim yang disematkan ke <code>mcp</code> 1.x atau mengandalkan <code>tool_call_id</code> buatan AG-UI yang perlu berhenti sejenak untuk migrasi.
+#Release Notes</li>
+</ul>
+<h2>[19-08-2026]</h2>
+<h3>llama-index-core [0.14.24]</h3>
+<ul>
+<li>perbaikan: tutup pegangan file evaluator HotpotQA (<a href="https://github.com/run-llama/llama_index/pull/22113">#22113</a>)</li>
+<li>fix(core): pertahankan node daun berukuran besar di CodeSplitter (<a href="https://github.com/run-llama/llama_index/pull/22119">#22119</a>)</li>
+<li>perbaikan: pertahankan penulisan riwayat obrolan multiblok (<a href="https://github.com/run-llama/llama_index/pull/22124">#22124</a>)</li>
+<li>perbaikan(inti): lewati node kosong di HTMLNodeParser (<a href="https://github.com/run-llama/llama_index/pull/22125">#22125</a>)</li>
+<li>fix(core): hormati mmr_threshold=0 dalam pencarian penyematan MMR (<a href="https://github.com/run-llama/llama_index/pull/22126">#22126</a>)</li>
+<li>perbaikan: simpan semua node per dokumen dalam upsert IngestionPipeline (pengiriman ulang #22046, bukan duplikat #21456) (<a href="https://github.com/run-llama/llama_index/pull/22133">#22133</a>)</li>
+<li>perbaikan: jangan tandai *args/**kwargs sebagai parameter alat yang diperlukan (<a href="https://github.com/run-llama/llama_index/pull/22135">#22135</a>)</li>
+<li>fix(core): kondisi MetadataFilters default ke AND ketika Tidak Ada (<a href="https://github.com/run-llama/llama_index/pull/22155">#22155</a>)</li>
+<li>perbaikan: agen kehormatan terstruktur_output_fn/output_cls di dalam AgentWorkflow (<a href="https://github.com/run-llama/llama_index/pull/22162">#22162</a>)</li>
+<li>fix(core): gunakan tokenisasi kata untuk penghapusan stopword di SemanticDoubleMergingSplitterNodeParser (<a href="https://github.com/run-llama/llama_index/pull/22167">#22167</a>)</li>
+<li>perbaikan(inti): pulihkan penggantian pembantu cepat ke metadata LLM yang disediakan (<a href="https://github.com/run-llama/llama_index/pull/22177">#22177</a>)</li>
+<li>mengisi teks respons pada respons obrolan streaming saat menulis ke memori (<a href="https://github.com/run-llama/llama_index/pull/22179">#22179</a>)</li>
+<li>feat(property_graph): tambahkan raise_on_error ke ekstraktor jalur LLM (<a href="https://github.com/run-llama/llama_index/pull/22195">#22195</a>)</li>
+<li>Clarify FactExtractionMemoryBlock menyingkat perintah untuk mengembalikan cuplikan lengkap (<a href="https://github.com/run-llama/llama_index/pull/22213">#22213</a>)</li>
+<li>memperbaiki beberapa kesalahan ketik (<a href="https://github.com/run-llama/llama_index/pull/22512">#22512</a>)</li>
+<li>fix(core): berikan setiap node kutipan CitationQueryEngine id dan offsetnya sendiri (<a href="https://github.com/run-llama/llama_index/pull/22537">#22537</a>)</li>
+<li>perbaikan(inti): bertahan SimpleChatStore tanpa escaping non-ascii (<a href="https://github.com/run-llama/llama_index/pull/22538">#22538</a>)</li>
+<li>feat(core): izinkan Memori menerima AsyncDBChatStore apa pun (<a href="https://github.com/run-llama/llama_index/pull/22541">#22541</a>)</li>
+<li>test(node_parser): aktifkan penemuan pytest untuk pengujian jendela_kalimat (<a href="https://github.com/run-llama/llama_index/pull/22545">#22545</a>)</li>
+<li>Menerapkan asinkron untuk LLMRerank (<a href="https://github.com/run-llama/llama_index/pull/22597">#22597</a>)</li>
+</ul>
+<h3>llama-index-embeddings-batuan dasar [0.8.3]</h3>
+<ul>
+<li>perbaikan: jadikan aioboto3 opsional di llama-index-embeddings-bedrock (<a href="https://github.com/run-llama/llama_index/pull/21915">#21915</a>)</li>
+<li>perbaikan(penyematan): validasi payload penyematan Batuan Dasar yang tidak kosong sebelum panggilan AWS (<a href="https://github.com/run-llama/llama_index/pull/22527">#22527</a>)</li>
+</ul>
+<h3>llama-index-embeddings-voyageai [0.6.1]</h3>
+<ul>
+<li>perbaikan: setel chunk_size=32000 dan perbaiki format masukan untuk penyematan kontekstual (<a href="https://github.com/run-llama/llama_index/pull/22144">#22144</a>)</li>
+</ul>
+<h3>llama-index-grafik-penyimpanan-falkordb [0.6.0]</h3>
+<ul>
+<li>fix(falkordb): skema yang benar, peringkat vektor, filter dan batching di penyimpanan grafik properti (<a href="https://github.com/run-llama/llama_index/pull/22522">#22522</a>)</li>
+</ul>
+<h3>llama-index-indices-managed-dashscope [0.5.1]</h3>
+<ul>
+<li>perbaikan(dashscope): kirim query_history dalam payload pengambilan (<a href="https://github.com/run-llama/llama_index/pull/22212">#22212</a>)</li>
+</ul>
+<h3>llama-index-indices-managed-lancedb [0.3.2]</h3>
+<ul>
+<li>fix(lancedb): memperbaiki kerusakan penyerapan gambar, kesalahan ketik_model embedding, dan… (<a href="https://github.com/run-llama/llama_index/pull/22544">#22544</a>)</li>
+<li>serat (<a href="https://github.com/run-llama/llama_index/pull/22572">#22572</a>)</li>
+</ul>
+<h3>llama-index-llms-antropik [0.11.10]</h3>
+<ul>
+<li>feat(antropis): Tambahkan dukungan untuk Claude Sonnet 5 (<a href="https://github.com/run-llama/llama_index/pull/22202">#22202</a>)</li>
+<li>Panggilan fungsi Fix/sonnet 5 (<a href="https://github.com/run-llama/llama_index/pull/22217">#22217</a>)</li>
+<li>feat(anthropic, bedrock-converse): tambahkan Claude Opus 5 ke daftar model yang diizinkan (<a href="https://github.com/run-llama/llama_index/pull/22451">#22451</a>)</li>
+<li>perbaikan(antropis): perbaiki jendela konteks Opus 4.6 menjadi 1M (<a href="https://github.com/run-llama/llama_index/pull/22555">#22555</a>)</li>
+</ul>
+<h3>llama-index-llms-batuan dasar-converse [0.14.18]</h3>
+<ul>
+<li>perbaikan: jadikan aioboto3 opsional di llama-index-llms-bedrock-converse (<a href="https://github.com/run-llama/llama_index/pull/21916">#21916</a>)</li>
+<li>feat(bedrock-converse): Tambahkan dukungan untuk Claude Sonnet 5 (<a href="https://github.com/run-llama/llama_index/pull/22201">#22201</a>)</li>
+<li>feat(antropis, batuan dasar-converse): tambahkan Claude Opus 5 ke daftar model yang diizinkan (<a href="https://github.com/run-llama/llama_index/pull/22451">#22451</a>)</li>
+<li>feat(bedrock-converse): Mendukung tipe berpikir 'dinonaktifkan' (<a href="https://github.com/run-llama/llama_index/pull/22534">#22534</a>)</li>
+</ul>
+<h3>llama-index-llms-google-genai [0.10.0]</h3>
+<ul>
+<li>perbaikan: jangan menimpa tanda tangan pemikiran (<a href="https://github.com/run-llama/llama_index/pull/21562">#21562</a>)</li>
+<li>fix(google-genai): jangan kirim parameter default di gemini genconfig (<a href="https://github.com/run-llama/llama_index/pull/22270">#22270</a>)</li>
+<li>feat(google-genai): gunakan gemini 3.7 Flash secara default di lib dan dokumen (<a href="https://github.com/run-llama/llama_index/pull/22734">#22734</a>)</li>
+</ul>
+<h3>llama-index-llms-llama-cpp [0.6.1]</h3>
+<ul>
+<li>fix(llama-cpp): laporkan jendela konteks efektif model (<a href="https://github.com/run-llama/llama_index/pull/22539">#22539</a>)</li>
+</ul>
+<h3>llama-index-llms-openai [0.7.10]</h3>
+<ul>
+<li>Tambahkan model GPT-5.6 ke model OpenAI yang didukung (<a href="https://github.com/run-llama/llama_index/pull/22385">#22385</a>)</li>
+</ul>
+<h3>llama-index-node-parser-slide [0.3.0]</h3>
+<ul>
+<li>memperbaiki beberapa kesalahan ketik (<a href="https://github.com/run-llama/llama_index/pull/22512">#22512</a>)</li>
+</ul>
+<h3>llama-index-observability-otel [0.6.4]</h3>
+<ul>
+<li>tugas: versi instrumentasi tambahan dalam integrasi hotel ke minimum 0.5.0 (<a href="https://github.com/run-llama/llama_index/pull/22151">#22151</a>)</li>
+<li>perbaikan: meningkatkan penanganan ID rentang otel (<a href="https://github.com/run-llama/llama_index/pull/22485">#22485</a>)</li>
+</ul>
+<h3>llama-index-protocols-ag-ui [0.4.0]</h3>
+<ul>
+<li>fix(ag-ui): naikkan ValueError alih-alih membuat tool_call_id (<a href="https://github.com/run-llama/llama_index/pull/22103">#22103</a>)</li>
+<li>perbaikan: pesan alat frontend AG-UI tetap ada (<a href="https://github.com/run-llama/llama_index/pull/22109">#22109</a>)</li>
+<li>Isolasi salinan status awal AG-UI (<a href="https://github.com/run-llama/llama_index/pull/22189">#22189</a>)</li>
+<li>feat(ag-ui): mendukung input pengguna multimodal (gambar, audio, video, dokumen) (<a href="https://github.com/run-llama/llama_index/pull/22678">#22678</a>)</li>
+</ul>
+<h3>llama-index-readers-alibabacloud-aisearch [0.4.1]</h3>
+<ul>
+<li>perbaikan: tutup pegangan file dan koneksi http dalam integrasi pembaca (<a href="https://github.com/run-llama/llama_index/pull/22529">#22529</a>)</li>
+</ul>
+<h3>llama-index-readers-couchbase [0.5.1]</h3>
+<ul>
+<li>Tambahkan telemetri (<a href="https://github.com/run-llama/llama_index/pull/22473">#22473</a>)</li>
+</ul>
+<h3>file-pembaca-indeks-llama [0.6.0]</h3>
+<ul>
+<li>perbaikan: dekompresi bagian HWP terikat (<a href="https://github.com/run-llama/llama_index/pull/22106">#22106</a>)</li>
+</ul>
+<h3>llama-index-pembaca-gcs [0.6.1]</h3>
+<ul>
+<li>dokumen: memperbaiki jalur impor README pembaca GCS (<a href="https://github.com/run-llama/llama_index/pull/22139">#22139</a>)</li>
+</ul>
+<h3>pembaca-indeks-llama-github [0.11.2]</h3>
+<ul>
+<li>fix(github-reader): tambahkan asyncio_mode=auto untuk membuka blokir pengujian async di CI (<a href="https://github.com/run-llama/llama_index/pull/21937">#21937</a>)</li>
+</ul>
+<h3>llama-index-readers-google [0.7.3]</h3>
+<ul>
+<li>perbaikan: GoogleDriveReader mengembalikan Tidak Ada dan bukannya daftar ketika kesalahan tertelan (<a href="https://github.com/run-llama/llama_index/pull/22556">#22556</a>)</li>
+</ul>
+<h3>llama-index-readers-huggingface-fs [0.5.1]</h3>
+<ul>
+<li>perbaikan: tutup pegangan file dan koneksi http dalam integrasi pembaca (<a href="https://github.com/run-llama/llama_index/pull/22529">#22529</a>)</li>
+</ul>
+<h3>llama-index-readers-hwp [0.5.0]</h3>
+<ul>
+<li>perbaikan: dekompresi bagian HWP terikat (<a href="https://github.com/run-llama/llama_index/pull/22106">#22106</a>)</li>
+</ul>
+<h3>llama-index-readers-memo [0.5.1]</h3>
+<ul>
+<li>Memperbaiki titik akhir dan metadata default MemosReader (<a href="https://github.com/run-llama/llama_index/pull/22199">#22199</a>)</li>
+</ul>
+<h3>llama-index-pembaca-minio [0.5.1]</h3>
+<ul>
+<li>perbaikan: jangan hardcode verifikasi=False untuk S3 TLS di BotoMinioReader (<a href="https://github.com/run-llama/llama_index/pull/22530">#22530</a>)</li>
+</ul>
+<h3>pengarsipan-indeks-llama-pembaca-detik [0.5.1]</h3>
+<ul>
+<li>perbaikan: tutup pegangan file dan koneksi http dalam integrasi pembaca (<a href="https://github.com/run-llama/llama_index/pull/22529">#22529</a>)</li>
+</ul>
+<h3>llama-index-readers-stripe-docs [0.5.1]</h3>
+<ul>
+<li>perbaikan: tutup pegangan file dan koneksi http dalam integrasi pembaca (<a href="https://github.com/run-llama/llama_index/pull/22529">#22529</a>)</li>
+</ul>
+<h3>llama-index-retriever-galaxia [0.2.2]</h3>
+<ul>
+<li>perbaikan: tutup pegangan file dan koneksi http dalam integrasi pembaca (<a href="https://github.com/run-llama/llama_index/pull/22529">#22529</a>)</li>
+</ul>
+<h3>jalur-pengambil-indeks-llama [0.5.0]</h3>
+<ul>
+<li>memperbaiki beberapa kesalahan ketik (<a href="https://github.com/run-llama/llama_index/pull/22512">#22512</a>)</li>
+</ul>
+<h3>llama-index-penyimpanan-docstore-couchbase [0.4.1]</h3>
+<ul>
+<li>Tambahkan telemetri (<a href="https://github.com/run-llama/llama_index/pull/22473">#22473</a>)</li>
+</ul>
+<h3>llama-index-storage-index-store-couchbase [0.4.1]</h3>
+<ul>
+<li>Tambahkan telemetri (<a href="https://github.com/run-llama/llama_index/pull/22473">#22473</a>)</li>
+</ul>
+<h3>llama-index-penyimpanan-kvstore-couchbase [0.4.1]</h3>
+<ul>
+<li>Tambahkan telemetri (<a href="https://github.com/run-llama/llama_index/pull/22473">#22473</a>)</li>
+</ul>
+<h3>llama-index-alat-pencarian [0.1.1]</h3>
+<ul>
+<li>dokumen: hapus teks sisa dari alat pencarian README (<a href="https://github.com/run-llama/llama_index/pull/22149">#22149</a>)</li>
+</ul>
+<h3>llama-index-alat-mcp [0.5.0]</h3>
+<ul>
+<li>prestasi: migrasi llama-index-tools-mcp ke mcp 2.x (<a href="https://github.com/run-llama/llama_index/pull/22557">#22557</a>)</li>
+</ul>
+<h3>llama-index-alat-typecast [0.1.0]</h3>
+<ul>
+<li>Kesalahan teks yang tidak dapat disintesis Typecast Dokumen (<a href="https://github.com/run-llama/llama_index/pull/22514">#22514</a>)</li>
+</ul>
+<h3>llama-index-tools-vectara-query [0.5.0]</h3>
+<ul>
+<li>memperbaiki beberapa kesalahan ketik (<a href="https://github.com/run-llama/llama_index/pull/22512">#22512</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-azureaisearch [0.5.1]</h3>
+<ul>
+<li>perbaikan(azureaisearch): mempertahankan nilai metadata yang salah saat mengindeks node (<a href="https://github.com/run-llama/llama_index/pull/22154">#22154</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-couchbase [0.7.1]</h3>
+<ul>
+<li>Tambahkan telemetri (<a href="https://github.com/run-llama/llama_index/pull/22473">#22473</a>)</li>
+</ul>
+<h3>llama-index-vektor-toko-biji pinus [0.8.1]</h3>
+<ul>
+<li>perbaikan (biji pinus): mendukung biji pinus client v8 dan v9 (<a href="https://github.com/run-llama/llama_index/pull/22511">#22511</a>)</li>
+</ul>
+<h3>llama-index-vektor-toko-qdrant [0.10.3]</h3>
+<ul>
+<li>fix(qdrant): aquery() menghilangkan nilai shard_identifier yang salah (misalnya 0) (<a href="https://github.com/run-llama/llama_index/pull/22169">#22169</a>)</li>
+<li>fix(qdrant): memulihkan kompatibilitas dengan qdrant-client 1.19.0 (<a href="https://github.com/run-llama/llama_index/pull/22630">#22630</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-vertexaivectorsearch [0.5.0]</h3>
+<ul>
+<li>feat(vector-store/vertexai): Perluas dukungan V2 API untuk <code>VertexAIVectorStore</code> (<a href="https://github.com/run-llama/llama_index/pull/22085">#22085</a>)</li>
+</ul>
+<h3>llama-index-vector-stores-weaviate [1.6.2]</h3>
+<ul>
+<li>fix(weaviate): mengembalikan properti asli sebagai metadata simpul untuk koleksi yang sudah ada sebelumnya (<a href="https://github.com/run-llama/llama_index/pull/22540">#22540</a>)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/run-llama/llama_index">run-llama/llama_index</a> · <code>v0.14.24</code> · 19-08-2026 · <a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.24">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/llama-index/0.14.25"> <span class="k">← Berikutnya</span> <span class="t">v0.14.25</span> </a> <a href="/releases/llama-index/0.14.23"> <span class="k">Sebelumnya →</span> <span class="t">v0.14.23</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.24" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/run-llama/llama_index" target="_blank" rel="noopener"> <span>run-llama/llama_index</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>[19-08-2026]</a><a href="#" class="lv3">llama-index-core [0.14.24]</a><a href="#" class="lv3">llama-index-embeddings-batuan dasar [0.8.3]</a><a href="#" class="lv3">llama-index-embeddings-voyageai [0.6.1]</a><a href="#" class="lv3">llama-index-grafik-penyimpanan-falkordb [0.6.0]</a><a href="#" class="lv3">llama-index-indices-managed-dashscope [0.5.1]</a><a href="#" class="lv3">llama-index-indices-managed-lancedb [0.3.2]</a><a href="#" class="lv3">llama-index-llms-antropik [0.11.10]</a><a href="#" class="lv3">llama-index-llms-batuan dasar-converse [0.14.18]</a><a href="#" class="lv3">llama-index-llms-google-genai [0.10.0]</a><a href="#" class="lv3">llama-index-llms-llama-cpp [0.6.1]</a><a href="#" class="lv3">llama-index-llms-openai [0.7.10]</a><a href="#" class="lv3">llama-index-node-parser-slide [0.3.0]</a><a href="#" class="lv3">llama-index-observability-otel [0.6.4]</a><a href="#" class="lv3">llama-index-protocols-ag-ui [0.4.0]</a><a href="#" class="lv3">llama-index-readers-alibabacloud-aisearch [0.4.1]</a><a href="#" class="lv3">llama-index-readers-couchbase [0.5.1]</a><a href="#" class="lv3">file-pembaca-indeks-llama [0.6.0]</a><a href="#" class="lv3">llama-index-pembaca-gcs [0.6.1]</a><a href="#" class="lv3">pembaca-indeks-llama-github [0.11.2]</a><a href="#" class="lv3">llama-index-readers-google [0.7.3]</a><a href="#" class="lv3">llama-index-readers-huggingface-fs [0.5.1]</a><a href="#" class="lv3">llama-index-readers-hwp [0.5.0]</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/llama-index/0.14.26"> <span class="v">v0.14.26</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/llama-index/0.14.25"> <span class="v">v0.14.25</span> <span class="d">26-09-21</span> </a> </li><li> <a href="/releases/llama-index/0.14.24" aria-current="true"> <span class="v">v0.14.24</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/llama-index/0.14.23"> <span class="v">v0.14.23</span> <span class="d">26-06-24</span> </a> </li><li> <a href="/releases/llama-index/0.14.22"> <span class="v">v0.14.22</span> <span class="d">26-05-14</span> </a> </li><li> <a href="/releases/llama-index/0.14.21"> <span class="v">v0.14.21</span> <span class="d">26-04-21</span> </a> </li><li> <a href="/releases/llama-index/0.14.20"> <span class="v">v0.14.20</span> <span class="d">26-04-03</span> </a> </li><li> <a href="/releases/llama-index/0.14.19"> <span class="v">v0.14.19</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/id/releases/llama-index" class="mono rail-all"> Lihat semua 11 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

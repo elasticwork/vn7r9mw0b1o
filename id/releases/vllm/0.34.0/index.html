@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vllm v0.34.0 — STAGS NextStack</title><meta name="description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/vllm/0.34.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vllm v0.34.0 — STAGS NextStack"><meta property="og:description" content="1,061 commits from 412 contributors (120 new). Thank you!"><meta property="og:url" content="https://www.stags.cn/id/releases/vllm/0.34.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/vllm/0.34.0/#article","headline":"vllm v0.34.0 release notes","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vllm-project/vllm"},"opinion":"高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/vllm/0.34.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/vllm/vllm_v0.34.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/vllm/0.34.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/vllm/0.34.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/vllm/0.34.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/vllm/0.34.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/vllm/0.34.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/vllm/0.34.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/vllm/0.34.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/vllm/0.34.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/vllm/0.34.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/vllm/0.34.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/vllm/0.34.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/vllm/0.34.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/vllm/0.34.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/vllm/0.34.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/vllm/0.34.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/vllm/0.34.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/vllm/0.34.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/vllm/0.34.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/vllm/0.34.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/vllm/0.34.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/vllm/0.34.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/vllm/0.34.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/vllm/0.34.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/vllm/0.34.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/vllm/0.34.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/vllm/0.34.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/vllm/0.34.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/vllm/0.34.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/vllm/0.34.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/vllm/0.34.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/vllm/0.34.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/vllm/0.34.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/vllm/0.34.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/vllm">vllm</a> </nav> <h1 class="detail-title"> <span class="p">vllm</span> v0.34.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>5693 kata-kata · 26 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>16 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span class="k">Sumber</span>vllm-project/vllm </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/vllm/0.34.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/vllm/0.34.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">高并发用户可升获 KV 吞吐提升但须关注 TPOT；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">可扩展KV缓存</span><span class="tag">Model Runner V1移除</span><span class="tag">高并发</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>移除 Model Runner V1 且默认启用可扩展 KV 缓存，注意 TPOT 代价</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><p>#vllm v0.34.0
+#v0.34.0
+<strong>1.061 komitmen dari 412 kontributor (120 baru).</strong> Terima kasih!</p>
+<h2>TL;DR</h2>
+<ul>
+<li><strong>10 model baru</strong> (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, dan banyak lagi!)</li>
+<li><strong>Cache KV yang dapat diperluas diaktifkan secara default:</strong> vLLM mengukur cache KV dari memori yang sebenarnya kosong setelah pemanasan, sehingga sebagian besar model mendapatkan cache yang lebih besar dan throughput yang lebih banyak.</li>
+<li><strong>Model Runner V1 hilang.</strong> Model Runner V2 kini menjadi satu-satunya runner GPU.</li>
+<li><strong>Percepatan besar</strong> di Blackwell dan MI355X: dekode hingga 1.95× (Langkah 5 pada GB200), throughput 1.6× (GLM-5.3-Flash), 1.24–1.40× TTFT jangka panjang yang lebih cepat (GLM-5.3).</li>
+<li><strong>Pemeriksaan peningkatan:</strong> ukuran blok default sekarang adalah 64, gambar ROCm 7.2 hilang, dan <code>huggingface_hub &gt;= 2.0.0</code> diperlukan. Lihat <a href="#sebelum-Anda-meningkatkan">Sebelum Anda meningkatkan</a>.</li>
+</ul>
+<h2>Sebelum Anda meningkatkan</h2>
+<blockquote>
+<p>[!PENTING]
+Perubahan ini dapat merusak pengaturan yang sudah ada.
+| Ubah | Apa yang harus dilakukan | PR |
+|---|---|---|
+| Model Runner V1 dihapus | Hapus <code>VLLM_USE_V2_MODEL_RUNNER=0</code>; sekarang gagal saat startup. Port V1 mencatat prosesor ke <code>vllm.v1.worker.gpu.sample.logits_processor</code>. | #63373 |
+| <code>--block-size</code> default adalah 64 (sebelumnya 16) | Lewati <code>--block-size 16</code> untuk mempertahankan perilaku lama. Perhatian halaman ROCm masih menggunakan 16. | #63231 |
+| Cache KV yang dapat diperluas diaktifkan secara default; <code>gpu_memory_utilization</code> defaultnya adalah 1.0 | Untuk mempertahankan ukuran lama, berikan <code>--gpu-memory-utilization 0.9</code> atau <code>--no-enable-extensible-kv-cache</code>. | #56492 |
+| Artefak ROCm 7.2 dijatuhkan | Gunakan roda dan gambar ROCm 10.0. <code>-rocm72</code> tidak lagi diterbitkan. | #61939 |
+| <code>huggingface_hub &gt;= 2.0.0</code> diperlukan | Juga membutuhkan <code>tokenizers &gt;= 0.23.3</code> dan <code>timm &gt;= 1.0.30</code>. | #64779 |
+| QuTLASS / <code>fp_quant</code> dihapus | Pos pemeriksaan <code>fp_quant</code> tidak lagi memuat. | #65230 |
+| Marlin W4A8 dihapus | Gunakan <code>--quantization humming</code> dengan <code>VLLM_HUMMING_INPUT_QUANT_CONFIG</code>, bukan <code>VLLM_MARLIN_INPUT_DTYPE</code>. | #65542 |
+| Keye-VL dan Keye-VL-1.5 dihapus | — | #64287 |
+Semua perubahan yang dapat menyebabkan gangguan, penghentian, dan default baru tercantum di <a href="#full-changelog">changelog lengkap</a>.</p>
+</blockquote>
+<h2>Model baru</h2>
+<p>| Model | Catatan | PR |
+|---|---|---|
+| <strong>Mistral Besar 4</strong> | Total 1T / 52B aktif, FP8 dan NVFP4. Berjalan pada NVIDIA Blackwell/Hopper dan AMD MI350. | #64534 |
+| MiniMax-M3.1-Flash | Kernel Blackwell NVFP4 dan ROCm, draf DSpark | #64111 |
+| NVIDIA Nemotron-3.5-Transcribe | Model ucapan 30B-A4B: obrolan audio dan <code>/v1/audio/transcriptions</code> | #64282 |
+| Pratinjau Rikursif Ripple-65B | BF16 dan NVFP4, penalaran <code>ripple</code> dan parser alat | #65745 |
+| Zyphra ZAYA1 | ZAYA1-8B, ZAYA1-74B-pratinjau | #65302 |
+| Baidu Tidak Terbatas-OCR-2 | DASH jarang perhatian | #64016 |
+| Cairan AI LFM3, LFM3-VL, LFM3-Audio | | #65826, #65827, #65828 |
+| NVIDIA Canary-1B-v2 | Terjemahan ASR dan X↔En | #64215 |
+| Ming3-ASR | | #63585 |
+| NVIDIA Parkit TDT | Melalui plugin vllm-parkit | #65005 |</p>
+<h2>Sorotan</h2>
+<h3>Cache KV yang dapat diperluas, diaktifkan secara default</h3>
+<ul>
+<li>Pada CUDA dan ROCm, cache KV diukur dari memori yang sebenarnya kosong <strong>setelah</strong> pengambilan dan pemanasan grafik CUDA, bukan dari perkiraan (#56492).</li>
+<li><strong>Hasil:</strong> cache yang lebih besar (misalnya MiniMax-M3 di H200: 433k → 672k token), sehingga throughput lebih tinggi dan TTFT lebih rendah pada konkurensi tinggi.</li>
+<li><strong>Trade-off:</strong> latensi dekode per token dapat meningkat pada beberapa model (TPOT +6–18% pada beberapa model H200 pada konkurensi 128). Menyisih dari <code>--gpu-memory-utilization 0.9</code> atau <code>--no-enable-extensible-kv-cache</code>.</li>
+<li>Diperkuat dengan perbaikan untuk fragmentasi pengalokasi, OOM startup dan konektor KV (#67296, #67485, #66731, #66523, #66197, #65137, #66605, #66674).</li>
+</ul>
+<h3>Model Pelari V2 saja</h3>
+<ul>
+<li>Model Runner V1 dihapus (#63373).</li>
+<li>Tumpang tindih dua-batch sekarang dijalankan pada MRV2, termasuk dengan penguraian kode spekulatif dan DCP (#61464).</li>
+</ul>
+<h3>Penguraian kode spekulatif</h3>
+<ul>
+<li><strong>Decoding akhiran</strong> berjalan pada MRV2 dengan spekulan GPU; Inferensi Arktik tidak diperlukan lagi (#60339).</li>
+<li><strong>Spekulator khusus:</strong> konfigurasi deklaratif ditambah plugin <code>register_speculative_method</code> API (#63205).</li>
+<li><strong>Grafik CUDA</strong> untuk spekulator model draf MRV2 (#60989).</li>
+<li><strong>Verifikasi adaptif</strong> berfungsi dengan XPress (#65175).</li>
+<li><strong>Draft KV cache cocok dengan dtype target</strong>, sehingga target FP8 mendapatkan draft cache FP8 (#65198).</li>
+</ul>
+<h3>Performa</h3>
+<p>| Peningkatan | Perangkat Keras | Keuntungan | PR |
+|---|---|---|---|
+| Step5 NVFP4 MoE pada TRTLLM-Gen | 4×GB200 | hingga <strong>1.95×</strong> dekode | #65152 |
+| GLM-5.3-Flash DeepGEMM FP8 MegaMoE | NVIDIA | <strong>1.6×</strong> keluaran keluaran vs DEP4 | #60895 |
+| Muse Spark Buka dekode khusus (opt-in) | GB300 | <strong>1.5×</strong> dekode aliran tunggal | #64077 |
+| Prefill MLA sparse token-sharded di bawah TP (default) | GB200 | GLM-5.3 TTFT <strong>1.24–1.40×</strong> lebih cepat pada 32K–128K | #63956 |
+| Dekode MLA seimbang KV untuk Kimi-K3 (opt-in) | GB300 | <strong>1.34–1.59×</strong> memecahkan kode perhatian | #63638 |
+| Qwen3.5 pada grafik CUDA yang dapat dipecahkan (tanpa torch.compile) | NVIDIA | <strong>3.0–8.8%</strong> dekode lebih rendah ITL | #51012 |
+| FlyDSL memecahkan kode monokernel, Muse Spark Open DSpark | 8×MI355X | <strong>+35–57%</strong> interaktivitas pada saat bersamaan. 1–8 | #63440 |</p>
+<h3>AMD ROCM</h3>
+<ul>
+<li>Gambar rilis dan roda hanya <strong>ROCm 10.0</strong> (#61939).</li>
+<li>MoRI EPv2 melalui <code>--all2all-backend mori</code> (#61361).</li>
+<li>Dekode khusus Kimi-K3 pada MI355X, ikut serta (#61435).</li>
+<li>TRITON_ATTN adalah backend perhatian default pada RDNA3 dan RDNA4 (#60418).</li>
+</ul>
+<h3>Penyajian dan pengoperasian</h3>
+<ul>
+<li><strong>Pos pemeriksaan/pemulihan</strong> (CRIU + <code>cuda-checkpoint</code>) melalui <code>/checkpoint/prepare</code>, <code>/checkpoint/status</code> dan <code>/checkpoint/restore</code>, di frontend Python dan Rust (#62570).</li>
+<li><strong>Penurunan skala DP+EP yang toleran terhadap kesalahan:</strong> peringkat mati dihilangkan dan ahlinya redisdidistribusikan tanpa memulai ulang (#46370).</li>
+<li>Upaya terbaik <strong>NUMA binding</strong> diaktifkan secara default (#61258).</li>
+<li>Ikut serta dalam pemesanan <strong>penerimaan cache-sadar</strong> (#54625).</li>
+<li>Frontend Rust: stateless <strong>Respons API</strong> (#63902) dan <strong><code>n &gt; 1</code></strong> (#65625).</li>
+</ul>
+<h2>Instal</h2>
+<p><strong>Roda Python</strong>
+| Peron | Instal |
+|---|---|
+| CUDA 13.0 (PyPI) | <code>pip install vllm</code> |
+| CUDA 13.0 (uv) | <code>uv pip install vllm --torch-backend=auto</code> |
+| ROCm 10.0 | <code>pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.34.0/rocm100</code> |
+| XPU | <code>uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.34.0/xpu --extra-index-url https://download.pytorch.org/whl/xpu --index-strategy unsafe-best-match</code> |</p>
+&lt;!-- TODO(reviewer): konfirmasikan bahwa jalur instalasi XPU masih terselesaikan sekarang karena vllm_xpu_kernels==0.1.17 berasal dari https://vllm-project.github.io/vllm-xpu-kernels/whl (#64633, #60609); indeks rilis mungkin memerlukan indeks tambahan itu juga. --&gt;
+<p><strong>Gambar Docker</strong>
+| Peron | Gambar | Alias ​​pendek |
+|---|---|---|
+| CUDA 13.0 (bawaan) | <code>vllm/vllm-openai:v0.34.0</code> | <code>vllm/vllm:v0.34.0</code> |
+| CUDA 13.0 + DeepEP melalui AWS EFA | <code>vllm/vllm-openai:v0.34.0-efa</code> | <code>vllm/vllm:v0.34.0-efa</code> |
+| ROCm 10.0 | <code>vllm/vllm-openai-rocm:v0.34.0</code> | <code>vllm/vllm:v0.34.0-rocm</code> |
+| CPU | <code>vllm/vllm-openai-cpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-cpu</code> |
+| XPU | <code>vllm/vllm-openai-xpu:v0.34.0</code> | <code>vllm/vllm:v0.34.0-xpu</code> |
+Tag <code>latest</code> bekerja dengan cara yang sama (misalnya <code>vllm/vllm:latest-rocm</code>). Gambar CUDA default sekarang mencakup ruang pengguna AWS EFA (libfabric, aws-ofi-nccl). Gambar <code>-efa</code> menambahkan DeepEP yang dibangun untuk EFA dan merutekan NCCL melalui EFA secara default (#65576).
+Bagian <strong>Aset</strong> di bawah memiliki tarball sumber dan roda CUDA 13.0 (x86_64, arm64), CPU (x86_64, arm64, macOS) dan XPU (x86_64).</p>
+<h2>changelog Penuh</h2>
+&lt;detail&gt;
+&lt;summary&gt;&lt;b&gt;Dukungan model&lt;/b&gt;&lt;/summary&gt;
+- **Mistral Large 4** (#64534) berjalan pada MRV2 dengan:
+  - MLA yang jarang ditambah pengindeks DSA, dan pembagian KV lintas lapisan;
+  - DSpark, DCP/PCP, NIXL P/D dan HiSparse.
+- **Model baru lainnya:**
+  - MiniMax-M3.1-Flash (#64111), ditambah P/D di berbagai prefill dan decode TP (#64475).
+- Nemotron-3.5-Transcribe dengan MTP dan DFlash2 (#64282, #64944).
+- **DeepSeek-V4 / V4.1**
+  - Pra-pengisian mengumpulkan KV terkompresi satu kali per grup sumber KV: 38 → 4 pengumpulan per langkah (#59131).
+  - Grafik pemutaran ulang decoder berbagi kumpulan grafik model: memori grafik pra-pengisian 15.52 → 9.88 GiB per peringkat pada GB200 (#63155).
+  - `fused_inv_rope_fp8_quant` 3.5× lebih cepat, pengisian awal 6% lebih cepat (#63540).
+  - Penghematan memori DSpark/MTP sekitar 512 MiB per GPU (#63996).
+  - Tabel host Engram dibagikan ke seluruh peringkat DP (#62359).
+  - Logit MQA DeepGEMM yang jarang pada cache pengindeks FP8 (#62011).
+  - Pengodean visi multi-gambar yang dikemas, 1.6–2.6× (#65030).
+  - LoRA pada model bahasa, kompresor dan lapisan `wo_a` (#57245, #64880).
+  - DSpark dengan PCP (#61994); PCP dengan PP atau DP (#63098).
+  - Perbaikan: pra-pengisian yang jarang dalam grafik CUDA LENGKAP (#59986), penganggaran memori pra-pengisian (#63047), penyematan MTP pada PP (#65816), DeepSeek-V3.2 PP (#59961).
+- **GLM**
+  - GLM-5.3-Flash: DeepGEMM FP8 MegaMoE (#60895), verifikasi adaptif (#60229), QKV langkah baris ke dalam FlashKDA (#61614).
+  - GLM-5.3 FP8 MoE diurutkan-A TMA pada H200, throughput 6.0–7.6% E2E (#64760).
+  - Cache FP8 KV untuk draf DSpark dan DFlash (#63841, #64612, #65553).
+  - Logit MQA pengindeks FP32 dipulihkan untuk GLM-5/GLM-5.3/HY-V4, dengan `--attention-config.indexer_logits_dtype` baru (#64580).
+  - Konvs KDA yang menyatu memperbaiki beban basi setelah reparasi RL (#60991).
+- **Muse Percikan**
+  - Keikutsertaan Muse Spark Buka dekode khusus pada GB300 (#64077).
+  - Satu cache RoPE dibagikan antar lapisan: 11.5 GiB per GPU disimpan, 14.5% lebih banyak cache KV pada 8×B200 (#65206).
+  - GEMM dan perpaduan komunikasi+norma (#65438, #64638); hibrida DeepGEMM MegaMoE / TRT-LLM untuk NVFP4 (#64525).
+  - Kernel perutean CUDA (#64553), pemanasan MegaMoE JIT (#63920), perbaikan pemuatan draf DSpark (#65125).
+- **MiniMax-M3 / M3.1**
+  - Urutan paralelisme dan GEMM-RS untuk TP + MegaMoE, 14–20% lebih rendah P50 TTFT (#64659), juga dengan PP (#65537).
+  - Norma gabungan + kuantitas MXFP8, 1.39–1.60× (#64852).
+  - Pra-pengisian jarang ubin kueri Triton pada Hopper (#57420); Pengindeks split-K SM90 (#64037).
+  - Tidak ada sinkronisasi host dalam metadata pra-pengisian (#65883); Pemanasan NVFP4 MegaMoE (#66227); pembaruan pengindeks fmha_sm100 (#66228).
+  - Perbaikan: ruang kerja pra-pengisian M3.1 (#64856), paralelisme urutan (#65496), grafik CUDA encoder (#65226).
+- **Kimi**
+  - Ikut serta `--attention-backend KIMI_K3_KV_BALANCED_MLA` untuk beban kerja agen di Blackwell (#63638).
+  - Buffer simetris Kimi-K3 MegaMoE 10.73 → 2.50 GiB per GPU di TP8 EP (#63541).
+  - Paket K/V konteks terpotong FP8 yang digabungkan FlashInfer (#61527).
+  - Perbaikan: Prefill KDA OOM (#63989), NaNs melalui pin FlashKDA/FlashMLA (#64759), mode tidur (#64583, #66273).
+  - Groundwork Kimi K3.1 telah mendarat (#66030, #66028), namun **K3.1 tidak dapat diservis dalam rilis ini**.
+- **Qwen**
+  - Qwen3.5: grafik CUDA yang dapat dipecahkan alih-alih torch.compile (#51012); gabungan norma/gerbang + kuantitas (#64509) dan AR + norma + kuantitas (#64723); GDN `in_proj` tumpang tindih (#64425, #64999).
+  - Pengumpulan/penyebaran status pra-pengisian GDN digabungkan untuk Qwen3-Next/Qwen3.5 dan Kimi KDA, 1.16–1.50× (#66064).
+  - Qwen3.8-Flash-Next: PLE disk offload melalui `--engram-config '{&quot;disk_offload&quot;: true}'` (27 GiB lebih sedikit pada DGX Spark, #59958), PP (#60234), buffer top-k QSA bersama (#65619), perbaikan pemuatan (#62318, #65812, #64820, #60490).
+  - Perbaikan: luapan int32 konteks panjang (#63761), MTP multi-lapis (#62111).
+- **Model lain**
+  - Step5 MegaMoE dengan ukuran blok PP (#65504) dan KV (#65153).
+- Gemma 4: encoder multimodal DP (#60314), PP (#65989), FA4 FP8 MMA pada SM90 (#60372).
+  - Dipindahkan ke backend pemodelan Transformers: OLMoE (#63384), Gemma v1 dan StableLM (#66393), Aria (#59767; untuk sementara cache KV sekitar 11% lebih sedikit dan throughput gambar 25% lebih rendah).
+  - Dimensi Matryoshka untuk EmbeddingGemma 2 (#64885, #60978); RADIO C-RADIO v2/v3/v4 (#58468).
+  - Qwen3-ASR pada konfigurasi Transformers hulu; tidak diperlukan `--hf-overrides` untuk ForceAligner (#66097, #63274).
+  - Perbaikan: GPT-OSS MXFP4 LoRA (#65825), PLaMo3 GPTQ (#62836), Ling3 (#65088), DomynEdge (#66819).
+- **Multimoda**
+  - Encoder grafik CUDA untuk Pixtral/Mistral3 (#56277), buffer tangkapan bersama (#65084), satu pemutaran ulang per batch hingga `encoder_cudagraph_max_token_budget` (#65227).
+  - Normalisasi input pada perangkat untuk Nemotron VL (#57924), Gemma 3 (#64487), Gemma 4 (#65577).
+  - `--mm-encoder-tp-mode data` untuk MiMo-V2.6 (#64179).
+  - Perbaikan: FlashInfer ViT perhatian pada anggaran video GLM-4.1V/GLM-OCR/GLM-5.3-Flash (#65778), Qwen3-Omni dan Qwen2.5-Omni (#66017, #66190), dots_ocr dengan TP (#64543), pengaktifan khusus penyematan (#65689), penggusuran cache media (#65363).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;ringkasan&gt;&lt;b&gt;Inti mesin&lt;/b&gt;&lt;/summary&gt;
+- **Cache KV yang dapat diperluas**
+  - Aktif secara default pada CUDA dan ROCm (#56492).
+  - Ruang kepala untuk fragmentasi pengalokasi terukur, divalidasi pada Qwen3.5-397B-A17B-FP8 di TP8+EP pada 8×H200 (#67296).
+  - Perbaikan: pengaturan ukuran dan OOM startup (#67485, #66523, #66731, #66197, #65554), konektor yang gagal untuk memulai (#65225), hingga 84% cache berukuran terlalu kecil pada DGX Spark (#65413), `--max-model-len auto` (#65463).
+  - Peringatan permulaan ketika `gpu_memory_utilization` eksplisit menahan memori darinya (#66704); dokumen tentang kapan mengaturnya (#67071).
+- **Model Pelari V2**
+  - Satu-satunya pelari setelah penghapusan MRV1 (#63373); DBO dengan dekode spesifikasi dan DCP (#61464).
+  - Pisahkan ukuran tangkapan grafik CUDA pra-pengisian (token) dan dekode (permintaan) (#63406).
+  - Penulisan bertahap disalin langsung ke UVA (#63633); penulisan sampel menganggur dilewati, dekode batch kecil sekitar 10–11% lebih cepat (#62748).
+  - Sampler melakukan pemanasan setelah penangkapan grafik untuk menghentikan pertumbuhan memori di bawah beban (#62560).
+  - Memori puncak yang lebih rendah untuk logprob prompt yang terpotong (#64841, #64914); Putar Ulang TritonSSM (#65033).
+  - Perbaikan dekode NVIDIA Confidential Computing (#59981).
+- **Penguraian kode spekulatif**
+  - Penguraian akhiran (#60339) dan spekulan khusus (#63205) pada MRV2; grafik CUDA model draf (#60989).
+  - XPress dengan verifikasi adaptif (#65175); rancangan anggaran verifikasi adaptif pada kernel Triton (#63421).
+  - Logit draf pecahan batch (#63554); Blok berurutan DSpark (#63886).
+  - Lapisan draf MLA jendela geser DSpark (#63795) di bawah DCP (#63796); pengambilan sampel Markov yang digabungkan, waktu pengambilan sampel 42–50% lebih sedikit (#64476); `draft_lm_head_quantization` (#64368).
+  - Draf tipe cache KV selaras dengan target (#65198).
+  - Pemutaran ulang jejak dengan ngram/EAGLE3/MTP, 1.47–2.03× (#63275); 3× kernel sampel ulang lebih cepat (#65100).
+  - Perbaikan: penerimaan DFlash sebesar 0 dengan grafik CUDA LENGKAP (#64059), perlombaan sampel ulang (#66048), pembatalan penaksir penerimaan (#65229), pra-pengisian draf mandiri di bawah grafik LENGKAP (#65804), draf tata bahasa yang tidak valid (#61557).
+- **Penjadwal dan overhead mesin**
+  - ID token prompt disimpan sebagai buffer int32: 40× lebih sedikit CPU per permintaan pada prompt 128K (#62702).
+  - Daftar id per permintaan tidak disertakan dalam cyclic GC (#65300); 45–50% lebih sedikit CPU alokasi blok KV (#65831).
+- Permintaan baru dan pembatalan ditangani sambil menunggu keluaran model (#65466), dengan putaran tunggu yang lebih murah (#65773).
+  - Ikut serta dalam penerimaan cache-aware melalui `--cache-aware-admission-window` (#54625).
+  - `--max-num-inflight-kv-loads` memulai pemuatan KV asinkron saat batch penuh (#65319), dengan reservasi cache: 47.2 → 5.4 ms per jadwal (#65285).
+  - Item multimodal tidak lagi dipisahkan oleh hit awalan (#65271).
+- **Mulai dan kompilasi**
+  - Tidak ada impor openai/fastapi di EngineCore dan pekerja (#65423, #65589).
+  - Profil memori grafik CUDA dilewati ketika perkiraannya dinonaktifkan (#64622).
+  - Cache kompilasi netral-perangkat melalui `VLLM_COMPILE_ON_ONE_RANK`, diaktifkan secara default (#63247); semua kolom konfigurasi yang mempengaruhi grafik di-hash ke dalam kunci cache kompilasi (#65652).
+  - `--shuffle-safetensors-files` untuk startup EP besar (#42837).
+  - `BasevLLMParameter` Python `__torch_function__` turun: GLM-5.2-FP8 TTFT −6.1% pada GB300 (#63785).
+- **Siklus Hidup**
+  - Proses pos pemeriksaan/pemulihan melalui HTTP (#62570); ikut serta dalam tidur pos pemeriksaan CUDA multi-pekerja (#64186).
+  - Pengikatan NUMA dengan upaya terbaik secara default; `--no-numa-bind` untuk menonaktifkan (#61258).
+  - Mode tidur dengan cadangan terpasang berukuran tepat, hingga sekitar 578 GiB lebih sedikit memori host per node pada Mistral Large 4 TP8 (#64630); level 2 hanya membuang parameter (#66010, #66165, #59994).
+  - Mulai Cepat cache berat dimulai ulang untuk FP8/MXFP8 online, ModelOpt CUTLASS FP8/NVFP4/block-FP8 dan AWQ/GPTQ Marlin (#63672, #63754, #64119, #64182), dengan penyimpanan cache pemanasan bersama yang dapat dicolokkan (#65168).
+  - `WatermarkConfig.enforce` (#62966).
+- **RL dan pemuatan beban**
+  - `VLLM_RELOAD_MODE=direct` menulis tensor pos pemeriksaan langsung ke model langsung (#64336, #64352, #65281).
+  - Setiap pemuatan dan pembaruan selesai melalui `finalize_model_weights` (#65914, #64357, #64692, #57678).
+  - Rencana muatan untuk mesin pemindah beban (#65235); per-perbarui peringkat sumber NCCL untuk pelatih PP (#62557).
+  - Patch berbobot jarang divalidasi dalam satu lintasan, jeda 40–48% lebih singkat (#66021).
+  - Tingkat KV yang diturunkan tetap bertahan dari jeda/tidur (#57810); sebagian bobot bertumpuk ditolak (#63752).
+- **LoRA**
+  - KLH-LoRA mengecilkan/memperluas kernel hingga 64 token (#64653); menyematkan LoRA yang diskalakan oleh `embed_scale` (#62470).
+  - Ditolak: adaptor pada modul yang tidak dibungkus (#63489), penempatan pakar non-linier dengan EP (#62797).
+  - Perbaikan: memuat ulang dengan permintaan dalam penerbangan (#64616), pengisian awal cepat berbagi KV (#61162), kepala SEQ_CLS (#63286), pembulatan perluasan MoE yang menyatu (#63894), Mamba-1 (#64681).
+- **Invariansi batch:** LFM2 ShortConv (#62367), FlashInfer FP8 bmm dan W4A16 NVFP4 (#62192), GPTQ (#60479), jendela geser FA (#65627), `aten::mm` out_dtype kelebihan beban (#60047).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;summary&gt;&lt;b&gt;Penyajian skala besar&lt;/b&gt;&lt;/summary&gt;
+- **Paralelisme ahli dan toleransi kesalahan**
+  - Penurunan skala DP+EP melalui `POST /v1/fault_tolerance/apply` (#46370); Kementerian RI EPv2 (#61361).
+  - Ikut serta dalam backend migrasi berat `symm_mem` EPLB (#62009).
+  - `--enable-ep-weight-filter` dengan EPLB: DeepSeek-R1 NVFP4 DEP8 membaca 105 GiB per peringkat bukannya 385 GiB (#64187).
+  - `num_redundant_experts` defaultnya adalah nilai valid minimum (#30614).
+  - Melewati salinan pementasan gabungan di `flashinfer_nvlink_one_sided` (#65498); Baris empuk DeepEP V2 (#54109).
+- **Konteks paralelisme dan sedikit perhatian**
+  - Prefill MLA sparse token-sharded di bawah TP (#63956); DCP pada jalur FlashMLA bf16 KV yang jarang (#61609).
+  - Dekode MLA yang diproyeksikan sebelum penggabungan A2A dengan `--dcp-comm-backend a2a` (#64994); top-k pengindeks renggang DCP yang lebih cepat (#65178, #64129).
+  - Berbagi cache KV lintas-lapisan untuk lapisan MLA (#64095).
+  - Perbaikan: derivasi peringkat PP di bawah PCP (#65539), dekode FlashInfer MLA DCP (#59392).
+- **Konektor KV**
+  - NIXL: mode tekan melalui `transfer_mode` (#64230); `ucx_backend_params` (rocm_ipc di MI355X: 3.4 → 483.7 Gbps, #62905); 38% lebih sedikit byte transfer SSM hibrid (#62317); pemasangan blok pada ukuran blok P/D yang berbeda (#59746), dengan jabat tangan dorong yang tidak cocok ditolak (#59747); NVLink host yang sama dengan cache KV yang dapat diperluas (#65137).
+  - Kue Bulan: sewa selektif (#63420), `cache_prefix` otomatis (#65160), perangkat RDMA per GPU (#65076), berbagi hibrid TP heterogen (#54307), mode tidur (#59934), pembaruan sewa (#64193).
+  - Hash blok Lookahead dalam konektor NIXL, Mooncake dan offloading (#64096); Modus mandiri UMBP (#61795, #61793).
+  - Konektor out-of-tree dan LMCache MP dengan cache KV yang dapat diperluas (#66605, #66674).
+- **Pembongkaran KV**
+  - SimpleCPUOffload dengan satu buffer host per peringkat dan keikutsertaan halaman HugeTLB (#60130); tidak ada kumpulan yang terisi nol (#64345).
+  - KVCR v0.2.0 (#64224, #63889); pencarian asinkron diterbitkan per grup permintaan (#57474); tingkatan sekunder ditolak pada mesin multi-node (#62930).
+  - Tingkat P2P yang diperkeras (#63781, #64250, #64256, #64251, #64501, #63618, #64300, #63988) dan perbaikan kebenaran (#64229, #63566, #65279, #65631, #64400, #63937, #65640).
+- **HiSparse**
+  - Menggunakan cache KV yang dapat diperluas secara default: 16% lebih banyak kapasitas GPU+host KV (#65214).
+  - Pembatalan slot menyatu, TPOT lebih rendah hingga 1.8% pada GLM-5.3-NVFP4 (#60103); pemeriksaan hash yang lebih sedikit (#61263); pengambilan awal grup spekulatif (#63801).
+  - Backend platform untuk plugin perangkat keras (#62592); perbaikan kebuntuan penjadwal (#62979).
+- **EPD dan didistribusikan**
+  - Input gambar dan video hanya metadata untuk GLM-5.3-Flash dan DeepSeek-V4.1 (#64071, #62802).
+  - Pengurangan semua kustom 1 tahap dan 2 tahap yang identik dengan Bitwise (#57042); FlashInfer all-reduce diberi gerbang pada baris 16-byte (#63123).
+  - Grup MNNVL lintas node menjauhkan CUDA IPC all-reduce (#55835).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;ringkasan&gt;&lt;b&gt;Perangkat Keras&lt;/b&gt;&lt;/ringkasan&gt;
+- **NVIDIA**
+  - Step5 NVFP4 TRTLLM-Gen MoE (#65152).
+  - DeepSeek-V4.1: dekode latency_specialized diperpanjang, 5.9–langkah dekode 17% lebih cepat pada GB300 (#63921); swap-AB CuTe DSL memecahkan kode perhatian untuk TP2/TP4, 1.4–2.15× (#62633); pengambilan sampel DSpark Markov gabungan keikutsertaan, 1.6–3.9× (#64442).
+  - Top-k pengindeks renggang membaca logit BF16 secara langsung (#62172, #64138); top-k isi ulang fusi peluncuran tunggal (#60618).
+  - Proyeksi GLM-5.3 TMA MoE pada H200 dan SM100 (#63820, #65746); FlashMLA kepala kecil asli SM90, +10% pada GLM-5.3-Flash TP4 (#64510).
+  - Router CuTe DSL BF16x3 GEMM untuk router fp32 di Hopper (#61903); dekode GDN MTP yang digabungkan untuk DSpark K=8, +18% pada B300 (#65874).
+  - GLM-5.3-Flash pada 2× DGX Spark, TPOT 15% lebih rendah (#62956); pemuatan beban lebih cepat pada GPU terintegrasi (#58868).
+  - NVFP4 MoE domain lokalitas Rubin (#61685); Perbaikan Jetson Thor (SM110) (#62133, #65050, #62275).
+- **AMD ROCM**
+  - ROCm 10.0 saja (#61939); AITER v0.1.28.post1 (#63774, #65937); Kementerian RI EPv2 (#61361).
+  - Dekode MonoKernel untuk verifikasi Muse Spark Open DSpark (#63440), DeepSeek-V4.1-Flash di TP8 (#64101) dan drafter MiniMax-M3.1 DSpark, +10% interaktivitas P90 (#65386).
+  - Dekode khusus Kimi-K3 (#61435), GEMM pra-isi yang disetel AITER: mean TTFT 5.35 → 4.05 s (#63730), ikut serta dalam pra-isi FlyDSL FP8 MLA (#59124).
+  - DeepSeek-V4-Pro P/D melalui MoRIIO (#48989); Langkah-5-Pratinjau (#61837) dan Sinar Refleksi 1.0 (#62057) pada ROCm.
+- RDNA: TRITON_ATTN secara bawaan (#60418), kernel AITER Triton pada RDNA3 (#52970), backend pra-pengisian HIP GDN untuk gfx1151 (#56307), ikut serta cache pra-isi padat W4A16: TTFT −22 hingga −26% pada Strix Halo (#60710).
+  - Perbaikan: regresi prefill Kimi-K2.6 int4 pada Triton 3.8 (#62565), OOM cache KV MI355 yang dapat diperluas (#65418).
+- **Intel XPU**
+  - PyTorch 2.15 (#63977) dan vllm_xpu_kernels 0.1.17 dengan antarmuka MoE/MLA baru (#60609).
+  - Aktivasi FP8 dinamis per token (#61362); Triton MoE yang dikumpulkan lebih cepat (#51605); Kernel MRoPE (#59938); Penggunaan kembali metadata GDN (#64479); Verifikasi adaptif DeepSeek-V4 (#62309).
+- **CPU**
+  - MRV2 pada backend CPU tanpa Triton: Arm, IBM Z, PowerPC, RISC-V (#61995).
+  - zentorch 2.14.0.2 (#65669) dan Laguna MoE di Zen (#63711).
+  - Pembaruan dekode spesifikasi GDN lebih cepat (#64829); Gemma 4 MoE gelu_tanh (#61593); perhatian hanya encoder dua arah (#63738).
+- **Lainnya:** penggantian lapisan di luar pohon melalui `vllm.model_executor.hw_agnostic.resolve` (#60218); pemulih baris pakar yang dirutekan bersama (#64689); Perbaikan Ascend Triton (#64013).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;ringkasan&gt;&lt;b&gt;Kuantisasi&lt;/b&gt;&lt;/summary&gt;
+- `--quantization lut_b_moe` baru: tentang pakar 3.14-bit MoE dengan aktivasi MXFP8, asli di Rubin (#62759).
+- Pos pemeriksaan `w4afp8` di jalur W4A8 FP8 MoE (#64410).
+- Blokir rotasi masukan Hadamard dengan pos pemeriksaan rotasi online `mxfp4_hadamard32` dan Quark (#62750).
+- Skala blok NVFP4 terkompresi CSF di ModelOpt (#64312); penggantian jumlah aktivasi untuk MXFP4 online (#51808).
+- Linear DeepSeek-V4.1 MXFP8 pada cuBLASLt (#64815); 3× jumlah aktivasi MXFP4 lebih cepat (#63101); kuantitas FP8 lebih cepat pada SM100+ (#61641).
+- QuIP NVFP4 pada Senandung (#65230).
+- Perbaikan: logit NVFP4 NaN (#63382, #61755), Humming FP8 (#60163, #56606), hadacore (#63514).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;ringkasan&gt;&lt;b&gt;API dan bagian depan&lt;/b&gt;&lt;/summary&gt;
+- **Titik akhir dan opsi baru**
+  - `/checkpoint/prepare`, `/checkpoint/status`, `/checkpoint/restore` (#62570).
+  - `thinking_token_budget` di `/v1/responses` (#63896); `/v1/completions` di `vllm run-batch` (#64097).
+  - Streaming derender di `/inference/v1/generate` (#63103).
+  - Pesan Antropis API: `min_tokens` (#65459) dan `thinking.type=between_tools` (#65954).
+  - Histogram `vllm:request_render_duration_seconds` (#60213).
+- **Pemanggilan dan penalaran alat**
+  - `granite_toolcall_parser` Baru untuk Granit 4.2 (#65216); llama3_json dipindahkan ke ParserEngine (#63569).
+  - Streaming tambahan untuk Kimi K3 (#62203), `tool_choice=&quot;required&quot;` (#60882), DeepSeek V4/V3.2 (#58780), GLM-4.7 (#64535), Qwen3 (#64675).
+  - Perbaikan: DeepSeek V4.1 (#62517, #64971, #62729, #62647), GLM-4.7 (#64615), Step3 (#65274), FunctionGemma (#63992), parameter string union/enum (#64518).
+- **Perilaku**
+  - Gambar rusak atau terlalu besar dan media lokal dinonaktifkan menghasilkan 400 bukannya 500 (#63433, #60308, #64032).
+  - Respons menerima asisten/riwayat penalaran yang tidak lengkap, mis. dari Kodeks (#35508).
+  - Pemroses multi-templat menggunakan templat bawaan (#63606); sebuah array `tools` kosong diterima seperti OpenAI (#65547).
+  - Laporan penggunaan pertama yang di-streaming menyimpan token prompt (#65036); frame aliran penyelesaian biasa dirender sekitar 9× lebih cepat (#52875).
+- **Bagian depan Rust**
+  - Respons Stateless API (#63902) dengan alat namespace (#65853); `n &gt; 1` (#65625); `--skip-tokenizer-init` (#64697).
+  - Penyeimbangan beban DP hibrid dan eksternal (#64451, #64450); rendering obrolan GLM-5.3 asli (#62424).
+  - Blok prompt hashing dari GIL mesin (#63842); `--reasoning-effort-map` (#62312).
+  - `--enable-log-outputs`, `--max-log-len`, `--root-path`, `--log-error-stack` (#63769, #64223, #64222, #65001).
+- Lebih banyak permintaan, respons, dan paritas metrik dengan Python (#65293, #65294, #65623, #65624, #64218, #64526, #63964, #65636).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;summary&gt;&lt;b&gt;Keamanan, dependensi, dan build&lt;/b&gt;&lt;/summary&gt;
+- **Keamanan**
+  - ReDoS di pembersih kesalahan validasi diperbaiki (#52120).
+  - Audio FunAudioChat dibatasi pada durasi yang diprofilkan (#57411).
+  - `/v1/systemone` menghormati `--trust-request-chat-template` (#64503).
+  - Lantai yang ditinggikan untuk filelock, OpenTelemetry, graphql-core dan lainnya (#63574).
+- **Ketergantungan**
+  - PyTorch tetap di 2.14.0. FlashInfer 0.7.3 (#65930).
+  - `huggingface_hub &gt;= 2.0.0`, `tokenizers &gt;= 0.23.3`, `timm &gt;= 1.0.30` (#64779); `transformers &gt;= 5.16.1, &lt; 5.23.0` (#64049, #64529); `mistral-common &gt;= 1.13.0` (#64169).
+  - DeepEP 2.1 (#59844); Pembaruan pin DeepGEMM (#64411, #64580, #65494); Pin FlashMLA dan FlashKDA (#61971, #64759).
+  -NIXL 1.5.2 (#64579, #64585); mesin transfer kue bulan 0.3.14 (#65576); Jalankan: ai Model Streamer 0.17.1 (#63174); `fastokens &gt;= 0.3.5` untuk `VLLM_USE_FASTOKENS` (#65679).
+  - ROCm: AITER v0.1.27 → v0.1.28.post1 (#63774, #65937). XPU: PyTorch 2.15 (#63977), triton-xpu 3.9.0 (#65047), vllm_xpu_kernels 0.1.17 (#60609). CPU: zentorch 2.14.0.2 (#65669).
+- **Bangun**
+  - x86_64 CUDA wheel sekitar 82 MB (sekitar 25%) lebih kecil, kernel tidak berubah (#65518).
+  - Gambar CUDA default menginstal ruang pengguna AWS EFA; gambar `-efa` sekarang hanya menambahkan DeepEP untuk EFA (#65576); gambar EFA malam hari sebagai `vllm/vllm-openai:efa-nightly` (#64028).
+  - Satu jalur pipa pembuatan dan pelepasan ROCm, hanya ROCm 10.0 (#61939).
+  - Pembuatan sumber mengambil `triton_kernels` dari tarball (#65162) dan mengirimkan konfigurasi kernel yang disetel ke dalam roda (#64063).
+  - Lengkungan CUDA `x.yf` tidak lagi turun kembali ke minor bawah (#66016).
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;summary&gt;&lt;b&gt;Semua perubahan yang dapat menyebabkan gangguan, penghentian, dan default baru&lt;/b&gt;&lt;/summary&gt;
+- **Model Runner V1 dihapus** (#63373).
+  - `VLLM_USE_V2_MODEL_RUNNER` dan `VllmConfig.use_v2_model_runner` hilang; menyetel env var ke apa pun kecuali `1` gagal saat startup.
+  - Dijatuhkan bersamanya: prosesor logit V1 API (`vllm.v1.worker.gpu.sample.logits_processor` adalah satu-satunya antarmuka), metode spekulatif `custom_class`, `use_heterogeneous_vocab`, `disable_padded_drafter_batch`, `parallel_drafting` di luar DFlash/DSpark, PP dengan CPU `external_launcher`, `NGramPerReqLogitsProcessor`, dan x86 tanpa Triton.
+  - Tidak digunakan lagi: `parallel_drafting`, `capture_torch_profiler`, `enable_layerwise_nvtx_tracing`.
+- **`--block-size` default adalah 64** bukannya 16 (#63231). Backend dengan ukuran blok yang disukai masih menimpanya (perhatian halaman ROCm tetap 16), dan `--block-size` eksplisit masih menang.
+- **`gpu_memory_utilization` defaultnya adalah 1.0** ketika tidak disetel dengan cache KV yang dapat diperluas aktif (#56492). Nilai eksplisit dalam (0.8, 1.0) yang menahan 1 GiB atau lebih mencatat peringatan (#66704).
+- Roda **ROCm 7.2** dan gambar `-rocm72` tidak lagi dipublikasikan (#61939).
+- **Dihapus:**
+  - QuTLASS dan metode `fp_quant` (#65230).
+  - Jalur aktivasi Marlin INT8/FP8 (W4A8) dan `VLLM_MARLIN_INPUT_DTYPE`; gunakan `--quantization humming` dengan `VLLM_HUMMING_INPUT_QUANT_CONFIG` (#65542).
+  - Keye-VL dan Keye-VL-1.5 (#64287); `disable_mtp_completeness_check` (#49459); kait `refresh_derived_weights` (#65914).
+- **Dependensi:** `huggingface_hub &gt;= 2.0.0` (#64779); `mistral-common &gt;= 1.13.0` (#64169); XPU memerlukan vllm_xpu_kernels 0.1.17 (#60609).
+- **Model dan kode plugin:** semua hook `process_weights_after_loading` berbagi satu tanda tangan dan loader menjalankan setiap hook modul (#57678); config `compute_hash()` diganti dengan `compile_factors()` / `hash_config()` (#65652).
+- **Perilaku API:**
+  - llama3_json tidak lagi mengalirkan argumen alat secara bertahap (#63569).
+  - Transkripsi Canary tanpa `language` mengembalikan 400 (#65445).
+  - Array `tools` kosong diterima di kedua frontend (#65547, #65854).
+- `/v1/systemone` menolak templat obrolan yang diberikan permintaan tanpa `--trust-request-chat-template` (#64503).
+  - Adaptor LoRA pada modul yang tidak dibungkus vLLM ditolak (#63489); kenaikan perpindahan berat NCCL yang salah dikonfigurasi (#57022).
+  - `vllm-rs serve` tidak lagi membaca `--data-parallel-rank` dari `VLLM_DP_RANK` (#65369).
+  - AITER menggabungkan pakar bersama dengan MiniMax M3 dan DeepSeek V4 membutuhkan `VLLM_ROCM_USE_AITER=1` (#61457).
+- **Masih tidak digunakan lagi:** `--mamba-cache-mode` tidak berpengaruh; penghapusannya ditunda (#64838).
+- **Default baru:**
+  - Cache KV yang dapat diperluas (#56492); ukuran blok 64 (#63231); pengikatan NUMA upaya terbaik (#61258).
+  - Prefill MLA sparse token-sharded pada 1024 atau lebih token prefill (#63956); MLA memecahkan kode proyeksi ke atas sebelum penggabungan A2A (#64994).
+  - `VLLM_COMPILE_ON_ONE_RANK` (#63247); EPLB `num_redundant_experts` minimum yang valid (#30614).
+  - HiSparse pada cache KV yang dapat diperluas (#65214); encoder grafik CUDA hingga `encoder_cudagraph_max_token_budget=5120`, berada di atas (#65227).
+  - TRITON_ATTN pada RDNA3/RDNA4 (#60418); MRV2 pada CPU non-Triton (#61995); `float32` Mamba SSM cache untuk Nemotron Omni (#63218); Perutean zipf di `vllm bench forward` (#64167).
+&lt;!-- TODO(reviewer): `--mamba-cache-mode` dan `--ir-op-priority` masih ada di v0.34.0 dengan peringatan yang mengatakan &quot;akan dihapus di v0.34.0&quot;, dan backend LM Format Enforcer masih tidak digunakan lagi dan bukan ikut serta seperti yang diumumkan v0.33.0 (#64838, #63371, #63423). Haruskah catatan ini menyebutkan versi penghapusan yang baru, atau tidak mencantumkan garis waktunya? --&gt;
+&lt;/detail&gt;
+## Kontributor
+&lt;detail&gt;
+&lt;summary&gt;&lt;b&gt;120 kontributor baru&lt;/b&gt;: selamat datang!&lt;/summary&gt;
+* @0xDexe memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65274
+* @akote123 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/61593
+* @akshay-babbar memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/57990
+* @aleksandr-inherent memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64583
+* @amenomori memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63973
+* @ Anchen798 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60252
+* @Anieca memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65271
+* @AnvitDevadiga memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/59198
+* @ asm582 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/66165
+* @bandham-manikanta memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63614
+* @bantianyue memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64170
+* @bavinainuganti9 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/60314
+* @bogdan-petkovic memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64734
+* @chao-xu-spec memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65087
+* @ChengYM5685 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/61361
+* @chennyiiis memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63076
+* @ chf003 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63348
+* @CJJ1008 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62478
+* @coderfeli memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64008
+* @CodersAcademy006 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/38741
+* @DemisEom memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65423
+* @DongjiGao memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64282
+* @ drago1234 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64013
+* @dudilester memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/62881
+* @ekintel memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64829
+* @emmericp memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64622
+* @engint-cerebras memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/60487
+* @erezzarum memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64579
+* @ericschreiber memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64279
+* @eugr memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64782
+* @G-haoyu memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/57662
+* @GCSimba memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64935
+* @giannis2two memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/62557
+* @Gin-Sin memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64898
+* @glenmessenger memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60899
+* @guanzheh memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63540
+* @GuSangmo memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63738
+* @hechengkai memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64188
+* @hellozmz memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64037
+* @hemuku90 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64032
+* @heyemlee memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64616
+* @Hiro208 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/56508
+* @hojuna memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64986
+* @Hritik003 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64020
+* @Hrushikesh-ramilla memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/66012
+* @hyunnnchoi memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/59999
+* @ilyas-mallah memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/60438
+* @isztldav memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/61609
+* @Jackmeson1 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64757
+* @jackyYang6 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65817
+* @Jaeyeong-CHOI memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60177
+* @jbelofamd memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62905
+* @jbottleson-nvidia memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63218
+* @jh-nv memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63817
+* @JimmyToluene memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65692
+* @jiuyueQ memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64300
+* @ JohnZhao01 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62729
+* @jonahsamost memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60229
+* @KaloyanNaumov memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63566
+* @karverma-amd memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64094
+* @kazutoiris memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65174
+* @kbenkhaled memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/56102
+* @lance5890 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65557
+* @lHrHenry233 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65812
+* @ Liamup777 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65834
+* @ltllt1 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/62647
+* @luckyq memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62613
+* @lvvgang memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/42837
+* @ majq92 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64543
+* @Manfredss memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60163
+* @MayaJShetty memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64551
+* @Medhavin38 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65001
+* @mirza-halilcevic memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65428
+* @MrGeva memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65883
+*@my-git9 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64471
+* @nbommi19 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63018
+* @Neuro1729 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60978
+* @neverhook memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63064
+* @NikitaLogvinenko memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/57167
+* @nkuhn-vmw memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60490
+* @nrenvo memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62497
+* @nsusanto memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/53166
+* @Nuriel32 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62529
+* @nv-nikitaj memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63382
+* @obendidi memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/59383
+* @paolo-perrone memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64097
+* @Prakash-sa memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63853
+* @qqaatw memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65494
+* @ rexlee8776 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62500
+* @roborluo memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62632
+* @Rockyeast memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63864
+* @rudrakshkarpe memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63189
+* @RuibinCheung memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63637
+* @ saichowdary007 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/53011
+* @saifltr memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63992
+*@sarankumar1325 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64666
+* @seanbell memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64820
+* @shoutoutuoadi325 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/55669
+* @Shr3yash memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/59341
+* @shustovTE memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/66048
+* @srkim-business memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62318
+* @ subin9 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63286
+* @suvigyav-cohere memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62966
+* @tevinshi2015 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/57519
+*@Than0316 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64937
+* @UsamaKenway memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62275
+* @vcdlk memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65866
+* @VidyasagarDudekula memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62265
+* @wguo7 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/64984
+* @world-executed memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63137
+* @xinyuangui2 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/63548
+* @xu797 memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65127
+* @xutingl memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/65725
+* @xzwgit memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/60762
+* @yeh-sudo memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65050
+* @yiminghub2024 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/64180
+* @ zhenwenqi2024 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/62592
+* @ziywang50 memberikan kontribusi pertama mereka di https://github.com/vllm-project/vllm/pull/65620
+* @zw-g memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63606
+* @zylen-det memberikan kontribusi pertamanya di https://github.com/vllm-project/vllm/pull/63292
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;summary&gt;&lt;b&gt;Semua 412 kontributor&lt;/b&gt;&lt;/summary&gt;
+@BugenZhao, @Thangnguyenvn98, @AndreasKaratzas, @njhill, @hmellor, @khluu, @aoshen02, @Juntian777, @mgoin, @NickLucche, @gau-nernst, @okorzh-amd, @yewentao256, @vadiklyutiy, @yma11, @zyongye, @Pb314314, @jejeelee, @WoosukKwon, @fxmarty-amd, @waizuichougou, @stefankoncarevic, @xsxszab, @djramic, @ZJY0516, @vMaroon, @MatthewBonanni, @Fangzhou-Ai, @liranschour, @TheEpicDolphin, @chaojun-zhang, @gcanlin, @whx-sjtu, @Alex-Wengg, @roberteg16, @subhashpolisetti, @hshrivastava-droid, @hao-aaron, @mkhazraee, @divakar-amd, @Isotr0py, @seungrokj, @jperezdealgaba, @aarushjain29, @vllmellm, @bzsuni, @liusy58, @zhenwei-intel, @Etelis, @rasmith, @Ankursingh, @reidliu41, @jzakrzew, @ZhenchengLin, @charxwu, @xinli-sw, @subin9, @namgyu-yun, @frida-andersson, @dilberx, @joshschell-amd, @simon-veitner-redhat, @akii96, @cjackal, @chaunceyjiang, @wzhao18, @chunfangamd, @robertgshaw2-redhat, @cpersson-amd, @CJJ1008, @yzong-rh, @zhenwenqi2024, @johncalesp, @SherifWaly, @gc-fu, @Vegetog, @Manfredss, @sohom-cs, @albertoperdomo2, @Dao007forever, @Alex-ai-future, @taneem-ibrahim, @gty111, @bogdan-petkovic, @jiuyueQ, @noooop, @lucamotz, @RyanMa29, @paulpak58, @ilmarkov, @azaidy, @yifanFengg, @mispa-ms, @jh-nv, @xqoasis, @Prakash-sa, @juliendenize, @galletas1712, @mjkvaak-amd, @louie-tsai, @wtdcode, @nrenvo, @hyukjlee, @srkim-business, @hemuku90, @amenomori, @nsusanto, @zohaibm-amd, @grYe99, @LopezCastroRoberto, @janbernloehr, @RuibinCheung, @yaoyaoding, @DongjiGao, @luyixiao95, @ayush1399, @qli88, @qianlihuang, @roikoren755, @simondanielsson, @faaany, @inc-jeong, @bohnstingl, @fadara01, @spandantiwari, @BaoYunkai, @erezzarum, @mrn3088, @indivats, LucasWilkinson, @Change72, @esmeetu, @franciscojavierarceo, @hickeyma, @zydo, @roborluo, @fuscof-ibm, @sfeng33, @gkswns0531, @anhtra3889, @lesj0610, @HollowMan6, @tomasruizt, @nien-hui, @DemisEom, @aijanai, @wxsIcey, @chao-xu-spec, @Woolgathererer, @VidyasagarDudekula, @sragrawal, @GCSimba, @ganeshr10, @Liamup777, @hj-mistral, @ivanium, @YaashuDave, @vgokhale, @shen-shanshan, @soodoshll, @Blaze-DSP, git-jxj, @oonyshch, @zhou-yuhan, @shoutoutuoadi325, @brandonfzhang, @arpera, @zhewenl, @cleonard530, @dharak-cohere, @itej89, @Rockyeast, @he-yufeng, @xinyuangui2, @ischencheng, @NVShreyas, @GuSangmo, @neverhook, @JaredforReal, @nkuhn-vmw, @YukioZzz, @cagrikymk, @alec-flowers, @zylen-det, @xinnywinne, @wangxiyuan, @amd-xavierwang, @lucas-santos-amd, @hclsys, @stu-cao, @lijipeng787, @Sunt-ing, @Shr3yash, @giannis2two, @Hritik003, @yiminghub2024, @AlanFokCo, @lucifer1004, @bvolpato, @Yejing-Lai, @nbommi19, @paolo-perrone, @bantianyue, @AnvitDevadiga, @tarukumar, @Ronald1995, @suiyoubi, @mayuyuace, @drago1234, @mrodden, @nv-nikitaj, @jbelofamd, @hellozmz, @HwwwwwwwH, @SumanthRH, @alexm-redhat, @freyfwt, @rexlee8776, @qthequartermasterman, @coderfeli, @SIDDARTHAREDDY8, @shengliangxu, @jbottleson-nvidia, @yuanheng-zhao, @g-haoyu, @ericschreiber, @milesial, @jonahsamost, @jayzuccarelli, @sungsooha, @KaloyanNaumov, @javieratomic, @akshay-babbar, @saichowdary007, @tzielinski-habana, @CodersAcademy006, @glenmessenger, @abmfy, @orozery, @hongxiayang, @MIR-AMD, @zRzRzRzRzRzRzR, @peakcrosser7, @guan404ming, @afierka-intel, @kouroshHakha, @jikunshang, @luckyq, @chengy-sysu, @xaguilar-amd, @stecasta, @brandonpelfrey, @avininjamay8, @sarankumar1325, @hechengkai, @lizzzcai, @fangyuchu, @majiayu000, @seanbell, @karverma-amd, @wangyicong52, @
+ChengYM5685, @HangruiCao2000, @AMD-yanfeiwang, @TimRen01, @0z5a, @ActiveSky, @noa-neria, @Jackmeson1, @aniskumar-nv, @mindungil, @meenchen, @jthomson04, @anencore94, @SCcagg5, @heyemlee, @saifltr, @nvyutwu, @world-executed, @JulienDarve, @davidteather, @wguo7, @GodRishUniverse, @nilig, @benenzhu, @joa-stdn, @maithilijoshi20, @hyunnnchoi, @mickaelseznec, @suvigyav-cohere, @YangXu1990uiuc, @nishantrevur, @isztldav, @yeh-sudo, @chennyiiis, @ZhengGong-amd, @tevinshi2015, @Jaeyeong-CHOI, @andakai, @xu797, @zxd1997066, @Willian-Zhang, @kbenkhaled, @kliuae, @kazutoiris, @kushaldabbe, @liulanze, @UsamaKenway, @Anieca, @TQCB, @bandham-manikanta, @effi-ofer, @mirza-halilcevic, @umarkovi-amd, @nemanjaudovic, @yousafshah, @hlin99, @nliu365, @fanxingran, @afriedri, @NikitaLogvinenko, @rjrock, @0xDexe, @mosafariuk, @zixi-qi, @ltllt1, @djmmoss, @MayaJShetty, @chf003, @tlrmchlsmth, @JohnZhao01, @rudrakshkarpe, @Josephasafg, @obendidi, @Medhavin38, @Anchen798, @my-git9, @haosdent, @Than0316, @aleksandr-inherent, @tpopp, @SiluPanda, @okdshin, @fululi12, @eugr, @jamesETsmith, @askliar, @tahsintunan, @dudilester, @xzwgit, @jcotant-inferact, @Chinmay-Kulkarni-AMD, @JimmyToluene, @artem-spector, @Gin-Sin, @zexplorerhj, @jackyYang6, @qqaatw, @lHrHenry233, @zw-g, @gbyu-amd, @tryryry, @linitra24, @engint-cerebras, @katec846, @bnellnm, @MrGeva, @waynehacking8, @xutingl, @jiacao-amd, @hojuna, @MuonChaser, @bavinainuganti9, @zupengwang, @hungnnvidia, @akote123, @lance5890, @Neuro1729, @eicherseiji, @ziywang50, @lvvgang, @Hrushikesh-ramilla, @ilyas-mallah, @Mazukiri, @chenjr97, @micah-wil, @liuyumoye, @shustovTE, @emmericp, @Nuriel32, @sricursion, @Id545, @PerryZhang01, @ekintel, @GirasoleY, @guanzheh, @ShuoleiWang, @asm582, @pst2154, @mawong-amd, @majq92, @sheralskumar, @Hiro208, @vcdlk, @ZhouXiaoya25, @snadampal, @csahithi, @hnt2601, @ybgao-nvidia, @jiaqiang-dot-liu, @ketor, @ApostaC
+&lt;/detail&gt;
+---
+&gt; **Sumber** [vllm-project/vllm](https://github.com/vllm-project/vllm) · `v0.34.0` · 16-11-2026 · [rilis upstream](https://github.com/vllm-project/vllm/releases/tag/v0.34.0)
+*Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/vllm/0.33.0rc3"> <span class="k">Sebelumnya →</span> <span class="t">v0.33.0rc3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener"> <span>vllm-project/vllm</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>TL;DR</a><a href="#" class>Sebelum Anda meningkatkan</a><a href="#" class>Model baru</a><a href="#" class>Sorotan</a><a href="#" class="lv3">Cache KV yang dapat diperluas, diaktifkan secara default</a><a href="#" class="lv3">Model Pelari V2 saja</a><a href="#" class="lv3">Penguraian kode spekulatif</a><a href="#" class="lv3">Performa</a><a href="#" class="lv3">AMD ROCM</a><a href="#" class="lv3">Penyajian dan pengoperasian</a><a href="#" class>Instal</a><a href="#" class>changelog Penuh</a><a href="#" class>Kontributor</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/vllm/0.34.0" aria-current="true"> <span class="v">v0.34.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/vllm/0.33.0rc3"> <span class="v">v0.33.0rc3</span> <span class="d">26-11-02</span> </a> </li><li> <a href="/releases/vllm/0.32.0"> <span class="v">v0.32.0</span> <span class="d">26-10-18</span> </a> </li><li> <a href="/releases/vllm/0.31.0"> <span class="v">v0.31.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/vllm/0.30.0"> <span class="v">v0.30.0</span> <span class="d">26-09-22</span> </a> </li><li> <a href="/releases/vllm/0.29.0"> <span class="v">v0.29.0</span> <span class="d">26-09-09</span> </a> </li><li> <a href="/releases/vllm/0.28.0"> <span class="v">v0.28.0</span> <span class="d">26-08-26</span> </a> </li><li> <a href="/releases/vllm/0.27.1"> <span class="v">v0.27.1</span> <span class="d">26-08-11</span> </a> </li> </ul> <a href="/id/releases/vllm" class="mono rail-all"> Lihat semua 21 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TensorRT-LLM v1.1.0 — STAGS NextStack</title><meta name="description" content="If users create project with tensorrt-llm==1.1.0 in pyproject.toml file as dependency as below"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/tensorrt-llm/1.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="TensorRT-LLM v1.1.0 — STAGS NextStack"><meta property="og:description" content="If users create project with tensorrt-llm==1.1.0 in pyproject.toml file as dependency as below"><meta property="og:url" content="https://www.stags.cn/id/releases/tensorrt-llm/1.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/tensorrt-llm/1.1.0/#article","headline":"TensorRT-LLM v1.1.0 release notes","datePublished":"2025-12-19","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/NVIDIA/TensorRT-LLM"},"opinion":"本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/tensorrt-llm/1.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/TensorRT-LLM/TensorRT-LLM_v1.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tensorrt-llm/1.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tensorrt-llm/1.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tensorrt-llm/1.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tensorrt-llm/1.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tensorrt-llm/1.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tensorrt-llm/1.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tensorrt-llm/1.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tensorrt-llm/1.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tensorrt-llm/1.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tensorrt-llm/1.1.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tensorrt-llm/1.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tensorrt-llm/1.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tensorrt-llm/1.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tensorrt-llm/1.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tensorrt-llm/1.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tensorrt-llm/1.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tensorrt-llm/1.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tensorrt-llm/1.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tensorrt-llm/1.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tensorrt-llm/1.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tensorrt-llm/1.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tensorrt-llm/1.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tensorrt-llm/1.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tensorrt-llm/1.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tensorrt-llm/1.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tensorrt-llm/1.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tensorrt-llm/1.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tensorrt-llm/1.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tensorrt-llm/1.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tensorrt-llm/1.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tensorrt-llm/1.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tensorrt-llm/1.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tensorrt-llm/1.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/tensorrt-llm">TensorRT-LLM</a> </nav> <h1 class="detail-title"> <span class="p">TensorRT-LLM</span> v1.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>12921 kata-kata · 59 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>19 Des 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span class="k">Sumber</span>NVIDIA/TensorRT-LLM </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tensorrt-llm/1.1.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/tensorrt-llm/1.1.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">见亮点分点</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>升级前阅读变更说明</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/NVIDIA/TensorRT-LLM/pull/6216" target="_blank" rel="noopener">Bukti 1 ↗</a><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/6633" target="_blank" rel="noopener">Bukti 2 ↗</a><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/6683" target="_blank" rel="noopener">Bukti 3 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>TensorRT-LLM v1.1.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Saklar Sampler adalah satu-satunya perubahan yang dapat menyebabkan gangguan</strong> — Sampler C++ TRTLLM sekarang diaktifkan secara default, menggantikan implementasi lama (#6216). Output pengambilan sampel, bentuk logprob, dan determinisme dapat berubah, jadi ukur kembali akurasi dan latensi daripada mengasumsikan perilaku yang identik dengan byte; jika hasilnya menurun setelah peningkatan, bendera ini adalah yang pertama dibelah dua.</li>
+<li><strong>Penginstalan <code>uv sync</code> langsung gagal</strong> — <code>tensorrt-llm==1.1.0</code> menyematkan <code>patchelf==0.18.0</code>, yang ditarik ke hulu, sehingga resolusi ketergantungan dibatalkan pada macOS/Python 3.13. Solusi yang terdokumentasi adalah menambahkan <code>[tool.uv] override-dependencies = [&quot;patchelf==0.17.2.4&quot;]</code>; CI yang menggunakan uv lockfiles memerlukan penggantian yang sama atau akan menolak untuk menyelesaikan sepenuhnya.</li>
+<li><strong>Konektor Cache KV Baru API membentuk ulang penyajian terpilah</strong> — API transfer status untuk handoff KV mendarat bersamaan dengan penggunaan kembali cache MLA, contoh pembongkaran host, dan pengasinan cache KV untuk penggunaan kembali yang aman (#6633, #6683). Jika Anda menjalankan disagregasi pra-pengisian/dekode, ini adalah jalur migrasi dari kode transfer ad-hoc; catatan Peristiwa cache KV sekarang membawa perhatian info peringkat DP (#6563), jadi konsumen peristiwa mana pun harus memperbarui penguraiannya.</li>
+<li><strong>Dekode terpandu kini disusun dengan dekode spekulatif</strong> — Pembuatan terbatas berfungsi dengan mesin dua model (#6300), padding grafik CUDA ditambah pra-pengisian potongan model draf (#6774), dan penyajian terpilah (#6704). Hal ini menghilangkan trade-off &quot;pilih satu&quot; yang sudah lama ada, namun memperluas permukaan pemanasan grafik CUDA yang rilis ini mengirimkan beberapa perbaikan untuk (#6701, #6650) — uji stres OOM dan penanganan padding dengan konfigurasi spekulatif Anda sendiri.</li>
+<li><strong>Model baru dan perangkat keras Blackwell/B300/GB300</strong> — GPT-OSS (#6645), Hunyuan Dense/MoE, Seed-OSS, dan Eclairv2 (#6493) bergabung dalam daftar, dengan CuteDSL NVFP4 mengelompokkan GEMM dan kernel MoE yang digabungkan mendarat di Blackwell (#6616). Peringatan penting: Multi-node GB300 hanya bersifat beta dan belum sepenuhnya divalidasi di 1.1.0 — multi-node ini divalidasi mulai dari 1.2.0rc4+, jadi hindari pengiriman multi-node GB300 pada rilis ini.</li>
+<li><strong>Base stack dan permukaan API keduanya dipindahkan</strong> — Gambar melompat ke pytorch:25.10-py3 / tritonserver:25.10-py3 dengan PyTorch 2.9.0, ModelOpt 0.37, transformator 4.56.0, xgrammar 0.1.25, NIXL 0.5.0, dan cuda-python disematkan ke &gt;=12,&lt;13 (#6702). Argumen LLM sekarang secara eksplisit diberi tag stabil vs. tidak stabil dan pengembalian logprob topk distandarisasi di seluruh backend TRT dan PyTorch — berguna untuk menyematkan, tetapi mengaudit kode yang menguraikan bentuk logprob lama.</li>
+</ul>
+<h2>Ketahui Masalah</h2>
+<ul>
+<li>Jika pengguna membuat proyek dengan tensorrt-llm==1.1.0 di file pyproject.toml dengan ketergantungan seperti di bawah ini:
+<pre><code class="language-toml">dependencies = [  &quot;tensorrt-llm==1.1.0&quot;,]
+</code></pre>ketika pengguna menginstal dependensi proyek dengan perintah <code>uv sync</code>, kesalahan akan terjadi dengan pesan:
+<pre><code>No solution found when resolving dependencies for split (markers: python_full_version &gt;= '3.13' and sys_platform == 'darwin'):╰─▶ Because patchelf==0.18.0.0 was yanked (reason: https://github.com/mayeut/patchelf-pypi/issues/87) and tensorrt-llm==1.1.0 depends on patchelf==0.18.0, we can    conclude that tensorrt-llm==1.1.0 cannot be used.    And because your project depends on tensorrt-llm==1.1.0, we can conclude that your project's requirements are unsatisfiable.&quot;. 
+</code></pre>Itu karena patchelf 0.18.0 ditarik oleh penulis.
+Solusi yang valid untuk masalah ini adalah dengan menambahkan blok di pyproject.toml:
+<pre><code class="language-toml">[tool.uv] override-dependencies = [ &quot;patchelf==0.17.2.4&quot;,]
+</code></pre></li>
+</ul>
+<h3>Fitur Utama dan Peningkatan</h3>
+<ul>
+<li>Dukungan Model
+<ul>
+<li>Tambahkan dukungan model GPT-OSS, Hunyuan-Dense (kontribusi dari @sorenwu), Hunyuan-MoE (kontribusi dari @qianbiaoxiang), Seed-OSS (kontribusi dari @Nekofish-Li).</li>
+</ul>
+</li>
+<li>Fitur
+<ul>
+<li>Konektor API: Memperkenalkan Konektor Cache KV baru API untuk transfer status dalam penyajian terpilah.</li>
+<li>Penggunaan Kembali &amp; Pembongkaran: Mengaktifkan penggunaan kembali cache KV untuk MLA (Perhatian Laten Multi-Kepala) dan menambahkan contoh untuk pembongkaran host.</li>
+<li>Salting: Menerapkan pengasinan cache KV untuk penggunaan kembali cache yang aman.</li>
+</ul>
+</li>
+<li>Integrasi Dekode Terpandu: Mengaktifkan dekode terpandu untuk bekerja bersama dengan dekode spekulatif (termasuk prefill 2 model dan model draf).
+<ul>
+<li>Eagle: Menambahkan dukungan dan optimasi Eagle multi-layer.</li>
+<li>CuteDSL: GEMM yang dikelompokkan CuteDSL NVFP4 terintegrasi untuk Blackwell.</li>
+<li>B300/GB300: Menambahkan dukungan untuk B300/GB300.</li>
+</ul>
+</li>
+<li>Dokumentasi
+<ul>
+<li>Panduan Penerapan: Menambahkan panduan penerapan komprehensif untuk GPT-OSS, DeepSeek-R1, dan VDR 1.0.</li>
+<li>Dokumentasi Fitur: Membuat dokumentasi baru untuk KV Cache Connector, penggunaan fitur LoRA, dan AutoDeploy.</li>
+<li>Blog Teknologi: Blog yang diterbitkan tentang “Menggabungkan Decoding Terpandu dan Decoding Spekulatif” dan “Strategi Keseimbangan ADP”.</li>
+<li>Mulai Cepat: Panduan Mulai Cepat yang disempurnakan dengan tautan baru ke pos pemeriksaan ModelOpt dan langkah-langkah instalasi yang diperbarui (Linux/Windows).</li>
+<li>Referensi API: Dokumentasi LLM API yang disempurnakan dengan memberi label API stabil vs. tidak stabil secara eksplisit.</li>
+<li>Kinerja: Pembaruan dokumentasi benchmarking online dan halaman ikhtisar kinerja.</li>
+<li>Contoh: Contoh Slurm yang disempurnakan dan contoh pemanggilan alat K2 yang ditambahkan.</li>
+</ul>
+</li>
+<li>Perubahan Infrastruktur
+<ul>
+<li>Gambar Docker dasar untuk TensorRT-LLM: nvcr.io/nvidia/pytorch:25.10-py3.</li>
+<li>Gambar dasar Docker untuk TensorRT-LLM Backend: nvcr.io/nvidia/tritonserver:25.10-py3.</li>
+<li>Versi PyTorch publik yang bergantung: 2.9.0.</li>
+<li>Versi NVIDIA ModelOpt yang bergantung: 0.37.</li>
+<li>Versi xgrammar yang bergantung: 0.1.25.</li>
+<li>Versi transformator dependen: 4.56.0.</li>
+<li>Versi NIXL yang bergantung: 0.5.0.</li>
+</ul>
+</li>
+<li>API Perubahan
+<ul>
+<li>Perubahan yang Dapat Mengganggu: Sampler C++ TRTLLM sekarang diaktifkan secara default, menggantikan implementasi lama.</li>
+<li>Konektor Cache KV API: Memperkenalkan Konektor Cache KV API baru.</li>
+<li>Logprob topk standar kembali di backend TRT dan PyTorch.</li>
+<li>Menambahkan label stabil ke argumen di kelas LLM untuk menunjukkan stabilitas API dengan lebih baik.</li>
+<li>Tunggu dan Batalkan API: Menambahkan tes dan dukungan untuk menangani pembatalan permintaan yang tidak ada dan selesai di pelaksana.</li>
+</ul>
+</li>
+<li>Memperbaiki beberapa Masalah</li>
+<li>akses memori ilegal, masalah pemuatan berat untuk DeepSeek-R1 W4A8, masalah pemanasan grafik CUDA dengan decoding spekulatif, kebocoran memori</li>
+<li>Masalah yang Diketahui
+<ul>
+<li>GB300 Multi-Node: Dukungan untuk GB300 dalam konfigurasi multi-node saat ini masih dalam versi beta dan belum sepenuhnya divalidasi dalam rilis ini. Konfigurasi multi-node GB300 telah divalidasi di 1.2.0rc4+.</li>
+</ul>
+</li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>[Tidak ada] [chore] Bump versi ke 1.1.0rc0 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6651</li>
+<li>[TRTLLM-6683] [feat] Mendukung adaptor LoRA reload CPU cache yang dikeluarkan oleh @ amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6510</li>
+<li>[Tidak ada] [uji] konteks pengujian-db yang benar untuk file yaml kinerja oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/6686</li>
+<li>[Tidak ada] [feat] Tambahkan model gpt-oss oleh @hlu1 di https://github.com/NVIDIA/TensorRT-LLM/pull/6645</li>
+<li>[https://nvbugs/5409414] [perbaikan] perbaikan Spesifikasi tidak terdaftar oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6660</li>
+<li>[Tidak ada] [feat] : Tambahkan dukungan MLA konteks FP8 untuk SM120 oleh @peaceh-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6059</li>
+<li>[TRTLLM-6092][doc] Tambahkan dokumen penggunaan fitur LoRA oleh @shaharmor98 di https://github.com/NVIDIA/TensorRT-LLM/pull/6603</li>
+<li>[TRTLLM-6409][feat] Aktifkan decoding terpandu dengan decoding spekulatif (bagian 1: mesin dua model) oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/6300</li>
+<li>[TRTLLM-6881] [feat] Sertakan info peringkat dp perhatian dengan acara cache KV oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/6563</li>
+<li>[Tidak ada] [infra] Perbaiki kata pengaman oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6711</li>
+<li>[Tidak ada] [paket] Sematkan versi cuda-python ke &gt;=12,&lt;13 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6702</li>
+<li>[Tidak ada] [doc] Tambahkan bagian panduan penerapan ke situs web dokumen resmi oleh @ nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/6669</li>
+<li>[Tidak ada] [perbaiki] disagg ctx pp4 + tes integ gen pp4 oleh @raayandhar di https://github.com/NVIDIA/TensorRT-LLM/pull/6489</li>
+<li>[Tidak ada] [feat] Bersihkan mode otomatis ngram, tambahkan max_concurrency ke konfigurasi oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/6676</li>
+<li>[Tidak ada] [chore] Hapus py_executor dari tim disagg gh oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/6716</li>
+<li>[https://nvbugs/5423962] [memperbaiki] Mengatasi tautan yang rusak oleh @chenopis di https://github.com/NVIDIA/TensorRT-LLM/pull/6531</li>
+<li>[Tidak ada] [perbaiki] Bermigrasi ke nama paket pengikatan cuda baru dengan @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/6700</li>
+<li>[https://nvbugs/5410687] [memperbaiki] Hopper w4a8 groupwise MoE interleave oleh @symphonylyh di https://github.com/NVIDIA/TensorRT-LLM/pull/6708</li>
+<li>[Tidak Ada] [feat] Tambahkan Integrasi Simetris NCCL untuk Semua Pengurangan oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/4500</li>
+<li>[TRTLLM-6785][feat] BREAKING CHANGE Aktifkan sampler TRTLLM secara default oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/6216</li>
+<li>[TRTQA-2920] [fix] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6719</li>
+<li>[TRTLLM-5252][test] tambahkan untuk tes kinerja mistral_small_3.1_24b oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/6685</li>
+<li>[TRTLLM-6744] [feat] Hapus swizzle input_sf untuk modul WideEPMoE oleh @StudyingShao di https://github.com/NVIDIA/TensorRT-LLM/pull/6231</li>
+<li>[Tidak ada] [perbaiki] Perbaiki sinkronisasi GPU yang tidak perlu di torch sampler yang disebabkan oleh referensi tensor yang salah oleh @zhanghaotong di https://github.com/NVIDIA/TensorRT-LLM/pull/6626</li>
+<li>[TRTLLM-6854][feat] Aktifkan decoding terpandu dengan penayangan disagg oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/6704</li>
+<li>[TRTLLM-5252][fix] Menyebarkan pemetaan ke lapisan perantara dengan @2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/6611</li>
+<li>[Tidak ada] [tes] memperbaiki kesalahan kondisi yml di bawah folder qa oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/6734</li>
+<li>[Tidak ada] [doc] Tambahkan dokumen untuk matriks dukungan fitur multimodal oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/6619</li>
+<li>[TRTLLM-6898] [feat] membuat menyatu_moe_cute_dsl berfungsi di blackwell oleh @ limin2021 di https://github.com/NVIDIA/TensorRT-LLM/pull/6616</li>
+<li>[https://nvbugs/5436461][infra] Sesuaikan free_gpu_memory_fraction dari test_eagle3 untuk mencegah OOM di CI oleh @leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/6631</li>
+<li>[Tidak ada] [refactor] Gabungkan resmooth_to_fp8_e8m0 dan transform_sf_into_required_layout oleh @yuxianq di https://github.com/NVIDIA/TensorRT-LLM/pull/6654</li>
+<li>[https://nvbugs/5437106] [memperbaiki] Perbaiki llama4 scout TRTLLM attn_backend oleh @ JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6690</li>
+<li>[Tidak ada] [perbaiki] Hapus kesalahan ketik terkait kunci di py_executor oleh @lancelly di https://github.com/NVIDIA/TensorRT-LLM/pull/6653</li>
+<li>[Tidak ada] [feat] memindahkan ukuran cache kv ke sesi transfer oleh @ zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6633</li>
+<li>[Tidak ada] [perbaiki] kembalikan transfer kvcache dengan @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6709</li>
+<li>[TRTLLM-6650] [fix] Tingkatkan grafik CUDA + Pencarian balok untuk menangani padding dengan benar oleh @stnie di https://github.com/NVIDIA/TensorRT-LLM/pull/6665</li>
+<li>[TRTLLM-6308] [feat] Mendukung mode Agregat untuk phi4-mm oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/6184</li>
+<li>[Tidak ada] [feat] Optimalkan penggunaan memori grafik CUDA untuk kasus dekode spesifikasi oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/6718</li>
+<li>[TRTLLM-7025] [infra] Atur ulang CODEOWNERS untuk memperbaiki pemetaan <code>examples</code> oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/6762</li>
+<li>[Tidak ada] [doc] Pindahkan AutoDeploy README.md ke dokumen obor oleh @ Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6528</li>
+<li>[Tidak ada] [memperbaiki] WAR GPT OSS pada H20 dengan Triton MOE oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/6721</li>
+<li>[TRTLLM-6420] [feat] menambahkan dukungan untuk model Eclairv2 - perubahan pilihan dan perbaikan kecil oleh @ yibinl-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/6493</li>
+<li>[Tidak Ada] [feat] Implementasi Metrik Inti oleh @hcyezhang di https://github.com/NVIDIA/TensorRT-LLM/pull/5785</li>
+<li>[https://nvbugs/5398180] [feat] Tingkatkan kinerja Llama4 untuk kasus max_seqlen kecil oleh @nv-yilinf di https://github.com/NVIDIA/TensorRT-LLM/pull/6306</li>
+<li>[TRTLLM-6637] [feat] Selesaikan masalah divergensi cache KV oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6628</li>
+<li>[Tidak ada] [infra] Abaikan tes main 0808 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6751</li>
+<li>[#5048][meningkatkan] AutoDeploy: Optimalkan persiapan_inputs oleh @galagam di https://github.com/NVIDIA/TensorRT-LLM/pull/6634</li>
+<li>[Tidak ada] [tugas] Penghapusan kode mati, kami tidak lagi merekam/mengambil melalui WindowBlockManager:: mContextBlocksByHash oleh @eopXD di https://github.com/NVIDIA/TensorRT-LLM/pull/6249</li>
+<li>[TRTLLM-6174] [feat] Aktifkan cache mamba ssm FP32 oleh @ shaharmor98 di https://github.com/NVIDIA/TensorRT-LLM/pull/6574</li>
+<li>[https://nvbugs/5444937] [memperbaiki] Memperbaiki pengujian unit kv_cache_event oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/6753</li>
+<li>[TRTLLM-6823] [doc] Tambahkan dokumen pemfaktoran ulang pos pemeriksaan oleh @ shaharmor98 di https://github.com/NVIDIA/TensorRT-LLM/pull/6592</li>
+<li>[Tidak ada] [feat] Mendukung SharedTensor di MultimodalParams oleh @yechank-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/6254</li>
+<li>[Tidak ada] [feat] meningkatkan pemuatan data untuk benchmark_dataset dengan menggunakan batch… oleh @zerollzeng di https://github.com/NVIDIA/TensorRT-LLM/pull/6548</li>
+<li>[https://nvbugs/5431127][fix] Jalankan test_disaggregated_deepseek_v3_lite_fp8_nixl[DeepSeek-V3-Lite-fp8] hanya di hopper oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6736</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki pp yang sama disagg oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6730</li>
+<li>[Tidak ada] [feat] Tambahkan tes gpt-oss GSM8K. oleh @Tracin di https://github.com/NVIDIA/TensorRT-LLM/pull/6732</li>
+<li>[Tidak ada] [tes] Uji trtllm-bench AD vs, PT BEs pada GPU tunggal H100 oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/6487</li>
+<li>[TRTLLM-5633][infra] Paksa set mengubah file diff menjadi string kosong untuk CI pasca-penggabungan oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6777</li>
+<li>[Tidak ada] [tugas] menghapus bug yang ditutup oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6772</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal pada 0811 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6778</li>
+<li>perbaikan: Pastikan pembuatan rintisan Python berfungsi melawan stub libnvidia-ml oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/6188</li>
+<li>[TRTLLM-5532] [feat] menyimpan blok permintaan konteks ke dalam cache kv oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/6683</li>
+<li>[Tidak ada] [doc] Tambahkan contoh pemanggilan alat K2 oleh @lancelly di https://github.com/NVIDIA/TensorRT-LLM/pull/6667</li>
+<li>[Tidak ada] [infra] Membatalkan pengabaian kasus yang diperbarui untuk diuji oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6791</li>
+<li>[Tidak ada] [tugas] selalu coba tangkap saat menghapus folder build di build_wheel.py oleh @ zhenhuaw-me di https://github.com/NVIDIA/TensorRT-LLM/pull/6748</li>
+<li>[TRTLLM-6812] [feat] Tambahkan templat terbitan GitHub standar dan nonaktifkan terbitan kosong oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/6494</li>
+<li>[Tidak ada] [memperbaiki] Pemfaktoran ulang untuk menghindari impor melingkar saat mengimpor model obor oleh @ rakib-hasan di https://github.com/NVIDIA/TensorRT-LLM/pull/6720</li>
+<li>[Tidak ada][chore] Temukan LLM_ROOT dan LLM_BACKEND_ROOT secara dinamis oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/6763</li>
+<li>[https://nvbugs/5385987] [perbaiki] Perbaiki masalah kuantisasi Qwen2 dengan menyematkan versi transformator oleh @ chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/6673</li>
+<li>[Tidak ada] [perf] Tingkatkan kinerja EPLB online di Hopper dengan tumpang tindih yang lebih baik oleh @ jinyangyuan-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/6624</li>
+<li>[https://nvbugs/5441438] [fix] Tetapkan panjang draf yang benar untuk permintaan dummy grafik cuda oleh @ ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6701</li>
+<li>[TRTLLM-6854][feat] Aktifkan decoding terpandu dengan padding grafik CUDA dan model draf potongan prefill oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/6774</li>
+<li>[#4403][autodeploy] Refactor: Pindahkan lebih banyak transformasi ke pengoptimal inf baru, Tambahkan quantization_source ke antarmuka pabrik oleh @Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6760</li>
+<li>[Tidak ada] [feat] CUTLASS MoE FC2 + Selesaikan fusi oleh @sklevtsov-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/3294</li>
+<li>[TRTLLM-6906][chore] Menggunakan pybind untuk mengikat fungsi di thop/attentionOp oleh @lancelly di https://github.com/NVIDIA/TensorRT-LLM/pull/6745</li>
+<li>[Tidak ada] [memperbaiki] Perbaiki log dp perhatian oleh @Shunkangz di https://github.com/NVIDIA/TensorRT-LLM/pull/6570</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki ci oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/6814</li>
+<li>[TRTQA-2920] [tugas] meningkatkan tes hang oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6781</li>
+<li>[https://nvbugs/5438869] [memperbaiki] Setel skala berat nvfp4 expert w1 w3 ke nilai yang sama jika tidak dilakukan oleh @jhaotingc di https://github.com/NVIDIA/TensorRT-LLM/pull/6656</li>
+<li>[Tidak ada] [feat] Tambahkan dukungan GPT OSS untuk AutoDeploy oleh @nvchenghaoz di https://github.com/NVIDIA/TensorRT-LLM/pull/6641</li>
+<li>[#6187][feat] menambahkan modul LayerNorm oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/6625</li>
+<li>[Tidak ada] [refactor] Sederhanakan inisialisasi status dekoder dengan @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/6559</li>
+<li>[TRTLLM-7008] [memperbaiki] memperbaiki pemuatan dan argumen bobot EP lebar oleh @ dongxuy04 di https://github.com/NVIDIA/TensorRT-LLM/pull/6789</li>
+<li>[Tidak ada] [memperbaiki] Memfaktorkan ulang persiapan masukan untuk memungkinkan model di luar pohon oleh @ rakib-hasan di https://github.com/NVIDIA/TensorRT-LLM/pull/6497</li>
+<li>feat: Mendukung repo_dir khusus untuk skrip SLURM oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/6546</li>
+<li>[Tidak ada] [perbaiki] Pra-alokasi ruang kerja untuk DeepGEMM MoE untuk menghindari seringnya cudaFree/cudaMalloc oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/6811</li>
+<li>[TRTLLM-6772][feat] Dukungan benchmark_serving multimodal oleh @yechank-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/6622</li>
+<li>[https://nvbugs/5452167] [memperbaiki] Memperbaiki masalah padding ngram oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/6837</li>
+<li>[#6530][fix] Memperbaiki skrip saat menggunakan tensor kalibrasi dari modelopt oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/6803</li>
+<li>[https://nvbugs/5412456] [memperbaiki] Memperbaiki instruksi ilegal yang ditemukan oleh @zhou-yuxin di https://github.com/NVIDIA/TensorRT-LLM/pull/6776</li>
+<li>[Tidak ada] [feat] DeepEP LL menggabungkan FP4 oleh @ yilin-void di https://github.com/NVIDIA/TensorRT-LLM/pull/6822</li>
+<li>[TRTLLM-4501] [feat] Refaktor konfigurasi penyetelan AutoTuner dan generalisasi taktik yang valid. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/6545</li>
+<li>[TRTLLM-7030] [memperbaiki] Memfaktorkan ulang dokumen contoh penyajian dist oleh @ Shixiaowei02 di https://github.com/NVIDIA/TensorRT-LLM/pull/6766</li>
+<li>[TRTLLM-7093] [memperbaiki] regresi kinerja ke kernel cvt_fp4 oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/6851</li>
+<li>[https://nvbugs/5412885] [doc] Tambahkan dokumen solusi untuk H200 OOM oleh @ zhenhuaw-me di https://github.com/NVIDIA/TensorRT-LLM/pull/6853</li>
+<li>[https://nvbugs/5378031] [feat] Hopper W4A8 MoE mendukung ModelOpt ckpt untuk backend PyT oleh @rosenrodt di https://github.com/NVIDIA/TensorRT-LLM/pull/6200</li>
+<li>[Tidak ada] [infra] Mengabaikan kasus yang gagal di main oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6863</li>
+<li>[Tidak ada] [feat] Mendukung menjalankan eksekusi model heterogen untuk Nemotron-H oleh @danielafrimi di https://github.com/NVIDIA/TensorRT-LLM/pull/6866</li>
+<li>[https://nvbugs/5302040] [feat] Tambahkan dukungan bisikan (Bert Attention pada SM100 dan GPTAttention untuk perhatian silang pada SM100) oleh @ wu6u3tw di https://github.com/NVIDIA/TensorRT-LLM/pull/5527</li>
+<li>[https://nvbugs/5394685] [memperbaiki] bug dengan decoding spesifikasi + SWA &amp;&amp; masalah akurasi terkait dengan 2CTA MLA oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/6834</li>
+<li>[https://nvbugs/5410399] [chore] Tes mtp llmapi yang tidak dapat dilepaskan oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/6833</li>
+<li>[Tidak ada] [memperbaiki] argumen max_num_sequences di nanobind oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/6862</li>
+<li>[Tidak ada] [feat] Tambahkan tes untuk sampler penolakan spekulatif (2 model) oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/6542</li>
+<li>[Tidak ada] [tugas] memperbaiki format penurunan harga untuk panduan penerapan oleh @ zhenhuaw-me di https://github.com/NVIDIA/TensorRT-LLM/pull/6879</li>
+<li>[Tidak ada] [feat] Tambahkan dukungan untuk potongan prefill Hopper MLA oleh @jmydurant di https://github.com/NVIDIA/TensorRT-LLM/pull/6655</li>
+<li>[TRTLLM-6675][infra] Cherry-pick https://github.com/NVIDIA/TensorRT-LLM/pull/6623 oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6735</li>
+<li>Panjang permintaan [https://nvbugs/5427043] [fix] melebihi max_num_tokens sebesar @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/6821</li>
+<li>[Tidak ada] [memperbaiki] Tambahkan FP4 all2all unitest dan perbaiki bug untuk modul WideEPMoE oleh @StudyingShao di https://github.com/NVIDIA/TensorRT-LLM/pull/6784</li>
+<li>[Tidak ada] [doc] perbarui matriks dukungan moe untuk DS R1 oleh @litaotju di https://github.com/NVIDIA/TensorRT-LLM/pull/6883</li>
+<li>[Tidak ada] [tes] Tambahkan skrip sapuan kinerja oleh @ chenfeiz0326 di https://github.com/NVIDIA/TensorRT-LLM/pull/6738</li>
+<li>[TRTLLM-7030] [memperbaiki] PERUBAHAN TERPECAHKAN: Ketidakcocokan antara dokumen dan perintah sebenarnya oleh @ Shixiaowei02 di https://github.com/NVIDIA/TensorRT-LLM/pull/6323</li>
+<li>[https://nvbugs/5445466] [memperbaiki] memperbaiki deepseek r1 hang dengan tidak mengaktifkan mnnvl secara default oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6860</li>
+<li>[TRTLLM-6853][feat] refactor model deepseekv3 oleh @kris1025 di https://github.com/NVIDIA/TensorRT-LLM/pull/6698</li>
+<li>[Tidak ada] [perbaikan] Perbaiki build khusus python yang menggunakan TRTLLM_USE_PRECOMPILED oleh @jiaganc di https://github.com/NVIDIA/TensorRT-LLM/pull/6825</li>
+<li>[Tidak ada] [infra] Mengabaikan kasus yang gagal pada 14/08 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6902</li>
+<li>[TRTLLM-5966] [feat] Helix: memperluas pemetaan untuk mendukung berbagai jenis CP oleh @MatthiasKohl di https://github.com/NVIDIA/TensorRT-LLM/pull/6816</li>
+<li>[https://nvbugs/5450262] [memperbaiki] Memperbaiki kasus penggunaan alltoall yang tidak didukung oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/6882</li>
+<li>[https://nvbugs/5455651] [fix] Buat ngram menggunakan perhatian XQA di Blackwell oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/6873</li>
+<li>[https://nvbugs/5441714] [tugas] hapus lewati tes disagg n-gram oleh @raayandhar di https://github.com/NVIDIA/TensorRT-LLM/pull/6872</li>
+<li>[Tidak ada] [feat] Tambahkan dukungan model Tencent HunYuanMoEV1 oleh @qianbiaoxiang di https://github.com/NVIDIA/TensorRT-LLM/pull/5521</li>
+<li>[Tidak ada] [chore] Tambahkan tes untuk pembatalan permintaan yang tidak ada dan selesai oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/6840</li>
+<li>[Tidak ada] [doc] Perbarui dokumen gpt-oss pada matriks dukungan MoE oleh @ hlu1 di https://github.com/NVIDIA/TensorRT-LLM/pull/6908</li>
+<li>[https://nvbugs/5394685] [memperbaiki] menggunakan penjadwal statis 2CTA MLA sebagai WAR untuk masalah akurasi oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/6896</li>
+<li>[https://nvbugs/5437106] [fix] Tambahkan opsi WAR benchmarking Pramuka L4 dalam panduan penerapan oleh @ JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6829</li>
+<li>[Tidak ada] [perbaiki] Perbaiki masalah batas tanggung jawab antara file menegaskan dan tllmException oleh @Fan-Yunfan di https://github.com/NVIDIA/TensorRT-LLM/pull/6723</li>
+<li>[Tidak ada] [memperbaiki] Pelaporan torch_dtype yang benar untuk kelas ModelConfig. oleh @ FrankD412 di https://github.com/NVIDIA/TensorRT-LLM/pull/6800</li>
+<li>[Tidak ada] [perbaiki] Perbaiki router yang sempurna. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/6797</li>
+<li>[https://nvbugs/5415862] [memperbaiki] Perbarui culas sebagai 12.9.1 dan penyelarasan memori cuda sebagai 256 oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/6501</li>
+<li>[Tidak ada] [memperbaiki] Perbarui pengujian untuk menggunakan pengidentifikasi backend huruf besar standar oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6921</li>
+<li>[TRTLLM-7141] [infra] Gunakan cermin repo untuk menghindari kegagalan jaringan yang terputus-putus oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/6836</li>
+<li>[Tidak ada] [doc] Ubah deskripsi untuk konteks potongan mla oleh @jmydurant di https://github.com/NVIDIA/TensorRT-LLM/pull/6929</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6914</li>
+<li>[Tidak ada] [tugas] tambahkan konfigurasi EditorConfig oleh @ zhenhuaw-me di https://github.com/NVIDIA/TensorRT-LLM/pull/6897</li>
+<li>[https://nvbugs/5451373][fix] : Memperbaiki masalah akurasi saat menggunakan MLA konteks FP8 oleh @peaceh-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6881</li>
+<li>[https://nvbugs/5405041] [memperbaiki] Perbarui dokumen wide-ep oleh @ qiaoxj07 di https://github.com/NVIDIA/TensorRT-LLM/pull/6933</li>
+<li>[Tidak ada] [tugas] Cache Mamba dalam file terpisah oleh @tomeras91 di https://github.com/NVIDIA/TensorRT-LLM/pull/6796</li>
+<li>[https://nvbugs/5427801] [memperbaiki] Dukungan kompilasi obor untuk Llama4 dan Ea… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6858</li>
+<li>[https://nvbugs/5394685] [perbaikan] perbaikan yang tepat untuk masalah akurasi di kernel 2CTA MLA oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/6941</li>
+<li>[https://nvbugs/5394392] [fix] Perbesar kapasitas penjadwal di bawah disagg bs == 1 oleh @ yfeizhang-c di https://github.com/NVIDIA/TensorRT-LLM/pull/6537</li>
+<li>[Tidak ada] [tes] Tambahkan evaluasi akurasi untuk AutoDeploy oleh @ajrasane di https://github.com/NVIDIA/TensorRT-LLM/pull/6764</li>
+<li>[Tidak ada] [memperbaiki] Jadikan TP berfungsi untuk Triton MOE (selain EP yang kami gunakan) oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/6722</li>
+<li>[TRTLLM-5863][feat] Mendukung Kuantisasi Hanya Berat MoE INT8 di Alur Kerja PyTorch oleh @Yuening-wa di https://github.com/NVIDIA/TensorRT-LLM/pull/6629</li>
+<li>[https://nvbugs/5401114] [memperbaiki] Tes Gemma3 yang tidak dapat diabaikan oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6952</li>
+<li>[Tidak ada] [chore] Bump versi ke 1.1.0rc1 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6953</li>
+<li>[TRTLLM-7157][feat] BREAKING CHANGE Perkenalkan sampler_type, deteksi sampler sesuai opsi oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/6831</li>
+<li>[Tidak ada] [perbaiki] Lewati Topk jika 0 oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/6934</li>
+<li>[Tidak Ada] [perbaikan] Perbaikan: Menggunakan RAII untuk secara otomatis mengelola alokasi dan pelepasan va_list untuk potensi kebocoran sumber daya oleh @Fan-Yunfan di https://github.com/NVIDIA/TensorRT-LLM/pull/6758</li>
+<li>[Tidak ada] [feat] Support Yarn di Qwen3 oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/6785</li>
+<li>[Tidak ada] [prestasi] Tambahkan kernel perutean yang dinormalisasi ulang versi blok tunggal oleh @ChristinaZ di https://github.com/NVIDIA/TensorRT-LLM/pull/6756</li>
+<li>[Tidak ada] [infra] Mengabaikan kasus yang gagal di cabang utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6951</li>
+<li>[https://nvbugs/5390853] [fix] Perbaiki _test_openai_lora.py - nonaktifkan grafik cuda oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6965</li>
+<li>[https://nvbugs/5451028] [memperbaiki] Batasi parameter pengujian NemotronSuper untuk mencegah OOM oleh @Naveassaf di https://github.com/NVIDIA/TensorRT-LLM/pull/6970</li>
+<li>[Tidak ada] [infra] perbarui feature_combination_matrix dari terpilah dan Eagle3 oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/6945</li>
+<li>[Tidak ada] [doc] Perbarui dokumen gpt oss oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/6954</li>
+<li>[Tidak ada] [feat] Mendukung waktu iter perangkat yang akurat oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/6906</li>
+<li>[TRTLLM-7030] [memperbaiki] nilai def huruf besar di pd-config oleh @ Shixiaowei02 di https://github.com/NVIDIA/TensorRT-LLM/pull/6981</li>
+<li>[Tidak Ada] [memperbaiki] Memperbaiki nama makro dengan @ChristinaZ di https://github.com/NVIDIA/TensorRT-LLM/pull/6983</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal pada 0818 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6992</li>
+<li>[Tidak ada] [chore] Hapus keringanan tes duplikat oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6998</li>
+<li>[Tidak ada] [perbaiki] Bersihkan tautan ke perpustakaan rintisan CUDA di build_wheel.py oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/6823</li>
+<li>[Tidak ada] [infra] Cherry pilih #6836 dari cabang utama dan tingkatkan koneksi SSH (#6971) oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7005</li>
+<li>[TRTLLM-7158] [feat] Memperkenalkan opsi sampler di bangku trtllm oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/6855</li>
+<li>[Tidak ada] [infra] Aktifkan uji akurasi untuk mtp dan prefill yang dipotong oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/6314</li>
+<li>[Tidak ada] [autodeploy] Dokumen: perbaiki jalur tautan di dokumen bangku trtllm oleh @ Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7007</li>
+<li>[https://nvbugs/5371480] [memperbaiki] Aktifkan test_phi3_small_8k oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/6938</li>
+<li>[TRTLLM-7014][chore] Tambahkan uji akurasi untuk pekerja ctx dan gen dengan model berbeda oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/6741</li>
+<li>[Tidak ada] [refactor] Refactor Torch Kompilasi Backend, MoeLoadBalancer dan Logika pemanasan oleh @ yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6615</li>
+<li>[Tidak ada] [infra] instruksi pembuatan judul coderabbit pr yang lebih ketat oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/6918</li>
+<li>[TRTLLM-6960][fix] aktifkan pengujian scaled_mm oleh @dc3671 di https://github.com/NVIDIA/TensorRT-LLM/pull/6936</li>
+<li>[TRTLLM-6991][chore] menambahkan tes akurasi DeepSeek-R1 FP8 di Blackwell oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/6710</li>
+<li>[TRTLLM-6541][test] Tambahkan Kasus Terkait NIM [StarCoder2_7B] dan [Codestral_22B_V01] oleh @fredricz-20070104 di https://github.com/NVIDIA/TensorRT-LLM/pull/6939</li>
+<li>[https://nvbugs/5454875][ci] Tes Mistral Small 3.1 yang tidak dapat dilepaskan oleh @2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/7011</li>
+<li>[TRTLLM-6541][test] Tambahkan Kasus Terkait NIM Bagian 1 oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/6684</li>
+<li>[https://nvbugs/5458798] [memperbaiki] Ambang batas tes yang dilonggarkan, menambahkan dokumentasi oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/6997</li>
+<li>[Tidak ada] [opt] Tambahkan batas waktu tunggu batch dalam mengambil permintaan oleh @Shunkangz di https://github.com/NVIDIA/TensorRT-LLM/pull/6923</li>
+<li>[Tidak ada] [chore] Hapus bug yang ditutup oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6969</li>
+<li>[Tidak ada] [fix] perhitungan tingkat penerimaan diperbaiki di benchmark_serving oleh @zerollzeng di https://github.com/NVIDIA/TensorRT-LLM/pull/6746</li>
+<li>[Tidak ada] [doc] Tambahkan lebih banyak dokumen untuk EP skala besar oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/7029</li>
+<li>[Tidak ada] [tugas] Perbarui skrip genonly wide-ep oleh @ qiaoxj07 di https://github.com/NVIDIA/TensorRT-LLM/pull/6995</li>
+<li>[TRTLLM-7263][fix] Cegah pembuatan ulang pegangan cublas di lora_grouped_gemm setiap panggilan oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6968</li>
+<li>[https://nvbugs/5458874] [memperbaiki] Memperbaiki grafik CUDA Nemotron-H yang tidak stabil / pengujian penjadwal yang tumpang tindih oleh @ tomeras91 di https://github.com/NVIDIA/TensorRT-LLM/pull/6996</li>
+<li>[https://nvbugs/5455140][memperbaiki] membatalkan pengabaian DSR1-fp4 throughput_tp8 oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/7022</li>
+<li>[Tidak ada] [chore] Hapus keringanan tes duplikat oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7044</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal pada 19/08 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7037</li>
+<li>[Tidak ada] [feat] Gunakan Tata Letak Input QKV Terpisah untuk MLA Konteks oleh @ zhhuang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6538</li>
+<li>[https://nvbugs/5444937] [chore] Memperbaiki tes acara KV oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/7004</li>
+<li>[https://nvbugs/5451296][bug] Cherry-pick #7017 dari rilis/1.0 cabang oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7043</li>
+<li>[Tidak ada] [perbaikan] Mengakomodasi Phi3/4 untuk bekerja dengan ckpts FP8 ModelOpt di Torch oleh @moraxu di https://github.com/NVIDIA/TensorRT-LLM/pull/6761</li>
+<li>[Tidak ada] [memperbaiki] Memperbaiki kesalahan pernyataan kuantisasi saat menggunakan EPLB online oleh @ jinyangyuan-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/6922</li>
+<li>[Tidak ada] [autodeploy] Tambahkan pola perhatian grup yang mendukung masker perhatian oleh @ Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7054</li>
+<li>[Tidak ada] [chore] membatalkan pelepasan test_disaggregated_genbs1 oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6944</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki kesalahan impor llmapi oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7030</li>
+<li>[TRTLLM-7326] [feat] Tambahkan encoder multimodal mandiri oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/6743</li>
+<li>[Tidak ada] [infra] perbarui feature_combination_matrix dari prefill terpilah dan terpotong oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/6661</li>
+<li>[TRTLLM-7205] [feat] tambahkan tes llama4 tp4 oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6989</li>
+<li>[Tidak ada] [infra] &quot;[TRTLLM-6960] [perbaikan] aktifkan pengujian scaled_mm (#6936)&quot; oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7059</li>
+<li>[TRTLLM-6341][chore] Pemfaktoran ulang awal pada pengelola cache kv sebelum mendukung penggunaan kembali cache swa kv oleh @eopXD di https://github.com/NVIDIA/TensorRT-LLM/pull/6767</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki tes dynasor perancah oleh @ dc3671 di https://github.com/NVIDIA/TensorRT-LLM/pull/7070</li>
+<li>[Tidak ada] [chore] Perbarui daftar nama di blossom-ci oleh @karljang di https://github.com/NVIDIA/TensorRT-LLM/pull/7015</li>
+<li>[Tidak ada] [ci] pindahkan unittest ke subdirektori oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/6635</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal di cabang utama 20/8 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7092</li>
+<li>[Tidak ada] [perbaiki] Perbaiki masalah kernel W4A8 MoE oleh @yuhyao di https://github.com/NVIDIA/TensorRT-LLM/pull/7072</li>
+<li>[TRTLLM-7348] [feat] Aktifkan Cross-Attention untuk menggunakan kernel XQA untuk Whisper oleh @DomBrown di https://github.com/NVIDIA/TensorRT-LLM/pull/7035</li>
+<li>[Tidak ada] [chore] Hanya periksa lib binding untuk build saat ini oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7026</li>
+<li>[Tidak ada] [ci] pindahkan beberapa pengujian b200 ke pos penggabungan oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7093</li>
+<li>[https://nvbugs/5457489] [memperbaiki] membatalkan pengabaian beberapa pengujian oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/6991</li>
+<li>[TRTLLM-6771][feat] Mendukung MMMU untuk model multimodal oleh @yechank-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/6828</li>
+<li>[Tidak ada] [perbaiki] Perbaiki multimodal llama4 dengan melewatkan validasi permintaan oleh @ chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/6957</li>
+<li>[Tidak ada] [infra] Tingkatkan UCX ke v1.19.x dan NIXL ke 0.5.0 oleh @BatshevaBlack di https://github.com/NVIDIA/TensorRT-LLM/pull/7024</li>
+<li>Pembaruan [Tidak ada] [perbaikan] mempercepat ketergantungan ke 1.7+ untuk AutoDeploy oleh @ Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7077</li>
+<li>[Tidak ada] [perbaiki] Perbaiki ketidakkonsistenan pengubah const dalam deklarasi/implementasi fungsi log oleh @Fan-Yunfan di https://github.com/NVIDIA/TensorRT-LLM/pull/6679</li>
+<li>[Tidak ada] [chore] mengesampingkan kasus yang gagal pada H100 oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7084</li>
+<li>[Tidak ada] [perbaiki] Gunakan safeInitRowMax alih-alih fp32_lowest untuk menghindari NaN oleh @lowsfer di https://github.com/NVIDIA/TensorRT-LLM/pull/7087</li>
+<li>[https://nvbugs/5443039] [memperbaiki] Perbaiki pencocokan pola AutoDeploy untuk obor 2.8 oleh @ Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7076</li>
+<li>[https://nvbugs/5437405] [memperbaiki] qwen3 235b eagle3 ci oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7000</li>
+<li>[Tidak ada] [doc] Perbarui panduan penerapan gpt-oss ke gambar rilis terbaru oleh @farshadghodsian di https://github.com/NVIDIA/TensorRT-LLM/pull/7101</li>
+<li>[https://nvbugs/5392414] [memperbaiki] Tambahkan metode perutean default yang disesuaikan oleh @ChristinaZ di https://github.com/NVIDIA/TensorRT-LLM/pull/6818</li>
+<li>[https://nvbugs/5453827] [memperbaiki] Perbaiki RPATH perpustakaan bersama th_common untuk menemukan NCCL yang diinstal pip oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/6984</li>
+<li>[Tidak ada] [chore] Tidak ada perubahan operasi untuk mendukung paralelisme konteks dalam penayangan terpilah nanti oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7063</li>
+<li>[https://nvbugs/5394409] [feat] Mendukung multimodal Mistral Small 3.1 di Triton Backend oleh @dbari di https://github.com/NVIDIA/TensorRT-LLM/pull/6714</li>
+<li>[Tidak ada] [infra] Mengabaikan kasus yang gagal untuk cabang utama 21/08 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7129</li>
+<li>[#4403][refactor] Pindahkan fusi, kvcache, dan kompilasi ke pengoptimal inferensi modular oleh @Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7057</li>
+<li>[Tidak ada] [perf] Jadikan fusi penyelesaian sebagai bagian dari logika pemilihan taktik oleh @ djns99 di https://github.com/NVIDIA/TensorRT-LLM/pull/6915</li>
+<li>[Tidak ada] [chore] Integrasi massal rilis/1.0 oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/6864</li>
+<li>[Tidak ada] [dokumen] perbarui tautan basi untuk AutoDeploy oleh @suyoggupta di https://github.com/NVIDIA/TensorRT-LLM/pull/7135</li>
+<li>[TRTLLM-6825] [memperbaiki] Perbarui lora untuk phi4-mm oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/6817</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7109</li>
+<li>[Tidak ada] [perbaiki] Perbaiki masalah ekstraksi mm_placholder_counts. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7118</li>
+<li>[TRTLLM-7155] [feat] Menyatukan implementasi logit pegangan sampler. oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/6867</li>
+<li>[TRTLLM-5801][infra] Tambahkan lebih banyak tahapan pengujian RTX Pro 6000 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5126</li>
+<li>[Tidak ada] [feat] Aktifkan nanobind sebagai perpustakaan pengikatan default oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/6608</li>
+<li>[TRTLLM-7321] [doc] Tambahkan Panduan Penerapan GPT-OSS ke situs dokumen resmi oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/7143</li>
+<li>[TRTLLM-7245] [feat] tambahkan tes test_multi_nodes_eval oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7108</li>
+<li>[Tidak ada] [ci] pindahkan semua kasus pengujian TensorRT B200 ke pasca penggabungan paling lambat @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7165</li>
+<li>[Tidak ada] [chore] Bump versi ke 1.1.0rc2 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7167</li>
+<li>[#7136][feat] trtllm-serve + integrasi autodeploy oleh @suyoggupta di https://github.com/NVIDIA/TensorRT-LLM/pull/7141</li>
+<li>[TRTLLM-4921][feat] Aktifkan potongan prefill untuk Nemotron-H oleh @tomeras91 di https://github.com/NVIDIA/TensorRT-LLM/pull/6334</li>
+<li>[Tidak ada] [refactor] Sederhanakan inisialisasi status decoder untuk decoding spekulatif oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/6869</li>
+<li>[Tidak ada] [feat] Deepseek: Mulai karya Eagle oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/6210</li>
+<li>[Tidak ada] [memperbaiki] Laporan persentase cache KV yang benar. oleh @ FrankD412 di https://github.com/NVIDIA/TensorRT-LLM/pull/7102</li>
+<li>[Tidak ada] [feat] pengklasifikasi kernel keluaran profil nsys oleh @gracehonv di https://github.com/NVIDIA/TensorRT-LLM/pull/7020</li>
+<li>[Tidak ada] [memperbaiki] Abaikan tes oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7185</li>
+<li>[https://nvbugs/5467232] [fix] Perbaiki load_torch_hf_lora untuk mengganti lora_config.trtllm_modules_to_hf_modules dengan default hanya jika tidak memiliki nilai oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7132</li>
+<li>[TRTLLM-6743][feat] Optimalkan dan refaktorisasi alltoall di WideEP oleh @dongxuy04 di https://github.com/NVIDIA/TensorRT-LLM/pull/6973</li>
+<li>[TRTLLM-7321][doc] Sempurnakan dokumen GPT-OSS oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/7180</li>
+<li>[Tidak ada] [infra] Mempersiapkan pipeline pengujian GPU GB200 tunggal oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7073</li>
+<li>[Tidak ada] [chore] Aktifkan uji akurasi penerapan otomatis di CI oleh @ajrasane di https://github.com/NVIDIA/TensorRT-LLM/pull/7179</li>
+<li>[Tidak Ada] [ci] Atur ulang infrastruktur pengujian integrasi CMake dan Python untuk pengujian C++ oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/6754</li>
+<li>[Tidak ada] [infra] Bagi panggung DGX_B200 menjadi beberapa bagian dan sebelum/pasca penggabungan oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7074</li>
+<li>[TRTLLM-7096][infra] Menguji fungsionalitas transmisi cache di Python oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7025</li>
+<li>[Tidak ada] [feat] tambahkan tes gpt-osss ke daftar kewarasan oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7158</li>
+<li>[Tidak ada] [tugas] cherry-pick 6940 oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7097</li>
+<li>[Tidak ada] [feat] Terapkan AutoTuner ke fp8_block_scale_deep_gemm untuk memicu JIT sebelumnya. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7113</li>
+<li>[Tidak ada] [ci] mengesampingkan test_mamba2_chunk_scan_combined_prefill_chunking [seqlens1-8] oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7194</li>
+<li>[Tidak ada] [tes] tambahkan l20 daftar tes qa spesifik oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7067</li>
+<li>[Tidak ada] [perbaiki] Perbaiki pemuatan konfigurasi penyeimbang beban MoE oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7150</li>
+<li>[TRTLLM-7346][fix] Tingkatkan kinerja PyTorchModelEngine._get_lora_params_from_requests oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7033</li>
+<li>[Tidak ada] [chore] menghapus dukungan CLI untuk pengaturan tipe cache mamba oleh @ shaharmor98 di https://github.com/NVIDIA/TensorRT-LLM/pull/7119</li>
+<li>[Tidak ada] [refactor] memfaktorkan ulang pelari grafik CUDA untuk mengelola semua grafik CUDA oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/6846</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal di cabang utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7201</li>
+<li>[https://nvbugs/5440241] [memperbaiki] Memperbaiki Akurasi 70B GSM8K turun @ chenfeiz0326 di https://github.com/NVIDIA/TensorRT-LLM/pull/6967</li>
+<li>[Tidak Ada] [memperbaiki] Perbarui untuk menarik LLM dari lokasi pusat. oleh @ FrankD412 di https://github.com/NVIDIA/TensorRT-LLM/pull/6458</li>
+<li>[Tidak ada] [chore] Memfaktorkan ulang komunikasi handle logits pp oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/7154</li>
+<li>[TRTLLM-7319][perf] Pemotongan sekering ke dalam MoE. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/6728</li>
+<li>[Tidak ada] [memperbaiki] [AutoDeploy] canonicalize_graph sebelum penyangga bentuk untuk state_dict yang konsisten oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/7223</li>
+<li>[TRTLLM-6342][feat] TP Sharding dibaca dari konfigurasi model oleh @greg-kwasniewski1 di https://github.com/NVIDIA/TensorRT-LLM/pull/6972</li>
+<li>[Tidak ada] [doc] perbarui dokumen feature_combination_matrix oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/6691</li>
+<li>[Tidak ada] [tes] tambahkan ukuran cache kv di metrik bangku dan perbaiki kasus yang gagal oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/7160</li>
+<li>[Tidak ada] [chore] Buat PyExecutor dari TorchLlmArgs Bagian 1 oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7105</li>
+<li>[https://nvbugs/5452463][doc] perbarui dokumen yang disagg tentang UCX_MAX_RNDV_RAILS oleh @zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7205</li>
+<li>[Tidak ada] [feat] Lewati prefetching safetensor gabungan bila diperlukan oleh @ 2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/7013</li>
+<li>[Tidak ada] [memperbaiki] meningkatkan alokasi kvcache di runtime PyTorch dengan @qixiang-99 di https://github.com/NVIDIA/TensorRT-LLM/pull/5933</li>
+<li>[Tidak ada] [chore] Perbarui daftar CI yang diizinkan 25-08-2025 oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/7229</li>
+<li>[Tidak ada] [tes] Perbarui batas waktu qwen3 menjadi 60 menit oleh @nvamyt di https://github.com/NVIDIA/TensorRT-LLM/pull/7200</li>
+<li>[https://nvbugs/5457504] [memperbaiki] memperbaiki pengujian peristiwa cache kv dalam pengujian pekerja terpilah oleh @ zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7028</li>
+<li>[TRTLLM-6549] [feat] menambahkan titik akhir metrik kinerja ke server openai dan server openai disagg oleh @ zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6985</li>
+<li>[Tidak ada] [doc] Tampilkan blog teknologi untuk domain nvidia.github.io. oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7241</li>
+<li>[https://nvbugs/5477332] [fix] Santai atol di test_mamba2_chunk_scan_combined_prefill_chunking oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7215</li>
+<li>[Tidak ada] [feat] Hopper Fp8 konteks mla oleh @zhou-yuxin di https://github.com/NVIDIA/TensorRT-LLM/pull/7116</li>
+<li>[Tidak ada] [infra] Tambahkan coba lagi 3 kali jika cluster ssh gagal oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6859</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7251</li>
+<li>[Tidak ada] [memperbaiki] Blog9_Deploying_GPT_OSS_on_TRTLLM yang diperbarui oleh @ Maurits-de-Groot di https://github.com/NVIDIA/TensorRT-LLM/pull/7260</li>
+<li>[Tidak ada] [ci] pindahkan pengujian qwen3 dari b200 ke gb200 paling lambat @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7257</li>
+<li>[Tidak ada][perf] Mempercepat penghitungan skala global untuk penggabungan deepEP fp4 oleh @yilin-void di https://github.com/NVIDIA/TensorRT-LLM/pull/7126</li>
+<li>[Tidak ada] [memperbaiki] Memperbaiki tipe data persentase KV Cache di bangku cadangan. oleh @ FrankD412 di https://github.com/NVIDIA/TensorRT-LLM/pull/7230</li>
+<li>[Tidak ada] [doc] Perbarui autodeploy README.md, hapus lm_eval di folder contoh oleh @ Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7233</li>
+<li>[Tidak ada] [perbarui] Perbarui pemilik kode disagg oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7266</li>
+<li>[TRTLLM-6633] [feat] Padding untuk cudagraph sepotong demi sepotong oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6750</li>
+<li>[https://nvbugs/5412456] [memperbaiki] Hapus dari waives.txt oleh @zhou-yuxin di https://github.com/NVIDIA/TensorRT-LLM/pull/7248</li>
+<li>[Tidak ada] [perbaiki] Hapus dan gabungkan beberapa operasi berdasarkan elemen dalam model ds-r1-fp8 oleh @ lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/7238</li>
+<li>[Tidak ada] [opt] Seimbangkan permintaan berdasarkan jumlah token di AttentionDP oleh @Shunkangz di https://github.com/NVIDIA/TensorRT-LLM/pull/7183</li>
+<li>[TRTLLM-6960][fix] ganti pengujian flasky scaled_mm dengan konfigurasi yang lebih stabil dengan @dc3671 di https://github.com/NVIDIA/TensorRT-LLM/pull/7089</li>
+<li>[Tidak ada] [feat] Tambahkan logging untuk server disagg OAI oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7232</li>
+<li>[TRTLLM-7457][ci] Perbarui &amp; bersihkan konfigurasi paralel yang paling unittest oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/7254</li>
+<li>[Tidak ada] [tugas] perbarui disagg readme dan skrip untuk paralelisme saluran pipa oleh @raayandhar di https://github.com/NVIDIA/TensorRT-LLM/pull/6875</li>
+<li>[Tidak ada] [tugas] Bungkus swiglu ke dalam operasi khusus untuk menghindari salinan perangkat yang berlebihan. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7021</li>
+<li>[Tidak ada] [perbaiki] Perbaiki kemungkinan masalah hang di WideEP dan pindahkan beberapa pengujian ke pra-penggabungan oleh @ dongxuy04 di https://github.com/NVIDIA/TensorRT-LLM/pull/7262</li>
+<li>[Tidak ada] [ci] hapus test_llm_api_autodeploy dari B200 test db oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7282</li>
+<li>[https://nvbugs/5453727] [memperbaiki] Memperbaiki bug tentang cara GPT-OSS mengatur parameter di CI oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7151</li>
+<li>[Tidak ada] [memperbaiki] Perbarui maksimal bangku llama_v3.2_1b oleh @nvamyt di https://github.com/NVIDIA/TensorRT-LLM/pull/7279</li>
+<li>[Tidak ada] [refactor] Pindahkan draf token padding dari Drafter oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7134</li>
+<li>[TRTLLM-7250] [memperbaiki] mengesampingkan kasus yang gagal oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7292</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal pada 27/08 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7300</li>
+<li>[Tidak ada] [ci] memparalelkan pengujian unit penerapan otomatis di B200 oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7291</li>
+<li>[https://nvbugs/5458798] [memperbaiki] Penanganan outlier pengujian kinerja AD, ambang batas yang diperketat, diaktifkan kembali di CI, ambang mem tetap oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/7189</li>
+<li>[https://nvbugs/5453727] [memperbaiki] pengujian CI qwen3 yang tidak dapat diabaikan oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7293</li>
+<li>[Tidak ada] [perbaiki] Lepaskan roda dari penyimpanan perantara docker oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/7175</li>
+<li>[Tidak ada] [tugas] Jadikan contoh disagg kompatibel dengan penggunaan yang disarankan oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/7121</li>
+<li>[TRTLLM-6822][infra] Tambahkan tindakan PR-Checklist github dan ubah template PR oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/6029</li>
+<li>[TRTLLM-7207] [feat] Penyelesaian obrolan API untuk gpt-oss oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/7261</li>
+<li>[Tidak ada] [ci] memperbaiki nama daftar tes oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7321</li>
+<li>[Tidak ada] [perbaiki] Nonaktifkan penegakan daftar periksa PR wajib oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/7325</li>
+<li>[https://nvbugs/5430124][ci] Mistral 3.1 yang tidak dapat dilepaskan Tes kecil oleh @2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/7274</li>
+<li>[Tidak ada] [ci] lewati TestGPTOSS oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7333</li>
+<li>[TRTLLM-6876] [feat] Tambahkan all2all presisi rendah untuk mnnvl oleh @zongfeijing di https://github.com/NVIDIA/TensorRT-LLM/pull/7155</li>
+<li>[Tidak ada] [feat] Gunakan numa untuk mengikat CPU oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/7304</li>
+<li>[https://nvbugs/5474453] [memperbaiki] jalur perbaikan ke model yang diuji oleh @ nzmora-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/7272</li>
+<li>[Tidak ada] [doc] tambahkan saldo adp blog oleh @yunruis di https://github.com/NVIDIA/TensorRT-LLM/pull/7213</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal di cabang utama 26/08 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7346</li>
+<li>[Tidak ada] [memperbaiki] bug padding mxfp4 untuk backend TRT-LLM dan CUTLASS MoE oleh @nekorobov di https://github.com/NVIDIA/TensorRT-LLM/pull/7214</li>
+<li>[Tidak ada] [chore] Beberapa peningkatan untuk stabilitas CI oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7199</li>
+<li>[Tidak ada] [feat] Refactor llama4 untuk encoder multimodal IFB oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/6844</li>
+<li>[https://nvbugs/5445466] [fix] Bypass MLP TP split untuk MNNVL di DeepSeek V3 untuk menghindari hang. oleh @ timlee0212 di https://github.com/NVIDIA/TensorRT-LLM/pull/6886</li>
+<li>[TRTLLM-7457][ci] Perbarui konfigurasi paralel yang paling unit oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/7297</li>
+<li>[Tidak ada] [perf] Nonaktifkan Swap AB ketika jumlah token melebihi N dimensi sebesar @ djns99 di https://github.com/NVIDIA/TensorRT-LLM/pull/7104</li>
+<li>[TRTLLM-6646][test] Migrasi NIM ke TRT-LLM LLMAPI : Tambahkan uji obor QWQ-32b oleh @aalanwyr di https://github.com/NVIDIA/TensorRT-LLM/pull/7284</li>
+<li>[Tidak ada] [feat] KV Cache Connector API oleh @ richardhuo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7228</li>
+<li>[Tidak ada] [tugas] Perbarui konfigurasi ulasan .coderabbit.yaml oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/7351</li>
+<li>[https://nvbugs/5445466] [memperbaiki] Hilangkan balapan saat memuat modul dinamis HF oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7268</li>
+<li>[TRTLLM-7280][test] Tambahkan penelusuran berkas pengujian CudaGraph + Penjadwal Tumpang Tindih oleh @fredricz-20070104 di https://github.com/NVIDIA/TensorRT-LLM/pull/7326</li>
+<li>[Tidak ada] [memperbaiki] rumus dokumen yang diperbaiki oleh @yunruis di https://github.com/NVIDIA/TensorRT-LLM/pull/7367</li>
+<li>[https://nvbugs/5481385] [memperbaiki] Perbaiki max_seq_len di pemanasan grafik cuda dan ukuran_menengah di Fused_moe_deepgemm oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/7345</li>
+<li>[Tidak ada] [chore] Perbarui pengujian pra-penggabungan untuk menambahkan DeepSeek/LLaMA dan gpt-oss oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7192</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal di cabang utama 29/08 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7370</li>
+<li>[Tidak ada] [doc] Mengekspos blog teknologi strategi keseimbangan ADP oleh @ juney-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/7380</li>
+<li>[Tidak ada] [feat] Perbarui TargetInfo untuk mengakomodasi CP yang disagg oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7224</li>
+<li>[Tidak ada] [dokumen] Perbarui info makalah Dynasor oleh @ AndyDai-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7137</li>
+<li>[Tidak ada] [memperbaiki] menyimpan blog 10 media melalui lfs oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/7375</li>
+<li>[TRTLLM-7250][fix] Tambahkan kasus yang gagal ke waives.txt oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7342</li>
+<li>[Tidak ada] [chore] Bump versi ke 1.1.0rc3 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7394</li>
+<li>[TRTLLM-6747] [feat] Gabungkan tambahkan sparse exp dan share exp ke dalam pengurangan lokal oleh @zongfeijing di https://github.com/NVIDIA/TensorRT-LLM/pull/7369</li>
+<li>[Tidak ada] [feat] Mendukung NVFP4 KV Cache oleh @ Tom-Zheng di https://github.com/NVIDIA/TensorRT-LLM/pull/6244</li>
+<li>[Tidak ada] [ci] Beberapa perbaikan untuk pengaturan Slurm CI oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7407</li>
+<li>[Tidak ada] [chore] Integrasi massal rilis/1.0 - ke-2 oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7171</li>
+<li>[Tidak ada] [tes] Perbarui kasus yang tidak mendukung penerusan kuantisasi fp8 untuk backend pytorch oleh @nvamyt di https://github.com/NVIDIA/TensorRT-LLM/pull/7302</li>
+<li>[Tidak ada] [infra] Nonaktifkan GB200-PyTorch-1 karena masalah OOM oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/7386</li>
+<li>[https://nvbugs/5481087] [memperbaiki] bug ci ketika kita menggunakan mocker oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7332</li>
+<li>[Tidak ada] [infra] Abaikan kasus yang gagal pada 0901 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7447</li>
+<li>[TRTLLM-7353][feat] Menerapkan loop draf yang dapat diambil untuk spekulasi oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7100</li>
+<li>[Tidak ada] [doc] Perbarui dokumen contoh DeepSeek oleh @jiahanc di https://github.com/NVIDIA/TensorRT-LLM/pull/7358</li>
+<li>[Tidak ada] [memperbaiki] Memperbaiki kegagalan nanobind oleh @ Tom-Zheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7425</li>
+<li>[Tidak ada] [chore] Gunakan llm args di create_py_executor oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7239</li>
+<li>[https://nvbugs/5485430] [fix] Salin file nanobind saat menggunakan paket yang telah dikompilasi oleh @jiaganc di https://github.com/NVIDIA/TensorRT-LLM/pull/7334</li>
+<li>[Tidak ada] [infra] Menggunakan variabel lokal dalam fungsi jalankan ulang oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7198</li>
+<li>[Tidak ada] [ci] Perbaiki argumen docker untuk perangkat GPU dan hapus beberapa kode CI lama oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7417</li>
+<li>[https://nvbugs/5476580] [memperbaiki] membatalkan pelepasan test_nvfp4_4gpus oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/7454</li>
+<li>[Tidak ada] [tes] otomatis menggunakan kembali cache kosong obor pada tes qa oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7421</li>
+<li>[Tidak ada] [doc] contoh perbaikan di docstring oleh @tomeras91 di https://github.com/NVIDIA/TensorRT-LLM/pull/7410</li>
+<li>[TRTLLM-6643] [feat] Tambahkan tes obor DeepSeek-v3-0324 e2e oleh @aalanwyr di https://github.com/NVIDIA/TensorRT-LLM/pull/7413</li>
+<li>[Tidak ada] [infra] kasus uji pengabaian yang gagal pada pasca-penggabungan oleh @ HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7471</li>
+<li>[TRTLLM-7208][feat] Menerapkan fungsi dasar untuk Responses API oleh @JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7341</li>
+<li>[https://nvbugs/5453992] [unwaive] Tes quickstart llama yang tidak dapat diabaikan oleh @peaceh-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7242</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal pada cabang utama 0902 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7482</li>
+<li>[Tidak ada] [chore] Perbaiki kesalahan pemformatan di Gemma3 readme oleh @karljang di https://github.com/NVIDIA/TensorRT-LLM/pull/7352</li>
+<li>[https://nvbugs/5470782] [memperbaiki] Tambahkan nama pengujian khusus untuk test_deepseek.py oleh @SimengLiu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7318</li>
+<li>[https://nvbugs/5458798] [fix] Test_trtllm_bench_backend_comparison dinonaktifkan karena batas waktu oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/7397</li>
+<li>[Tidak ada] [chore] Tambahkan catatan tentang trtllm-serve ke wadah pengembangan oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/7483</li>
+<li>[Tidak ada] [chore] konfigurasi eksekutor rm di konektor cache kv oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7372</li>
+<li>[Tidak ada] [perf] Tambahkan dukungan MOE untuk bentuk cluster dinamis dan epilog khusus … oleh @ djns99 di https://github.com/NVIDIA/TensorRT-LLM/pull/6126</li>
+<li>[Tidak ada] [perf] Autotune TRT-LLM Gen MoE saat menggunakan grafik CUDA oleh @ jinyangyuan-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/7285</li>
+<li>[TRTLLM-7261] [feat] Mendukung model phi-4 di backend pytorch oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7371</li>
+<li>[https://nvbugs/5480289] [memperbaiki] rilis manajer slot di mtp MTPHiddenStatesManager oleh @ yweng0828 di https://github.com/NVIDIA/TensorRT-LLM/pull/7340</li>
+<li>[https://nvbugs/5488141] [memperbaiki] Membatalkan pelepasan llama3 test_eagle3 oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7486</li>
+<li>[https://nvbugs/5472947] [memperbaiki] menunggu pegangan isend sebelum menggunakan kembali buffer oleh @amukkara di https://github.com/NVIDIA/TensorRT-LLM/pull/7462</li>
+<li>[TRTLLM-7363][test] Tambahkan kasus pengujian 8-GPU untuk RTX6000 oleh @StanleySun639 di https://github.com/NVIDIA/TensorRT-LLM/pull/7083</li>
+<li>[https://nvbugs/5485593][memperbaiki] meningkatkan akurasi/test_disaggregated_serving.py oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/7366</li>
+<li>[Tidak ada] [doc] tambahkan blog GPT OSS Eagle3 oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/7140</li>
+<li>[Tidak ada] [perbaiki] Perbaiki penghitungan ulang cache KV dalam dekode spesifikasi draft_target oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7348</li>
+<li>[TRTLLM-7028][feat] Aktifkan decoding terpandu dengan decoding spekulatif (bagian 2: mesin satu model) oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/6948</li>
+<li>[Tidak ada] [chore] Hapus dua parameter yang tidak digunakan di create_py_executor oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7458</li>
+<li>[#7222][autodeploy] Pisahkan run_shape_prop sebagai utilitas grafik lain dengan @Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7313</li>
+<li>[Tidak ada] [perbaiki] Perbaiki masalah stabilitas numerik untuk XQA dengan spesifikasi Desember oleh @lowsfer di https://github.com/NVIDIA/TensorRT-LLM/pull/7114</li>
+<li>[https://nvbugs/5470769] [memperbaiki] memperbaiki kasus uji akurasi penyajian disagg oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/7338</li>
+<li>[TRTLLM-7876][test] Uji trtllm-serve dengan --extra_llm_api_options oleh @StanleySun639 di https://github.com/NVIDIA/TensorRT-LLM/pull/7492</li>
+<li>[https://nvbugs/5485102] [fix] Atur langkah dengan benar untuk keluar sedikit demi sedikit… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7442</li>
+<li>[TRTLLM-7442][model] Hapus salinan D2H yang tidak perlu oleh @2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/7273</li>
+<li>[TRTLLM-6199][infra] Pembaruan untuk menggunakan driver terbuka dari BSL oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7430</li>
+<li>[Tidak ada] [memperbaiki] Memperbaiki kesalahan ketik pada kode Slurm CI oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7485</li>
+<li>[TRTLLM-6342][fix] Memperbaiki pemicu sharding BMM oleh @greg-kwasniewski1 di https://github.com/NVIDIA/TensorRT-LLM/pull/7389</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki bug init hunyuan_moe oleh @sorenwu di https://github.com/NVIDIA/TensorRT-LLM/pull/7502</li>
+<li>[Tidak ada] [chore] Bump versi ke 1.1.0rc4 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7525</li>
+<li>[https://nvbugs/5485886] [perbaiki] Perbaiki sumber daya gratis dari Eagle3ResourceManager oleh @ kris1025 di https://github.com/NVIDIA/TensorRT-LLM/pull/7437</li>
+<li>[TRTLLM-6893][infra] Nonaktifkan tahap build x86 / SBSA saat menjalankan BuildDockerImage oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6729</li>
+<li>[https://nvbugs/5477730] [memperbaiki] Memperbaiki kasus alltoall ketika tp_size lebih besar dari ep_size oleh @WeiHaocheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7331</li>
+<li>[TRTLLM-6308] [feat] Mendukung mode Agregat untuk phi4-mm oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7521</li>
+<li>[Tidak ada] [ci] setel TORCHINDUCTOR_COMPILE_THREADS untuk pengujian thop/paralel oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7489</li>
+<li>[Tidak ada] [tes] perbarui nim dan daftar tes lengkap oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7468</li>
+<li>[Tidak ada] [feat] MultiLayer Eagle oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/7234</li>
+<li>[TRTLLM-7027][feat] Gabungkan d2t ke logitsBitmaskKernel dan perbaiki kondisi balapan dalam spesifikasi satu model oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7481</li>
+<li>[OMNIML-2336][feat] Tambahkan NVFP4 x FP8 oleh @sychen52 di https://github.com/NVIDIA/TensorRT-LLM/pull/6809</li>
+<li>[https://nvbugs/5492485] [memperbaiki] Gunakan kumpulan data offline dari llm-models sebagai gantinya. oleh @yuxianq di https://github.com/NVIDIA/TensorRT-LLM/pull/7435</li>
+<li>[TRTLLM-7410] [feat] Mendukung hashing dan penggunaan kembali cache KV untuk video oleh @ chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7360</li>
+<li>[https://nvbugs/5369366] [memperbaiki] Laporkan permintaan yang gagal oleh @arekay di https://github.com/NVIDIA/TensorRT-LLM/pull/7060</li>
+<li>[Tidak ada] [feat] Tambahkan Permintaan pengecualian khusus oleh @Shunkangz di https://github.com/NVIDIA/TensorRT-LLM/pull/6931</li>
+<li>[#3325][feat] Tambahkan MCTS dan pengontrol inferensi berbasis pohon TOT ke Scaffolding oleh @therealnaveenkamal di https://github.com/NVIDIA/TensorRT-LLM/pull/7490</li>
+<li>[https://nvbugs/5483615] [fix] Hapus pernyataan yang tidak perlu untuk membiarkan mai… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7441</li>
+<li>[Tidak ada] [ci] hapus test_modeling_deepseek.py yang tidak perlu oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7542</li>
+<li>[Tidak ada] [chore] Hapus bug yang ditutup oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7408</li>
+<li>[TRTLLM-6642] [feat] tambahkan tes gptoss 20g oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7361</li>
+<li>[Tidak ada] [ci] Tingkatkan jumlah percobaan ulang dalam pembuatan gambar docker oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7557</li>
+<li>[Tidak ada] [infra] perbarui versi nspect oleh @niukuo di https://github.com/NVIDIA/TensorRT-LLM/pull/7552</li>
+<li>[https://nvbugs/5461761] [fix] Hapus pengabaian oleh @ ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7476</li>
+<li>[#6186][feat] Memperkenalkan modul QKNormRoPEAttention oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/6830</li>
+<li>[Tidak ada] [chore] Hapus executor_config di create_py_executor_instance oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7463</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal pada cabang utama 0905 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7564</li>
+<li>[https://nvbugs/5453806] [unwaive] Tes perhatian kvcache fp8 yang tidak dapat diabaikan oleh @peaceh-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7243</li>
+<li>[#6120][feat] AutoDeploy: argumen fleksibel untuk antarmuka urutan + prosesor input multi-modal AD + contoh VLM llama4 oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/7221</li>
+<li>[Tidak ada] [ci] Kembalikan &quot;[https://nvbugs/5461761] [perbaiki] Hapus pengabaian (#7476)&quot; oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7584</li>
+<li>[Tidak ada] [ci] pindahkan beberapa kasus uji DGX H100 ke pos penggabungan oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7569</li>
+<li>[Tidak ada] [ci] Tingkatkan stabilitas koneksi SSH dengan @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7567</li>
+<li>[Tidak ada] [ci] Abaikan pengujian qwen3 untuk bug akurasi di https://nvbugs/5505402 oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7585</li>
+<li>[Tidak ada] [memperbaiki] masalah pemuatan berat DeepSeek-R1 W4A8; memperbaiki regresi dari #6200 oleh @rosenrodt di https://github.com/NVIDIA/TensorRT-LLM/pull/7123</li>
+<li>[Tidak ada] [tugas] membagikan buffer input_ids di antara grafik cuda yang berbeda oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7236</li>
+<li>[TRTLLM-7398] [feat] Mendukung pengasinan cache KV untuk penggunaan kembali cache KV yang aman oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7106</li>
+<li>[TRTLLM-4629] [feat] Langkah 1: kernel trtllm-gen mendukung sm103 oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/7570</li>
+<li>[TRTLLM-7440] [fix] Pisahkan <code>fused_input_embed</code> untuk memisahkan sinkronisasi host dengan @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7280</li>
+<li>[https://nvbugs/5502352] [memperbaiki] Memperbaiki jalur CDL 2 model oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7543</li>
+<li>[TRTLLM-5950][infra] Menghapus kata kunci penyu yang tersisa dari basis kode oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7086</li>
+<li>[https://nvbugs/5448767] [memperbaiki] sinkronisasi penghentian permintaan di seluruh peringkat PP oleh @raayandhar di https://github.com/NVIDIA/TensorRT-LLM/pull/7455</li>
+<li>[Tidak ada] [infra] Lewati tahapan pengujian RTX Pro 6000 karena HW sedang offline oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7592</li>
+<li>[TRTLLM-7153] [feat] Pindahkan stop_criteria ke sample_async oleh @netanel-haber di https://github.com/NVIDIA/TensorRT-LLM/pull/7041</li>
+<li>[Tidak ada] [ci] Blokir beberapa node untuk menghindari akses jaringan yang tidak stabil oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7593</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki matematika pada tes tp + pp asimetris oleh @raayandhar di https://github.com/NVIDIA/TensorRT-LLM/pull/7098</li>
+<li>[TRTLLM-7187] [memperbaiki] Buat roda dengan NIXL oleh @BatshevaBlack di https://github.com/NVIDIA/TensorRT-LLM/pull/7472</li>
+<li>[Tidak ada] [chore] mengekspos tokens_per_block ke KvCacheConfig oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/5911</li>
+<li>[Tidak ada] [dokumen] perbaiki dokumen untuk evaluasi akurasi model gpt-oss oleh @binghanc di https://github.com/NVIDIA/TensorRT-LLM/pull/7252</li>
+<li>[TRTLLM-7779][feat] Mendukung beberapa pekerja pascaproses untuk penyelesaian obrolan API oleh @JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7508</li>
+<li>[Tidak ada] [chore] Integrasi massal rilis/1.0 - ke-3 oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7519</li>
+<li>[https://nvbugs/5506683] [fix] sesuaikan CI dengan @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7604</li>
+<li>[Tidak ada] [infra] Tambahkan kembali tahapan rtx-pro-6000 karena node tersedia oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7601</li>
+<li>[Tidak ada] [feat] Perbarui utilitas multimoda <code>get_num_tokens_per_image</code> untuk generalisasi yang lebih baik oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7544</li>
+<li>[TRTLLM-6142] [feat] Reland: atur torch recompile_limit berdasarkan cuda_graph_batch_sizes dan difaktorkan ulang oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/7219</li>
+<li>[Tidak ada] [tugas] hapus konfigurasi eksekutor di instantiate sampler oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7516</li>
+<li>[TRTLLM-7361] [feat] Transfer cache KV untuk pp tidak rata oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7117</li>
+<li>[Tidak ada] [infra] Coba perbaiki masalah kontainer docker yang gagal dimatikan oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/7388</li>
+<li>[Tidak ada] [memperbaiki] Tambahkan try-catch di generator aliran oleh @zhanghaotong di https://github.com/NVIDIA/TensorRT-LLM/pull/7467</li>
+<li>[https://nvbugs/5481080] [memperbaiki] Memperbaiki referensi GPTOSS W4A16 oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/7323</li>
+<li>[Tidak ada] [tes] Lewati tes eagle3 oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7627</li>
+<li>[https://nvbugs/5453709] [fix] Hapus batas versi transformator di Qwen2VL oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7152</li>
+<li>[TRTLLM-5877][infra] Tambahkan tes fmha dan aturan pemicu otomatis oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6050</li>
+<li>[Tidak ada] [tugas] Integrasi massal rilis/1.0 - ke-4 (rilis/dokumen 1.0 terutama berubah) oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7607</li>
+<li>[Tidak ada] [feat] Dukungan Nixl untuk GDS oleh @tshmilnvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/5488</li>
+<li>[TRTLLM-4366][infra] Jangan panggil install ulang_rockylinux_cuda ketika gambar CUDA dasar diperbarui oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5980</li>
+<li>[#6529][feat] CMake opsi untuk terhubung secara statis dengan cublas/curand oleh @WilliamTambellini di https://github.com/NVIDIA/TensorRT-LLM/pull/7178</li>
+<li>[Tidak ada] [feat] Perluas pabrik VLM dan tambahkan pabrik Mistral3 oleh @ 2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/7583</li>
+<li>[Tidak ada] [perbaiki] tambahkan impor yang hilang yang diajukan oleh # 7607 oleh @ nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7639</li>
+<li>[Tidak ada] [chore] Hapus bug yang ditutup oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7591</li>
+<li>[https://nvbugs/5454559][memperbaiki] menangani istilah bias di fuse_gate_mlp oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/7449</li>
+<li>[Tidak ada] [perbaikan] mengaktifkan kuantisasi NvFP4/FP8 untuk arsitektur Nemotron-H oleh @tomeras91 di https://github.com/NVIDIA/TensorRT-LLM/pull/7589</li>
+<li>[Tidak ada] [feat] Optimalkan kernel MLA dengan kernel reduksi terpisah oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7597</li>
+<li>[https://nvbugs/5445466] [memperbaiki] kasus uji DS R1 yang tidak dapat diabaikan dengan bug telah diperbaiki oleh @lancelly di https://github.com/NVIDIA/TensorRT-LLM/pull/7429</li>
+<li>[#6798][fix] memperbaiki kesalahan kompilasi di ub_allocator di satu perangkat yang dibuat oleh @WilliamTambellini di https://github.com/NVIDIA/TensorRT-LLM/pull/6874</li>
+<li>[https://nvbugs/5434424] [perbaikan] Perbaikan cepat untuk masalah keluaran yang salah dari SM89 memblokir penskalaan batch GEMM ketika tensor masukan tidak bersebelahan. oleh @StudyingShao di https://github.com/NVIDIA/TensorRT-LLM/pull/7615</li>
+<li>[Tidak ada] [chore] tambahkan TorchLlmArgs ke konektor api oleh @richardhuo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7493</li>
+<li>[TRTLLM-6707][fix] perbaikan nanobind untuk panggilan keluar pelaksana oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/7565</li>
+<li>[Tidak ada] [ci] tambahkan pipeline DGX_H100-2_GPUs-PyTorch-Others-1 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7629</li>
+<li>[TRTLLM-7408] [feat] Bungkus MOE dengan operasi khusus. oleh @ liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7277</li>
+<li>[TRTLLM-5059][feat] Aktifkan penggunaan kembali KV-cache dan tambahkan tes E2E untuk llava-next oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7349</li>
+<li>[Tidak ada] [perbaiki] memperbaiki masalah pasca-penggabungan yang diangkat oleh #5488 oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7655</li>
+<li>[https://nvbugs/5410687][test] Tambahkan panduan mulai cepat deepseek r1-w4afp8 oleh @fredricz-20070104 di https://github.com/NVIDIA/TensorRT-LLM/pull/7645</li>
+<li>[Tidak ada] [memperbaiki] UCX zmq ip mendukung ipv6 oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7530</li>
+<li>[Tidak ada] [feat] Jadikan logika Should_use_spec_decode sedikit lebih pintar dengan @zheyuf di https://github.com/NVIDIA/TensorRT-LLM/pull/7112</li>
+<li>[#5861][autodeploy] Refactor: Transformasi Kuantisasi dengan Warisan oleh @Fridah-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7227</li>
+<li>[#7208][fix] Memperbaiki jenis konfigurasi MedusaConfig oleh @karljang di https://github.com/NVIDIA/TensorRT-LLM/pull/7320</li>
+<li>[Tidak ada] [infra] Versi tambahan ke 1.1.0rc5 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7668</li>
+<li>[TRTLLM-7871][infra] Perluas test_perf.py untuk menambahkan pengujian kinerja penayangan disagg. oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7503</li>
+<li>[https://nvbugs/5494698] [memperbaiki] lewati gemma3 27b di blackwell oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7505</li>
+<li>[https://nvbugs/5477359] [fix] Nanobind: Izinkan tidak ada jenis bidang yang dihasilkan oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/7672</li>
+<li>[Tidak ada] [chore] hapus konfigurasi eksekutor di pembuat cache kv oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7526</li>
+<li>[https://nvbugs/5488212] [waive] Abaikan tes yang gagal untuk L20 oleh @nvamyt di https://github.com/NVIDIA/TensorRT-LLM/pull/7664</li>
+<li>[Tidak ada] [feat] Gunakan konteks shell untuk menginstal dependensi oleh @ v-shobhit di https://github.com/NVIDIA/TensorRT-LLM/pull/7383</li>
+<li>[https://nvbugs/5505402] [fix] Nonaktifkan deep_gemm untuk Qwen3 QKNormRoPEAttention dan lapisan Linear karena masalah akurasi oleh @DomBrown di https://github.com/NVIDIA/TensorRT-LLM/pull/7616</li>
+<li>[Tidak ada] [infra] Mengabaikan kasus yang gagal pada 0910 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7676</li>
+<li>[Tidak ada] [infra] Sesuaikan pelabelan llm prompt untuk masalah bug oleh @karljang di https://github.com/NVIDIA/TensorRT-LLM/pull/7385</li>
+<li>[Tidak ada] [ci] pindahkan beberapa test case dari l40s ke a30 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7684</li>
+<li>[Tidak ada] [perbaiki] Perbaiki impor file header yang salah di dataType.h oleh @ Fan-Yunfan di https://github.com/NVIDIA/TensorRT-LLM/pull/7133</li>
+<li>[https://nvbugs/5498165] [memperbaiki] memperbaiki kesalahan izin untuk kunci file konfigurasi oleh @ chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7656</li>
+<li>[https://nvbugs/5513192][fix] Tambahkan param yang hilang untuk kv_cache_tran… oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7679</li>
+<li>[TRTLLM-1302] [feat] Topk logprob untuk TRT backend dan top1 logprob untuk PyT backend oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/6097</li>
+<li>[TRTLLM-7169][infra] Perbaiki pengujian multi-node Slurm yang menunjukkan &quot;Kirim Hasil Tes&quot; pada nama pengujian oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6856</li>
+<li>[TRTLLM-6791][infra] Tambahkan tanda centang untuk mengunggah nama panggung dan hindari menimpa file tar hasil tes oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6742</li>
+<li>[Tidak ada] [ci] Beberapa perbaikan untuk Slurm CI oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7689</li>
+<li>[Tidak ada] [ci] Tes keringanan untuk cabang utama 14/09 oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7698</li>
+<li>[Tidak ada] [feat] mendukung gpt-oss dengan cache fp8 kv oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7612</li>
+<li>[TRTLLM-6903][feat] Mendukung pra-pengisian terpotong untuk model multimodal oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/6843</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7682</li>
+<li>[Tidak ada] [chore] Aktifkan beberapa tes pekerja pasca proses untuk penyelesaian obrolan api oleh @ JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7602</li>
+<li>[TRTLLM-7279][test] tambahkan tes akurasi untuk deepseek-r1 dengan chunked_prefill oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7365</li>
+<li>[https://nvbugs/5467981] [memperbaiki] Perbaiki Qwen2.5-VL gagal dengan padding grafik cuda oleh @ DylanChen-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7122</li>
+<li>[Tidak ada] [tugas] memindahkan beberapa kasus dari pasca-penggabungan ke pra-penggabungan untuk mendeteksi kesalahan pada tahap awal oleh @HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7699</li>
+<li>[TRTLLM-7918] [feat] Mendukung penggunaan kembali kvcache untuk phi4mm oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7563</li>
+<li>[Tidak ada] [tes] tambahkan tes untuk min_tokens oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/7678</li>
+<li>[TRTLLM-7918][feat] Kembalikan &quot;Dukungan penggunaan kembali kvcache untuk phi4mm (#7563)&quot; oleh @Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7722</li>
+<li>[Tidak ada] [perbaiki] menggunakan waktu kedatangan di llmapi saat membuat LlmRequest di alur kerja pytorch oleh @zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7553</li>
+<li>[TRTLLM-7192] [feat] optimalkan MLA chunked prefill &amp;&amp; mendukung fp8 mla chunked prefill oleh @jmydurant di https://github.com/NVIDIA/TensorRT-LLM/pull/7477</li>
+<li>[Tidak ada] [ci] Tes keringanan untuk cabang utama 15/09 oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7709</li>
+<li>[Tidak ada] [feat] Eagle, gunakan norma postingan tersembunyi terakhir oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/7546</li>
+<li>[Tidak ada] [infra] AutoDeploy: pemilik kode untuk pengujian unit autodeploy oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/7743</li>
+<li>[TRTLLM-6668][feat] Aktifkan penjadwal tumpang tindih untuk decoding spesifikasi dua model oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7651</li>
+<li>[Tidak ada] [ci] pindahkan pengujian qwen3 dari GB200 ke B200 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7733</li>
+<li>[Tidak ada] [feat] mendukung dp perhatian untuk model padat qwen3 oleh @ Nekofish-L di https://github.com/NVIDIA/TensorRT-LLM/pull/7618</li>
+<li>[Tidak ada] [doc] Perbaiki tautan di dokumen oleh @ Shixiaowei02 di https://github.com/NVIDIA/TensorRT-LLM/pull/7713</li>
+<li>[TRTLLM-4629] [feat] Tambahkan dukungan perangkat CUDA13 dan sm103 oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/7568</li>
+<li>[TRTLLM-6295][test] Keluar sedini mungkin dan sebarkan status keluar dengan benar untuk pengujian multi-node oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7739</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7735</li>
+<li>[Tidak ada] [fix] Pastikan skala input kustom W4A8 tetap selaras di semua peringkat dengan @yilin-void di https://github.com/NVIDIA/TensorRT-LLM/pull/7614</li>
+<li>[Tidak ada] [tugas] Memperbaiki kesalahan saat menjalankan trtllm-bench tanpa grafik cuda. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/7725</li>
+<li>[Tidak ada] [doc] Bersihkan folder dokumen dan pindahkan dokumen lama ke dalam lega… oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7729</li>
+<li>[TRTLLM-6898] [feat] Tambahkan operasi linier DSL nvfp4 Lucu oleh @ limin2021 di https://github.com/NVIDIA/TensorRT-LLM/pull/7632</li>
+<li>[Tidak ada] [tugas] perubahan cherry pick pada skrip slurm dari <code>release/1.1.0rc2</code> oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/7750</li>
+<li>[https://nvbugs/5503529] [fix] Ubah test_llmapi_example_multilora untuk mendapatkan jalur adaptor dari baris cmd untuk menghindari pengunduhan dari HF oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7740</li>
+<li>[TRTLLM-7070] [feat] tambahkan tes benchmark layanan gpt-oss oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7638</li>
+<li>[Tidak ada] [memperbaiki] mengabaikan tes hang di main oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7720</li>
+<li>[https://nvbugs/5471106] [fix] Hapus keringanan oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7711</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7746</li>
+<li>Kembalikan &quot;[Tidak Ada] [feat] mendukung dp perhatian untuk model padat qwen3&quot; oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7765</li>
+<li>[TRTLLM-8044][refactor] Ganti nama data -&gt; cache untuk cacheTransceiver oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7659</li>
+<li>[Tidak ada] [tugas] AutoDeploy: penonaktifan transformasi dalam pipa oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/7736</li>
+<li>[Tidak ada] [chore] Hapus metode get_quant_scales yang tidak digunakan oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/7687</li>
+<li>[Tidak ada] [infra] tambahkan daftar izin nspect untuk rahasia positif palsu oleh @ yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/5797</li>
+<li>[TRTLLM-7398] [doc] Tambahkan dokumen untuk dukungan pengasinan cache KV oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7772</li>
+<li>[Tidak ada][infra] Perbarui daftar CI yang diizinkan 16-09-2025 oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/7773</li>
+<li>[Tidak ada] [infra] Tambahkan pipa malam untuk menghasilkan file kunci oleh @ yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/5798</li>
+<li>[https://nvbugs/5516666] [memperbaiki] perbaikan cherrypick pada masalah pemanasan grafik CUDA saat menggunakan decoding spekulatif oleh @ HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7737</li>
+<li>[Tidak ada] [waive] Abaikan tes oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7775</li>
+<li>[https://nvbugs/5489015] [memperbaiki] Dukungan komunikator terpecah di MNNVL semua mengurangi dan memperbaiki masalah pengikatan. oleh @ timlee0212 di https://github.com/NVIDIA/TensorRT-LLM/pull/7387</li>
+<li>[https://nvbugs/5488582] [fix] Cherry-pick 7495: Hindari kompilasi ulang Triton yang tidak terduga di DG Fused_moe oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7708</li>
+<li>[TRTLLM-6741] [feat] mengaktifkan LM tp untuk MTP, dalam perhatian dp case (cherry-pick #7128) oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/7571</li>
+<li>[Tidak ada] [tugas] AutoDeploy: pembersihan konfigurasi pengujian unit model oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/7742</li>
+<li>[Tidak ada] [ci] mengesampingkan test_llm_gemma_1gpu_summary_vswa oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7781</li>
+<li>[https://nvbugs/5517260] [fix] pindahkan impor modul scaffolding contrib ke subdirektori oleh @ dc3671 di https://github.com/NVIDIA/TensorRT-LLM/pull/7758</li>
+<li>[Tidak ada] [feat] tambahkan contoh pembongkaran host cache KV oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7767</li>
+<li>[https://nvbugs/5485325][fix] Cherry-pick #7373: memperbaiki masalah pemanasan grafik CUDA saat menggunakan decoding spekulatif oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/7734</li>
+<li>[Tidak ada] [ci] mengesampingkan test_llama_eagle3 [True-FLASHINFER-False-False-False-False-True] oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7788</li>
+<li>[Tidak ada] [chore] Hapus bug yang ditutup oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7697</li>
+<li>[Tidak ada] [tes] tambahkan model gpt oss untuk tes kinerja trtllm oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/7328</li>
+<li>[TRTLLM-7250] [memperbaiki] mengesampingkan pengujian blok oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7782</li>
+<li>[Tidak ada] [doc] memperbaiki header bagian dari contoh llm_kv_cache_offloading oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7795</li>
+<li>[TRTLLM-7410] [feat] Aktifkan penggunaan kembali cache KV dan potongan prefill untuk mistral3.1 oleh @ 2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/7628</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal pada 17/09 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7812</li>
+<li>[Tidak ada] [doc] Perbarui tautan Dokumentasi agar mengarah ke dokumen, bukan kode sumber dokumen, oleh @asrivas di https://github.com/NVIDIA/TensorRT-LLM/pull/6495</li>
+<li>[TRTLLM-5966] [feat] Helix: membuat penunjuk statistik softmax tersedia untuk perhatian gen oleh @MatthiasKohl di https://github.com/NVIDIA/TensorRT-LLM/pull/6865</li>
+<li>[https://nvbugs/5516661] [memperbaiki] Jatuhkan kasus pengabaian 5516661 oleh @yunruis di https://github.com/NVIDIA/TensorRT-LLM/pull/7791</li>
+<li>[https://nvbugs/5508536][fix] Kembalikan #7041: Pindahkan stop_criteria ke sample_async (#7041) oleh @netanel-haber di https://github.com/NVIDIA/TensorRT-LLM/pull/7796</li>
+<li>[#7308] [feat] AutoDeploy: mode transformator tanpa grafik untuk HF oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/7635</li>
+<li>[Tidak ada] [ci] pulihkan daftar yang tidak dapat dilepas oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/7802</li>
+<li>[Tidak ada] [memperbaiki] Lakukan penghitungan ubin_tokens_dim tepat sebelum peluncuran kernel. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7529</li>
+<li>[Tidak ada] [chore] Versi tambahan untuk 1.1.0rc6 oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7824</li>
+<li>[https://nvbugs/5519544] [memperbaiki] memperbaiki ekspresi yang tidak valid untuk menonaktifkan pa… oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7806</li>
+<li>[TRTLLM-8070] [tes] tambahkan kasus logit generasi untuk llama3 oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7759</li>
+<li>[https://nvbugs/5523080] [memperbaiki] Perbaiki indeks batch di tensor perangkat dengan @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7803</li>
+<li>[Tidak ada] [feat] Cherry-pick DeepGEMM terkait komitmen dari rilis/1.1.0rc2 oleh @Barry-Delaney di https://github.com/NVIDIA/TensorRT-LLM/pull/7716</li>
+<li>[Tidak ada] [perbaiki] Perbaiki masalah CI untuk pemasangan dsl pkg oleh @ limin2021 di https://github.com/NVIDIA/TensorRT-LLM/pull/7784</li>
+<li>[https://nvbugs/5508890] [memperbaiki] gen. pembersihan hasil saat menggunakan PostprocWorker oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/7771</li>
+<li>[Tidak ada] [infra] perbarui daftar izin ci 2025/09/17 oleh @ yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/7816</li>
+<li>[Tidak ada] [chore] Hapus konfigurasi eksekutor di create_py_executor oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7599</li>
+<li>[TRTLLM-7250][fix] Tambahkan kasus yang gagal ke waives.txt oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7801</li>
+<li>[https://nvbugs/5519530] [memperbaiki] Perbaiki tes gptoss 2-gpu oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/7819</li>
+<li>[TRTLLM-6577] [feat] Mendukung nano_v2_vlm di backend pytorch oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7207</li>
+<li>[Tidak ada] [fix] Tambahkan informasi TP dalam pemuatan skala berat di WeightOnlyQuantLinearMethod oleh @stnie di https://github.com/NVIDIA/TensorRT-LLM/pull/7732</li>
+<li>[TRTLLM-7250][fix] Tambahkan kasus yang gagal ke waives.txt oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7807</li>
+<li>[TRTLLM-7918] [feat] Mendukung penggunaan kembali kvcache dan prefill chunk untuk phi4mm oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7723</li>
+<li>[https://nvbugs/5519462] [memperbaiki] lewati tes deepseek di preHopper oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7817</li>
+<li>[Tidak ada] [tugas] menghapus fmha_cubin.h yang dihasilkan dari pohon sumber oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7836</li>
+<li>[Tidak ada] [perbaiki] Kembalikan &quot;Kembalikan&quot; [Tidak ada] [feat] mendukung dp perhatian untuk model padat qwen3&quot; &quot; oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/7780</li>
+<li>[TRTLLM-6898] [feat] Tambahkan swapab, tileN64, dukungan sinkronisasi cga untuk permata dsl nvfp4 lucu oleh @ limin2021 di https://github.com/NVIDIA/TensorRT-LLM/pull/7764</li>
+<li>[Tidak ada] [doc] Pembaruan panduan penerapan Cherry-pick dari cabang 1.1.0rc2 ke cabang utama oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/7774</li>
+<li>[TRTLLM-6746] [feat] Aktifkan spesifikasi dua model untuk MTP Eagle oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/7001</li>
+<li>[Tidak ada] [ci] setel TORCHINDUCTOR_COMPILE_THREADS dengan benar oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7800</li>
+<li>[https://nvbugs/5522851][fix] Perbaiki logika untuk memperbarui kv_lens_cuda oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7790</li>
+<li>[TRTLLM-6994][feat] Integrasi MLA Konteks FP8 (Cherry-pick https://github.com/NVIDIA/TensorRT-LLM/pull/6059 dari rilis/1.1.0rc2) oleh @yuxianq di https://github.com/NVIDIA/TensorRT-LLM/pull/7610</li>
+<li>[TRTLLM-6286] [feat] Perbarui CUTLASS ke 4.2 dan aktifkan permata grup SM103 oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/7832</li>
+<li>[Tidak ada] [perbaiki] dapatkan IP Lokal dengan menghubungkan jarak jauh dengan @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7719</li>
+<li>[TRTLLM-7183][test] Masalah model perbaikan fitur untuk penayangan disagg oleh @fredricz-20070104 di https://github.com/NVIDIA/TensorRT-LLM/pull/7785</li>
+<li>[https://nvbugs/5481434] [feat] perbaikan cherry-pick untuk menggunakan kembali segmen memori pytorch yang ditempati oleh cudagraph oleh @ HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7747</li>
+<li>[Tidak ada] [tes] tambahkan model deepseek r1/v3 dengan kasus prefill yang dipotong oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/7124</li>
+<li>[Tidak ada] pesan kesalahan polesan [tugas] di cute_dsl_utils.py oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7852</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki load_model_on_cpu di qwen/convert_checkpoint.py oleh @lkm2835 di https://github.com/NVIDIA/TensorRT-LLM/pull/2382</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal pasca-penggabungan oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7859</li>
+<li>[Tidak ada] [ci] Abaikan bug pengujian dtype otomatis llama3 di https://nvbugs/5527956. oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7853</li>
+<li>[Tidak ada] [tes] Tambahkan tolok ukur akurasi dalam stress test oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7561</li>
+<li>[Tidak ada] [tugas] menghapus casing cli untuk rtx6k oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/7833</li>
+<li>[Tidak ada] [feat] Mendukung EPLB di Qwen3 MoE oleh @ lucifer1004 di https://github.com/NVIDIA/TensorRT-LLM/pull/7443</li>
+<li>[Tidak ada] [chore] Tambahkan kasus yang gagal ke waives.txt oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7841</li>
+<li>[https://nvbugs/5503440] [memperbaiki] Memperbaiki potensi hang karena jenis soket dan protokol ZMQ yang salah untuk pekerja_init_status_queue oleh @lancelly di https://github.com/NVIDIA/TensorRT-LLM/pull/7646</li>
+<li>[Tidak Ada] [doc] Blog teknologi: Menggabungkan Decoding Terpandu dan Decoding Spekulatif: Membuat CPU dan GPU Bekerja Sama dengan Mulus oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7864</li>
+<li>[https://nvbugs/5522332] [memperbaiki] Pin versi numpy untuk Gemma. (pilih ceri https://github.com/NVIDIA/TensorRT-LLM/pull/7783) oleh @yuxianq di https://github.com/NVIDIA/TensorRT-LLM/pull/7797</li>
+<li>[TRTLLM-5966] [feat] Helix: tambahkan id posisi khusus ke kernel MLA oleh @MatthiasKohl di https://github.com/NVIDIA/TensorRT-LLM/pull/6904</li>
+<li>[https://nvbugs/5471108] [chore] Tes acc disagg yang tidak dapat dibatalkan oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/7686</li>
+<li>[https://nvbugs/5522462] [memperbaiki] Memperbaiki akses memori ilegal pramuka FP8 oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7845</li>
+<li>[#7704][chore] Aktifkan MathJax untuk memperbaiki rumus dalam dokumentasi oleh @karljang di https://github.com/NVIDIA/TensorRT-LLM/pull/7744</li>
+<li>[TRTLLM-6342][feat] Dukungan untuk sharding sebagian dari pabrik oleh @greg-kwasniewski1 di https://github.com/NVIDIA/TensorRT-LLM/pull/7393</li>
+<li>[https://nvbugs/5520490] [perbaiki] Perbaiki kegagalan pengujian yang terputus-putus dengan menghindari pengambilan data web eksternal oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7879</li>
+<li>[Tidak ada] [doc] Perbarui blog teknologi12 oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7884</li>
+<li>[TRTLLM-7731][feat] Transmisi cache KV disagg dengan CP di sisi gen oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7624</li>
+<li>[TRTLLM-8188] [chore] refactor GenerationExecutorWorker dengan WorkerBase untuk penggunaan kembali kode yang lebih baik oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/7840</li>
+<li>[https://nvbugs/5517404] [memperbaiki] Gunakan grafik cuda yang benar untuk spesifikasi dinamis Desember oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7728</li>
+<li>[TRTLLM-6286] [perf] Tambahkan jadwal epilog NoSmem dan bentuk cluster dinamis untuk permata grup sm10x oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/7757</li>
+<li>[TRTLLM-7008][fix] cherrypick ke main Tambahkan penghapusan memori bersama otomatis jika sudah ada oleh @dongxuy04 di https://github.com/NVIDIA/TensorRT-LLM/pull/7727</li>
+<li>[Tidak ada] [memperbaiki] Nonaktifkan torch.compile untuk CapturableGuidedDecoder oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7871</li>
+<li>[Tidak ada] [perbaiki] cherrypick ke main: Perbaiki kemungkinan siaran mpi dan kumpulkan masalah pada objek besar oleh @ dongxuy04 di https://github.com/NVIDIA/TensorRT-LLM/pull/7854</li>
+<li>[https://nvbugs/5512556] [unwaive] Tes DeepSeek PP yang tidak dapat diabaikan oleh @peaceh-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7828</li>
+<li>[https://nvbugs/5513423] [memperbaiki] Hormati min_tokens dengan benar di Alur Kerja PyTorch oleh @stnie di https://github.com/NVIDIA/TensorRT-LLM/pull/7808</li>
+<li>[Tidak ada] [perbaiki] Perbaiki DeepGEMM yang dilakukan oleh @ Barry-Delaney di https://github.com/NVIDIA/TensorRT-LLM/pull/7875</li>
+<li>[Tidak ada] [chore] Integrasi massal rilis/1.0 - ke-5 oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7640</li>
+<li>[TRTLLM-7070] [feat] tambahkan tes prefill potongan gpt-oss oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7779</li>
+<li>[Tidak ada] [infra] Mengabaikan kasus yang gagal di main oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7901</li>
+<li>[TRTLLM-7989][infra] Bundel lib UCX dan NIXL dalam paket TRTLLM python oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7766</li>
+<li>[https://nvbugs/5525849] [fix] Cherry-pick untuk memperbaiki ketidakcocokan max seq len antara kv cache manager dan permintaan dummy oleh @ HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7855</li>
+<li>[TRTLLM-7385][feat] Optimalkan kinerja Qwen2/2.5-VL oleh @yechank-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/7250</li>
+<li>[Tidak ada] [infra] Lewati tes yang gagal untuk nvbugs 5532023 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7905</li>
+<li>[https://nvbugs/5351244][memperbaiki] CHERRY-PICK test_mpi_session (#7501) oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/7900</li>
+<li>[Tidak ada] [tugas] Tingkatkan trafo ke 4.56.0 oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7523</li>
+<li>[https://nvbugs/5477359] [fix] Menghapus keringanan tes oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/7877</li>
+<li>[https://nvbugs/5516665] [memperbaiki] Memperbaiki kesalahan impl palsu CUTLASS moe oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7714</li>
+<li>[Tidak ada] [feat] Aktifkan run_post_quant_allgather untuk backend TRTLLM MoE oleh @ChristinaZ di https://github.com/NVIDIA/TensorRT-LLM/pull/6794</li>
+<li>[https://nvbugs/5504086] [memperbaiki] Memperbaiki MTP vanilla oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7904</li>
+<li>[TRTLLM-7831][feat] Cherry-pick dari #7423 Mendukung fp8 block wide ep cherry pick oleh @xxi-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7712</li>
+<li>[TRTLLM-8209][feat] Mendukung tag struktural baru API (meningkatkan XGrammar ke 0.1.25) oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7893</li>
+<li>[https://nvbugs/5522847] [fix] Nonaktifkan GC di server disagg dan client oleh @yuantailing di https://github.com/NVIDIA/TensorRT-LLM/pull/7858</li>
+<li>[Tidak ada] [feat] Tambahkan dukungan model Tencent HunYuanDenseV1 oleh @sorenwu di https://github.com/NVIDIA/TensorRT-LLM/pull/7081</li>
+<li>[TRTLLM-7328][feat] Dukungan Disagg E-PD melalui llmapi (3/N) oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/7577</li>
+<li>[Tidak ada] [opt] Tambahkan batch menunggu saat menjadwalkan oleh @yunruis di https://github.com/NVIDIA/TensorRT-LLM/pull/7416</li>
+<li>[https://nvbugs/5355128] [memperbaiki] Tambahkan intrinsik wgmma yang hilang untuk starcoder oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7643</li>
+<li>[Tidak ada] [fix] Baca eos_token_id dari generation_config untuk kimi_k2 oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7120</li>
+<li>[Tidak ada] [perbaiki] Perbaiki dan tambahkan pengujian untuk backend TRTLLM MoE oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7755</li>
+<li>[Tidak ada] [tes] ganti nama llm_perf_full menjadi llm_perf_core dan tambahkan kasus yang hilang oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/7899</li>
+<li>[Tidak ada] [memperbaiki] CHERRY-PICK trtllm-serve yaml memuat (#7551) oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/7897</li>
+<li>[https://nvbugs/5367180] [memperbaiki] Memperbaiki impor xgrammar sebelum memuat biner tensorrt_llm oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7906</li>
+<li>[Tidak ada] [perbaikan] memperbaiki bug dengan kernel trtllm-gen + perhatian tenggelam oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7919</li>
+<li>[https://nvbugs/5532023] [memperbaiki] eksekutor dengan pernyataan bug oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/7895</li>
+<li>[Tidak ada] [perbaiki] Tambahkan kembali impor untuk allgather yang salah dihapus. oleh @ChristinaZ di https://github.com/NVIDIA/TensorRT-LLM/pull/7920</li>
+<li>[Tidak ada] [chore] Perbarui skrip benchmark oleh @zerollzeng di https://github.com/NVIDIA/TensorRT-LLM/pull/7860</li>
+<li>[Tidak Ada] [memperbaiki] Tetapkan [] ke req.py_draft_tokens alih-alih Tidak Ada saat dekode spesifikasi dinonaktifkan oleh @zheyuf di https://github.com/NVIDIA/TensorRT-LLM/pull/7511</li>
+<li>[Tidak ada] [tes] Abaikan tes OOM intermiten lainnya oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7930</li>
+<li>[Tidak ada] [feat] Gunakan daftar alih-alih tensor obor untuk token baru dalam permintaan pembaruan oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/7730</li>
+<li>[Tidak ada] [feat] Aktifkan gpt oss di DGX H100. oleh @Tracin di https://github.com/NVIDIA/TensorRT-LLM/pull/6775</li>
+<li>[TRTLLM-7292][feat] Mendukung tokenizer multi-utas untuk trtllm-serve (cherry-pick) oleh @nv-yilinf di https://github.com/NVIDIA/TensorRT-LLM/pull/7776</li>
+<li>[TRTLLM-6549] [memperbaiki] menambahkan output waktu cache kv kembali oleh @ zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7798</li>
+<li>[Tidak ada] [feat] mendukung JIT mha.cu untuk SPEC_DEC saat runtime oleh @jhaotingc di https://github.com/NVIDIA/TensorRT-LLM/pull/6078</li>
+<li>[TRTLLM-7728][feat] pengambilan sampel batch berdasarkan strategi (menggantikan aktifkan_mixed_sampler, lih. TRTLLM-7156) oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/7294</li>
+<li>[TRTLLM-7182][test] tambahkan pengujian multi-node untuk penayangan disagg oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/7470</li>
+<li>[TRTLLM-7015] [feat] Aktifkan <code>prompt_logprobs</code> di backend pytorch oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/7580</li>
+<li>[https://nvbugs/5528405][fix] Siapkan draft_tokens sebelum menjadwalkan oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7903</li>
+<li>[https://nvbugs/5477404][chore] membatalkan pelepasan test_disaggregated_single_gpu.py::test_disaggregated_llama_context_capacity oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/7857</li>
+<li>[Tidak ada] [memperbaiki] menyempurnakan penanganan opsi <code>backend</code> untuk perintah oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/7829</li>
+<li>[#7692][fix] mengenali RequestError sebagai kesalahan per permintaan di pengendali latar belakang oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/7726</li>
+<li>[Tidak ada] [tugas] Membuat sampler tipe beta. oleh @dcampora di https://github.com/NVIDIA/TensorRT-LLM/pull/7934</li>
+<li>[TRTLLM-6341] [fitur] Mendukung cache SWA KV oleh @eopXD di https://github.com/NVIDIA/TensorRT-LLM/pull/6768</li>
+<li>[https://nvbugs/5532225] [memperbaiki] MoE menggunakan ruang kerja yang bergantung pada aliran oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/7940</li>
+<li>[Tidak ada] [infra] Lewati tes yang gagal untuk nvbugs 5537738 oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7946</li>
+<li>[Tidak ada] [tugas] menghapus kubin untuk kasus ci oleh @ qsang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7902</li>
+<li>[Tidak ada] [chore] perbarui kasus prefill yang dipotong oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7921</li>
+<li>[Tidak ada] [feat] Kembalikan logprob teratas di backend obor oleh @dcaox di https://github.com/NVIDIA/TensorRT-LLM/pull/7756</li>
+<li>[Tidak ada] [ci] mengoptimalkan kasus uji dgx b200 oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7948</li>
+<li>[Tidak ada] [tugas] Memulihkan instalasi pkg cutlass-dsl dan pengujian op dsl. oleh @ limin2021 di https://github.com/NVIDIA/TensorRT-LLM/pull/7945</li>
+<li>[https://nvbugs/5521799] [memperbaiki] Memangkas pesan harmoni yang dibuat secara salah oleh @ JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7849</li>
+<li>[https://nvbugs/5532248] [memperbaiki] Memperbaiki Fused_moe OOM oleh @ HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7931</li>
+<li>[Tidak ada] [test] Perbarui llm_models_root untuk meningkatkan penanganan jalur pada lingkungan BareMetal oleh @yufeiwu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7876</li>
+<li>[Tidak ada] [ci] menghapus kasus uji duplikat oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7956</li>
+<li>[Tidak ada] [tugas] tambahkan test_w4_1gpu [True-True-cutlass-fp8] &amp; TestKimiK2::test_fp8_blocks… oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7944</li>
+<li>[TRTLLM-5235] [feat] Aktifkan tata bahasa regex dan EBNF di trtllm-serve oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7925</li>
+<li>[Tidak ada] [feat] tambahkan model seed-oss oleh @Nekofish-L di https://github.com/NVIDIA/TensorRT-LLM/pull/7496</li>
+<li>[Tidak ada] [ci] Abaikan beberapa kegagalan intermiten oleh @ HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/7955</li>
+<li>[Tidak ada] [memperbaiki] kubin trtllm-gen yang dikompilasi dengan lengkungan yang salah. oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7953</li>
+<li>[Tidak ada] [tugas] skrip pembangunan pembersihan oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/7865</li>
+<li>[#7675][feat] CapturedGraph untuk mendukung max_batch_size &gt; max(cuda_graph_batch_sizes) oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/7888</li>
+<li>[Tidak ada] [memperbaiki] memperbaiki get_iteration_stats IndexError oleh @macrocell di https://github.com/NVIDIA/TensorRT-LLM/pull/7216</li>
+<li>[Tidak ada] [memperbaiki] Memperbaiki format dummy load untuk DeepSeek. oleh @yuxianq di https://github.com/NVIDIA/TensorRT-LLM/pull/7874</li>
+<li>[TRTLLM-7399][test] Tambahkan kasus uji DS-R1/Qwen3 untuk RTX 6000 oleh @pamelap-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/7662</li>
+<li>[https://nvbugs/5473781] [memperbaiki] Perbaiki llama 4 FP8 untuk PP&gt; 1 oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/7220</li>
+<li>[Tidak ada] [bug] Perbaiki versi transformator untuk backend Triton oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7964</li>
+<li>[OMNIML-2336][feat] Tambahkan kernel moe NVFP4 x FP8 oleh @sychen52 di https://github.com/NVIDIA/TensorRT-LLM/pull/7821</li>
+<li>[Tidak ada] [perbaiki] Kembalikan &quot;[Tidak Ada] [feat] Kembalikan logprob topk di backend obor (#7756)&quot; oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7969</li>
+<li>[Tidak ada] [chore] Validasi kombinasi fitur oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/7630</li>
+<li>[https://nvbugs/5456485] [bug] tes triton yang tidak dapat dilepaskan oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/7966</li>
+<li>[Tidak ada] [feat] DeepEP LL fp8 dikirim / digabungkan oleh @ yilin-void di https://github.com/NVIDIA/TensorRT-LLM/pull/7927</li>
+<li>[Tidak ada] [chore] Perbarui dokumentasi trtllm-bench tentang pengaturan cache FP8 KV oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/7885</li>
+<li>[Tidak ada] [chroe] Perbarui versi cuda dan tensorrt di ikon beranda. oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/7963</li>
+<li>[TRTLLM-6541][test] Tambahkan kasus uji kinerja NIM oleh @fredricz-20070104 di https://github.com/NVIDIA/TensorRT-LLM/pull/7924</li>
+<li>[Tidak ada] [doc] blog teknologi scaffolding bagian pertama oleh @WeiHaocheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7835</li>
+<li>[TRTLLM-7758] [feat] Optimalkan inferensi modalitas gambar phi4-mm oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/7918</li>
+<li>[Tidak ada] [infra] Batalkan beberapa tes karena pengembang sudah memiliki PR untuk mengumpulkan info lebih lanjut oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/7984</li>
+<li>[Tidak Ada] [perf] Perbaiki taktik penyortiran di TrtllmGenBatchedGemmRunner::getValidConfigIndices oleh @jinyangyuan-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/7419</li>
+<li>[https://nvbugs/5536141][memperbaiki] fix_disagg_single_gpu_test oleh @chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7990</li>
+<li>[https://nvbugs/4955671] [memperbaiki] perbarui daftar pengujian oleh @ xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7980</li>
+<li>[Tidak ada] [chore] Integrasi massal rilis/1.0 - ke-6 oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/7928</li>
+<li>[Tidak ada] [chore] Hapus nama pengembang di komentar oleh @eopXD di https://github.com/NVIDIA/TensorRT-LLM/pull/7981</li>
+<li>[Tidak ada] [chore] santaikan batasan versi di fastapi oleh @PeganovAnton di https://github.com/NVIDIA/TensorRT-LLM/pull/7935</li>
+<li>[TRTLLM-5966] [feat] Helix: tambahkan alltoall op oleh @MatthiasKohl di https://github.com/NVIDIA/TensorRT-LLM/pull/6815</li>
+<li>[Tidak ada] [perbaiki] memperbaiki bug di wideEp gunakan DeepEP dengan num_chunks &gt; 1 oleh @xxi-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7954</li>
+<li>[Tidak ada] [doc] Tambahkan ucapan terima kasih di blog teknologi scaffolding oleh @WeiHaocheng di https://github.com/NVIDIA/TensorRT-LLM/pull/7983</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal pada 25/09 utama oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8001</li>
+<li>[TRTLLM-8533][tugas] mengekstrak bobot yang memuat logika terkait ke pemuat model oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/7579</li>
+<li>[https://nvbugs/5525951] [fix] Klarifikasi bahwa PP tidak didukung untuk GPTOSS oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/7911</li>
+<li>[Tidak ada] [chore] Beberapa pembersihan untuk dependensi CUDA 13.0 oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/7979</li>
+<li>[TRTLLM-7999][infra] Tambahkan pengujian GPU tunggal B300/GB300 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7951</li>
+<li>[Tidak ada] [infra] Perbaiki pesan kegagalan untuk rangkaian pengujian akurasi oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/7994</li>
+<li>[#6102][fix] mendukung instalasi python non-sistem oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/7763</li>
+<li>[Tidak ada] [ci] Abaikan test_mm_encoder_standalone.py::test_multi_request_batch_chat[llava-v1.6-mistral-7b-hf] oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/8010</li>
+<li>[Tidak ada] [feat] Optimalkan transfer cache kv TEP oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7613</li>
+<li>[TRTLLM-7330] [feat] Dukungan grafik cuda Eagle3 untuk inferensi model draf pertama oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/7363</li>
+<li>[Tidak ada] [chore] Bump versi ke 1.1.0 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/7942</li>
+<li>[Tidak ada] [doc] Perbaiki ikhtisar kinerja.md dan perbaiki tautan kesalahan di per… oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/8036</li>
+<li>[Tidak ada] [perbaiki] Perbaiki status pra-pengisian potongan permintaan draf oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/8067</li>
+<li>[https://nvbugs/5548098] [memperbaiki] Memperbaiki pengujian unit yang tidak stabil untuk dekode spesifikasi dinamis oleh @zheyuf di https://github.com/NVIDIA/TensorRT-LLM/pull/8078</li>
+<li>[Tidak ada] [ci] Abaikan pengujian yang gagal pada rilis/1.1 oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8088</li>
+<li>[https://nvbugs/5451280][fix] Kurangi masalah pecahan memori dengan cara pemanasan… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/7999</li>
+<li>[https://nvbugs/5541494] [memperbaiki] Memperbaiki kernel sm100f/103a yang hilang dan menambahkan tes oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/8098</li>
+<li>[https://nvbugs/5550283] [memperbaiki] pembaruan ke MoE API terbaru oleh @ xxi-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8169</li>
+<li>[https://nvbugs/5536131] [memperbaiki] Memperbaiki masalah akses ilegal ketika skala tidak disediakan di Llama3/4. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7960</li>
+<li>[Tidak ada] [chore] Abaikan pengujian yang gagal pada rilis/1.1 pasca penggabungan oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8185</li>
+<li>[https://nvbugs/5550283] [memperbaiki] perbarui kasus uji untuk memanggil kuantisasi pos secara eksplisit karena pemfaktoran ulang kode oleh @ xxi-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8188</li>
+<li>[Tidak ada] [memperbaiki] cherry-pick !8217 pin flashinfer-python versi (#8217) oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8252</li>
+<li>[https://nvbugs/5538098] [fix] Memeriksa koneksi ke server dll di unit test oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/8269</li>
+<li>[https://nvbugs/5532023] [memperbaiki] pengujian GenerationExecutor yang tidak dapat diabaikan oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/8251</li>
+<li>[https://nvbugs/5565590] [memperbaiki] test_request_perf_metrics_draft oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/8257</li>
+<li>[Tidak ada] [infra] Hapus kode WAR untuk node GH200 oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8267</li>
+<li>[Tidak ada] [infra] Perbarui dan abaikan tes yang gagal untuk cabang rilis oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8291</li>
+<li>[Tidak ada] [chore] Tes pengabaian yang gagal pada CI pra-penggabungan oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8295</li>
+<li>[Tidak ada] [chore] Batasan pembaruan untuk rilis oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8211</li>
+<li>[TRTLLM-8246][test] tambahkan kasus kvcache+chunked_prefil multimodal ke daftar pengujian QA oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8212</li>
+<li>[https://nvbugs/5522746] [memperbaiki] pengujian yang tidak dapat diabaikan yang disebabkan oleh masalah node setelah reboot oleh @lancelly di https://github.com/NVIDIA/TensorRT-LLM/pull/8268</li>
+<li>[Tidak ada] [chore] Perbarui konfigurasi pengujian untuk rilis oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8224</li>
+<li>[https://nvbugs/5547434] [memperbaiki] Memperbaiki kesalahan Qwen2.5-VL device_path oleh @yechank-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/8057</li>
+<li>[https://nvbugs/5550722] [memperbaiki] Memperbaiki pemuatan gambar oleh @yechank-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/8093</li>
+<li>[https://nvbugs/5532789] [doc] Tambahkan dokumen tentang CUDA 12.9 oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/8192</li>
+<li>[https://nvbugs/5546202] [memperbaiki] Memperbaiki bug bersamaan untuk transceiver cache NIXL oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/8147</li>
+<li>[https://nvbugs/5563653] [infra] mengurangi lapisan gambar docker oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8250</li>
+<li>[https://nvbugs/5568951] [memperbaiki] Perbaiki tes disagg decoding terpandu oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/8311</li>
+<li>[https://nvbugs/5534837] [memperbaiki] Perbaiki pemisahan cache KV pada konteks panjang oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/8247</li>
+<li>[https://nvbugs/5565530] [memperbaiki] Tes yang tidak dapat diabaikan oleh @ 2ez4bz di https://github.com/NVIDIA/TensorRT-LLM/pull/8273</li>
+<li>[https://nvbugs/5470769] [chore] tes yang tidak dapat diabaikan untuk PR7338 oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/8258</li>
+<li>[Tidak ada] [infra] perbaikan numexpr cherry pick akan dirilis/1.1 oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/8333</li>
+<li>[https://nvbugs/5543770] [memperbaiki] Pembaruan ke Cutlass v4.2.1 oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8055</li>
+<li>[https://nvbugs/5465642] [fix] Tingkatkan waktu tunggu server untuk menunggu pemuatan beban sebesar @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/8297</li>
+<li>[https://nvbugs/5550671] [memperbaiki] memperbaiki kegagalan pengujian multinode yang menyajikan penonaktifan oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/8307</li>
+<li>[https://nvbugs/5537878] [fix] Cadangan slot tambahan untuk padded batch … oleh @ ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8231</li>
+<li>[https://nvbugs/5574556] [memperbaiki] memperbaiki bug Qwen3_235B_A22B::test_fp8 CI oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/8351</li>
+<li>[https://nvbugs/5565541] [memperbaiki] Tambahkan ambang batas waktu untuk pengujian FHMA H100 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/8354</li>
+<li>[https://nvbugs/5537348] [memperbaiki] Gunakan indeks tensor perangkat untuk MTP oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8062</li>
+<li>[https://nvbugs/5565565] [memperbaiki] fp8 wideep mendukung sm103 oleh @ VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/8228</li>
+<li>[TRTLLM-8113][test] Tambahkan tes e2e alur kerja pytorch dengan pp diaktifkan oleh @StanleySun639 di https://github.com/NVIDIA/TensorRT-LLM/pull/8357</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal dalam rilis pasca-penggabungan 15/10 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8386</li>
+<li>[Tidak ada] [chore] Perbarui daftar tes nim oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8356</li>
+<li>[https://nvbugs/5521949] [memperbaiki] Perbarui model FP8 dengan tes BF16 LoRA, perbaiki test_bielik_11b_v2_2_instruct_multi_lora oleh @amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8324</li>
+<li>[https://nvbugs/5510879] [perbaiki] Perbaiki aliran pytorch &amp; TRT-python yang menyatu dengan modul adaptor LoRA yang beratnya dibagi dengan TP&gt; 1 oleh @ amitz-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8313</li>
+<li>Perbaikan [https://nvbugs/5552889] [fix]: Mencegah batch kosong saat menggunakan DP perhatian dengan disagg oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/8372</li>
+<li>[https://nvbugs/5545522] [memperbaiki] memindahkan PREEXIT di kernel UB untuk memperbaiki masalah akurasi oleh @ dc3671 di https://github.com/NVIDIA/TensorRT-LLM/pull/8318</li>
+<li>[https://nvbugs/5534705] [memperbaiki] Lewati pengambilan grafik CUDA yang tidak perlu (#8… oleh @ziyixiong-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8344</li>
+<li>[TRTLLM-8129] [feat] Penyetelan allreduce dan revisi skrip benchmark oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/7870</li>
+<li>[Tidak ada] [test] cherry-pick: tambahkan test-model-suites dalam integrasi conftest.py oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/8388</li>
+<li>[Tidak ada] [bug] Setel NCCL_GRAPH_REGISTER ke false untuk menghindari hang oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/8409</li>
+<li>[https://nvbugs/5437384] [tes] perbaiki trtllm-llmapi-luncurkan multi tes dengan peluncuran tunggal oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/8397</li>
+<li>[Tidak ada] [chore] Hapus keluaran log duplikat di test_perf.py oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/8418</li>
+<li>[https://nvbugs/5565565] [fix] Hapus pengabaian oleh @ VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/8450</li>
+<li>[https://nvbugs/5524714] [memperbaiki] Memperbaiki TP sharding timbangan berat QKV yang menyatu di W4A16 AWQ oleh @danielafrimi di https://github.com/NVIDIA/TensorRT-LLM/pull/8432</li>
+<li>[TRTLLM-8580][test] simpan laporan runtime secara berkala (#8312) oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8455</li>
+<li>[https://nvbugs/5516666] [fix] pilih PR 8130 untuk melepaskan Qwen3 CI oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/8444</li>
+<li>[https://nvbugs/5501820][fix] Tambahkan persyaratan untuk versi numba-cuda ke korupsi mem WAR (#7992) oleh @pengbowang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8414</li>
+<li>[https://nvbugs/5569081] [memperbaiki] Tingkatkan fmha_v2. (pilihan ceri dari https://github.com/NVIDIA/TensorRT-LLM/pull/8364) oleh @yuxianq di https://github.com/NVIDIA/TensorRT-LLM/pull/8499</li>
+<li>[Tidak ada] [infra] Abaikan tes untuk rilis 1021 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8522</li>
+<li>[TRTLLM-8650] [memperbaiki] validasi permintaan pencarian berkas oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/8433</li>
+<li>[https://nvbugs/5569713] [fix] Nonaktifkan fp8 deep gemm untuk EXAONE-4.0-32B-FP8 oleh @ JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8429</li>
+<li>[https://nvbugs/5515753][ci] Tambahkan bendera NCCL_DEBUG=INFO untuk mengumpulkan lebih banyak… oleh @SimengLiu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8440</li>
+<li>[https://nvbugs/5504095] [memperbaiki] kasus test_user_specify_workspace yang tidak dapat diabaikan. oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/8316</li>
+<li>[https://nvbugs/5546510] [memperbaiki] Pindahkan torch.cuda.Stream keluar dari torch com… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8494</li>
+<li>[https://nvbugs/5565549] [memperbaiki] membatalkan pelepasan test_disaggregated_spec_dec_bat… oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8500</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal untuk rilis 22/10 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8574</li>
+<li>[https://nvbugs/5575829] [memperbaiki] Tes gpt-oss yang tidak dapat diabaikan oleh @ LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/8576</li>
+<li>[https://nvbugs/5488576] [memperbaiki] Menyebarkan flag konfigurasidisable_finalize_fusion di backend WIDEEP MoE (cherry-pick #8141) oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/8566</li>
+<li>[https://nvbugs/5569754] [memperbaiki] trtllm llmapi konflik port peluncuran oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/8582</li>
+<li>[https://nvbugs/5582277] [memperbaiki] pengerjaan ulang DisaggPPTerminationHandler untuk memperbaiki masalah hang oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/8519</li>
+<li>[https://nvbugs/5568961] [memperbaiki] Memperbaiki konflik penggabungan (cherrypick dari PR 8365) oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/8553</li>
+<li>[https://nvbugs/5549081] [memperbaiki] Memperbaiki penetapan id perangkat untuk beberapa visio… oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/8552</li>
+<li>[TRTLLM-8785] [memperbaiki] membuat output_dir sebelum pengujian dimulai (cherry-pick #8518) oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8575</li>
+<li>[Tidak ada] [infra] Nonaktifkan tahapan rtxpro6000 karena node akan offline sementara oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8616</li>
+<li>[https://nvbugs/5575902][fix] setel max_batch_size=1 untuk menstabilkan hasil pengujian akurasi oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/8609</li>
+<li>[https://nvbugs/5576192] [memperbaiki] Membatalkan pengujian untuk test_weight_only_quant_gemm. oleh @zheyuf di https://github.com/NVIDIA/TensorRT-LLM/pull/8546</li>
+<li>[https://nvbugs/5608461] [memperbaiki] mengecualikan InductorSubproc dari pemeriksaan kebocoran thread oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/8624</li>
+<li>[https://nvbugs/5541145] [fix] Hapus test case DeepSeekR1 dari H20 untuk mencegah OOM oleh @jieli-matrix di https://github.com/NVIDIA/TensorRT-LLM/pull/8610</li>
+<li>[Tidak ada] [chore] Nonaktifkan tahapan GB300 di cabang rilis karena node akan offline sementara oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/8645</li>
+<li>[https://nvbugs/5587456][fix] Hapus kasus uji multimodal menggunakan backend TRT oleh @jieli-matrix di https://github.com/NVIDIA/TensorRT-LLM/pull/8611</li>
+<li>[Tidak ada] [tes] Bersihkan cache untuk kasus tertentu yang mudah digantung oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8619</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal untuk rilis 24/10 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8656</li>
+<li>[Tidak ada] [dokumen] Perbarui deskripsi pendek/panjang roda Python oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/8485</li>
+<li>[https://nvbugs/5597647] [memperbaiki] Memperbaiki masalah akurasi MNNVL Allreduce pada Hopper oleh @ timlee0212 di https://github.com/NVIDIA/TensorRT-LLM/pull/8612</li>
+<li>[https://nvbugs/5608489] [memperbaiki] Memperbaiki masalah pembongkaran keluaran untuk model Llama3/4 NVFP4. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/8679</li>
+<li>[https://nvbugs/5572320][fix] Porting test_ad_trtllm_bench.py dari main oleh @MrGeva di https://github.com/NVIDIA/TensorRT-LLM/pull/8671</li>
+<li>[https://nvbugs/5564465][fix] Timpa hanya jika default_max_tokens sah oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/8538</li>
+<li>[https://nvbugs/5578175] [memperbaiki] Memperbaiki indeks rentang blok sebesar @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/8470</li>
+<li>[https://nvbugs/5601203] [memperbaiki] Batasi kasus moe skala blok fp8 oleh @ VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/8583</li>
+<li>[Tidak ada] [perbaiki] tambahkan salinan readme ke tahap roda untuk menghindari kegagalan setup.py (cherry-pick #8736) oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8754</li>
+<li>[https://nvbugs/5556020][fix] perbaikan cherry-pick test_disaggregated_serving.py::TestLlama3_1_8BInstruct::test_eagle3 ketidakcocokan dimensi oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/8644</li>
+<li>[https://nvbugs/5580099] [fix] Pisahkan ruang kerja grafik cuda untuk mencegah IMA oleh @ JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8685</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal untuk cabang rilis 29/10 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8760</li>
+<li>[https://nvbugs/5422621] [memperbaiki] memperbaiki EPLB init hang (cherry-pick #8649) oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/8727</li>
+<li>[https://nvbugs/5569534][fix] Pemanasan dengan ukuran berbeda untuk hasil lebih… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8515</li>
+<li>[https://nvbugs/5575841] [test] Pindahkan test_moe.py ke pengujian serial untuk meningkatkan stabilitas + pengujian unit obor FP4 MoE yang tidak dapat diabaikan oleh @DomBrown di https://github.com/NVIDIA/TensorRT-LLM/pull/8422</li>
+<li>[TRTLLM-8971][infra] Pilihan ceri untuk Perbarui kunci GPU untuk B300/GB300 (#8724) oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8796</li>
+<li>[https://nvbugs/5488118] [memperbaiki] Membatalkan pengujian yang lulus oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8758</li>
+<li>[https://nvbugs/5623960] [fix] Kompres log peringatan AutoTuner ketika mengalami kegagalan taktik. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/8795</li>
+<li>[Tidak ada] [infra] Lewati tes yang gagal untuk cabang rilis oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8833</li>
+<li>[Tidak ada] [infra] Hapus tes yang tidak valid dan tidak ada di cabang rilis oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8841</li>
+<li>[https://nvbugs/5606166] [fix] AutoDeploy: gunakan tupel untuk pencarian bentuk cudagraph oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/8772</li>
+<li>[https://nvbugs/5325296][fix] Aktifkan tes penerimaan santai di Blackwell oleh @Barry-Delaney di https://github.com/NVIDIA/TensorRT-LLM/pull/8709</li>
+<li>[Tidak ada] [memperbaiki] WAR untuk tensorrt tergantung pada paket nvidia-cuda-runtime-cu13 yang diarsipkan oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/8858</li>
+<li>[https://nvbugs/5474119] [memperbaiki] Cherry-pick https://github.com/NVIDIA/TensorRT-LLM/pull/8809 oleh @dongfengy di https://github.com/NVIDIA/TensorRT-LLM/pull/8847</li>
+<li>[https://nvbugs/5444687] [memperbaiki] Perbaikan EPLB CI Cherrypick online dari utama untuk merilis 1.1 oleh @ dongxuy04 di https://github.com/NVIDIA/TensorRT-LLM/pull/8854</li>
+<li>[TRTLLM-8658][infra] tingkatkan ke DLFW 25.10 dan pytorch 2.9.0 / triton 3.5.0 oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8621</li>
+<li>[https://nvbugs/5606266] [memperbaiki] Membatalkan pengabaian beberapa pengujian oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/8867</li>
+<li>[https://nvbugs/5606268] [memperbaiki] Memperbaiki kesalahan segmen keluar program yang dipicu dekonstruktor CublasMMWarpper oleh @yunruis di https://github.com/NVIDIA/TensorRT-LLM/pull/8834</li>
+<li>[https://nvbugs/5608930] [memperbaiki] Tes tanpa pengabaian 5608930 oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/8831</li>
+<li>[https://nvbugs/5461796] [memperbaiki] Tes yang tidak dapat diabaikan test_llmapi_speculative_decoding_mtp oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/8832</li>
+<li>[Tidak ada] [infra] Ubah jalur roda dari cuda13/ ke dlfw/ oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8868</li>
+<li>[Tidak ada] [infra] Abaikan tes yang gagal untuk cabang rilis pada 11/03 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8879</li>
+<li>[https://nvbugs/5521253] [fix] Aktifkan Gemma3 12B &amp; 27B di SM100 oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8666</li>
+<li>[Tidak ada] [chore] Perbarui daftar tes oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8835</li>
+<li>[https://nvbugs/5596343] [pengujian] Perbarui garis dasar akurasi untuk GPT-OSS-20B oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/8842</li>
+<li>[https://nvbugs/5451272] [memperbaiki] membatalkan pengujian oleh @ Shixiaowei02 di https://github.com/NVIDIA/TensorRT-LLM/pull/8608</li>
+<li>[https://nvbugs/5606266][test] pindahkan pengujian multi-node qwen3 ke daftar qa oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/8908</li>
+<li>[https://nvbugs/5569754][chore] Sesuaikan ukuran batch maksimal untuk mencegah OOM dengan @JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8876</li>
+<li>[https://nvbugs/5606136][fix] Perbaiki torch.onnx.export dengan peningkatan pytorch ke fallback ke dynamo=False. oleh @SimengLiu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8917</li>
+<li>[https://nvbugs/5601682] [memperbaiki] membatalkan pelepasan test_disaggregated_deepseek_v3_… oleh @bo-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8888</li>
+<li>[https://nvbugs/5634220] [memperbaiki] Tambahkan kembali panduan pengembang dan perbaiki beberapa i… oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/8911</li>
+<li>[TRTLLM-8813][infra] Mengurangi tahapan pengujian multi-node GB200 untuk dirilis oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8860</li>
+<li>[https://nvbugs/5608930] [memperbaiki] Wavie TestQwen3_8B::test_chunked_prefill untuk bug 5608930 oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/8940</li>
+<li>[https://nvbugs/5467531] [memperbaiki] Perbaiki tes moe dan impl palsu ep lebar oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8883</li>
+<li>[https://nvbugs/5630700][chore] Tes Qwen3_235B_A22B yang tidak dapat diabaikan oleh @shuyixiong di https://github.com/NVIDIA/TensorRT-LLM/pull/8901</li>
+<li>[https://nvbugs/5570599] [memperbaiki] Setel KVCache free_gpu_memory_fraction untuk… oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/8780</li>
+<li>[https://nvbugs/5597647] [memperbaiki] Memperbaiki pengujian unit MNNVL yang gagal karena masalah akurasi pada Hopper oleh @ timlee0212 di https://github.com/NVIDIA/TensorRT-LLM/pull/8891</li>
+<li>[https://nvbugs/5642736][memperbaiki] memperbaiki pencocokan pola AutoDeploy untuk obor 2.9 (#8920) oleh @lucaslie di https://github.com/NVIDIA/TensorRT-LLM/pull/8958</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal untuk cabang rilis 11/06 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8966</li>
+<li>[https://nvbugs/5636946] [memperbaiki] Perbarui model pengujian oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/8993</li>
+<li>[TRTLLM-9213] [infra] Perbaiki masalah peningkatan oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/9005</li>
+<li>[Tidak ada] [doc] Ganti link relatif dengan link absolut di README.md. oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/8997</li>
+<li>[https://nvbugs/5575920] [memperbaiki] Memperbaiki cublas/cublasLt menangani kesalahan memori pembuatan tidak mencukupi oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/8900</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal untuk cabang rilis 11/07 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/9026</li>
+<li>[Tidak ada] [chore] Kunci versi nx &lt;1.20.0 dan hapus WAR untuk TRT 10.13 oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/9007</li>
+<li>[TRTLLM-9073][doc] Tambahkan konten yang hilang untuk bagian dukungan model dan perbaiki… oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/9033</li>
+<li>[TRTLLM-9080][infra] tingkatkan tritonserver DLFW 25.10 oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/8877</li>
+<li>[https://nvbugs/5608743] [chore] tes yang tidak dapat diabaikan oleh @reasonsolo di https://github.com/NVIDIA/TensorRT-LLM/pull/8994</li>
+<li>[https://nvbugs/5284463] [memperbaiki] memperbaiki ada permata grup fp8 yang kekurangan memori bersama oleh @inocsin di https://github.com/NVIDIA/TensorRT-LLM/pull/9044</li>
+<li>[https://nvbugs/5570575][fix] : Gunakan lebih sedikit memori cache kv pada SM120 oleh @peaceh-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/9054</li>
+<li>[https://nvbugs/5628952] [memperbaiki] menghindari cudaFree tumpang tindih dengan grafik cuda oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/8903</li>
+<li>[https://nvbugs/5628204] [memperbaiki] Hentikan ID token - pengoptimalan jalur cepat untuk ID token penghentian tunggal hanya oleh @moraxu di https://github.com/NVIDIA/TensorRT-LLM/pull/9014</li>
+<li>[TRTLLM-7971] [doc] Pembaruan dokumen untuk multimodal di v1.1 oleh @chang-l di https://github.com/NVIDIA/TensorRT-LLM/pull/9015</li>
+<li>[https://nvbugs/5652552] [memperbaiki] Catat argumen llm oleh @ leslie-fang25 di https://github.com/NVIDIA/TensorRT-LLM/pull/9119</li>
+<li>[https://nvbugs/5643814] [memperbaiki] Nonaktifkan UCC sebagai WAR ke MPI semua masalah sebelum NGC PyTorch 25.12 ditingkatkan oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/9127</li>
+<li>[https://nvbugs/5568836][fix] Lewati pencocokan kata kunci untuk pengujian Gemma3 e2e oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/9158</li>
+<li>[TRTLLM-9159] [doc] Tambahkan dokumen KV Connector oleh @Shunkangz di https://github.com/NVIDIA/TensorRT-LLM/pull/9043</li>
+<li>[https://nvbugs/5649826] [memperbaiki] Tes yang tidak dapat diabaikan test_llm_commandr_plus_4gpus_summary oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/9201</li>
+<li>[Tidak ada] [memperbaiki] Lewati pencocokan kata kunci untuk pengujian multimodal oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/9170</li>
+<li>[https://nvbugs/5582133] [memperbaiki] pengujian nixl yang tidak dapat diabaikan oleh @ chuangz0 di https://github.com/NVIDIA/TensorRT-LLM/pull/9244</li>
+<li>[https://nvbugs/5461796] [memperbaiki] Membatalkan pelepasan dan memperpanjang waktu untuk test_llmapi_speculative_decoding_mtp oleh @sunnyqgg di https://github.com/NVIDIA/TensorRT-LLM/pull/9092</li>
+<li>[TRTLLM-9092][doc] Tambahkan contoh yang telah dikuantisasi sebelumnya dalam panduan memulai cepat oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9223</li>
+<li>[https://nvbugs/5648685] [perbaikan] Perbaiki waktu tunggu server openAI untuk menghindari waktu pemuatan model yang berat oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/9254</li>
+<li>[https://nvbugs/5670793][fix] Selesaikan trtllm-serve launch_disaggregated… oleh @JunyiXu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/9324</li>
+<li>[https://nvbugs/5601682] [memperbaiki] Perbaiki cacheTransceiver hang oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/9311</li>
+<li>[https://nvbugs/5545522] [memperbaiki] Cutlass yang benar dengan dukungan PDL oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/9335</li>
+<li>[TRTLLM-9199] [dokumen] Dokumen Konektor KV oleh @ jthomson04 di https://github.com/NVIDIA/TensorRT-LLM/pull/9325</li>
+<li>[https://nvbugs/5676748] [fix] Cherry-pick #9336: Memperbaiki bentuk permata nvfp4 yang tidak cocok. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/9437</li>
+<li>[TRTLLM-9160][doc] tambahkan dokumen ke llm_runtime.py oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/9482</li>
+<li>[Tidak ada] [doc] VDR 1.0 trtllm-serve penyempurnaan dokumen oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/9443</li>
+<li>[TRTLLM-9086][doc] Bersihkan TODO dalam dokumentasi oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9292</li>
+<li>[TRTLLM-9157] [doc] Peningkatan dokumen decoding yang dipandu oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/9359</li>
+<li>[https://nvbugs/5687820][fix] Hapus self.abort() di DetokenizedGenerationResult oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/9450</li>
+<li>[Tidak ada] [infra] Panduan instalasi Linux yang diperbarui oleh @ yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/9485</li>
+<li>[Tidak ada] [infra] Abaikan pengujian yang gagal untuk cabang rilis pada 30/11 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/9553</li>
+<li>[TRTLLM-9075] [doc] perbaiki contoh slurm oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/9548</li>
+<li>[TRTLLM-9093] [doc] perbarui hyper link dalam ikhtisar oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9568</li>
+<li>Tautan [TRTLLM-9092] [doc] ke pos pemeriksaan modelopt dalam panduan memulai cepat oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9571</li>
+<li>[Tidak ada] [tugas] pilihan ceri: Perubahan proses peninjauan diagram desain (#8748) oleh @ yibinl-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/9596</li>
+<li>[TRTLLM-9090] [doc] Perbarui dokumen benchmarking online oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/9611</li>
+<li>[Tidak ada] [infra] tambahkan file atribusi untuk rilis/1.1 oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/9495</li>
+<li>[TRTLLM-9082][doc] Alamat Contoh Dinamo masukan oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/9619</li>
+<li>[https://nvbugs/5652552] [fix] cherry-pick tambahkan pencetakan untuk llm args oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/9206</li>
+<li>[TRTLLM-4629][doc] Tambahkan B300 &amp; GB300 dalam dokumen oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/9663</li>
+<li>[TRTLLM-9124][infra] Ubah persyaratan tensorrt dari 10.13.0 menjadi 10.13.3 oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/9128</li>
+<li>[https://nvbugs/5503138] [memperbaiki] Hapus peringatan kompilasi oleh @VALLIS-NERIA di https://github.com/NVIDIA/TensorRT-LLM/pull/9733</li>
+<li>[https://nvbugs/5537738] [memperbaiki] Tambahkan dukungan allgather pasca-quant fp8 untuk merilis 1.1 oleh @ChristinaZ di https://github.com/NVIDIA/TensorRT-LLM/pull/8322</li>
+<li>[IB-1920] [doc] Perbarui Perf_Overview.md dengan Hasil Tolok Ukur untuk Rilis 1.1 oleh @zbpatel di https://github.com/NVIDIA/TensorRT-LLM/pull/9723</li>
+<li>[Tidak ada] [doc] Perbarui release note oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9739</li>
+<li>[TRTLLM-9811][infra] Perbarui versi urllib3 &gt;= 2.6.0 untuk memperbaiki masalah kerentanan tinggi oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/9824</li>
+<li>[https://nvbugs/5729847] [doc] memperbaiki tautan yang rusak ke modelopt oleh @ QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9868</li>
+<li>[Tidak ada] [doc] menghapus dukungan model nano-vl-v2 di release notes oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/9887</li>
+<li>[Tidak ada] [chore] Tingkatkan starlette dan FastAPI (#9319) oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/9904</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@chenopis memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/6531</li>
+<li>@hcyezhang memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/5785</li>
+<li>@qianbiaoxiang memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/5521</li>
+<li>@yuhyao memberikan kontribusi pertamanya di https://github.com/NVIDIA/TensorRT-LLM/pull/7072</li>
+<li>@gracehonv memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7020</li>
+<li>@nvamyt memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7200</li>
+<li>@ Maurits-de-Groot memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7260</li>
+<li>@aalanwyr memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7284</li>
+<li>@AndyDai-nv memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7137</li>
+<li>@sorenwu memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7502</li>
+<li>@therealnaveenkamal memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7490</li>
+<li>@asrivas memberikan kontribusi pertamanya di https://github.com/NVIDIA/TensorRT-LLM/pull/6495</li>
+<li>@macrocell memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7216</li>
+<li>@PeganovAnton memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/7935</li>
+<li>@inocsin memberikan kontribusi pertamanya di https://github.com/NVIDIA/TensorRT-LLM/pull/9044
+<strong>Changelog Penuh</strong>: https://github.com/NVIDIA/TensorRT-LLM/compare/v1.0.0...v1.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/NVIDIA/TensorRT-LLM">NVIDIA/TensorRT-LLM</a> · <code>v1.1.0</code> · 19-12-2025 · <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.1.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tensorrt-llm/1.2.0"> <span class="k">← Berikutnya</span> <span class="t">v1.2.0</span> </a> <a href="/releases/tensorrt-llm/1.0.0"> <span class="k">Sebelumnya →</span> <span class="t">v1.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.1.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span>NVIDIA/TensorRT-LLM</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Ketahui Masalah</a><a href="#" class="lv3">Fitur Utama dan Peningkatan</a><a href="#" class>Apa yang Berubah</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/tensorrt-llm/1.3.0"> <span class="v">v1.3.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.1"> <span class="v">v1.2.1</span> <span class="d">26-04-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.0"> <span class="v">v1.2.0</span> <span class="d">26-03-12</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.1.0" aria-current="true"> <span class="v">v1.1.0</span> <span class="d">25-12-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.0.0"> <span class="v">v1.0.0</span> <span class="d">25-09-24</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.21.0"> <span class="v">v0.21.0</span> <span class="d">25-08-04</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.20.0"> <span class="v">v0.20.0</span> <span class="d">25-06-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.19.0"> <span class="v">v0.19.0</span> <span class="d">25-05-09</span> </a> </li> </ul> <a href="/id/releases/tensorrt-llm" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TensorRT-LLM v0.21.0 — STAGS NextStack</title><meta name="description" content="Model Support · Added Gemma3 VLM support · Features · Added large-scale EP support"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/tensorrt-llm/0.21.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="TensorRT-LLM v0.21.0 — STAGS NextStack"><meta property="og:description" content="Model Support · Added Gemma3 VLM support · Features · Added large-scale EP support"><meta property="og:url" content="https://www.stags.cn/id/releases/tensorrt-llm/0.21.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/tensorrt-llm/0.21.0/#article","headline":"TensorRT-LLM v0.21.0 release notes","datePublished":"2025-08-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/NVIDIA/TensorRT-LLM"},"opinion":"本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/tensorrt-llm/0.21.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/TensorRT-LLM/TensorRT-LLM_v0.21.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/tensorrt-llm/0.21.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/tensorrt-llm/0.21.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/tensorrt-llm/0.21.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/tensorrt-llm/0.21.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/tensorrt-llm/0.21.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/tensorrt-llm/0.21.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/tensorrt-llm/0.21.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/tensorrt-llm/0.21.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/tensorrt-llm/0.21.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/tensorrt-llm/0.21.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/tensorrt-llm/0.21.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/tensorrt-llm/0.21.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/tensorrt-llm/0.21.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/tensorrt-llm/0.21.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/tensorrt-llm/0.21.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/tensorrt-llm/0.21.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/tensorrt-llm/0.21.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/tensorrt-llm/0.21.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/tensorrt-llm/0.21.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/tensorrt-llm/0.21.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/tensorrt-llm/0.21.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/tensorrt-llm/0.21.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/tensorrt-llm/0.21.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/tensorrt-llm/0.21.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/tensorrt-llm/0.21.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/tensorrt-llm/0.21.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/tensorrt-llm/0.21.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/tensorrt-llm/0.21.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/tensorrt-llm/0.21.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/tensorrt-llm/0.21.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/tensorrt-llm/0.21.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/tensorrt-llm/0.21.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/tensorrt-llm/0.21.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/tensorrt-llm">TensorRT-LLM</a> </nav> <h1 class="detail-title"> <span class="p">TensorRT-LLM</span> v0.21.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>2879 kata-kata · 14 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>4 Agu 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span class="k">Sumber</span>NVIDIA/TensorRT-LLM </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/tensorrt-llm/0.21.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/tensorrt-llm/0.21.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">本次含安全修复或破坏性变更，受影响的用户应升级；其余场景可等维护窗口。</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">见亮点分点</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>升级前阅读变更说明</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/NVIDIA/TensorRT-LLM/pull/4900" target="_blank" rel="noopener">Bukti 1 ↗</a><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/5261" target="_blank" rel="noopener">Bukti 2 ↗</a><a href="https://github.com/NVIDIA/TensorRT-LLM/pull/4678" target="_blank" rel="noopener">Bukti 3 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>TensorRT-LLM v0.21.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Menghancurkan perombakan API di tumpukan LLM</strong> — Konstruksi konfigurasi memerlukan perhatian saat pemutakhiran: <code>_AutoDeployLlmArgs</code> menjadi objek konfigurasi utama, permintaan dekoder dihapus dari antarmuka dekoder, bidang <code>use_kv_cache</code> redundan dihapus dari <code>PytorchConfig</code>, <code>allreduce_strategy</code> berpindah dari API yang dikomit ke referensi, dan kelas <code>LLM</code> monolitik dipecah menjadi <code>TorchLLM</code>/<code>TrtLLM</code> (#4900). Bidang <code>TorchCompileConfig</code> juga kehilangan awalan <code>torch_compile</code> (#5261), sehingga kode apa pun yang membaca atribut tersebut berdasarkan nama akan rusak. Anggaran waktu migrasi untuk konfigurasi dan kode pembungkus, bukan hanya perubahan versi.</li>
+<li><strong>Pelayanan terpilah beralih ke transportasi produksi</strong> — NIXL kini diintegrasikan ke dalam lapisan komunikasi layanan terpilah, digabungkan dengan transfer cache KV memori fabric dan dukungan EP skala besar. Pekerjaan stabilitas menargetkan bahaya penerapan nyata: hang ketika AllReduce dua-shot MNNVL diaktifkan (#4678) dan kegagalan &quot;tidak ada slot kosong&quot; di bawah dekode-spesifikasi + disagg (#5975) telah diperbaiki. Hati-hati terhadap masalah akurasi yang terdokumentasi ketika penyajian terpilah, MTP, dan penjadwal yang tumpang tindih diaktifkan secara bersamaan — kombinasi tersebut belum aman.</li>
+<li><strong>Decoding spekulatif mendapatkan pijakan yang lebih luas dan kokoh</strong> — EAGLE3 mendarat untuk Qwen3 (#5206), di samping jalur EAGLE3 satu mesin yang model-agnostik dan penjadwalan yang tumpang tindih antara draft forward; decoding target-draft juga berpindah ke kerangka baru (#4558). Perbaikan kebenaran ekor panjang lebih penting daripada fitur utama di sini: padding grafik CUDA (#4853), indeks di luar batas dalam decoding spesifikasi (#5954), dan akses memori ilegal MTP selama pemanasan grafik (#5947) semuanya ditangani, dengan dukungan grafik CUDA sedikit demi sedikit untuk MLA (#4467) meningkatkan cakupan grafik. Jika Anda menunda dekode spesifikasi karena alasan stabilitas, ini adalah rilis untuk dievaluasi ulang.</li>
+<li><strong>Cakupan model dan kuantisasi diperluas, dengan peringatan Hopper</strong> — Titik masuk baru mencakup Gemma3 VLM, penyajian terpilah Qwen3, kuantisasi baris w4a8_mxfp4_fp8 dan fp8, GEMM skala blok FP8 di SM89 (Ada), dan MoE skala blok FP8 Generasi TRT-LLM yang dihubungkan ke autotuner PyTorch (#5207). Urutan LLaMA4 &gt;8K sekarang dijalankan melalui perhatian penuh, namun keunggulan fungsional tersebut membawa regresi kinerja yang diketahui pada Hopper yang hanya memengaruhi LLaMA4, dengan perbaikan ditunda ke rilis mendatang — tolok ukur sebelum melakukan penerapan kelas H100. Dua bug off-by-one/konteks yang perlu dicatat telah diperbaiki: ukuran jendela perhatian Gemma3 1B (#5564) dan konteks panjang Llama 4 (#4809).</li>
+<li><strong>Data dasar container dan dependensi melonjak ke NGC 25.05</strong> — Gambar dasar dipindahkan ke <code>pytorch:25.05-py3</code> dan <code>tritonserver:25.05-py3</code>, dengan PyTorch 2.7.1, TensorRT 10.11, ModelOpt 0.31, dan NCCL 2.27.5. Ini adalah sumber kerusakan tingkat lingkungan yang paling mungkin: file Docker khusus dan kombinasi NCCL/driver host yang disematkan harus dibuat ulang dan divalidasi ulang, bukan dianggap kompatibel.</li>
+<li><strong>Peralatan sampel dan tolok ukur mendapatkan pemutakhiran yang dapat diakses oleh pengembang</strong> — TRTLLM Sampler memperoleh logit pembangkitan, masalah log, dan optimalisasi kinerja satu berkas/satu langkah, sementara <code>LlmResponse</code> diimplementasikan ulang di Python untuk memotong overhead host pybind (#5224). Pembandingan menutup beberapa kesenjangan yang sebelumnya mendistorsi pengukuran: <code>trtllm-bench</code> memperoleh kontrol lebar pancaran, pengujian ujung-ke-ujung LoRA, <code>no_kv_cache_reuse</code>, dan streaming, ditambah perbaikan pada kesalahan <code>iter_stats</code> dan <code>cuda_graph_batch_sizes</code> dan IPC hang (#4798). Harapkan data kinerja yang lebih bersih, tetapi perhatikan bahwa skrip benchmark lama mungkin memerlukan pembaruan tanda.</li>
+</ul>
+<h2>TensorRT-LLM Rilis 0.21.0</h2>
+<h3>Fitur Utama dan Peningkatan</h3>
+<ul>
+<li><strong>Dukungan Model</strong>
+<ul>
+<li>Menambahkan dukungan Gemma3 VLM</li>
+</ul>
+</li>
+<li><strong>Fitur</strong>
+<ul>
+<li>Menambahkan dukungan EP skala besar</li>
+<li>Mengintegrasikan NIXL ke dalam lapisan komunikasi layanan terpilah</li>
+<li>Menambahkan dukungan Memori fabric untuk KV Cache Transfer</li>
+<li>Menambahkan MCP di ScaffoldingLLM</li>
+<li>Menambahkan dukungan untuk kuantisasi w4a8_mxfp4_fp8</li>
+<li>Menambahkan dukungan untuk kuantisasi baris fp8</li>
+<li>Menambahkan dukungan logit generasi di TRTLLM Sampler</li>
+<li>Menambahkan dukungan masalah log di TRTLLM Sampler</li>
+<li>Sampler TRTLLM yang dioptimalkan untuk kinerja satu langkah sinar tunggal</li>
+<li>Mengaktifkan penyajian terpilah untuk Qwen-3</li>
+<li>Menambahkan dukungan EAGLE3 untuk Qwen-3</li>
+<li>Penggabungan finalisasi dan pengurangan semua untuk model Qwen-MoE</li>
+<li>Modul MoE Fused yang difaktorkan ulang</li>
+<li>Menambahkan dukungan untuk perhatian yang terpecah pada Blackwell dan Hopper</li>
+<li>Memperkenalkan kernel perhatian jendela geser untuk fase pembangkitan di Blackwell</li>
+<li>Memperbarui kubin DeepSeek FP8 TRT-LLM Gen untuk meningkatkan kinerja dalam skenario ukuran batch besar</li>
+<li>Menambahkan dukungan GEMM skala blok FP8 pada SM89</li>
+<li>Mengaktifkan penjadwal tumpang tindih antara draf ke depan</li>
+<li>Menambahkan dukungan grafik cuda sepotong-sepotong untuk MLA</li>
+<li>Menambahkan elang satu mesin model-agnostik3</li>
+<li>Diaktifkan Finalisasi + Allreduce + add + rmsnorm fusion</li>
+<li>MoE skala blok TRT-LLM Gen FP8 terintegrasi dengan autotuner kernel alur kerja Pytorch</li>
+<li>Menambahkan dukungan untuk penyajian terpilah Eagle3 + dalam dua model aliran decoding spekulatif</li>
+<li>Model Llama 3.1 yang divalidasi pada H200 NVL</li>
+</ul>
+</li>
+<li>Tolok Ukur:
+<ul>
+<li>Menambahkan skrip benchmark all_reduce.py untuk pengujian</li>
+<li>Menambahkan lebar berkas ke perintah latensi trtllm-bench</li>
+<li>Memperbaiki kesalahan trtllm-bench iter_stats dan cuda_graph_batch_sizes</li>
+<li>Mengaktifkan trtllm-bench untuk menjalankan LoRA dan menambahkan kemampuan pengujian kinerja e2e dasar untuk LoRA</li>
+<li>Mendukung post_proc untuk bangku cadangan</li>
+<li>Menambahkan opsi no_kv_cache_reuse dan dukungan streaming untuk bangku servis trtllm</li>
+</ul>
+</li>
+</ul>
+<h3>Perubahan Infrastruktur</h3>
+<ul>
+<li>Gambar dasar Docker untuk TensorRT-LLM diperbarui menjadi <code>nvcr.io/nvidia/pytorch:25.05-py3</code>.</li>
+<li>Gambar dasar Docker untuk TensorRT-LLM Backend diperbarui ke <code>nvcr.io/nvidia/tritonserver:25.05-py3</code>.</li>
+<li>Versi PyTorch publik yang bergantung diperbarui ke 2.7.1.</li>
+<li>Versi TensorRT yang bergantung diperbarui ke 10.11.</li>
+<li>Versi NVIDIA ModelOpt yang bergantung diperbarui ke 0.31.</li>
+<li>Versi NCCL yang bergantung diperbarui ke 2.27.5.</li>
+</ul>
+<h3>API Perubahan</h3>
+<ul>
+<li>Tetapkan _AutoDeployLlmArgs sebagai objek konfigurasi utama</li>
+<li>Menghapus permintaan dekoder dari antarmuka dekoder</li>
+<li>Meningkatkan torch_compile_config di llm args</li>
+<li>Menghapus bidang use_kv_cache yang berlebihan dari PytorchConfig</li>
+<li>Memindahkan allreduce_strategy dari api ke referensi</li>
+</ul>
+<h3>Memperbaiki Masalah</h3>
+<ul>
+<li>Memperbaiki layanan terpilah yang hang ketika MNNVL two-shot AllReduce diaktifkan (#4678)</li>
+<li>Memperbaiki penyeimbang beban EP dengan lapisan MTP dan rute diimbangi berdasarkan peringkat EP (#4767)</li>
+<li>Memperbaiki padding grafik cuda untuk decoding spesifikasi (#4853)</li>
+<li>Memperbaiki masalah konteks panjang llama 4 (#4809)</li>
+<li>Memperbaiki perhitungan max_num_sequences dengan penjadwalan yang tumpang tindih (#4532)</li>
+<li>Memperbaiki pra-pengisian terpotong + penjadwalan yang tumpang tindih (#5761)</li>
+<li>Memperbaiki masalah hang trtllm-bench karena LLM API IPC (#4798)</li>
+<li>Memperbaiki kesalahan indeks di luar batas dalam decoding spesifikasi (#5954)</li>
+<li>Memperbaiki akses memori ilegal MTP dalam pemanasan grafik cuda (#5947)</li>
+<li>Memperbaiki kesalahan tidak ada slot gratis dengan decode spesifikasi + disagg (#5975)</li>
+<li>Memperbaiki ukuran jendela perhatian satu kali untuk Gemma3 1B (#5564)</li>
+</ul>
+<h3>Masalah Umum</h3>
+<ul>
+<li>akurasi/test_cli_flow::TestGpt2::test_beam_search_large rusak.</li>
+<li>Mengaktifkan penyajian terpilah, MTP, dan penjadwal yang tumpang tindih secara bersamaan dapat menyebabkan masalah akurasi.</li>
+<li>Di 0.21, dukungan perhatian penuh telah ditambahkan untuk memastikan model LLaMA4 dapat berjalan secara fungsional dengan panjang seq&gt; 8K, sementara ada regresi kinerja yang diketahui (hanya mempengaruhi model LLaMA4) pada Hopper karena peningkatan fungsional ini. Akar penyebab regresi telah diidentifikasi dan perbaikan akan menjadi bagian dari rilis mendatang.</li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>tes: [CI] Tambahkan kasus yang gagal ke waives.txt oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5221</li>
+<li>[uji] pisahkan kasus uji nemotron dari example_test_list oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/5238</li>
+<li>Perbarui nomor kinerja DeepSeek R1 ke rilis terbaru/hasil 0.20 oleh @litaotju di https://github.com/NVIDIA/TensorRT-LLM/pull/5235</li>
+<li>[feat] Tambahkan llm args untuk menyetel ambang gc python oleh @nv-yilinf di https://github.com/NVIDIA/TensorRT-LLM/pull/5141</li>
+<li>[TRTLLM-5835][feat] Prefill Mamba2Mixer yang dioptimalkan oleh @tomeras91 di https://github.com/NVIDIA/TensorRT-LLM/pull/5128</li>
+<li>[TRTLLM-3456] Spekulasi: Draf Target di FW baru oleh @IzzyPutterman di https://github.com/NVIDIA/TensorRT-LLM/pull/4558</li>
+<li>tugas: Abaikan kegagalan CI. oleh @SimengLiu-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5252</li>
+<li>[infra] Jadikan test_chunked_prefill lebih cepat dengan @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/5248</li>
+<li>Perbarui komit pedang pendek internal. oleh @Tracin di https://github.com/NVIDIA/TensorRT-LLM/pull/5228</li>
+<li>tes: tambahkan lebih banyak kasus pytorch dalam tes kinerja oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/5237</li>
+<li>Perbaikan: https://nvbugs/5345720 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5259</li>
+<li>tes: [CI] menghapus bug yang ditutup oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5218</li>
+<li>Kinerja [TRTLLM-5330]: Optimalkan kernel tambahan MoE untuk EP skala besar oleh @syuoni di https://github.com/NVIDIA/TensorRT-LLM/pull/5215</li>
+<li>perbaiki tes mla oleh @qsang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5240</li>
+<li>doc: tambahkan dokumen benchmarking untuk Qwen3 oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/5158</li>
+<li>perbarui setup.py untuk kasus khusus oleh @qsang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5227</li>
+<li>pindahkan kembali beberapa kasus uji backend TensorRT selambat-lambatnya @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5232</li>
+<li>[feat] Tambahkan dukungan EAGLE3 untuk Qwen3 oleh @nv-yilinf di https://github.com/NVIDIA/TensorRT-LLM/pull/5206</li>
+<li>[TRTLLM-5786][https://nvbugspro.nvidia.com/bug/5310520][test] Tambahkan kasus uji QA oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/5073</li>
+<li>CI: pindahkan kasus uji multi-gpu dari backend tensorrt ke h200 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5272</li>
+<li>refactor: Menyatukan pengujian dekoder dengan alur kerja e2e oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/5239</li>
+<li>[feat] Dukungan grafik cuda sepotong-sepotong untuk MLA oleh @liji-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/4467</li>
+<li>tugas: Integrasi massal rilis/0.20 oleh @amirkl94 di https://github.com/NVIDIA/TensorRT-LLM/pull/5082</li>
+<li>Prestasi [TRTLLM-5770]: Integrasikan MoE skala blok TRT-LLM Gen FP8 dengan autotuner kernel alur kerja Pytorch oleh @DomBrown di https://github.com/NVIDIA/TensorRT-LLM/pull/5207</li>
+<li>Tidak ada - Beberapa pembersihan untuk jalur otomatisasi oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/5245</li>
+<li>Implementasikan kembali LlmResponse di Python untuk mengurangi overhead host pybind oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5224</li>
+<li>hapus cubins oleh @qsang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5274</li>
+<li>infra[TRTLLM-5635] menghapus tahap paket di CI yang dibuat oleh @niukuo di https://github.com/NVIDIA/TensorRT-LLM/pull/5075</li>
+<li>[Infra] - Perbarui dependensi dengan NGC PyTorch 25.05 dan TRT 10.11 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/4885</li>
+<li>[tugas] Hapus BaseDraftTokenManager oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/5251</li>
+<li>[infra] Laporkan kesalahan otorisasi CI ke PR oleh @tburt-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5175</li>
+<li>Kembalikan &quot;[infra] Laporkan kesalahan otorisasi CI ke PR&quot; oleh @tburt-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5298</li>
+<li>refactor: Perbarui buffer decoder dan manajemen logit oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/4450</li>
+<li>perbaikan: hanya setel _mpi_session jika world_size &gt; 1 oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/5253</li>
+<li>perbarui properti LlmRequest.is_dummy oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5283</li>
+<li>tes: perbarui daftar tes qa oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/5305</li>
+<li>CI: memperpanjang waktu muat bobot model untuk dsv3 dalam stress test. oleh @dominicshanshan di https://github.com/NVIDIA/TensorRT-LLM/pull/5275</li>
+<li>[memperbaiki] [test] memindahkan pengujian GPU tunggal deepseek ke pasca penggabungan oleh @ omera-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5280</li>
+<li>Abaikan tes L0 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/5308</li>
+<li>prestasi: Tambahkan dukungan non-streaming untuk skrip bangku layanan trtllm &amp; prompt tetap dan panjang token keluaran oleh @yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/4971</li>
+<li>tugas: mempartisi kelas LLM menjadi TorchLLM dan TrtLLM oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/4900</li>
+<li>[feat]: meningkatkan kinerja XQA-MLA untuk sm120 oleh @lowsfer di https://github.com/NVIDIA/TensorRT-LLM/pull/5087</li>
+<li>doc:perbarui kontribusi md untuk pengembang internal oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/5250</li>
+<li>tes: cherry-pick deepseek rcca case di cabang utama oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/5307</li>
+<li>Prestasi [TRTLLM-5589]: Pengoptimalan kecil untuk operasi GEMM batch FP8 yang dapat disetel. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/5139</li>
+<li>CI: memperbaiki pengujian TensorRT H200 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5301</li>
+<li>Tes [TRTLLM-5758]: Tambahkan Dukungan Model Bielik-11B-v2.2 oleh @Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/5159</li>
+<li>tugas: Memperbaiki info cetak CHECK_TYPE. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/5295</li>
+<li>refactor: Memperkenalkan enum ResourceManagerType untuk manajemen sumber daya oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/5246</li>
+<li>tugas: versi tambahan ke 0.21.0rc3 oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5309</li>
+<li>tes: memperbaiki perilaku pemutaran ulang unittest oleh @tongyuantongyu di https://github.com/NVIDIA/TensorRT-LLM/pull/5273</li>
+<li>Perbaiki langkah jalankan ulang oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/5319</li>
+<li>Abaikan L0 oleh @yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5311</li>
+<li>tes: tambahkan tes multi node oleh @xinhe-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5196</li>
+<li>feat: Tambahkan Dukungan LLGuidance untuk PyTorch Backend oleh @jellysnack di https://github.com/NVIDIA/TensorRT-LLM/pull/5214</li>
+<li>[Infra]Perbarui kondisi case 5080 dan 5090 karena kami akan mengupgrade driver oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5317</li>
+<li>tugas: Perbarui README.md untuk mengungkap info pertemuan oleh @juney-nvidia di https://github.com/NVIDIA/TensorRT-LLM/pull/5329</li>
+<li>Hapus kasus uji duplikat oleh @HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/5323</li>
+<li>Tambahkan skrip slurm disagg oleh @qiaoxj07 di https://github.com/NVIDIA/TensorRT-LLM/pull/5243</li>
+<li>Uji akurasi penayangan terpilah yang tidak dapat diabaikan oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/5095</li>
+<li>[feat] Dukungan pengujian CI multi-node melalui Slurm oleh @yuanjingx87 di https://github.com/NVIDIA/TensorRT-LLM/pull/4771</li>
+<li>[memperbaiki] [test] menghapus beberapa kasus uji cpp dari h100 oleh @ omera-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5335</li>
+<li>[memperbaiki] [test] menghapus duplikat tes yang dijalankan oleh @ omera-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5241</li>
+<li>tugas: lewati test_llm_gpt2_medium_fp8 untuk fp8_pc_pt + quant_lm_head oleh @achartier di https://github.com/NVIDIA/TensorRT-LLM/pull/5293</li>
+<li>[memperbaiki] [menguji] menghapus cache cuda sebelum unit menguji secara otomatis oleh @ omera-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5121</li>
+<li>perbaikan[nvbug5298640]: trtllm-llmapi-luncurkan beberapa instance LLM oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/4727</li>
+<li>ci: Bagi pekerjaan yang sudah berjalan lama menjadi beberapa pekerjaan dengan @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/5268</li>
+<li>[feat] Penyelesaian fusi dan pengurangan semua untuk model qwenmoe oleh @zongfeijing di https://github.com/NVIDIA/TensorRT-LLM/pull/5223</li>
+<li>tugas: hapus awalan torch_compile untuk anggota bidang TorchCompileConfig oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/5261</li>
+<li>[tes] tambahkan tes nvfp4 DeepSeek-V3-Lite-mtp oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/5125</li>
+<li>Abaikan tes L0 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/5349</li>
+<li>tugas: versi tambahan ke 0.21.0 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/5325</li>
+<li>tes: pilih ceri dari cabang utama, tambahkan kasus uji qwen3 dan ubah nama tes dalam tes kinerja oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/5357</li>
+<li>[Infra]cherry pick sanity check perubahan yml untuk 5080 dan 5090 dari main oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5363</li>
+<li>dok: cherry pick #5334 oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/5368</li>
+<li>perbaikan: Perbaiki lewati perlengkapan ukuran mpi oleh @ yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5355</li>
+<li>Perbaikan: clientId hilang saat membuat serialisasi dan deserialisasi respons (cherry-pick #5231) oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/5378</li>
+<li>tes: memperbaiki kesalahan ketik di tes qa oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/5421</li>
+<li>nvbug-5331031; nvbugs-5344203 - mengatasi masalah intermiten dengan multimodal Mistral Small untuk BS=8 oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5453</li>
+<li>feat: TRTLLM-5941 Tingkatkan xgrammar ke 0.1.18 oleh @ Wanli-Jiang di https://github.com/NVIDIA/TensorRT-LLM/pull/5364</li>
+<li>tes: setel aktifkan_attention_dp=True dalam pengaturan deepseek default oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/5461</li>
+<li>tes: Setel pecahan memori bebas cache kv dalam kasus uji oleh @HuiGao-NV di https://github.com/NVIDIA/TensorRT-LLM/pull/5462</li>
+<li>[Infra] - Abaikan pengujian yang gagal pada rilis/0.21 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5477</li>
+<li>Memperbaiki izin untuk masalah pengguna lokal di wadah NGC docker. oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/5373</li>
+<li>Perbaikan [nvbug 5273941]: referensi cyclic rusak terdeteksi oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/5417</li>
+<li>[nvbug/5354825] Perbaiki url gambar uji nougat oleh @amukkara di https://github.com/NVIDIA/TensorRT-LLM/pull/5496</li>
+<li>perbaikan: memperbaiki regresi di LOCAL_USER oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/5517</li>
+<li>doc: Perbaiki cmd benchmark di skrip disagg oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/5516</li>
+<li>perbaikan: membatasi pengambilan di docker/Makefile oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/5493</li>
+<li>[Infra][rilis/0.21] - mengesampingkan pengujian yang gagal oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5537</li>
+<li>ci: membatalkan uji peluncuran llmapi oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/5281</li>
+<li>[TRTLLM-5989, TRTLLM-5991, TRTLLM-5993] doc: Perbarui instruksi kontainer oleh @ixlmar di https://github.com/NVIDIA/TensorRT-LLM/pull/5490</li>
+<li>[cherry-pick] [CI] Bebaskan <code>test_fp8_block_scales_4gpus[ep4-mtp_nextn=0-fp8kv=True-attention_dp=True-cuda_graph=True-overlap_scheduler=True-torch_compile=False]</code> oleh @venkywonka di https://github.com/NVIDIA/TensorRT-LLM/pull/5553</li>
+<li>[Infra][rilis/0.21]Perbarui nccl ke 2.27.5 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5539</li>
+<li>perbaiki [nvbug5351244]: test_mpi_session kirimkan sinkronisasi/async oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/5608</li>
+<li>perbaiki: https://nvbugs/5362398 oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/5609</li>
+<li>Tes [nvbug 5300551]: tingkatkan jumlah blok dalam tes penggusuran oleh @zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5465</li>
+<li>tes: tambahkan lebih banyak tes untuk GB200 dengan 8 GPU/2 node di L0 tes oleh @yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5397</li>
+<li>doc: Memperbaiki konfigurasi usang di dokumen praktik terbaik DeepSeek oleh @kaiyux di https://github.com/NVIDIA/TensorRT-LLM/pull/5638</li>
+<li>perbaikan: [https://nvbugs/5355219] Memperbaiki bug Qwen3 235B CI di dgx_gb200 oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/5602</li>
+<li>[https://nvbugspro.nvidia.com/bug/5351333] [fix] Pembaruan pada perhitungan chunking. oleh @ FrankD412 di https://github.com/NVIDIA/TensorRT-LLM/pull/5625</li>
+<li>perbaikan: Selidiki perbedaan keluaran decoder Gemma3 1B oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5564</li>
+<li>[Infra] - Mengabaikan kasus yang gagal pada rilis/0.21 oleh @EmmaQiaoCh di https://github.com/NVIDIA/TensorRT-LLM/pull/5674</li>
+<li>Dok: Perbarui URL wajah berpelukan yang tidak valid oleh @Linda-Stadter di https://github.com/NVIDIA/TensorRT-LLM/pull/5683</li>
+<li>[NVBUG:5355009] Ubah pemeriksaan untuk Fuse_fp4_quant di SM120 dengan @farazkh80 di https://github.com/NVIDIA/TensorRT-LLM/pull/5651</li>
+<li>Perbaikan [TRTLLM-6100]: Nvbug 5356427: penyetelan otomatis TRTLLM Gen fp8 skala blok akses memori ilegal MoE oleh @DomBrown di https://github.com/NVIDIA/TensorRT-LLM/pull/5676</li>
+<li>[nvbug/5341178][fix] Perbaiki OOM di tes akurasi Llama 4 oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5735</li>
+<li>tes: Pindahkan beberapa tes dari pasca penggabungan ke pra-penggabungan, perbarui kasus uji dgx b200 oleh @ yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5640</li>
+<li>[5321981] perbaikan: Perbaiki masalah gantung Llama3.1 405B. oleh @hyukn di https://github.com/NVIDIA/TensorRT-LLM/pull/5698</li>
+<li>[Infra][nvbugs/5370968] - Tes l0 yang tidak dapat diabaikan oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/5750</li>
+<li>[nvbugs/5336321][fix] Aktifkan perhatian dp = Kasus uji salah, Perbaiki alokasi ruang kerja TRTLLM Gen Moe oleh @yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5463</li>
+<li>[nvbug/5337601][fix] Perbaiki disagg + decoding spekulatif oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/5558</li>
+<li>[Infra] - Selalu gunakan gambar x86 untuk agen Jenkins oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/5756</li>
+<li>tes: perbaiki beberapa kegagalan tes dan tambahkan model llama_nemotron dalam tes kewarasan kinerja, tambahkan lebih banyak kotak obor oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/5693</li>
+<li>perbaikan: Lewati penskalaan tali untuk lapisan lokal di Gemma3 VLM oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5773</li>
+<li>[nvbug 5004744][fix] penyelesaian penulisan ulang API untuk menghindari token berulang oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/5201</li>
+<li>perbaiki _pad_attention_dp_dummy_request oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5583</li>
+<li>Perbaiki pemasangan cache docker oleh @MartinMarciniszyn di https://github.com/NVIDIA/TensorRT-LLM/pull/5763</li>
+<li>[nvbug/5302638][nvbugs/5310314] perbaiki _handle_cancelled_requests oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5532</li>
+<li>pilihan ceri #5416 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5776</li>
+<li>[nvbug 5304752] [fix] tingkatkan _check_arguments untuk memfilter permintaan ilegal untuk backend pytorch oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/5541</li>
+<li>[nvbug5266240] tugas: membatalkan test_llm_with_dummy_weights oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/5744</li>
+<li>[https://nvbugspro.nvidia.com/bug/5355054] mundur ke cubins untuk kernel fp8 fmha di Ada. oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/5779</li>
+<li>perbaikan: [https://nvbugspro.nvidia.com/bug/5345215] Tidak melepaskan bug 5345215. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/5606</li>
+<li>[nvbugs/5326453] Hindari pengelompokan NCCL yang bersarang di allgather OP oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/5789</li>
+<li>perbaikan: [https://nvbugs/5351130] [https://nvbugs/5333654] Tidak melepaskan bug 5351130 dan 5333654. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/5821</li>
+<li>doc: Perbarui dokumen gb200 oleh @yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5840</li>
+<li>tes: hapus kasus duplikat dalam tes kewarasan kinerja oleh @ruodil di https://github.com/NVIDIA/TensorRT-LLM/pull/5870</li>
+<li>[nvbug 5327706] [memperbaiki] memperbaiki mgmn kesalahan pascaproses oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/5835</li>
+<li>Perbaikan [nvbugs/5345391]: prefill terpotong + penjadwalan tumpang tindih oleh @Funatiq di https://github.com/NVIDIA/TensorRT-LLM/pull/5761</li>
+<li>cherry-pick: [fix: nvbugs/5355493] Jepit len urutan maks dengan benar ke jendela perhatian maksimal oleh @netanel-haber di https://github.com/NVIDIA/TensorRT-LLM/pull/5874</li>
+<li>Perbaikan [https://nvbugs/5355316]: perbarui opsi torch.compile untuk memperbaiki kesalahan triton store_cubin oleh @ dc3671 di https://github.com/NVIDIA/TensorRT-LLM/pull/5865</li>
+<li>tes: Tambahkan pengujian unit Gemma3 ke CI di rilis/0.21 oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5899</li>
+<li>tes: Perbaiki tes kinerja lora oleh @ amirkl94 di https://github.com/NVIDIA/TensorRT-LLM/pull/5875</li>
+<li>perbaikan: [nvbugs/5351130] Sesuaikan pengujian DSV3-Lite free_gpu_memory_fraction ke 0.75 untuk mencegah OOM pada CI. oleh @bobboli di https://github.com/NVIDIA/TensorRT-LLM/pull/5896</li>
+<li>tugas: Port sisa 0.20 oleh @ amirkl94 di https://github.com/NVIDIA/TensorRT-LLM/pull/5907</li>
+<li>perbaiki [nvbug/5351244]: alamat sesi mpi jarak jauh yang dikirimkan oleh @Superjomn di https://github.com/NVIDIA/TensorRT-LLM/pull/5664</li>
+<li>perbaikan: [5328141] tingkatkan toleransi untuk test_fp8_block_scale_gemm oleh @nekorobov di https://github.com/NVIDIA/TensorRT-LLM/pull/5849</li>
+<li>perbaikan: batas waktu dan pipa rusak di disagg dan pengujian pekerja oleh @zhengd-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5827</li>
+<li>[nvbugs/5333742] memperbaiki akses memori ilegal MTP dalam pemanasan grafik cuda oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/5947</li>
+<li>perbaikan: memperbaiki kesalahan indeks di luar batas dalam decoding spesifikasi oleh @lfr-0531 di https://github.com/NVIDIA/TensorRT-LLM/pull/5954</li>
+<li>[nvbugs/5368410][fix] Nonaktifkan moe allreduce untuk multi node oleh @yizhang-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/5918</li>
+<li>[memperbaiki] Rilis slot dengan dekode spesifikasi + disagg oleh @Tabrizian di https://github.com/NVIDIA/TensorRT-LLM/pull/5975</li>
+<li>Dokumen [TRTLLM-6495]: tambahkan penafian untuk instalasi perangkat lunak pihak ketiga. oleh @nv-guomingz di https://github.com/NVIDIA/TensorRT-LLM/pull/6039</li>
+<li>[Tidak Ada] - Abaikan tes L0 oleh @yiqingy0 di https://github.com/NVIDIA/TensorRT-LLM/pull/6082</li>
+<li>Pilihan Ceri: PR #6076 oleh @ZhanruiSunCh di https://github.com/NVIDIA/TensorRT-LLM/pull/6088</li>
+<li>tambahkan release note untuk rilis 0.21 oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/6049</li>
+<li>perbaikan: Perbaiki build backend triton [nvbug 5396469] oleh @pcastonguay di https://github.com/NVIDIA/TensorRT-LLM/pull/6098</li>
+<li>[Tidak ada] [infra] Cherry-pick #6128 dan #6130 dari cabang utama oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/6151</li>
+<li>[Dok] [Qwen3] perbarui qwen3 menjadi matriks dukungan oleh @byshiue di https://github.com/NVIDIA/TensorRT-LLM/pull/6161</li>
+<li>[perbaikan]: Kembalikan komit 388b491 oleh @LinPoly di https://github.com/NVIDIA/TensorRT-LLM/pull/6143</li>
+<li>dok: perbarui masalah umum oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/6247</li>
+<li>[memperbaiki] Cherry pick &quot;[TRTLLM-6262] Memperbaiki masalah kerusakan Llama4 Scout FP4&quot; oleh @mikeiovine di https://github.com/NVIDIA/TensorRT-LLM/pull/6267</li>
+<li>dok: perbarui release notes oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/6324</li>
+<li>tes: Santai ambang batas pengujian unit Gemma3 oleh @brb-nv di https://github.com/NVIDIA/TensorRT-LLM/pull/6016</li>
+<li>tes: Tambahkan kasus fungsional llama4 oleh @crazydemo di https://github.com/NVIDIA/TensorRT-LLM/pull/6392</li>
+<li>dok: perbarui release notes oleh @QiJune di https://github.com/NVIDIA/TensorRT-LLM/pull/6438</li>
+<li>[https://nvbugspro.nvidia.com/bug/5415268] memperbaiki akses smem ilegal dengan perhatian terpotong oleh @PerkzZheng di https://github.com/NVIDIA/TensorRT-LLM/pull/6401</li>
+<li>[doc] Perbarui perf_overview.md untuk rilis 0.21 oleh @zbpatel di https://github.com/NVIDIA/TensorRT-LLM/pull/6270</li>
+<li>[Tidak ada] [infra] Sematkan versi triton ke 3.3.1 (#6508) oleh @chzblych di https://github.com/NVIDIA/TensorRT-LLM/pull/6519</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@jellysnack memberikan kontribusi pertama mereka di https://github.com/NVIDIA/TensorRT-LLM/pull/5214
+<strong>Changelog Penuh</strong>: https://github.com/NVIDIA/TensorRT-LLM/compare/v0.21.0rc2...v0.21.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/NVIDIA/TensorRT-LLM">NVIDIA/TensorRT-LLM</a> · <code>v0.21.0</code> · 04-08-2025 · <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v0.21.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/tensorrt-llm/1.0.0"> <span class="k">← Berikutnya</span> <span class="t">v1.0.0</span> </a> <a href="/releases/tensorrt-llm/0.20.0"> <span class="k">Sebelumnya →</span> <span class="t">v0.20.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v0.21.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/NVIDIA/TensorRT-LLM" target="_blank" rel="noopener"> <span>NVIDIA/TensorRT-LLM</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>TensorRT-LLM Rilis 0.21.0</a><a href="#" class="lv3">Fitur Utama dan Peningkatan</a><a href="#" class="lv3">Perubahan Infrastruktur</a><a href="#" class="lv3">API Perubahan</a><a href="#" class="lv3">Memperbaiki Masalah</a><a href="#" class="lv3">Masalah Umum</a><a href="#" class>Apa yang Berubah</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/tensorrt-llm/1.3.0"> <span class="v">v1.3.0</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.1"> <span class="v">v1.2.1</span> <span class="d">26-04-20</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.2.0"> <span class="v">v1.2.0</span> <span class="d">26-03-12</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.1.0"> <span class="v">v1.1.0</span> <span class="d">25-12-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/1.0.0"> <span class="v">v1.0.0</span> <span class="d">25-09-24</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.21.0" aria-current="true"> <span class="v">v0.21.0</span> <span class="d">25-08-04</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.20.0"> <span class="v">v0.20.0</span> <span class="d">25-06-19</span> </a> </li><li> <a href="/releases/tensorrt-llm/0.19.0"> <span class="v">v0.19.0</span> <span class="d">25-05-09</span> </a> </li> </ul> <a href="/id/releases/tensorrt-llm" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

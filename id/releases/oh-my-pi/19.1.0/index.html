@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v19.1.0 — STAGS NextStack</title><meta name="description" content="Added standby tools support through Agent.setStandbyTools() and AgentContext.standbyTools, allowing tools to remain inactive until a request explicitly enables tool use."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/oh-my-pi/19.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v19.1.0 — STAGS NextStack"><meta property="og:description" content="Added standby tools support through Agent.setStandbyTools() and AgentContext.standbyTools, allowing tools to remain inactive until a request explicitly enables tool use."><meta property="og:url" content="https://www.stags.cn/id/releases/oh-my-pi/19.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/oh-my-pi/19.1.0/#article","headline":"oh-my-pi v19.1.0 release notes","datePublished":"2026-11-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/oh-my-pi/19.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/oh-my-pi/oh-my-pi_v19.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-pi/19.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-pi/19.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-pi/19.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-pi/19.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-pi/19.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-pi/19.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-pi/19.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-pi/19.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-pi/19.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-pi/19.1.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-pi/19.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-pi/19.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-pi/19.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-pi/19.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-pi/19.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-pi/19.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-pi/19.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-pi/19.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-pi/19.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-pi/19.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-pi/19.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-pi/19.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-pi/19.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-pi/19.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-pi/19.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-pi/19.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-pi/19.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-pi/19.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-pi/19.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-pi/19.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-pi/19.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-pi/19.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-pi/19.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/oh-my-pi">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v19.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>4452 kata-kata · 21 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>21 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span class="k">Sumber</span>can1357/oh-my-pi </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/oh-my-pi/19.1.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/oh-my-pi/19.1.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>oh-my-pi v19.1.0</h1>
+<h2>@oh-my-pi/pi-agent-core</h2>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan dukungan alat siaga melalui <code>Agent.setStandbyTools()</code> dan <code>AgentContext.standbyTools</code>, memungkinkan alat untuk tetap tidak aktif hingga permintaan secara eksplisit mengaktifkan penggunaan alat.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan kait penyedia (<code>setProviderHooks</code> di <code>@oh-my-pi/pi-ai/provider-hooks</code>), yang menggantikan adaptor aliran penyedia atau pembuatan gambar sementara modelnya tetap menggunakan api.</li>
+<li>Menambahkan gangguan prompt keikutsertaan: prosa prompt yang terlihat model dan deskripsi alat menggunakan kata-kata per pemasangan yang dipilih dari kumpulan parafrase khusus yang mencakup setiap baris perintah sistem dan alat statis. Model mengaktifkannya dengan sumbu <code>prompt-perturbation</code> KDL; <code>OMP_PROMPT_PERTURBATION=1</code>/<code>0</code> memaksanya hidup atau mati.</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Penyedia Kursor meneruskan <code>bash</code> dan bukan <code>write</code> sehingga pratinjau bertahap dapat diselesaikan</li>
+<li>Peningkatan default pengawas aliran penyedia dari 5 menjadi 15 menit, mencegah penyelesaian satu pengambilan yang lambat terganggu sebelum waktunya.</li>
+<li>Perlindungan aliran pemikiran Gemini yang diperluas untuk memungkinkan rangkaian perencanaan yang lebih panjang sebelum gangguan.</li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Penyimpanan kredensial yang didukung broker sekarang mendeteksi login yang disimpan broker tetapi tidak melayani dan menyimpannya di <code>agent.db</code> lokal (<code>HybridAuthCredentialStore</code>) alih-alih kehilangannya pada snapshot berikutnya; <code>RemoteAuthCredentialStore</code> khusus broker gagal mengunggah dengan <code>AuthBrokerUnservedProviderError</code>.</li>
+<li>Permintaan OpenAI Codex tidak lagi mengirimkan header <code>session_id</code> dan <code>conversation_id</code>; sesi keluar hanya sebagai <code>session-id</code>, seperti Codex CLI, jadi proxy yang menolak nama header garis bawah (Envoy, nginx default) meneruskannya (<a href="https://github.com/can1357/oh-my-pi/issues/20018">#20018</a>)</li>
+<li>Mempertahankan struktur percakapan yang diinginkan ketika pesan pengguna mengikuti hasil alat untuk model yang melipat pesan pengguna setelah hasil alat.</li>
+<li>Permintaan LiteLLM sekarang diputar ke kunci API lain yang dikonfigurasi ketika respons 422 yang melebihi anggaran menonaktifkan kunci saat ini. (<a href="https://github.com/can1357/oh-my-pi/issues/19860">#19860</a>)</li>
+<li>Perintah sistem GPT-6.2 kini dikirim sebagai pesan pengembang terkemuka melalui proxy Respons pihak ketiga, memungkinkan cache cepat dan menghindari biaya masukan tingkat penuh yang tidak perlu pada putaran berikutnya. (<a href="https://github.com/openai/codex/issues/62312">openai/codex#62312</a>)</li>
+<li>Peningkatan deteksi mode berpikir di seluruh format permintaan, menghindari percobaan ulang yang tidak perlu dan mengingat dengan benar format yang diterima atau ditolak oleh server. (<a href="https://github.com/can1357/oh-my-pi/pull/19758">#19758</a> oleh <a href="https://github.com/eggpeat">@eggpeat</a>)</li>
+<li>Kegagalan penyegaran autentikasi yang dapat menyebabkan token akses kedaluwarsa sebelum percobaan ulang berikutnya kini muncul dengan peringatan alih-alih hanya terlihat di log debug. (<a href="https://github.com/can1357/oh-my-pi/pull/19590">#19590</a> oleh <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Penyelesaian Obrolan sekarang mempertahankan alasan yang dikembalikan hanya di <code>reasoning_details</code>, termasuk alasan dari Bifrost Gemini. (<a href="https://github.com/can1357/oh-my-pi/pull/19595">#19595</a> oleh <a href="https://github.com/Xytronix">@Xytronix</a>)</li>
+<li>Kehabisan kuota antigravitasi kini dilaporkan sebagai kesalahan batas kecepatan 429, yang memungkinkan percobaan ulang yang dikonfigurasi, rotasi kredensial, dan perilaku fallback model diterapkan dengan benar alih-alih memperlakukan respons sebagai teks asisten. (<a href="https://github.com/can1357/oh-my-pi/pull/19382">#19382</a> oleh <a href="https://github.com/gimso2x">@gimso2x</a>)</li>
+<li>Permintaan antropik sekarang mempertahankan cache cepat ketika alat diaktifkan nanti dalam percakapan, menghindari penulisan ulang cache transkrip dan prompt sistem yang tidak perlu. (<a href="https://github.com/can1357/oh-my-pi/issues/19826">#19826</a>)</li>
+</ul>
+<h2>@oh-my-pi/browser-relay</h2>
+<h3>Perubahan yang Dapat Mengganggu</h3>
+<ul>
+<li>Ekstensi omp sekarang menggunakan ID ekstensi Chrome yang disematkan dan terhubung ke relai browser melalui host aslinya. Instal ulang ekstensi menggunakan alur “Muat dibongkar” Chrome; port relai dan opsi token telah dihapus.</li>
+</ul>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan panel samping Chrome omp dengan pemilihan model sesi, pintasan peran, kontrol berpikir, pintasan input, antrian pesan, dan kontrol interupsi jalankan.</li>
+<li>Menambahkan fitur interaksi browser termasuk overlay halaman, pengambilan gambar dan elemen, Ajarkan, pintasan terjadwal, dan ekspor GIF.</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Panel samping Chrome menampilkan label singkat untuk langkah-langkah alat dengan maksud terstruktur.</li>
+<li>Ekstensi sekarang terus memperbarui instalasi yang terdaftar di seluruh peningkatan omp dan memuat ulang saat tidak ada aktivitas.</li>
+<li>Port relai browser ditetapkan secara otomatis dan ditemukan secara lokal oleh terminal clients, sementara obrolan sidebar terus menggunakan koneksi yang ada.</li>
+<li>Sesi panel samping kini mengontrol browser Chrome yang terhubung secara langsung alih-alih membuka browser tanpa kepala yang terpisah.</li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Peningkatan pemulihan relai sehingga Chrome terhubung kembali secara otomatis ketika host asli tidak tersedia atau koneksi lama terputus.</li>
+</ul>
+<h2>@oh-my-pi/pi-katalog</h2>
+<h3>Perubahan yang Dapat Mengganggu</h3>
+<ul>
+<li>Menghapus penyedia OAuth Gemini CLI bawaan (<code>google-gemini-cli</code>). Google Antigravity dan Antigravity CLI tetap tersedia.</li>
+</ul>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan aturan penyedia runtime (<code>setRuntimeProviderRule</code> di <code>compat/cascade</code>). Mereka menerapkan arahan KDL pada satu model penyedia, memenangkan ikatan dengan aturan yang dibundel, dan menghapus cache yang diturunkan dari aturan ketika aturan tersebut berubah.</li>
+<li>Menambahkan sumbu katalog <code>prompt-perturbation</code>, yang mengikutsertakan penyedia atau model ke dalam parafrase cepat per-instal.</li>
+<li>Menambahkan tanda kompatibilitas <code>uncached-instructions</code> untuk model GPT-6.2 di semua host, memindahkan perintah sistem dari bidang Responses <code>instructions</code> yang tidak di-cache.</li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Memperbaiki penyegaran model Vercel AI Gateway sehingga model publik tetap dapat ditemukan ketika kunci API yang disimpan telah kedaluwarsa.</li>
+<li>Memperbaiki model OpenRouter yang memerlukan penalaran tetapi tidak mengiklankan tingkat upaya; permintaan yang menonaktifkan pemikiran sekarang menggunakan upaya penalaran terendah yang didukung alih-alih gagal.</li>
+<li>Memperbaiki model Gemini 4 (Argon, Karbon, Hidrogen, dan Neon) yang gagal dengan respons kosong yang salah ketika pesan tiba segera setelah hasil alat.</li>
+<li>Harga yang diperbarui untuk model Kursor yang baru disajikan agar menggunakan tarif per token yang terdokumentasi dan bukannya dilaporkan sebagai gratis.</li>
+<li>Memperbaiki cache versi Codex client sehingga file cache-nya disimpan di bawah direktori <code>$XDG_CACHE_HOME/omp</code> yang dikonfigurasi.</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Perubahan yang Dapat Mengganggu</h3>
+<ul>
+<li>Mengganti perangkat alat <code>xd://</code> dengan perintah alat: alat yang jarang digunakan sekarang dijalankan sebagai perintah bash (<code>&lt;tool&gt; --help</code>, <code>&lt;tool&gt; &lt;args&gt;</code>) sementara <code>bash</code> aktif dan sebaliknya merupakan alat biasa</li>
+<li>Mengganti nama pengaturan <code>tools.xdev</code>, <code>tools.xdevDocs</code>, <code>tools.xdevInlineDevices</code> dan <code>tools.xdevNotices</code> menjadi <code>tools.commands</code>, <code>tools.commandDocs</code>, <code>tools.commandInline</code> dan <code>tools.commandNotices</code></li>
+<li>Pratinjau bertahap, pengiriman rencana, dan laporan QA Otomatis kini menggunakan perintah <code>resolve</code>, <code>reject</code>, <code>propose</code>, dan <code>report_issue</code>, serta topik dokumen alat dipindahkan dari <code>xd://&lt;tool&gt;/&lt;topic&gt;</code> ke <code>help://&lt;tool&gt;/&lt;topic&gt;</code></li>
+<li>Menghapus pengaturan <code>tui.completeScrollback</code>; baris transkrip yang dicakup oleh HUD, dialog, atau draf kini selalu berpindah ke gulir balik, dan masukan kembali ke baris bawah saat hamparan ditutup.</li>
+<li>Mengganti transportasi MCP mandiri dan ekspor SDK cache alat dan menghapus <code>DeferredMCPTool</code> plus cache MCP dan opsi manajer kebijakan sambungan ulang. Server MCP sekarang diakses melalui host MCP APIs.</li>
+<li>Hosting relai browser kini berjalan melalui host asli ekstensi omp saat Chrome terbuka. Menghapus perintah server <code>omp browser-relay</code> sesuai permintaan dan opsi <code>--port</code>, <code>--token</code>, dan <code>--no-group</code>; <code>browser.relayUrl</code> tetap tersedia untuk relay yang diteruskan dari mesin lain. Muat ulang ekstensi omp satu kali setelah memutakhirkan, atau mulai ulang Chrome.</li>
+<li>Mengubah <code>archive.search(query)</code> untuk mencari judul sesi, rekap menganggur, dan konten pengguna/asisten di seluruh riwayat dan mengembalikan catatan sesi yang cocok; gunakan <code>archive.prompts({ query })</code> untuk pencarian cepat saja. Pencarian cocok dengan istilah kueri di awal kata.</li>
+<li>Host RPC harus menangani alat <code>ask</code> sebagai satu permintaan <code>form</code> berbentuk HTML lengkap dan merespons dengan data yang dikirimkan atau pembatalan; perintah bidang demi bidang tidak lagi dikeluarkan.</li>
+</ul>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Ekstensi dapat mengambil alih penyedia bawaan melalui <code>registerProvider</code>: <code>stream</code> menggantikan adaptor permintaannya, <code>generateImage</code> menggantikan pembuatan gambar, dan <code>webSearch</code> menggantikan permintaan penelusuran dasar, dan <code>discoverModels</code> menggantikan permintaan penemuan model. <code>rules</code> menetapkan arahan aturan KDL (seperti <code>prompt-perturbation</code>) untuk modelnya.</li>
+<li>Menambahkan mode edit <code>magic</code>, yang menerima deskripsi perubahan berpoin Markdown yang dikelompokkan dalam judul <code># path</code> dan menggunakan model atau peran cepat yang dapat dikonfigurasi untuk menghasilkan dan menerapkan patch. Ini mendukung penggantian blok yang ringkas, penghapusan, pemindahan, dan deskripsi penggantian nama pengidentifikasi, dan menyajikan perbedaan yang dihasilkan.</li>
+<li>Menambahkan kontrol model sesi jarak jauh melalui RPC, termasuk pemilih model, tingkat pemikiran dan pemilihan peran, pemikiran <code>auto</code>, dan perintah untuk melanjutkan, membatalkan saat mengirimkan pesan antrian, atau melanjutkan agen host. Tamu kolaborasi kini dapat melanjutkan, menyela, dan mengantri perintah tindak lanjut untuk tuan rumah.</li>
+<li>Menambahkan dukungan untuk mode set Unicode (<code>v</code>) dalam ekspresi reguler <code>secrets.yml</code> yang dibatasi garis miring.</li>
+<li>Memindahkan server MCP ke daemon omp, dengan pembagian proses opsional di seluruh sesi, startup lambat, shutdown idle, cache penemuan bersama, dan status <code>/mcp list</code> termasuk informasi proses dan sesi. Konfigurasikan berbagi dengan <code>mcp.shared</code> dan shutdown idle dengan <code>mcp.idleStopMinutes</code>.</li>
+<li>Menambahkan dukungan revisi protokol MCP 28-07-2026, termasuk penemuan server, metadata per permintaan, putaran input root, langganan, dan kontrol cache, sambil mempertahankan kompatibilitas dengan server yang memerlukan jabat tangan inisialisasi.</li>
+<li>Menambahkan integrasi relai browser asli untuk ekstensi Chrome, termasuk sesi panel samping, pemasangan dan sinkronisasi ekstensi, pendaftaran profil otomatis, dan hamparan tindakan dalam tab. Sesi panel samping tetap terpisah dari daftar resume terminal, sesi terbaru, <code>--continue</code>, dan sesi ACP kecuali dilanjutkan secara eksplisit.</li>
+<li>Menambahkan varian status ekstensi berwarna ke <code>omp gallery --segment status</code>.</li>
+<li>Menambahkan notifikasi dan status menunggu ketika program yang berjalan di bash <code>pty</code> menunggu input keyboard, seperti kata sandi atau konfirmasi konfirmasi; nonaktifkan notifikasi dengan <code>pty.notify</code>.</li>
+<li>Eval <code>completion()</code> sekarang mencatat frame penyedia mentah untuk inspeksi <code>/debug</code> dan menyimpan frame dari panggilan yang gagal sebagai file log di direktori artefak sesi.</li>
+<li>Menambahkan <code>parentToolCallId</code> ke acara ekstensi <code>tool_call</code> dan <code>tool_result</code> sehingga panggilan alat bersarang dapat dikaitkan dengan sel eval atau alat yang ditentukan kernel yang mengirimkannya.</li>
+<li>Menambahkan pengindeksan pencarian transkrip teks lengkap untuk <code>archive.search</code>, yang mencakup pesan pengguna dan asisten di seluruh riwayat sesi.</li>
+<li>File sesi sekarang mencatat permintaan persetujuan dan hasilnya, memungkinkan dasbor dan sidebar menunjukkan kapan sesi menunggu persetujuan alat.</li>
+<li>Menambahkan visibilitas langsung ke dalam keluaran yang dialihkan ke file berdasarkan pekerjaan bash latar belakang, termasuk aliran pekerjaan, lembar pekerjaan, widget pekerjaan, dan kartu perintah; memilih perintah akan menampilkan output untuk alur yang relevan atau aliran yang dialihkan.</li>
+<li>Menambahkan Binary Ninja sebagai backend disassembler untuk tampilan analisis baca dan namespace <code>dsm</code>. Pilih dengan <code>disassembler.backend = binja</code> dan konfigurasikan instalasinya dengan <code>binja.installDir</code> atau <code>$BN_INSTALL_DIR</code>.</li>
+<li>Cli memeriksa segmen batas penggunaan di host terminal asli seperti Tern sekarang membuka <code>/usage</code>. Mengubah pengaturan baki Agen Tern akan segera beralih antara kartu baki dan agen yang sedang berjalan serta penghitung pekerjaan tanpa memulai ulang omp.</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Gambar yang dicetak perintah sebagai grafik kitty atau sixel disimpan ke file temp dan ditautkan dalam output bash, selain dilampirkan</li>
+<li><code>generate_image</code> mengembalikan gambarnya sebagai lampiran</li>
+<li>Panggilan alat sorotan menggunakan <code>Label: detail</code>; aktivitas hanya menampilkan label, sedangkan pemeringkatan keluaran menggunakan maksud penuh.</li>
+<li>Peningkatan kinerja regex untuk TTSR dan pemindaian redaksi rahasia, termasuk akselerasi SIMD dan pencocokan kandidat yang lebih cepat, tanpa mengubah semantik pencocokan.</li>
+<li>Peningkatan kinerja saat membuat daftar sesi di semua proyek, terutama dengan ribuan direktori proyek.</li>
+<li><code>wait</code> Interaktif sekarang menunggu hingga empat menit pada panggilan pertamanya untuk pekerjaan latar belakang dan bukannya kembali setelah lima detik.</li>
+<li>Memperbarui nama MCP OAuth client menjadi <code>Codex</code>.</li>
+<li>Membuat percobaan ulang otomatis tidak terlalu mengganggu: upaya yang gagal tidak dimasukkan ke dalam transkrip, status percobaan ulang menjelaskan alasannya, dan pemulihan yang berhasil hanya menyisakan indikasi singkat.</li>
+<li>Komitmen selektif sekarang mengatribusikan alat edit dan perubahan bawaan shell dengan lebih akurat, membedakan perubahan program eksternal untuk ditinjau, dan menggunakan jurnal perubahan yang jauh lebih kecil. Pratinjau penerapan garis panjang sekarang hanya menyorot kata-kata yang diubah sambil mempertahankan patch asli.</li>
+<li>Aturan TTSR yang tidak dapat mengganggu streaming dievaluasi di akhir respons, alasan, atau panggilan alat yang relevan, sehingga mengurangi pekerjaan yang tidak perlu sambil mempertahankan kecocokan dan pengingat.</li>
+<li>Eval <code>completion()</code> sekarang menerima agen model yang diberi tag pengguna, seperti model yang disematkan dengan <code>^model</code>, dan menggunakan tingkat upaya yang diberi tag.</li>
+<li><code>read</code> mengenali file <code>.i64</code> dan <code>.idb</code> yang didukung SQLite sebagai database IDA dan melaporkan ketidakcocokan disassembler-backend dengan jelas.</li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Kartu alat yang belum diselesaikan oleh aliran yang tidak pernah selesai tidak lagi membuat sisa transkrip tidak dapat digulir kembali dan diperas menjadi baris satu baris; itu ditutup ketika balasan berikutnya dimulai</li>
+<li>Spotlight menyimpan bagian-bagian pendek yang relevan dari beberapa badan fungsi besar bersama dengan tanda tangannya, bahkan ketika kerangka kode dipotong lagi.</li>
+<li>Reset batas penggunaan di dalam <code>retry.maxDelayMs</code> kini menunggu bahkan tanpa header <code>Retry-After</code>.</li>
+<li>Masuk saat broker autentikasi dikonfigurasi tidak lagi melaporkan keberhasilan untuk penyedia yang disimpan oleh broker tetapi tidak dilayani (misalnya broker lama berhenti); login disimpan di <code>agent.db</code> mesin ini, bertahan saat restart, dan login/logout sekarang beri nama di mana kredensial disimpan.</li>
+<li>Spotlight menyimpan lebih banyak baris yang memiliki relevansi tinggi dengan tetangganya dalam hasil yang panjang dan kerangka kode yang besar, sekaligus mempertahankan kecocokan maksud yang terlihat dalam anggaran jendela.</li>
+<li>Memperbaiki kartu baki Tern dan pratinjau langsung subagen yang menunjukkan panggilan basi, model, atau status berpikir saat agen sedang berjalan atau setelah peralihan model; kartu yang telah selesai sekarang mempertahankan model dan tingkat berpikir yang digunakan.</li>
+<li>Memperbaiki sesi panel samping ekstensi yang meluncurkan browser milik omp alih-alih hanya mengarahkan jendela Chrome pengguna.</li>
+<li>Footer jawaban yang disimpan dan kontrol Salin di Tern setelah melanjutkan, memadatkan, atau membuat ulang transkrip.</li>
+<li>Mencegah <code>--continue</code> dan <code>autoResume</code> melampirkan sesi yang sedang ditulis oleh proses om lain.</li>
+<li>Menambahkan pelaporan kemajuan yang terlihat saat <code>/handoff</code> menulis ringkasannya.</li>
+<li>Memperbaiki akses ke file khusus cloud di macOS iCloud Drive, Desktop &amp; Dokumen, Google Drive, dan lokasi Dropbox.</li>
+<li>Mencegah kondisi TTSR patologis dan ekspresi reguler redaksi rahasia dari sesi atau permintaan yang dibekukan.</li>
+<li>Memperbaiki penanganan cache cepat untuk subagen dan sesi yang dibangunkan IRC yang kait konteksnya memberikan pesan awal.</li>
+<li>Output jalur shell <code>rg</code> dan <code>fd</code> yang ditingkatkan dan penanganan opsi agar sesuai dengan alat aslinya, termasuk jalur yang dimulai dengan <code>-</code>, output yang dipisahkan null, dan awalan direktori saat ini yang eksplisit.</li>
+<li>Memperbaiki validasi edit yang ceroboh dan pencocokan blok untuk tindakan yang tidak lengkap, ekspresi numerik <code>||</code>, akhiran blok bersarang atau sebagian, komentar JSDoc, dan header hashline dengan spasi tambahan.</li>
+<li>Memperbaiki penemuan konfigurasi OpenCode v2 MCP dari <code>mcp.servers</code> sambil mempertahankan dukungan untuk entri <code>mcp</code> datar lama.</li>
+<li>Memperbaiki perintah <code>ovnfs</code> ketika <code>ovnfs.path</code> berisi garis miring terbalik, spasi, atau karakter <code>$</code> Windows.</li>
+<li>Menghentikan peluncuran browser yang gagal dari pencatatan kredensial URL, string kueri, kode perangkat OAuth, atau fragmen.</li>
+<li>Memperbaiki <code>web_search</code> untuk menghormati urutan pencarian dan pengecualian yang dikonfigurasi untuk sesi saat ini.</li>
+<li>Memperbaiki penyegaran MCP OAuth untuk server Microsoft Entra di mana client juga merupakan sumber dayanya; kredensial yang disimpan sebelumnya mungkin memerlukan satu <code>/mcp reauth</code>.</li>
+<li>Memperbaiki resolusi model untuk varian rute OpenRouter yang digunakan oleh subagen dan peran per panggilan.</li>
+<li>Memperbaiki redaksi rahasia dalam sesi bersama sehingga alasan terenkripsi penyedia tidak dipertahankan secara tidak terduga.</li>
+<li>Memperbaiki penanganan persetujuan bash untuk perintah gabungan dengan penetapan dan tanda lingkungan, termasuk aturan izin wildcard.</li>
+<li>Memperbaiki komit selektif ketika HEAD berubah selama hook komit dan ketika pengeditan dari beberapa penulis disusun ulang atau tumpang tindih; perubahan yang ambigu kini dikirim untuk ditinjau alih-alih diduplikasi atau diam-diam diterapkan secara salah.</li>
+<li>Memperbaiki catatan arsip untuk menyertakan semua kunci yang didokumentasikan dengan <code>null</code> untuk nilai yang hilang.</li>
+<li>Memperbaiki file log sesi kosong yang tidak perlu untuk keluaran bash/eval inline dan pemulihan batas waktu permintaan.</li>
+<li>Peningkatan saran <code>read</code> untuk pemilih baris, rentang, dan kolom serta metadata baris sumber yang dipertahankan untuk pembacaan teks dalam memori dan konversi.</li>
+<li>Memperbaiki balapan siklus hidup agen yang melibatkan duplikat ID, pesan tertunda, penutupan, dan kebangkitan.</li>
+<li>Memperbaiki penanganan tab browser pada mesin CDP yang menggunakan koneksi terpisah per halaman, termasuk pemulihan setelah waktu habis atau pekerja keluar.</li>
+<li>Memperbaiki pelaporan interaksi browser untuk clicks khusus overlay, bingkai tersembunyi yang berisi SVG atau MathML sebaris, dan bidang pencarian yang diperbarui pada peristiwa penting.</li>
+<li>Memperbaiki pemeriksaan penggunaan komputer browser pada jendela macOS yang diperkecil dan jendela Windows Chrome, Edge, dan Electron yang sepenuhnya tertutup.</li>
+<li>Memperbaiki <code>/goal</code> pada Anthropic karena tidak perlu menulis ulang prompt dan transkrip sistem yang di-cache.</li>
+<li>Memperbaiki subagen tugas yang terisolasi di repositori Git kosong dengan menolak lebih awal dan mengidentifikasi pohon kerja yang tersedia alih-alih memulai tanpa pohon kerja yang dapat digunakan.</li>
+<li>Memperbaiki build relai browser Nix untuk mengambil semua dependensi tanpa kembali ke registri npm.</li>
+<li>Memperbaiki ekstensi, plugin, alat khusus, kait, perintah, dan pemuatan skrip berbagi untuk jalur yang berisi <code>?</code>, dengan kesalahan berguna yang mengidentifikasi jalur dan perbaikannya.</li>
+</ul>
+<h2>@oh-my-pi/collab-web</h2>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Kolaborasi tamu yang ditingkatkan APIs: <code>GuestClient.sendPrompt</code> sekarang mendukung pengiriman gambar, sementara opsi <code>sendResume</code>, <code>sendDeliverQueue</code>, dan <code>followUp</code> memungkinkan melanjutkan agen host, menghentikannya untuk mengirimkan pesan yang diantri, atau mengantri perintah tindak lanjut.</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Perintah alat dijalankan di dalam render panggilan bash sebagai kartu bersarang di bawah kartu bash</li>
+<li>Kartu alat dalam sesi bersama dan ekspor HTML menampilkan label maksud singkat, bukan petunjuk pemeringkatan terperinci.</li>
+</ul>
+<h2>@oh-my-pi/pi-mnemopi</h2>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Peningkatan diagnostik ketika penyedia penyematan yang dikonfigurasi gagal, membuat kesalahan penyedia terlihat di log sambil mempertahankan perilaku fallback yang ada.</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan perintah sesi yang disediakan host ke <code>Shell.run</code> (<code>commands</code>) dan <code>shellReservedCommandNames()</code></li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Memperbaiki skrip <code>sed</code> yang dikelompokkan seperti <code>1{h;d};2{G}</code> yang ditolak ketika tidak ada titik koma sebelum tanda kurung kurawal penutup.</li>
+<li>Memperbaiki addon asli yang gagal dimuat ketika <code>HOME</code>, <code>PI_NATIVES_DIR</code>, atau jalur instalasi berisi <code>?</code>.</li>
+<li><code>commitCreate()</code> sekarang melaporkan kesalahan <code>HeadMoved</code> ketika <code>HEAD</code> berubah setelah pemeriksaan HEAD yang diharapkan, termasuk perubahan yang dilakukan oleh kait <code>commit-msg</code>.</li>
+<li>Memperbaiki pembacaan jendela macOS untuk jendela yang diperkecil sehingga jendela yang diminta tetap dapat diperiksa tanpa dipulihkan atau diganti oleh jendela saudaranya; menu dan perintah yang tidak tersedia sekarang laporkan <code>WindowUnavailable</code>.</li>
+<li>Memperbaiki pengambilan Windows dan pohon aksesibilitas yang salah melaporkan jendela Chromium dan Electron yang sepenuhnya tertutup sebagai yang terkini; mereka sekarang melaporkan <code>covered</code> ketika aplikasi tersebut berhenti menggambar saat tertutup.</li>
+<li>Memperbaiki Windows <code>computer</code> <code>setValue</code> yang menghadirkan jendela kotak teks Win32 dan WinForms klasik ke latar depan dan mengarahkan input keyboard berikutnya ke dalamnya.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Perubahan yang Dapat Mengganggu</h3>
+<ul>
+<li>Menghentikan <code>ComposerPreferences.completeScrollback</code>, <code>TranscriptContainer.completeScrollback</code>, dan <code>Composer.setRunActive</code> API, bersama dengan opsi <code>transientChrome</code>, <code>selfClearingChrome</code>, dan <code>billedChrome</code> dari <code>Composer.setRuntimeChildren</code>. Pensiun sekarang secara konsisten menggunakan ketinggian yang ditinggalkan oleh krom di layar.</li>
+<li>Memindahkan <code>convertImageToPng</code>, <code>convertImageToPngShared</code>, <code>cachedPngConversion</code>, dan <code>imagePayloadKey</code> dari <code>@oh-my-pi/pi-tui/chat/image-loading</code> ke <code>@oh-my-pi/pi-tui/png-conversion</code>.</li>
+<li>Mengganti <code>OutputSinkOptions.artifactPath</code> dan <code>artifactId</code> dengan callback <code>allocateArtifact</code> (<code>ArtifactAllocator</code>), yang mengalokasikan artefak hanya ketika output pertama kali melebihi tampilan sebarisnya.</li>
+<li>Menghapus modul <code>windows-altgr</code>; Pemulihan Windows AltGr sekarang disediakan oleh <code>translateWindowsAltGrSequence</code> di <code>@oh-my-pi/pi-natives</code>.</li>
+</ul>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Editor sekarang menampilkan perubahan yang dijelaskan untuk mode <code>magic</code> sebagai Penurunan harga dalam transkrip sambil menunggu model yang diterapkan mengembalikan perbedaan akhir.</li>
+<li>UI sekarang merespons peristiwa terminal <code>features</code> tanpa menunggu pesan halo baru.</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Perintah alat dijalankan di dalam render panggilan bash sebagai kartu alat bersarang di kartu bash</li>
+<li>Aktivitas alat dan jabatan menunjukkan label singkat dari maksud terstruktur; inspektur Spotlight masih membeberkan permintaan lengkap.</li>
+<li>Peningkatan tata letak transkrip di sekitar laporan yang dimasukkan ke dok, pertanyaan tunggu, daftar penyelesaian, dialog, daftar tugas, panel subagen, pesan antrean, dan chrome layar bawah lainnya sehingga konten yang terlihat dan baris yang diklaim kembali berperilaku lebih dapat diprediksi.</li>
+<li>Obrolan asli dan kartu penelusuran web kini menampilkan hasil dan sumber alat dengan lebih jelas, termasuk kutipan halaman yang dapat diperluas, judul multi-baris, dan kisi sumber terpadu.</li>
+<li>Windows console VT input and AltGr handling now use the native terminal integration.</li>
+<li>Pekerjaan latar belakang dan menjalankan perintah Bash kini menyediakan keluaran langsung, langkah spesifik untuk saluran pipa, pengalihan, dan tahapan perintah, dengan kontrol untuk beralih aliran atau mengikuti keluaran langsung. Job cards also show the active command step and more compact metadata.</li>
+<li>Bash command footers now use a compact, icon-based layout for timing, exit status, job and process details, artifacts, and minimizers.</li>
+</ul>
+<h3>Diperbaiki</h3>
+<ul>
+<li>Fixed the TUI freezing at 100% CPU while streaming text that begins with a blank line followed by a line containing <code>|</code>.</li>
+<li>Memperbaiki pembekuan TUI saat memetakan tabel yang angkanya meluap (<code>1e400</code>, header <code>p999…</code> dengan ratusan digit, perubahan <code>1e-300 → 1e300</code>) atau berada di atas 2^53 dan hanya berbeda sedikit.</li>
+<li>Fixed the editor freezing when a vim count is typed with hundreds of digits; hitungan sekarang dibatasi pada 99.999.</li>
+<li>Fixed Windows input mode freezing on a key record with an impossibly large repeat count.</li>
+<li>Fixed backward character jump (<code>Ctrl+Alt+]</code>) at the start of a line finding the cursor's own character instead of searching earlier lines.</li>
+<li>Fixed light-theme detection inside Zellij when the terminal reports a light background.</li>
+<li>Mempertahankan warna latar depan khusus dan gaya teks di segmen baris status sambil terus menerapkan warna aksen ke status tanpa gaya.</li>
+<li>Fixed transcript rows and tool cards disappearing or appearing truncated when overlays and panels were open.</li>
+<li>Fixed cursor flicker in kitty terminals during spinner updates.</li>
+<li>Preserved background colors on truncated rows while scrolling.</li>
+<li>Fixed WebP and JPEG images rendering as blank gaps on Kitty graphics-compatible terminals when displayed through a bare <code>Image</code>.</li>
+<li>Improved terminal output handling so large repaints remain row-safe and slow or unavailable terminal writers no longer freeze input.</li>
+<li>Preserved prefilled or hidden <code>__proto__</code> controls when ask HTML forms time out.</li>
+<li>A single-question ask form now submits on the first Enter press.</li>
+<li>Improved native-terminal ask forms so answering long questions no longer causes the entire card to resize and stall on every movement.</li>
+</ul>
+<h2>@oh-my-pi/pi-utils</h2>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan <code>LinearRegExp</code> (<code>@oh-my-pi/pi-utils/regex</code>), mesin ekspresi reguler yang kompatibel dengan JavaScript yang menghindari kemunduran yang dahsyat, dengan dukungan untuk pengubah cakupan, mode dan properti Unicode, operasi kumpulan Unicode, pengulangan besar dan kamus literal, jumlah blok lebar tetap, dan kelas karakter tambahan.</li>
+<li>Added <code>RegexStream</code> for detecting regular-expression matches in text received incrementally in chunks.</li>
+<li>Added <code>getCodexClientVersionPath()</code> to locate the Codex client version cache record under the initialized <code>$XDG_CACHE_HOME/omp</code> directory.</li>
+</ul>
+<h3>Berubah</h3>
+<ul>
+<li>Peningkatan kinerja <code>LinearRegExp</code> untuk pemindaian dan pencarian yang melibatkan pembatas, referensi balik kata, literal atau sufiks yang diperlukan, tampilan di belakang, dan alfabet karakter besar.</li>
+</ul>
+<h3>Tetap</h3>
+<ul>
+<li>Memperbaiki ekstraksi RAR4 yang terhenti selama beberapa detik per filter pada arsip yang menyatakan jumlah saluran filter delta di luar jangkauan; arsip seperti itu sekarang ditolak karena rusak.</li>
+<li>Memperbaiki <code>formatAge</code> untuk menampilkan durasi satu tahun atau lebih dalam beberapa tahun, seperti <code>23y ago</code>, bukan bulan.</li>
+</ul>
+<h2>@oh-my-pi/pi-wire</h2>
+<h3>Ditambahkan</h3>
+<ul>
+<li>Menambahkan <code>toolIntentLabel</code> untuk menampilkan awalan singkat dari maksud panggilan alat terstruktur.</li>
+<li>Menambahkan langkah-langkah perintah shell clickable dengan pemilihan output dan penyorotan visual dari langkah yang sedang ditampilkan.</li>
+<li>Menambahkan acara terminal <code>features</code> untuk memberi tahu clients ketika pengaturan terminal berubah.</li>
+<li>Menambahkan dukungan tamu kolaborasi untuk melanjutkan sesi dan mengirimkan pesan antri, ditambah perintah <code>followUp</code>.</li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>fix(coding-agent): mengaktifkan peristiwa penting setelah browser mengisi halaman yang mencari keyup oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19748</li>
+<li>Pertahankan penempatan penyisipan di seluruh pengganti yang tidak dipilih oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19786</li>
+<li>Jelaskan format pemilih baris numerik yang salah alih-alih melaporkan file yang hilang oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19821</li>
+<li>fix(ai): permukaan Antigravity CLI kehabisan kuota sebagai 429 alih-alih membalas teks oleh @gimso2x di https://github.com/can1357/oh-my-pi/pull/19382</li>
+<li>fix(vcs): laporkan kegagalan CAS sebagai HeadMoved oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/19393</li>
+<li>perbaikan (tugas): menerima varian rute OpenRouter sesuai model panggilan oleh @YibaiMeng di https://github.com/can1357/oh-my-pi/pull/19575</li>
+<li>fix(ai): peringatkan ketika kegagalan penyegaran broker melebihi token akses oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19590</li>
+<li>fix(ai): simpan teks Reasoning_details dan tanda tangan pada penyelesaian obrolan oleh @Xytronix di https://github.com/can1357/oh-my-pi/pull/19595</li>
+<li>fix(coding-agent): simpan catatan penghilangan gambar pada hasil komputer Respons yang diusir oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19611</li>
+<li>fix(tui): pertahankan latar belakang pada baris gulir terpotong oleh @yuzu-octopus di https://github.com/can1357/oh-my-pi/pull/19632</li>
+<li>fix(browser): menjaga tab tetap aktif pada mesin CDP yang mencakup halaman per koneksi oleh @azais-corentin di https://github.com/can1357/oh-my-pi/pull/19658</li>
+<li>fix(bash): izinkan penugasan env terkemuka yang diizinkan dan tanda -c/-e dalam rantai gabungan &amp;&amp; oleh @asuffield di https://github.com/can1357/oh-my-pi/pull/19681</li>
+<li>perbaikan (mnemopi): mencatat kegagalan penyedia penyematan khusus oleh @justinsmorganHHC di https://github.com/can1357/oh-my-pi/pull/19706</li>
+<li>fix(baca): pertahankan penomoran halaman untuk teks dalam memori yang dibatasi oleh @justinsmorganHHC di https://github.com/can1357/oh-my-pi/pull/19707</li>
+<li>fix(tui): mempertahankan warna ekstensi di segmen status oleh @robfeldmann di https://github.com/can1357/oh-my-pi/pull/19727</li>
+<li>fix(ai): pertahankan format pemikiran yang diterima setelah kegagalan penyelidikan sebagian oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/19758</li>
+<li>fix(natives,coding-agent): memuat addon dari jalur yang berisi &quot;?&quot; dan menolak &quot;?&quot; jalur modul dengan alasan oleh @sjawhar di https://github.com/can1357/oh-my-pi/pull/19763</li>
+<li>perbaikan (katalog): selesaikan versi codex-client ke XDG_CACHE oleh @ Parsifa1 di https://github.com/can1357/oh-my-pi/pull/19776</li>
+<li>perbaikan (agen pengkodean): gunakan kembali cache transpiler Bun untuk ekstensi yang tidak berubah selama peluncuran oleh @enieuwy di https://github.com/can1357/oh-my-pi/pull/16600</li>
+<li>feat(coding-agent): mencatat permintaan persetujuan alat dalam file sesi oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/18837</li>
+<li>dokumen (temukan): klarifikasi mode otomatis mendukung juri asli oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19816</li>
+<li>feat(commit): tampilkan hasil edit di dalam garis panjang dalam pratinjau draf oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19817</li>
+<li>Tampilkan ID panggilan eval terlampir pada kait alat bersarang oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19823</li>
+<li>Mencegah komitmen selektif menduplikasi paragraf yang sudah dikomit setelah disusun ulang oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19824</li>
+<li>perbaikan (komputer): mempertahankan akses hanya-baca ke jendela macOS yang diperkecil oleh @baekjosh di https://github.com/can1357/oh-my-pi/pull/19825</li>
+<li>fix(coding-agent): mempertahankan adopsi pengganti selama cold revival oleh @JustasMasiulis di https://github.com/can1357/oh-my-pi/pull/19846</li>
+<li>fix(coding-agent): tolak pegangan agen yang basi setelah parkir atau dibuka kembali oleh @JustasMasiulis di https://github.com/can1357/oh-my-pi/pull/19845</li>
+<li>fix(coding-agent): jauhkan kredensial dari diagnostik pembuka URL oleh @JustasMasiulis di https://github.com/can1357/oh-my-pi/pull/19844</li>
+<li>feat(coding-agent): tambahkan backend disassembler Binary Ninja oleh @m4ul3r di https://github.com/can1357/oh-my-pi/pull/19752</li>
+<li>fix(tugas): menolak isolasi dari wadah repositori kosong oleh @roboomp di https://github.com/can1357/oh-my-pi/pull/19798</li>
+<li>fix(asli): tulis nilai edit Windows tanpa mengaktifkan jendelanya dengan @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19814</li>
+<li>fix(ai): alat siaga yang dinyatakan ditangguhkan dari permintaan antropik pertama oleh @roboomp di https://github.com/can1357/oh-my-pi/pull/19827</li>
+<li>fix(tui): kirim Kitty PNG untuk sumber Gambar non-PNG oleh @jaredlyon di https://github.com/can1357/oh-my-pi/pull/19829</li>
+<li>fix(web-search): mencegah web_search mengabaikan pengaturan sesi itu sendiri oleh @BUR4KBEY di https://github.com/can1357/oh-my-pi/pull/19837</li>
+<li>perbaikan (katalog): harga daftar Kursor saat ini dan biarkan jalur Grok 500K tidak dibatasi oleh @fenilmodi00 di https://github.com/can1357/oh-my-pi/pull/19842</li>
+<li>fix(mcp): ulangi cakupan hibah asli pada penyegaran OAuth oleh @jerry153fish di https://github.com/can1357/oh-my-pi/pull/19855</li>
+<li>feat(rpc): biarkan host RPC merender formulir HTML alat tanya secara utuh oleh @pasquale95 di https://github.com/can1357/oh-my-pi/pull/18646</li>
+<li>fix(wait): memulai pekerjaan interaktif menunggu di jendela atas dengan @H4vC di https://github.com/can1357/oh-my-pi/pull/19873</li>
+<li>fix(ovnfs): menjaga agar ovnfs.path Windows dapat dijalankan dari bash oleh @H4vC di https://github.com/can1357/oh-my-pi/pull/19874</li>
+<li>fix(coding-agent): abaikan aktivitas basi setelah ID agen tugas digunakan kembali oleh @JustasMasiulis di https://github.com/can1357/oh-my-pi/pull/19886</li>
+<li>fix(coding-agent): laporkan header hashline yang diisi di jalur edit hook oleh @JustasMasiulis di https://github.com/can1357/oh-my-pi/pull/19885</li>
+<li>fix(nix): buat ulang bun.nix untuk deps relai browser oleh @shaunkh di https://github.com/can1357/oh-my-pi/pull/19999</li>
+<li>fix(ast): laporkan target file bernama berdasarkan jalurnya sendiri oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/20025</li>
+<li>docs(env): panduan kredensial gambar dan penelusuran web yang benar oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/20027</li>
+<li>fix(ai): menyimpan laporan penggunaan saat ekstensi mendaftarkan adaptor penggunaan pertama penyedia oleh @ahsanatha di https://github.com/can1357/oh-my-pi/pull/20030</li>
+<li>fix(coding-agent): mencegah pemberitahuan info ekstensi ditimpa oleh @roboomp di https://github.com/can1357/oh-my-pi/pull/19868</li>
+<li>perbaikan (sesi): menunggu proses terhenti sebelum ttsr mencoba lagi injeksi oleh @roboomp di https://github.com/can1357/oh-my-pi/pull/19879</li>
+<li>fix(ai): menyebutkan penyebab permintaan Antropik kosong yang dihadapi penelepon oleh @FnSGit di https://github.com/can1357/oh-my-pi/pull/19881</li>
+<li>perbaikan (katalog): anggarkan gambar Gemini 4 Neon di Devin dengan 1.089 token yang ditagihkan oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19883</li>
+<li>fix(asli): daftarkan dialog pesan GTK sebagai windows di Wayland oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19884</li>
+<li>perbaikan (tugas): menerjemahkan nama alat Kode Claude di agen plugin Claude oleh @joseotaviorf di https://github.com/can1357/oh-my-pi/pull/19887</li>
+<li>fix(coding-agent): simpan / riwayat penggunaan dicat sementara proses lain menulis database statistik oleh @Xytronix di https://github.com/can1357/oh-my-pi/pull/19896</li>
+<li>fix(coding-agent): rute ucapan, transkripsi, dan baris keputusan dengan modalitas yang dideklarasikan oleh @Xytronix di https://github.com/can1357/oh-my-pi/pull/19900</li>
+<li>fix(ai,catalog): menyimpan identitas login Devin yang dicakup oleh organisasi oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19928</li>
+<li>fix(ai): memberi peringkat login Devin berdasarkan kuota sebelum saldo sesuai permintaannya oleh @will-bogusz di https://github.com/can1357/oh-my-pi/pull/19929</li>
+<li>dokumen (pencarian web): rekonsiliasi catatan terkini xAI dan Hacker News oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/19932</li>
+<li>fix(coding-agent): label pembunuhan agen-induk terlepas dari interupsi pengguna oleh @nick-maderight di https://github.com/can1357/oh-my-pi/pull/20012</li>
+<li>fix(xfs): melanjutkan kepanikan dari aliran input exec::ordered di konsumen oleh @sjawhar di https://github.com/can1357/oh-my-pi/pull/20013</li>
+<li>fix(xfs): menjaga agar benih jalan tetap hidup ketika jalan dijatuhkan sebelum benih dijalankan oleh @sjawhar di https://github.com/can1357/oh-my-pi/pull/20014</li>
+<li>dokumen (asli): ekspor desktop dan kontrak ABI yang benar oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/20023</li>
+<li>fix(bash): tinggalkan target glob dan cd khusus ke shell oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/20024</li>
+<li>fix(cli): tetap kosong --plan agar tidak menggunakan flag berikutnya oleh @eggpeat di https://github.com/can1357/oh-my-pi/pull/20028</li>
+<li>fix(edit): canonical_key mengembalikan jalur yang tidak dinormalisasi ketika direktori induk hilang oleh @FnSGit di https://github.com/can1357/oh-my-pi/pull/19926</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@ gimso2x memberikan kontribusi pertama mereka di https://github.com/can1357/oh-my-pi/pull/19382</li>
+<li>@m4ul3r memberikan kontribusi pertamanya di https://github.com/can1357/oh-my-pi/pull/19752</li>
+<li>@BUR4KBEY memberikan kontribusi pertama mereka di https://github.com/can1357/oh-my-pi/pull/19837</li>
+<li>@fenilmodi00 memberikan kontribusi pertamanya di https://github.com/can1357/oh-my-pi/pull/19842</li>
+<li>@ jerry153fish memberikan kontribusi pertama mereka di https://github.com/can1357/oh-my-pi/pull/19855</li>
+<li>@pasquale95 memberikan kontribusi pertamanya di https://github.com/can1357/oh-my-pi/pull/18646</li>
+<li>@shaunkh memberikan kontribusi pertama mereka di https://github.com/can1357/oh-my-pi/pull/19999</li>
+<li>@ahsanatha memberikan kontribusi pertamanya di https://github.com/can1357/oh-my-pi/pull/20030</li>
+<li>@FnSGit memberikan kontribusi pertama mereka di https://github.com/can1357/oh-my-pi/pull/19881
+<strong>Changelog Penuh</strong>: https://github.com/can1357/oh-my-pi/compare/v19.0.1...v19.1.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/can1357/oh-my-pi">can1357/oh-my-pi</a> · <code>v19.1.0</code> · 21-11-2026 · <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.1.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/19.1.1"> <span class="k">← Berikutnya</span> <span class="t">v19.1.1</span> </a> <a href="/releases/oh-my-pi/19.0.1"> <span class="k">Sebelumnya →</span> <span class="t">v19.0.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.1.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>@oh-my-pi/pi-agent-core</a><a href="#" class="lv3">Ditambahkan</a><a href="#" class>@oh-my-pi/pi-ai</a><a href="#" class="lv3">Ditambahkan</a><a href="#" class="lv3">Berubah</a><a href="#" class="lv3">Diperbaiki</a><a href="#" class>@oh-my-pi/browser-relay</a><a href="#" class="lv3">Perubahan yang Dapat Mengganggu</a><a href="#" class="lv3">Ditambahkan</a><a href="#" class="lv3">Berubah</a><a href="#" class="lv3">Diperbaiki</a><a href="#" class>@oh-my-pi/pi-katalog</a><a href="#" class="lv3">Perubahan yang Dapat Mengganggu</a><a href="#" class="lv3">Ditambahkan</a><a href="#" class="lv3">Diperbaiki</a><a href="#" class>@oh-my-pi/pi-coding-agent</a><a href="#" class="lv3">Perubahan yang Dapat Mengganggu</a><a href="#" class="lv3">Ditambahkan</a><a href="#" class="lv3">Berubah</a><a href="#" class="lv3">Diperbaiki</a><a href="#" class>@oh-my-pi/collab-web</a><a href="#" class="lv3">Ditambahkan</a><a href="#" class="lv3">Berubah</a><a href="#" class>@oh-my-pi/pi-mnemopi</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0" aria-current="true"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/id/releases/oh-my-pi" class="mono rail-all"> Lihat semua 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>dify 1.13.3 — STAGS NextStack</title><meta name="description" content="Our latest patch release, v1.13.3, focuses on stability and correctness across workflow execution, streaming, and knowledge retrieval. Here's a quick look at the most important updates"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/dify/1.13.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="dify 1.13.3 — STAGS NextStack"><meta property="og:description" content="Our latest patch release, v1.13.3, focuses on stability and correctness across workflow execution, streaming, and knowledge retrieval. Here's a quick look at the most important updates"><meta property="og:url" content="https://www.stags.cn/id/releases/dify/1.13.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/dify/1.13.3/#article","headline":"dify 1.13.3 release notes","datePublished":"2026-03-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/langgenius/dify"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/dify/1.13.3/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/dify/dify_1.13.3" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/dify/1.13.3/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/dify/1.13.3/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/dify/1.13.3/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/dify/1.13.3/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/dify/1.13.3/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/dify/1.13.3/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/dify/1.13.3/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/dify/1.13.3/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/dify/1.13.3/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/dify/1.13.3/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/dify/1.13.3/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/dify/1.13.3/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/dify/1.13.3/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/dify/1.13.3/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/dify/1.13.3/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/dify/1.13.3/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/dify/1.13.3/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/dify/1.13.3/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/dify/1.13.3/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/dify/1.13.3/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/dify/1.13.3/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/dify/1.13.3/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/dify/1.13.3/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/dify/1.13.3/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/dify/1.13.3/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/dify/1.13.3/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/dify/1.13.3/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/dify/1.13.3/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/dify/1.13.3/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/dify/1.13.3/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/dify/1.13.3/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/dify/1.13.3/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/dify/1.13.3/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/dify">dify</a> </nav> <h1 class="detail-title"> <span class="p">dify</span> 1.13.3 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>3419 kata-kata · 16 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>27 Mar 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener"> <span class="k">Sumber</span>langgenius/dify </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/dify/1.13.3/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/dify/1.13.3/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>dify 1.13.3</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Kebenaran waktu proses alur kerja</strong> — Mengembalikan transformasi pesan cepat di <code>fetch_prompt_messages</code> (#33666) dan memastikan node Permintaan HTTP yang digerakkan oleh eksekutor menghormati <code>max_retries=0</code> (#33619, #33688). Tingkatkan versi jika alur kerja kehilangan transformasi cepat atau melakukan upaya percobaan ulang yang tidak diinginkan.</li>
+<li><strong>Streaming dan keandalan editor</strong> — Memperbaiki masalah pemutaran ulang/konkurensi <code>StreamsBroadcastChannel</code> yang mempengaruhi penyampaian peristiwa frontend/backend (#34030, #34061), ditambah bug tempel-simpul yang mempertahankan metadata Loop/Iterasi atau menempatkan simpul-simpul <code>HumanInput</code> dalam wadah yang tidak valid (#29983, #34077). Sangat berharga untuk aplikasi streaming dan penulis alur kerja yang kompleks.</li>
+<li><strong>Parameter alur kerja dinamis</strong> — Parameter model di node <code>LLM</code>, <code>Question Classifier</code>, dan <code>Variable Extractor</code> sekarang mendukung referensi variabel (#33082), mengurangi ketergantungan pada nilai parameter tetap. Alur kerja yang ada harus tetap berfungsi tanpa perubahan.</li>
+<li><strong>Perbaikan pengambilan pengetahuan</strong> — Mempertahankan metadata kutipan respons web (#33778), mencegah kerusakan karena metadata ikon kumpulan data yang hilang (#33907), mencakup kueri jumlah hit dengan <code>dataset_id</code> (#33757), dan memulihkan pratinjau potongan dokumen yang diindeks (#33942). Tim yang menggunakan pengambilan dan pencarian web harus memprioritaskan patch ini.</li>
+<li><strong>Peningkatan dan migrasi</strong> — Tidak ada perubahan yang dapat mengganggu pengguna yang diumumkan. Jika penerapan Docker Compose yang lebih lama sudah memiliki <code>docker/volumes/sandbox/conf/config.yaml</code>, perbarui file host ke <code>python_path: /opt/python/bin/python3</code> dan <code>nodejs_path: /usr/local/bin/node</code>—bukan di dalam penampung. Penerapan sumber harus menjalankan <code>uv sync</code> dan <code>uv run flask db upgrade</code>; Penerapan Compose harus mencadangkan data sebelum melakukan upgrade. Layak diambil dari v1.13.2 jika terkena cacat ini; penerapan stabil yang tidak menggunakan jalur yang diubah dapat dilewati dengan aman.</li>
+</ul>
+<h2>🚀 Apa yang Baru di v1.13.3?</h2>
+<p>Rilis patch terbaru kami, v1.13.3, berfokus pada stabilitas dan kebenaran di seluruh eksekusi alur kerja, streaming, dan pengambilan pengetahuan. Berikut ini sekilas pembaruan paling penting:</p>
+<h3>🎬 Fitur Baru</h3>
+<ul>
+<li><strong>Konfigurasi Alur Kerja</strong>: Menambahkan dukungan referensi variabel untuk parameter model di node LLM, Pengklasifikasi Pertanyaan, dan Ekstraktor Variabel oleh @scdeng di #33082.</li>
+</ul>
+<h3>🛠️ Perbaikan Bug</h3>
+<ul>
+<li><strong>Keandalan Streaming</strong>: Memperbaiki masalah pemutaran ulang dan konkurensi <code>StreamsBroadcastChannel</code> untuk menjaga pengiriman acara frontend/backend tetap stabil oleh @QuantumGhost di #34030 dan #34061.</li>
+<li><strong>Perilaku Editor Alur Kerja</strong>: Memperbaiki node yang ditempel yang mempertahankan metadata Loop/Iterasi dan mencegah node <code>HumanInput</code> ditempelkan ke dalam container yang tidak valid oleh @majiayu000 dan @hjlarry di #29983 dan #34077.</li>
+<li><strong>Eksekusi Runtime</strong>: Memulihkan logika transformasi pesan cepat dan memperbaiki penanganan <code>max_retries=0</code> untuk eksekusi Permintaan HTTP yang digerakkan oleh eksekutor oleh @QuantumGhost, @fatelei, dan @kurokobo di #33666, #33619, dan #33688.</li>
+<li><strong>Pengambilan Pengetahuan</strong>: Metadata kutipan yang dipertahankan dalam tanggapan web, perbaikan kerusakan saat metadata ikon kumpulan data hilang, pemfilteran kueri jumlah hit yang diperbaiki, dan pemulihan pratinjau potongan dokumen yang diindeks oleh @Merekasua, @copilot-swe-agent, dan @fatelei di #33778, #33907, #33757, dan #33942.</li>
+</ul>
+<h3>🔧 Di Balik Terpal</h3>
+<ul>
+<li><strong>Stabilitas Patch</strong>: Rilis ini memprioritaskan perbaikan yang ditargetkan untuk perilaku runtime alur kerja, streaming real-time, dan kegunaan basis pengetahuan untuk tim yang melakukan upgrade dari v1.13.2.</li>
+</ul>
+<hr />
+<h2>Panduan Peningkatan</h2>
+<blockquote>
+<p>[!PENTING]
+Gambar Sandbox yang digunakan oleh Dify v1.13.3 mengharapkan jalur Python dan Node.js berikut.
+Jika Anda meningkatkan versi dari penerapan Docker Compose yang lebih lama dan sudah memiliki <code>docker/volumes/sandbox/conf/config.yaml</code>, perbarui penerapan tersebut di mesin host:</p>
+<pre><code class="language-yaml">python_path: /opt/python/bin/python3
+nodejs_path: /usr/local/bin/node
+</code></pre>
+<p>Jangan mengedit file di dalam wadah sandbox. Direktori <code>docker/volumes/sandbox/conf</code> dipasang ke dalam kontainer sebagai <code>/conf</code>, sehingga perubahan host tetap ada setelah kontainer dimulai ulang.</p>
+</blockquote>
+<h3>Docker Menyusun Penerapan</h3>
+<ol>
+<li>Cadangkan file YAML buatan docker kustom Anda (opsional)
+<pre><code class="language-bash">cd dockercp docker-compose.yaml docker-compose.yaml.$(date +%s).bak
+</code></pre></li>
+<li>Dapatkan kode terbaru dari cabang utama
+<pre><code class="language-bash">git checkout maingit pull origin main
+</code></pre></li>
+<li>Hentikan layanan. Silakan eksekusi di direktori docker
+<pre><code class="language-bash">docker compose down
+</code></pre></li>
+<li>Cadangkan data
+<pre><code class="language-bash">tar -cvf volumes-$(date +%s).tgz volumes
+</code></pre></li>
+<li>Tingkatkan layanan
+<pre><code class="language-bash">docker compose up -d
+</code></pre></li>
+</ol>
+<h3>Penerapan Kode Sumber</h3>
+<ol>
+<li>Hentikan server API, Pekerja, dan Server frontend Web.</li>
+<li>Dapatkan kode terbaru dari cabang rilis:
+<pre><code class="language-bash">git checkout 1.13.3
+</code></pre></li>
+<li>Perbarui dependensi Python:
+<pre><code class="language-bash">cd apiuv sync
+</code></pre></li>
+<li>Lalu, jalankan skrip migrasi:
+<pre><code class="language-bash">uv run flask db upgrade
+</code></pre></li>
+<li>Terakhir, jalankan kembali server API, Worker, dan Web frontend Server.</li>
+</ol>
+<hr />
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>refactor(web): input nomor untuk menggunakan Base UI NumberField oleh @lyzno1 di https://github.com/langgenius/dify/pull/33539</li>
+<li>feat(web): tambahkan roti panggang ui dasar oleh @lyzno1 di https://github.com/langgenius/dify/pull/33569</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/33585</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/33586</li>
+<li>refactor(api): Permintaan API untuk memilih function_1 oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33565</li>
+<li>refactor: ganti sa.String dengan EnumText untuk mapped_columns oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33547</li>
+<li>refactor(api): ganti dict/Mapping dengan TypedDict di inti/aplikasi oleh @statxc di https://github.com/langgenius/dify/pull/33601</li>
+<li>tugas (deps): bump pyasn1 dari 0.6.2 ke 0.6.3 di /api oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33611</li>
+<li>refactor(api): ganti dict/Mapping dengan TypedDict di core/tools oleh @bittoby di https://github.com/langgenius/dify/pull/33610</li>
+<li>refactor: gunakan EnumText untuk kumpulan data dan ganti string literal 4 dengan @tmimmanuel di https://github.com/langgenius/dify/pull/33606</li>
+<li>tugas (deps): temui paket berikutnya ke 16.1.7 oleh @ lyzno1 di https://github.com/langgenius/dify/pull/33616</li>
+<li>perbaikan: kencangkan pengetikan roti panggang dan pulihkan visibilitas fokus dengan @lyzno1 di https://github.com/langgenius/dify/pull/33591</li>
+<li>tugas: perbarui deps oleh @hyoban di https://github.com/langgenius/dify/pull/33618</li>
+<li>fix(toast): sempurnakan gaya hover dan fokus bertumpuk dengan @lyzno1 di https://github.com/langgenius/dify/pull/33620</li>
+<li>perbaikan: perbaikan max_retries adalah hardcode oleh @fatelei di https://github.com/langgenius/dify/pull/33619</li>
+<li>prestasi: meningkatkan pemeriksaan alur kerja plugin model dan UX manajemen penyedia model oleh @lyzno1 di https://github.com/langgenius/dify/pull/33289</li>
+<li>refactor: rutekan modul berikutnya yang berbiaya rendah melalui ekspor ulang compat oleh @ lyzno1 di https://github.com/langgenius/dify/pull/33622</li>
+<li>refactor(api): ganti dict/Mapping dengan TypedDict di core/rag retrieval_service.py oleh @bittoby di https://github.com/langgenius/dify/pull/33615</li>
+<li>refactor(web): pindahkan pengujian komponen ke direktori saudara <strong>tests</strong> oleh @CodingOnStar di https://github.com/langgenius/dify/pull/33623</li>
+<li>refactor: rute berikutnya/tautan melalui ekspor ulang compat oleh @lyzno1 di https://github.com/langgenius/dify/pull/33632</li>
+<li>refactor(api): ganti dict dengan SummaryIndexSettingDict TypedDict di core/rag oleh @bittoby di https://github.com/langgenius/dify/pull/33633</li>
+<li>refactor: gunakan EnumText dalam model penyedia oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33634</li>
+<li>refactor: rute berikutnya/navigasi melalui ekspor ulang compat oleh @lyzno1 di https://github.com/langgenius/dify/pull/33636</li>
+<li>perbaikan: tambahkan informasi kesalahan respons ketika detail templat saluran pipa gagal diperoleh oleh @FFXN di https://github.com/langgenius/dify/pull/33628</li>
+<li>perbaikan: memperjelas perilaku titik akhir debug webhook dengan @ laipz8200 di https://github.com/langgenius/dify/pull/33597</li>
+<li>tugas: pengguna akhir dan pengguna_akhir yang kompatibel oleh @fatelei di https://github.com/langgenius/dify/pull/33638</li>
+<li>test(workflow): mengatur ulang spesifikasi menjadi <strong>tests</strong> dan menyelaraskan dengan infrastruktur pengujian bersama oleh @CodingOnStar di https://github.com/langgenius/dify/pull/33625</li>
+<li>refactor(web): memigrasikan situs panggilan toast inti ke basis ui toast oleh @lyzno1 di https://github.com/langgenius/dify/pull/33643</li>
+<li>feat: hapus metode weaviate client <strong>del</strong> oleh @fatelei di https://github.com/langgenius/dify/pull/33593</li>
+<li>perbaikan: sinkronisasi deskripsi dan nama alur kerja ke server MCP pada pembaruan oleh @ Desel72 di https://github.com/langgenius/dify/pull/33637</li>
+<li>fix(api): Mempertahankan logika transformasi konten di ambil_prompt_messages oleh @QuantumGhost di https://github.com/langgenius/dify/pull/33666</li>
+<li>refactor(api): ketik default_retrieval_model dengan DefaultRetrievalModelDict di inti/rag oleh @bittoby di https://github.com/langgenius/dify/pull/33676</li>
+<li>tugas: versi tambahan ke 1.13.2 oleh @QuantumGhost di https://github.com/langgenius/dify/pull/33681</li>
+<li>refactor: pindah ke std-semver oleh @hyoban di https://github.com/langgenius/dify/pull/33682
+*ci: kembalikan reporter agen oleh @hyoban di https://github.com/langgenius/dify/pull/33685</li>
+<li>perbaikan: bocoran batas waktu yang ditetapkan oleh @hyoban di https://github.com/langgenius/dify/pull/33692</li>
+<li>refactor: EnumText untuk Preferred_provider_type MessageChain, Banner oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33696</li>
+<li>tugas (deps): ubah ujson dari 5.9.0 ke 5.12.0 di /api oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33683</li>
+<li>refactor(api): ketik tanggapan Firecrawl API dengan TypedDict oleh @bittoby di https://github.com/langgenius/dify/pull/33691</li>
+<li>tugas (deps): bump pypdf dari 6.8.0 ke 6.9.1 di /api oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33698</li>
+<li>refactor(api): ketik respons WaterCrawl API dengan TypedDict oleh @bittoby di https://github.com/langgenius/dify/pull/33700</li>
+<li>tugas: perbarui deps oleh @hyoban di https://github.com/langgenius/dify/pull/33706</li>
+<li>feat(web): tambahkan area gulir ui dasar primitif oleh @lyzno1 di https://github.com/langgenius/dify/pull/33727</li>
+<li>ci: gunakan codecov oleh @hyoban di https://github.com/langgenius/dify/pull/33723</li>
+<li>perbaikan: kompatibel dengan ikon emoji/objek di pemecah ikon kartu plugin oleh @IthacaDream di https://github.com/langgenius/dify/pull/33732</li>
+<li>refactor: gunakan EnumText(StorageType) untuk UploadFile.storage_type oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33728</li>
+<li>feat(konfirmasi): masukkan nama aplikasi untuk konfirmasi penghapusan aplikasi oleh @bowenliang123 di https://github.com/langgenius/dify/pull/33660</li>
+<li>refactor(web): daftar aplikasi sidebar untuk menggulir komponen area dengan @lyzno1 di https://github.com/langgenius/dify/pull/33733</li>
+<li>refactor: migrasi db.session.query untuk memilih di lapisan infra oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33694</li>
+<li>perbaikan: meneruskan root default ke Operator OpenDAL untuk skema fs oleh @RickDamon di https://github.com/langgenius/dify/pull/33678</li>
+<li>refactor(web): migrasi panggilan toast auth ke ui toast oleh @lyzno1 di https://github.com/langgenius/dify/pull/33744</li>
+<li>tugas: tambahkan XML pytest dan laporan cakupan cabang oleh @ laipz8200 di https://github.com/langgenius/dify/pull/33730</li>
+<li>style(scroll-bar): menyelaraskan desain oleh @lyzno1 di https://github.com/langgenius/dify/pull/33751</li>
+<li>fix(api): tambahkan <code>trigger_info</code> ke WorkflowNodeExecutionMetadataKey oleh @QuantumGhost di https://github.com/langgenius/dify/pull/33753</li>
+<li>perbaikan: gunakan tipe RetrievalModel untuk bidang retrieval_model di HitTestingPayload oleh @lyfuci di https://github.com/langgenius/dify/pull/33750</li>
+<li>perbaikan: pertahankan metrik waktu dalam iterasi paralel oleh @BeautyyuYanli di https://github.com/langgenius/dify/pull/33216</li>
+<li>test(workflow): tambahkan pengujian unit untuk komponen alur kerja dengan @CodingOnStar di https://github.com/langgenius/dify/pull/33741</li>
+<li>perbaikan: Tambahkan filter dataset_id ke subkueri hit_count oleh @FFXN di https://github.com/langgenius/dify/pull/33757</li>
+<li>refactor: menyederhanakan area gulir API untuk tata letak sidebar oleh @lyzno1 di https://github.com/langgenius/dify/pull/33761</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/33749</li>
+<li>fix(tests): argumen kata kunci yang benar di konstruktor pengujian penyedia alat oleh @xr843 di https://github.com/langgenius/dify/pull/33767</li>
+<li>refactor: gunakan EnumText untuk kolom MessageFeedback dan MessageFile oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33738</li>
+<li>refactor (api): ketik anotasi dict/list kosong di folder rag yang tersisa oleh @bittoby di https://github.com/langgenius/dify/pull/33775</li>
+<li>refactor: migrasi db.session.query untuk memilih di inner_api dan pengontrol web oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33774</li>
+<li>perbaikan: hapus penggantian indeks-z lama pada popup konfigurasi model oleh @xr843 di https://github.com/langgenius/dify/pull/33769</li>
+<li>fix(api): pertahankan metadata kutipan dalam tanggapan web oleh @Merekasua di https://github.com/langgenius/dify/pull/33778</li>
+<li>perbaikan: hentikan penghitung waktu blok berpikir dalam percakapan historis oleh @Lubrsy706 di https://github.com/langgenius/dify/pull/33083</li>
+<li>refactor: migrasikan overlay filter tag dan hapus prop override z-index yang mati oleh @ lyzno1 di https://github.com/langgenius/dify/pull/33791</li>
+<li>refactor(toast): migrasikan dataset-pipeline ke ui toast baru API dan ekstrak i18n oleh @lyzno1 di https://github.com/langgenius/dify/pull/33794</li>
+<li>perbaikan: tambahkan max_retries=0 untuk eksekutor oleh @kurokobo di https://github.com/langgenius/dify/pull/33688</li>
+<li>refactor: migrasi penyeleksi tindak lanjut overlay berisiko tinggi oleh @lyzno1 di https://github.com/langgenius/dify/pull/33795</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/33796</li>
+<li>refactor(web): migrasikan alat/MCP/penggunaan toast pengetahuan eksternal ke UI toast dan tambahkan i18n oleh @lyzno1 di https://github.com/langgenius/dify/pull/33797</li>
+<li>perbaikan: menambahkan pemulihan API untuk kontrol versi pada draf alur kerja oleh @BeautyyuYanli di https://github.com/langgenius/dify/pull/33582</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/33804</li>
+<li>dokumen: tambahkan catatan kontribusi agen otomatis ke CONTRIBUTING.md 🤖🤖🤖 oleh @yuchengpersonal di https://github.com/langgenius/dify/pull/33809</li>
+<li>refactor(web): perbarui situs panggilan toast frontend untuk menggunakan pintasan baru API oleh @lyzno1 di https://github.com/langgenius/dify/pull/33808</li>
+<li>tugas: instruksi keikutsertaan PR netral oleh @asukaminato0721 di https://github.com/langgenius/dify/pull/33817</li>
+<li>fix(chat): memperbaiki gambar yang dirender ulang karena pembuka dipasang ulang oleh @WTW0313 di https://github.com/langgenius/dify/pull/33816</li>
+<li>dokumen (web): perbarui panduan pengembang oleh @hyoban di https://github.com/langgenius/dify/pull/33815</li>
+<li>tugas (deps): benjolan diratakan dari 3.4.1 ke 3.4.2 di /sdks/nodejs-client oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33821</li>
+<li>tugas: aktifkan erasableOnly di lint oleh @jubinsoni di https://github.com/langgenius/dify/pull/31487</li>
+<li>refactor(workspace): optimalkan resolusi rencana /workspaces untuk SaaS dan perusahaan dengan fallback tangguh oleh @lin-snow di https://github.com/langgenius/dify/pull/33788</li>
+<li>refactor(api): ketik perintah layanan alur kerja dengan TypedDict oleh @bittoby di https://github.com/langgenius/dify/pull/33829</li>
+<li>refactor: pilih di konsol auth, setup dan apikey oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33790</li>
+<li>refactor(api): ketik dicts layanan alat dengan TypedDict oleh @bittoby di https://github.com/langgenius/dify/pull/33836</li>
+<li>refactor: gunakan EnumText untuk Percakapan/Pesan invoke_from dan from_source oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33832</li>
+<li>refactor: alur kerja migrasi, jalankan pengujian repositori dari tiruan ke… oleh @YB0y di https://github.com/langgenius/dify/pull/33837</li>
+<li>refactor: alur kerja migrasi, jalankan pengujian unit repositori dari tiruan ke te… oleh @ Desel72 di https://github.com/langgenius/dify/pull/33843</li>
+<li>refactor: pilih di penjelajahan konsol dan pengontrol ruang kerja oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33842</li>
+<li>tugas: gunakan selectinload alih-alih joinload dalam kueri percakapan oleh @caoergou di https://github.com/langgenius/dify/pull/33014</li>
+<li>perbaikan: kesalahan pengujian dengan mencocokkan pkg versioin dengan docker yang dibuat oleh @ckstck di https://github.com/langgenius/dify/pull/33857</li>
+<li>kinerja: tidb_on_qdrant_vector delete_by_ids menggunakan penghapusan batch oleh @fatelei di https://github.com/langgenius/dify/pull/33846</li>
+<li>tes: ditambahkan untuk moderasi modul inti, repositori, skema oleh @mahammadasim di https://github.com/langgenius/dify/pull/32514</li>
+<li>tes: tambahkan tes unit untuk layanan-bagian-1 oleh @poojanInfocusp di https://github.com/langgenius/dify/pull/33050</li>
+<li>tes: tingkatkan kode-cov untuk pengujian pengontrol oleh @cryptus-neoxys di https://github.com/langgenius/dify/pull/33225</li>
+<li>tugas (deps): bump anthropics/claude-code-action dari 1.0.75 ke 1.0.76 di grup github-actions-dependencies oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33875</li>
+<li>tugas: menambahkan tes penjaga untuk penagihan oleh @hj24 di https://github.com/langgenius/dify/pull/33831</li>
+<li>fix(i18n): standarisasi tampilan datetime ke format 24 jam di halaman /apps oleh @bowenliang123 di https://github.com/langgenius/dify/pull/33847</li>
+<li>feat(build): atur direktori root untuk konfigurasi turbopack oleh @bowenliang123 di https://github.com/langgenius/dify/pull/33812</li>
+<li>tugas: perbarui deps oleh @hyoban di https://github.com/langgenius/dify/pull/33862</li>
+<li>perbaikan: hapus rantai opsional yang bertentangan di chat/utils.ts oleh @yoloni-9527 di https://github.com/langgenius/dify/pull/33841</li>
+<li>refactor(web): migrasikan situs panggilan toast terkait kumpulan data ke base/ui/toast dan perbarui pengujian oleh @lyzno1 di https://github.com/langgenius/dify/pull/33892</li>
+<li>perbaikan: ketik objek 'str' tidak memiliki atribut 'LLM' oleh @fatelei di https://github.com/langgenius/dify/pull/33899</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/33894</li>
+<li>perbaikan: menangani email/nama null dari GitHub API untuk pengguna email pribadi dengan @Copilot di https://github.com/langgenius/dify/pull/33882</li>
+<li>dokumen: Panduan kepatuhan EU AI Act untuk penerapan Dify oleh @BipinRimal314 di https://github.com/langgenius/dify/pull/33838</li>
+<li>refactor: migrasikan tes layanan kumpulan kredit ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33898</li>
+<li>refactor: gunakan EnumText untuk Percakapan/Pesan invoke_from dan from_source oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33901</li>
+<li>refactor: migrasikan tes penghapusan alur kerja ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33904</li>
+<li>refactor: migrasikan tes pembaru variabel percakapan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33903</li>
+<li>tes: migrasikan tes izin kumpulan data ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33906</li>
+<li>tugas(deps): masukkan boto3 dari 1.42.68 ke 1.42.73 di /api di grup penyimpanan oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33871</li>
+<li>tugas(deps): bump litellm dari 1.82.2 ke 1.82.6 di /api di grup llm oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33870</li>
+<li>tugas (deps): bertemu google-api-python-client dari 2.192.0 ke 2.193.0 di /api di grup google oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33868</li>
+<li>tugas(deps-dev): perbarui persyaratan pytest-cov dari ~=7.0.0 ke ~=7.1.0 di /api di grup pengembang oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33872</li>
+<li>tugas (deps): bertemu pydantic-extra-types dari 2.11.0 ke 2.11.1 di /api di grup pydantic oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33876</li>
+<li>tugas: hapus reset level log oleh @fatelei di https://github.com/langgenius/dify/pull/33914</li>
+<li>refactor: migrasikan pengujian layanan lampiran ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33900</li>
+<li>refactor(web): hapus pengaturan sumber data lama oleh @lyzno1 di https://github.com/langgenius/dify/pull/33905</li>
+<li>perbaikan: macet ketika kumpulan data icon_info tidak ditentukan di simpul Pengambilan Pengetahuan oleh @Copilot di https://github.com/langgenius/dify/pull/33907</li>
+<li>tugas (deps): masukkan grup llm di 1 direktori dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33916</li>
+<li>tugas (deps): ubah google-cloud-aiplatform dari 1.141.0 ke 1.142.0 di /api di grup google di 1 direktori oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33917</li>
+<li>tugas(deps): masukkan grup paket python di /api dengan 4 pembaruan oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33873</li>
+<li>refactor: pilih di pengontrol pesan aplikasi konsol oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33893</li>
+<li>refactor: tulis ulang docker/dify-env-sync.sh di Python agar lebih mudah dirawat oleh @mahmoodhamdi di https://github.com/langgenius/dify/pull/33466</li>
+<li>tugas(deps-dev): masukkan grup penyimpanan di 1 direktori dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33915</li>
+<li>tugas(dep): pindahkan hono dan @hono/node-server ke devDependencies oleh @bowenliang123 di https://github.com/langgenius/dify/pull/33742</li>
+<li>tugas (deps-dev): ubah alibabacloud-gpdb20160503 dari 3.8.3 ke 5.1.0 di /api di grup vdb oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33879</li>
+<li>tugas(deps-dev): masukkan grup dev di 1 direktori dengan 12 pembaruan oleh @dependabot[bot] di https://github.com/langgenius/dify/pull/33919</li>
+<li>refactor(web): migrasi anggota mengundang overlay ke ui dasar oleh @lyzno1 di https://github.com/langgenius/dify/pull/33922</li>
+<li>refactor: migrasikan eksekusi tes repositori konten tambahan dari tiruan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33852</li>
+<li>test(workflow): tambahkan pengujian unit untuk komponen alur kerja dengan @CodingOnStar di https://github.com/langgenius/dify/pull/33910</li>
+<li>prestasi: tingkatkan pelacakan spanduk dengan tayangan dan acara click oleh @CodingOnStar di https://github.com/langgenius/dify/pull/33926</li>
+<li>refactor(web): ganti MediaType enum dengan objek const dengan @Desel72 di https://github.com/langgenius/dify/pull/33834</li>
+<li>feat: Squid force ipv4 oleh @fatelei di https://github.com/langgenius/dify/pull/33556</li>
+<li>tes (alur kerja): tingkatkan pengujian item kumpulan data dengan fungsi edit dan hapus dengan @CodingOnStar di https://github.com/langgenius/dify/pull/33937</li>
+<li>ci: fix AttributeError: objek 'Flask' tidak memiliki atribut 'login_manager' FAILED #33891 oleh @asukaminato0721 di https://github.com/langgenius/dify/pull/33896</li>
+<li>fix: jangan blokir upsert untuk baidu vdb oleh @letterbeezps di https://github.com/langgenius/dify/pull/33280</li>
+<li>tes: migrasi layanan file zip dan pencarian tes ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33944</li>
+<li>tes: memigrasikan tes batch layanan pengguna akhir ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33947</li>
+<li>tes: menghapus tes berbasis tiruan yang digantikan oleh testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33946</li>
+<li>tes: migrasikan tes status dokumen pembaruan batch ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33951</li>
+<li>feat(firecrawl): ikuti penomoran halaman ketika status perayapan diselesaikan oleh @kurokobo di https://github.com/langgenius/dify/pull/33864</li>
+<li>fix(i18n): perbaikan terjemahan bahasa Turki (tr-TR) yang komprehensif dan kunci yang hilang oleh @bakiburakogun di https://github.com/langgenius/dify/pull/33885</li>
+<li>tes: migrasi layanan dataset membuat tes dataset ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33945</li>
+<li>tes: migrasikan tes layanan ekstensi berbasis api ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33952</li>
+<li>tes: migrasikan tes layanan pesan tersimpan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33949</li>
+<li>refactor: gunakan EnumText untuk kolom WorkflowAppLog.created_from dan WorkflowArchiveLog oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33954</li>
+<li>refactor: gunakan EnumText untuk ApiToken.type oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33961</li>
+<li>tes: hapus tes tiruan yang digantikan oleh testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33957</li>
+<li>tes: migrasi alat alur kerja, kelola tes layanan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33955</li>
+<li>refactor: gunakan EnumText untuk TenantCreditPool.pool_type oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33959</li>
+<li>refactor: pilih pengontrol aplikasi konsol yang tersisa oleh @RenzoMXD di https://github.com/langgenius/dify/pull/33969</li>
+<li>tes: migrasi alat api, kelola tes layanan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33956</li>
+<li>tes: migrasikan tes layanan server oauth ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33958</li>
+<li>refactor: gunakan EnumText untuk DocumentSegment.type oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33979</li>
+<li>refactor: gunakan EnumText untuk TidbAuthBinding.status dan MessageFile.type oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33975</li>
+<li>tes: migrasikan tes pengaturan ulang kata sandi ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33974</li>
+<li>fix(web): perbarui header pengaturan akun oleh @lyzno1 di https://github.com/langgenius/dify/pull/33965</li>
+<li>perbaikan: perbaikan potongan tidak ditampilkan dalam dokumen yang diindeks oleh @fatelei di https://github.com/langgenius/dify/pull/33942</li>
+<li>ci: perbarui versi tindakan, perbaiki cache oleh @hyoban di https://github.com/langgenius/dify/pull/33950</li>
+<li>perbaikan (sdk): menambal kerentanan yang diratakan di nodejs client lockfile oleh @ lyzno1 di https://github.com/langgenius/dify/pull/33996</li>
+<li>refactor(api): ketik kredensial layanan autentikasi dengan TypedDict oleh @bittoby di https://github.com/langgenius/dify/pull/33867</li>
+<li>refactor: gunakan EnumText untuk ApiToolProvider.schema_type_str dan Docume… oleh @tmimmanuel di https://github.com/langgenius/dify/pull/33983</li>
+<li>refactor(web): migrasikan penggunaan plugin toast ke UI toast baru API dan perbarui pengujian oleh @lyzno1 di https://github.com/langgenius/dify/pull/34001</li>
+<li>tes: tingkatkan tes kait useChat dengan skenario tambahan oleh @WTW0313 di https://github.com/langgenius/dify/pull/33928</li>
+<li>fix(rate_limit): bersihkan cache redis ketika <strong>init</strong> dipicu dengan mengubah max_active_requests oleh @qwedc001 di https://github.com/langgenius/dify/pull/33830</li>
+<li>perbaikan: memperbaiki pembaruan icon_type aplikasi yang dihilangkan oleh @QuantumGhost di https://github.com/langgenius/dify/pull/33988</li>
+<li>refactor: malas memuat modul besar oleh @hyoban di https://github.com/langgenius/dify/pull/33888</li>
+<li>feat(web): refactor pricing modal scrolling dan aksesibilitas oleh @lyzno1 di https://github.com/langgenius/dify/pull/34011</li>
+<li>prestasi: parameter model yang dapat dikonfigurasi dengan dukungan referensi variabel di LLM, Pengklasifikasi Pertanyaan, dan node Ekstraktor Variabel oleh @scdeng di https://github.com/langgenius/dify/pull/33082</li>
+<li>test(workflow): menambahkan spesifikasi pembantu dan meningkatkan cakupan alur kerja yang ditargetkan dengan @CodingOnStar di https://github.com/langgenius/dify/pull/33995</li>
+<li>tugas: Tambahkan konfigurasi awal untuk Gemini oleh @asukaminato0721 di https://github.com/langgenius/dify/pull/34012</li>
+<li>tes: migrasikan tes oauth ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33973</li>
+<li>refactor: pilih di pengontrol dokumen kumpulan data konsol oleh @RenzoMXD di https://github.com/langgenius/dify/pull/34019</li>
+<li>tes: menghapus tes layanan umpan balik yang digantikan oleh testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34026</li>
+<li>tes: migrasi retensi hapus alur kerja yang diarsipkan, jalankan tes ke testcon… oleh @ Desel72 di https://github.com/langgenius/dify/pull/34020</li>
+<li>tes: hapus tes layanan agen yang digantikan oleh testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34023</li>
+<li>tugas: bump pyrefly dari 0.55.0 ke 0.57.0 oleh @yuchengpersonal di https://github.com/langgenius/dify/pull/33755</li>
+<li>tes: migrasikan tes pendaftaran email ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33971</li>
+<li>tes: migrasi tes lupa kata sandi ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/33972</li>
+<li>tes: memigrasikan tes pengindeksan dokumen layanan kumpulan data ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34022</li>
+<li>refactor: gunakan sessionmaker().begin() di pengontrol autentikasi konsol oleh @Desel72 di https://github.com/langgenius/dify/pull/33966</li>
+<li>tes: migrasi alat mcp, kelola tes layanan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34024</li>
+<li>perbaikan: peringatan penghentian SQLAlchemy untuk parameter default oleh @qianchongyang di https://github.com/langgenius/dify/pull/33980</li>
+<li>tes: kasus uji unit untuk sub modul di core.app (kecuali core.app.apps) oleh @rajatagarwal-oss di https://github.com/langgenius/dify/pull/32476</li>
+<li>pengujian: kasus uji unit untuk rag.cleaner, rag.data_post_processor dan rag.datasource oleh @rajatagarwal-oss di https://github.com/langgenius/dify/pull/32521</li>
+<li>perbaikan: gunakan parameter kueri alih-alih isi permintaan untuk decode_plugin_from_identifier oleh @minodisk di https://github.com/langgenius/dify/pull/31697</li>
+<li>refactor: lebih memilih instrumentasi-client oleh @hyoban di https://github.com/langgenius/dify/pull/34009</li>
+<li>fix(api): StreamsBroadcastChannel mulai membaca pesan dari akhir oleh @QuantumGhost di https://github.com/langgenius/dify/pull/34030</li>
+<li>perbaikan (alur kerja): hapus metadata loop/iterasi saat menempelkan node di luar wadah dengan @majiayu000 di https://github.com/langgenius/dify/pull/29983</li>
+<li>perbaikan: perbarui jalur dokumen oleh @hyoban di https://github.com/langgenius/dify/pull/34052</li>
+<li>tes: ganti literal string indexing_technique dengan IndexTechnique oleh @tmimmanuel di https://github.com/langgenius/dify/pull/34042</li>
+<li>tes: migrasikan tes layanan auth webapp ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34037</li>
+<li>tes: migrasikan tes layanan templat cepat lanjutan ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34034</li>
+<li>refactor: pilih di segmen kumpulan data konsol dan pengontrol kunci API oleh @RenzoMXD di https://github.com/langgenius/dify/pull/34027</li>
+<li>refactor: pilih di pengontrol dokumen kumpulan data konsol oleh @tmimmanuel di https://github.com/langgenius/dify/pull/34029</li>
+<li>tes: migrasikan tes layanan aplikasi ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34025</li>
+<li>perbaikan: selesaikan SADeprecationWarning untuk default yang dapat dipanggil di model TypeBase yang tersisa oleh @Krishnachaitanyakc di https://github.com/langgenius/dify/pull/34049</li>
+<li>tes: alat migrasi mengubah tes layanan menjadi testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34035</li>
+<li>refactor (alur kerja): memigrasikan penggunaan toast lama ke ui toast oleh @lyzno1 di https://github.com/langgenius/dify/pull/34002</li>
+<li>tes: migrasikan tes layanan aplikasi alur kerja ke testcontainers oleh @ Desel72 di https://github.com/langgenius/dify/pull/34036</li>
+<li>refactor(web): mengekspos primitif avatar untuk komposisi oleh @lyzno1 di https://github.com/langgenius/dify/pull/34057</li>
+<li>tugas (i18n): menyinkronkan terjemahan dengan en-US oleh @github-actions[bot] di https://github.com/langgenius/dify/pull/34055</li>
+<li>refactor: tambahkan pembungkus slot avatar yang dapat dikomposisi oleh @lyzno1 di https://github.com/langgenius/dify/pull/34058</li>
+<li>fix(api): memperbaiki masalah konkurensi di StreamsBroadcastChannel oleh @QuantumGhost di https://github.com/langgenius/dify/pull/34061</li>
+<li>feat(web): penggeser base-ui oleh @lyzno1 di https://github.com/langgenius/dify/pull/34064</li>
+<li>perbaikan: tumpukan mitra tidak dicatat saat tidak login oleh @iamjoel di https://github.com/langgenius/dify/pull/34062</li>
+<li>feat (alur kerja): tambahkan pembantu menu konteks pilihan dan integrasikan dengan komponen menu konteks oleh @CodingOnStar di https://github.com/langgenius/dify/pull/34013</li>
+<li>perbaikan: Node HumanInput seharusnya tidak dapat ditempelkan ke dalam wadah oleh @hjlarry di https://github.com/langgenius/dify/pull/34077</li>
+<li>test(workflow-app): meningkatkan pengujian unit untuk komponen dan kait alur kerja dengan @CodingOnStar di https://github.com/langgenius/dify/pull/34065</li>
+<li>prestasi: tambahkan titik akhir API bagian dalam untuk impor/ekspor DSL admin oleh @zhangx1n di https://github.com/langgenius/dify/pull/34059</li>
+<li>tugas: bertemu Dify ke 1.13.3 dan sandbox ke 0.2.13 oleh @ laipz8200 di https://github.com/langgenius/dify/pull/34079</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@bittoby memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33610</li>
+<li>@xr843 memberikan kontribusi pertamanya di https://github.com/langgenius/dify/pull/33767</li>
+<li>@Lubrsy706 memberikan kontribusi pertamanya di https://github.com/langgenius/dify/pull/33083</li>
+<li>@yuchengpersonal memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33809</li>
+<li>@ckstck memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33857</li>
+<li>@yoloni-9527 memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33841</li>
+<li>@BipinRimal314 memberikan kontribusi pertamanya di https://github.com/langgenius/dify/pull/33838</li>
+<li>@letterbeezps memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33280</li>
+<li>@bakiburakogun memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33885</li>
+<li>@qwedc001 memberikan kontribusi pertamanya di https://github.com/langgenius/dify/pull/33830</li>
+<li>@qianchongyang memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/33980</li>
+<li>@minodisk memberikan kontribusi pertama mereka di https://github.com/langgenius/dify/pull/31697
+<strong>Changelog Penuh</strong>: https://github.com/langgenius/dify/compare/1.13.2...1.13.3</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/langgenius/dify">langgenius/dify</a> · <code>1.13.3</code> · 27-03-2026 · <a href="https://github.com/langgenius/dify/releases/tag/1.13.3">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/dify/1.14.0"> <span class="k">← Berikutnya</span> <span class="t">1.14.0</span> </a> <a href="/releases/dify/1.13.2"> <span class="k">Sebelumnya →</span> <span class="t">1.13.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/langgenius/dify/releases/tag/1.13.3" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/langgenius/dify" target="_blank" rel="noopener"> <span>langgenius/dify</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>🚀 Apa yang Baru di v1.13.3?</a><a href="#" class="lv3">🎬 Fitur Baru</a><a href="#" class="lv3">🛠️ Perbaikan Bug</a><a href="#" class="lv3">🔧 Di Balik Terpal</a><a href="#" class>Panduan Peningkatan</a><a href="#" class="lv3">Docker Menyusun Penerapan</a><a href="#" class="lv3">Penerapan Kode Sumber</a><a href="#" class>Apa yang Berubah</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/dify/1.20.0"> <span class="v">1.20.0</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/dify/1.19.0"> <span class="v">1.19.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/dify/1.18.0"> <span class="v">1.18.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/dify/1.17.1"> <span class="v">1.17.1</span> <span class="d">26-09-10</span> </a> </li><li> <a href="/releases/dify/1.17.0"> <span class="v">1.17.0</span> <span class="d">26-08-25</span> </a> </li><li> <a href="/releases/dify/1.16.1"> <span class="v">1.16.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/dify/1.16.0"> <span class="v">1.16.0</span> <span class="d">26-07-17</span> </a> </li><li> <a href="/releases/dify/1.16.0-rc1"> <span class="v">1.16.0-rc1</span> <span class="d">26-07-09</span> </a> </li> </ul> <a href="/id/releases/dify" class="mono rail-all"> Lihat semua 34 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

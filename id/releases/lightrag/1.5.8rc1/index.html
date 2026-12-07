@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LightRAG v1.5.8rc1 — STAGS NextStack</title><meta name="description" content="1. Configuration storage: LightRAG now remembers which embedding model built your vectors"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/lightrag/1.5.8rc1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LightRAG v1.5.8rc1 — STAGS NextStack"><meta property="og:description" content="1. Configuration storage: LightRAG now remembers which embedding model built your vectors"><meta property="og:url" content="https://www.stags.cn/id/releases/lightrag/1.5.8rc1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/lightrag/1.5.8rc1/#article","headline":"LightRAG v1.5.8rc1 release notes","datePublished":"2026-11-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/HKUDS/LightRAG"},"opinion":"要试新配置存储的在预发评估；生产升前须验证，求稳可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/lightrag/1.5.8rc1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LightRAG/LightRAG_v1.5.8rc1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/lightrag/1.5.8rc1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/lightrag/1.5.8rc1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/lightrag/1.5.8rc1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/lightrag/1.5.8rc1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/lightrag/1.5.8rc1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/lightrag/1.5.8rc1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/lightrag/1.5.8rc1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/lightrag/1.5.8rc1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/lightrag/1.5.8rc1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/lightrag/1.5.8rc1/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/lightrag/1.5.8rc1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/lightrag/1.5.8rc1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/lightrag/1.5.8rc1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/lightrag/1.5.8rc1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/lightrag/1.5.8rc1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/lightrag/1.5.8rc1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/lightrag/1.5.8rc1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/lightrag/1.5.8rc1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/lightrag/1.5.8rc1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/lightrag/1.5.8rc1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/lightrag/1.5.8rc1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/lightrag/1.5.8rc1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/lightrag/1.5.8rc1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/lightrag/1.5.8rc1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/lightrag/1.5.8rc1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/lightrag/1.5.8rc1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/lightrag/1.5.8rc1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/lightrag/1.5.8rc1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/lightrag/1.5.8rc1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/lightrag/1.5.8rc1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/lightrag/1.5.8rc1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/lightrag/1.5.8rc1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/lightrag/1.5.8rc1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/lightrag">LightRAG</a> </nav> <h1 class="detail-title"> <span class="p">LightRAG</span> v1.5.8rc1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>5117 kata-kata · 24 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--patch">tambalan</span> <span><span class="k">Diterbitkan</span>15 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/HKUDS/LightRAG" target="_blank" rel="noopener"> <span class="k">Sumber</span>HKUDS/LightRAG </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/lightrag/1.5.8rc1/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/lightrag/1.5.8rc1/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-schedule">Schedule when convenient</span> </div> <p class="verdict-text">要试新配置存储的在预发评估；生产升前须验证，求稳可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">配置存储</span><span class="tag">PG用户</span><span class="tag">Ollama路由</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>RC 版，嵌入配置变化会拒启动，AGE/Redis 存储弃用</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/HKUDS/LightRAG/pull/3700" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>LightRAG v1.5.8rc1</h1>
+<h2>Catatan Penting</h2>
+<blockquote>
+<p>v1.5.8rc1 adalah kandidat rilis. Silakan uji pada salinan data Anda sebelum meningkatkan produksi.</p>
+</blockquote>
+<h3>Sorotan</h3>
+<p><strong>1. Penyimpanan konfigurasi: LightRAG sekarang mengingat model penyematan mana yang membuat vektor Anda</strong>
+Dalam rilis sebelumnya, perubahan <code>EMBEDDING_MODEL</code> atau <code>EMBEDDING_DIM</code> pada penerapan yang ada gagal secara diam-diam. Bergantung pada backend, LightRAG menyimpan vektor lama dan mengembalikan tetangga yang salah, atau membuka wadah vektor baru yang kosong (Milvus / Qdrant / PostgreSQL) dan menyajikan grafik pengetahuan tanpa vektor sama sekali.
+v1.5.8 menambahkan <strong>penyimpanan konfigurasi</strong>. Ini adalah namespace KV kecil (<code>config</code>) yang menampung <strong>garis dasar penyematan</strong> setiap ruang kerja: untuk setiap target vektor (entitas, hubungan, potongan), ruang penyematan tempat vektornya ditulis. Startup memeriksa garis dasar terhadap konfigurasi penyematan saat ini. Jika ruang telah berubah, server <strong>menolak untuk memulai</strong> dan menyebutkan target serta jalan keluarnya, alih-alih memberikan hasil yang buruk.</p>
+<ul>
+<li><strong>Backend:</strong> <code>JsonKVStorage</code>, <code>PGKVStorage</code>, <code>MongoKVStorage</code> dan <code>OpenSearchKVStorage</code>, dipilih dengan <code>LIGHTRAG_CONFIG_STORAGE</code>. Jika tidak disetel, ini akan mengikuti <code>LIGHTRAG_KV_STORAGE</code>, sehingga sebagian besar penerapan tidak memerlukan pengaturan baru. <code>RedisKVStorage</code> tidak diterima, jadi penerapan Redis secara default adalah <code>JsonKVStorage</code>, dengan peringatan startup.</li>
+<li><strong>Tidak diperlukan persiapan.</strong> Pada permulaan pertama v1.5.8, penerapan yang sudah ada akan mencatat garis dasarnya sendiri. Garis dasar dicatat hanya berdasarkan bukti: <strong>penyelidikan adopsi</strong> menyematkan kembali beberapa catatan yang disimpan (hingga 8 per target) dan membandingkannya dengan vektor yang disimpan, atau wadah dikonfirmasi kosong. Pemeriksaan yang tidak dapat berjalan (misalnya, layanan penyematan tidak aktif) tidak mencatat apa pun dan dicoba lagi pada permulaan berikutnya.</li>
+<li><strong>Jangkar penerapan.</strong> Permulaan pertama juga mengikat penerapan ke kontainer konfigurasi yang dibuka, di <code>WORKING_DIR/config_storage_anchor.json</code> (tipe backend + UUID kontainer). Setiap permulaan selanjutnya menolak penampung jenis lain atau UUID lain. Oleh karena itu, <code>LIGHTRAG_KV_STORAGE</code> yang diubah, database berbeda, atau volume yang diganti tidak lagi memindahkan konfigurasi Anda secara diam-diam.</li>
+<li><strong>Alat offline baru:</strong>
+<ul>
+<li><code>lightrag-rebuild-vdb</code> menyematkan kembali ruang kerja dengan model saat ini dan mencatat garis dasar baru. Ini adalah jalan keluar setelah perubahan model yang disengaja.</li>
+<li><code>lightrag-migrate-config</code> memindahkan penyimpanan konfigurasi ke backend jenis lain, misalnya dari file JSON ke PostgreSQL.</li>
+<li><code>lightrag-clear-storage</code> membersihkan ruang kerja secara offline, termasuk catatan konfigurasi.</li>
+</ul>
+</li>
+<li><strong>Beberapa server, satu <code>WORKING_DIR</code>:</strong> didukung jika setiap server memiliki <code>WORKSPACE</code> dan portnya sendiri. Server kedua di ruang kerja <strong>sama</strong> ditolak jika sistem file mendukung kunci file.
+Untuk informasi lebih lanjut, lihat:</li>
+</ul>
+<ul>
+<li><a href="https://github.com/HKUDS/LightRAG/blob/main/docs/LightRAG-API-Server.md"><code>docs/LightRAG-API-Server.md</code></a>: <em>Migrasi Penyimpanan Konfigurasi Antar Tipe Backend</em></li>
+<li><a href="https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_REBUILD_VDB.md"><code>lightrag/tools/README_REBUILD_VDB.md</code></a>, <a href="https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_MIGRATE_CONFIG.md"><code>README_MIGRATE_CONFIG.md</code></a>, <a href="https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_CLEAR_STORAGE.md"><code>README_CLEAR_STORAGE.md</code></a></li>
+<li><a href="https://github.com/HKUDS/LightRAG/blob/main/docs/design/ConfigurationStorageDesign.md"><code>docs/design/ConfigurationStorageDesign.md</code></a>: ikhtisar desain
+<strong>2. Penulisan grafik dan penghapusan dokumen yang lebih aman</strong></li>
+</ul>
+<ul>
+<li>Pengeditan grafik manual (membuat/mengedit/menghapus/menggabungkan entitas dan relasi, <code>insert_custom_kg</code>) kini diserialisasi satu sama lain dan terhadap pipeline penyerapan di <code>NetworkXStorage</code>.</li>
+<li>Perintah komit untuk pembuatan, pengeditan, penggabungan, dan penggantian nama entitas/relasi dikerjakan ulang untuk mencegah kehilangan data ketika operasi terganggu.</li>
+<li>Penghapusan dokumen yang terputus terlihat dan dapat dicoba lagi.</li>
+<li>Alat <code>lightrag-repair-chunk-tracking</code> baru menghapus baris pelacakan bongkahan yatim piatu yang ditinggalkan oleh penghapusan yang terputus.
+<strong>3. Default penyimpanan PostgreSQL</strong>
+Wizard pengaturan sekarang menghasilkan PostgreSQL dari gambar resmi <code>pgvector/pgvector</code> dan menawarkan <code>PGTableGraphStorage</code> (tabel biasa, tanpa Apache AGE) untuk grafik. <code>PGGraphStorage</code> (AGE) dan penyimpanan Redis (<code>RedisKVStorage</code>, <code>RedisDocStatusStorage</code>) <strong>tidak digunakan lagi</strong>. Mereka tetap bekerja dan mencatat peringatan saat startup.
+<strong>4. Penguatan keamanan dan penyedia baru</strong></li>
+<li>Rute <code>/api/*</code> yang kompatibel dengan Ollama dilindungi oleh <code>LIGHTRAG_API_KEY</code> (lihat <em>Perubahan yang Dapat Mengganggu</em>).</li>
+<li>Ekstraksi PDF menjalankan pypdf dalam proses anak dengan sumber daya terbatas.</li>
+<li>Baris kesalahan yang dialirkan tidak lagi menggemakan teks pengecualian penyedia mentah.</li>
+<li>Pengikatan <code>openai_responses</code> LLM baru untuk Respons OpenAI API.</li>
+</ul>
+<h3>Perubahan yang Dapat Mengganggu</h3>
+<ul>
+<li><strong>Python 3.11 atau lebih baru diperlukan.</strong> Python 3.10 tidak lagi didukung. Gambar Docker (Python 3.12) tidak terpengaruh.</li>
+<li><strong>Mengubah model penyematan pada ruang kerja yang ada sekarang menolak startup</strong>, yang biasanya memberikan hasil yang salah atau kosong. Pulihkan <code>EMBEDDING_MODEL</code> / <code>EMBEDDING_DIM</code> sebelumnya, atau jalankan <code>lightrag-rebuild-vdb</code> untuk menyematkan kembali dengan model baru.</li>
+<li><strong>Pengubahan <code>LIGHTRAG_KV_STORAGE</code> setelah permulaan v1.5.8 yang pertama ditolak</strong> ketika <code>LIGHTRAG_CONFIG_STORAGE</code> tidak disetel, karena penyimpanan konfigurasi akan ikut berpindah secara diam-diam. Atur <code>LIGHTRAG_CONFIG_STORAGE</code> ke backend berlabuh secara eksplisit, atau pindahkan konfigurasi dengan <code>lightrag-migrate-config</code>.</li>
+<li><strong>Rute Ollama memerlukan kunci API.</strong> Jika <code>LIGHTRAG_API_KEY</code> disetel dan <code>WHITELIST_PATHS</code> tidak disetel, permintaan <code>/api/*</code> tanpa kunci kini mendapatkan HTTP 403. Di Open WebUI, model <code>lightrag:latest</code> menghilang dari daftar. Cara mengatasinya: masukkan kunci sebagai kunci API dari koneksi Ollama (dikirim sebagai <code>Authorization: Bearer &lt;key&gt;</code>), atau atur <code>WHITELIST_PATHS=/health,/api/*</code> untuk mempertahankan perilaku lama.</li>
+<li><strong><code>POST /documents/clear_cache</code> dihapus.</strong> Gunakan <code>DELETE /documents?clear_llm_cache=true</code> sebagai gantinya. Menghapus cache LLM sekarang terjadi bersamaan dengan pembersihan destruktif.</li>
+<li><strong>Nama ruang kerja yang dimulai dengan <code>$</code> sudah dipesan.</strong> Server yang digunakan untuk melayani <code>WORKSPACE=$team</code> sebagai <code>_team</code>. Tetapkan <code>WORKSPACE=_team</code> (nama tempat data Anda disimpan), dan tidak ada data yang dipindahkan.</li>
+</ul>
+<h3>Tingkatkan Catatan</h3>
+<ol>
+<li><strong>Cadangkan terlebih dahulu, lalu hentikan setiap instance lama sebelum memulai v1.5.8.</strong> Itu mencakup semua pekerja, server yang berbagi penyimpanan, dan alat pemeliharaan. Permulaan pertama membuat wadah konfigurasi dan mengikat jangkar. Jangan melakukan pemutakhiran bergulir yang membiarkan penulis lama tetap berjalan.</li>
+<li><strong><code>WORKING_DIR</code> harus tetap ada, meskipun setiap penyimpanan adalah database.</strong> Sekarang <code>config_storage_anchor.json</code> disimpan, dan untuk konfigurasi JSON juga <code>&lt;workspace&gt;/kv_workspace_config.json</code>. Di Docker, pertahankan pada volume terpasang. Di Helm, simpan <code>persistence.enabled: true</code>. <code>WORKING_DIR</code> sementara kehilangan jangkar dan konfigurasi JSON setiap kali restart. Sertakan dalam cadangan Anda.</li>
+<li><strong>Layanan penyematan harus dapat dijangkau pada permulaan pertama</strong>, sehingga pemeriksaan adopsi dapat mencatat garis dasar. Periksa log startup untuk <code>WARNING</code> yang garis dasarnya tidak dapat dibuat. Jika permulaan menolak karena ketidakcocokan ruang penyematan, vektor yang disimpan tidak cocok dengan model yang dikonfigurasi: perbaiki konfigurasi, atau jalankan <code>lightrag-rebuild-vdb</code>.</li>
+<li><strong>Pengguna Redis:</strong> dengan <code>LIGHTRAG_KV_STORAGE=RedisKVStorage</code>, penyimpanan konfigurasi defaultnya adalah file JSON di <code>WORKING_DIR</code> (lihat catatan 2). Penyimpanan Redis tidak digunakan lagi; rencanakan pindah ke PostgreSQL.</li>
+<li><strong>Pengguna <code>PGGraphStorage</code>:</strong> penerapan Anda tetap berfungsi, dan wizard menyimpan gambar yang mendukung AGE untuk penerapan tersebut. Untuk keluar dari AGE, migrasikan grafik terlebih dahulu (<code>python -m lightrag.tools.migrate_graph_storage --apply</code>, tidak perlu pengindeksan ulang), lalu beralih ke <code>PGTableGraphStorage</code> dan gambar pgvector.</li>
+<li><strong>Opsional:</strong> untuk menyimpan konfigurasi di database Anda dan bukan file JSON, jalankan <code>lightrag-migrate-config --target-backend PGKVStorage</code> (atau <code>MongoKVStorage</code> / <code>OpenSearchKVStorage</code>) setiap kali server dihentikan. Kemudian atur <code>LIGHTRAG_CONFIG_STORAGE</code> ke backend itu.</li>
+<li><strong>Untuk memulai kembali model penyematan baru</strong>, gunakan <code>lightrag-clear-storage</code> daripada menghapus file secara manual. Jika Anda menghapus file dengan tangan, hapus juga <code>kv_workspace_config.json</code> dan <code>config_storage_anchor.json</code>. Jika tidak, baseline yang tercatat akan menolak model baru.</li>
+<li><strong><code>TOKEN_SECRET</code></strong> harus berupa nilai acak minimal 32 byte (misalnya, <code>openssl rand -hex 32</code>). PyJWT yang ditingkatkan memperingatkan tentang rahasia yang lebih pendek.</li>
+<li><strong>Pesan error yang dialirkan bersifat umum.</strong> Kegagalan di tengah streaming pada <code>/query/stream</code>, <code>/api/generate</code>, atau <code>/api/chat</code> kini terbaca <code>Internal server error (error_id: …)</code>, dan tidak lagi berisi teks pengecualian penyedia LLM. Format streaming tidak berubah. Cari detailnya di log server dengan <code>error_id</code> itu. client yang menguraikan teks kesalahan penyedia dari aliran (misalnya, untuk mendeteksi batas kecepatan) perlu diperbarui.</li>
+</ol>
+<h2>Apa yang Baru</h2>
+<ul>
+<li>Tambahkan kait kg_extraction_validator opsional sebelum digabungkan dengan @yzxcj797 di https://github.com/HKUDS/LightRAG/pull/3700</li>
+<li>prestasi (penyimpanan): tambahkan alat perbaikan pelacakan bongkahan offline (#3838 R4) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3859</li>
+<li>feat(api): tambahkan flag delete_parsed_files ke DELETE /documents oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3851</li>
+<li>feat(k8s): dokumentasikan batasan instance tunggal dan tambahkan saklar beban kerja StatefulSet oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3893</li>
+<li>feat(storage): membuat serial penulisan grafik admin satu sama lain dan pipeline (#3899) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3901</li>
+<li>perf(opensearch): segarkan indeks KV hanya jika pencarian membacanya oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3927</li>
+<li>♻️ refactor(api): lipat cache LLM menjadi clear destruktif oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3926</li>
+<li>perf(mongo): pencarian tepi batch dan titik akhir tepi indeks oleh @AdalbertoDam di https://github.com/HKUDS/LightRAG/pull/3908</li>
+<li>feat: pilih chunker khusus yang diinstal saat startup server oleh @er-s-an di https://github.com/HKUDS/LightRAG/pull/3869</li>
+<li>Tambahkan asal ruang vektor dan penanganan penolakan ruang penyematan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3986</li>
+<li>feat(opensearch): menolak indeks yang dibuat oleh model penyematan lain, dan tetap dapat dihapus ketika ditolak oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3987</li>
+<li>feat(vdb): asal ruang penyematan untuk MongoDB, FAISS, dan Nano oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3988</li>
+<li>fix(vdb): ruang penyematan yang diubah adalah penolakan yang diketik pada Milvus, Qdrant dan PostgreSQL oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3989</li>
+<li>feat(config): catat garis dasar penyematan setiap ruang kerja di penyimpanan konfigurasi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4011</li>
+<li>refactor(config): penyimpanan konfigurasi sebagai kategorinya sendiri, menghentikan ruang kerja yang dicadangkan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4025</li>
+<li>feat(tools): tambahkan lightrag-clear-storage, ruang kerja offline yang dibersihkan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4039</li>
+<li>feat(config): mengaitkan setiap penerapan ke identitas wadah konfigurasinya (1/3) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4065</li>
+<li>feat(alat): lightrag-migrate-config, migrasi konfigurasi offline lintas tipe (2/3) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4066</li>
+<li>feat(setup): melaporkan dan memvalidasi jangkar penyimpanan konfigurasi; dokumentasikan (3/3) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4067</li>
+<li>tugas (penyimpanan): peringatkan saat startup bahwa penyimpanan Redis tidak digunakan lagi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4120</li>
+<li>feat(llm): tambahkan pengikatan openai_responses untuk Respons OpenAI API oleh @YashvantHange di https://github.com/HKUDS/LightRAG/pull/3701</li>
+<li>feat(parser): izinkan pipeline VLM docling melalui env oleh @lottshin di https://github.com/HKUDS/LightRAG/pull/4346</li>
+<li>perf(redis): menghitung status dokumen dari sespan alih-alih pemindaian penuh oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4401</li>
+<li>feat(config): cuplikan konfigurasi JSON per ruang kerja dengan root jangkar oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4107</li>
+<li>feat: PostgreSQL default ke pgvector, tidak lagi menggunakan PGGraphStorage (disimpan untuk penerapan yang sudah ada di dalamnya); panduan Langkah 1 mencakup penyimpanan konfigurasi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4409</li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>fix(anthropic): tandai tanggapan terbatas token oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3800</li>
+<li>docs: tambahkan README bahasa Indonesia oleh @Yoruxyv di https://github.com/HKUDS/LightRAG/pull/3799</li>
+<li>fix(hf): hindari menyimpan tanggapan terpotong oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3803</li>
+<li>fix(cache): sertakan prompt sistem dalam kunci cache kueri oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3802</li>
+<li>dokumen: slim AGENTS.md dengan memindahkan empat kontrak panjang ke dalam dokumen khusus oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3814</li>
+<li>tugas(deps): ubah react-router-dom dari 7.18.2 ke 7.18.3 di /lightrag_webui di grup reaksi oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3807</li>
+<li>tugas (deps): bump lucide-react dari 1.33.0 ke 1.34.0 di /lightrag_webui di grup komponen ui oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3808</li>
+<li>tugas(deps-dev): temui grup alat bantu di /lightrag_webui dengan 5 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3809</li>
+<li>tugas(deps): masukkan grup rendering konten di 1 direktori dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3810</li>
+<li>tugas (deps): masukkan grup frontend-minor-patch di 1 direktori dengan 5 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3815</li>
+<li>fix(chunker): mengikat permintaan penyematan kalimat V berdasarkan jumlah item oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3816</li>
+<li>fix(webui): konfirmasi penghapusan dokumen dengan membaca level pipeline oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3818</li>
+<li>test(utils): cover normalize_rerank_result oleh @loseintwilight di https://github.com/HKUDS/LightRAG/pull/3813</li>
+<li>fix(lmdeploy): menangani tanggapan terpotong oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3824</li>
+<li>perbaikan: perbaiki teks bantuan salin-tempel untuk --summary-length-direkomendasikan oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/3821</li>
+<li>perbaikan: memperbaiki kesalahan ketik pada log kueri yang terlihat oleh operator dan komentar oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/3822</li>
+<li>perbaikan: memperbaiki tautan relatif yang rusak di panduan penerapan k8s dan uji ruang kerja README oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/3819</li>
+<li>Klarifikasi pemilihan skema URI Neo4j dan pemecahan masalah oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3829</li>
+<li>fix(opensearch): menolak untuk melampirkan indeks ruang kerja lain oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3828</li>
+<li>fix(batuan dasar): lacak penggunaan token oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3832</li>
+<li>fix(anthropic): lacak penggunaan token oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3825</li>
+<li>perbaikan: menyelaraskan nama parameter docstring basi dengan tanda tangan sebenarnya oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/3820</li>
+<li>dokumen: memperbaiki hantu docstring di parse_args dan process_chunks_unified oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/3834</li>
+<li>perbaikan: menghapus pelacakan potongan pada penghapusan entitas dan relasi oleh @be-student di https://github.com/HKUDS/LightRAG/pull/3836</li>
+<li>fix(graph): menghentikan baris pelacakan potongan hanya setelah penggabungan atau penggantian nama dapat dipertahankan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3846</li>
+<li>fix(markdown): pertahankan teks setelah tabel HTML oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3801</li>
+<li>perbaikan: buat pembaruan parameter addon secara atomik oleh @Iams4kura di https://github.com/HKUDS/LightRAG/pull/3837</li>
+<li>fix(graph): setel ulang bukti pembuatan eksplisit (#3838 R1) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3856</li>
+<li>fix(zhipu): mendukung token_tracker alih-alih meneruskannya ke API oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3843</li>
+<li>perbaikan (penyimpanan): pertahankan penurunan NetworkX yang berhasil oleh @be-student di https://github.com/HKUDS/LightRAG/pull/3853</li>
+<li>🐛 fix(kg): laporkan penurunan vektor yang didukung file dengan penghapusan tahan lama oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3857</li>
+<li>fix(retrieval): pertahankan urutan kandidat untuk ikatan kesamaan vektor dengan @Anormalm di https://github.com/HKUDS/LightRAG/pull/3850</li>
+<li>fix(utils): memvalidasi bentuk penyematan secara langsung, bukan berdasarkan jumlah elemen oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3841</li>
+<li>fix(storage): membuat tulisan mendarat dapat dibedakan dari tulisan gagal (#3838 R2) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3858</li>
+<li>fix(parser): pertahankan teks dalam grup PPTX bersarang dengan @er-s-an di https://github.com/HKUDS/LightRAG/pull/3865</li>
+<li>fix(zhipu): jalankan pemblokiran panggilan client dari loop acara oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3842</li>
+<li>fix(llama_index): memperbaiki penerusan llm_instance dan memblokir panggilan penyematan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3844</li>
+<li>fix(api): awalan URL aset Swagger UI dengan root_path ASGI oleh @AdalbertoDam di https://github.com/HKUDS/LightRAG/pull/3864</li>
+<li>fix(kg): berikan pagar isi ulang NetworkX saluran yang tidak dapat dihilangkan oleh manajer oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3861</li>
+<li>fix(milvus): jalankan pencarian/upsert/hapus dari thread loop acara oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3862</li>
+<li>fix(kg): perpanjang pagar reload ke backend vektor dengan @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3867</li>
+<li>perbaikan (penyimpanan): simpan create_time pada upsert pengganti KV oleh @ leilei3167 di https://github.com/HKUDS/LightRAG/pull/3872</li>
+<li>Perbaiki pemesanan komit untuk pembuatan entitas/relasi untuk mencegah kehilangan data oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3878</li>
+<li>fix(zhipu): tandai tanggapan terpotong oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3883</li>
+<li>fix(nvidia): aktifkan dukungan penyematan asimetris oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3888</li>
+<li>Tutup tiga lubang pengurutan yang ditinggalkan oleh pengerjaan ulang buat-edit entitas/relasi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3889</li>
+<li>fix(milvus): menangani perlombaan pembuatan database secara bersamaan pada boot pertama oleh @AdalbertoDam di https://github.com/HKUDS/LightRAG/pull/3876</li>
+<li>Tahapan baris pelacakan potongan non-rename aedit_entity sebelum mutasi node oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3892</li>
+<li>refactor(networkx): buat pemulihan memuat ulang flag proses-lokal oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3874</li>
+<li>Selesaikan penyusutan pelacakan aedit_relation di dalam wilayah penangguhan pembatalan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3897</li>
+<li>perbaikan (penyimpanan): coba lagi os.replace di atom_write pada kunci Windows NTFS c… oleh @ zhiwu215 di https://github.com/HKUDS/LightRAG/pull/3880</li>
+<li>test(pipeline): sematkan kemampuan pengambilan track_id dokumen duplikat (#2468) oleh @TiSsaa di https://github.com/HKUDS/LightRAG/pull/3900</li>
+<li>dokumen (penyimpanan): pindahkan kontrak penyimpanan dari dokumen, dan hilangkan referensi masalah oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3915</li>
+<li>build(deps-dev): ubah @types/react-dom dari 19.2.5 ke 19.2.7 di /lightrag_webui di grup reaksi oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3909</li>
+<li>build(deps): ubah lucide-react dari 1.34.0 ke 1.40.0 di /lightrag_webui di grup komponen ui oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3910</li>
+<li>build(deps-dev): tambahkan grup build-tools di /lightrag_webui dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3911</li>
+<li>build(deps): masukkan grup frontend-minor-patch di 1 direktori dengan 6 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3913</li>
+<li>build(deps): masukkan katex dari 0.18.5 ke 0.18.7 di /lightrag_webui di grup rendering konten di 1 direktori oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3912</li>
+<li>fix(llm): jalankan llama_index install guard sebelum impor yang dilindungi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3925</li>
+<li>fix(ekstraksi): lampirkan kunci cache ke potongannya sebelum menulis baris oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3916</li>
+<li>fix(kg): menjadikan aturan self-loop sebagai invarian data, dan mengelompokkan pencarian derajat dengan @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3929</li>
+<li>Perbaiki pemotongan token untuk mempertahankan penataan ulang tahap-2 dalam daftar yang difilter oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3918</li>
+<li>fix(query): pertahankan kuota potongan vektor minimum dengan @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3887</li>
+<li>perbaikan (kueri): letakkan grup potongan entitas kosong oleh @ Solaris-star di https://github.com/HKUDS/LightRAG/pull/3904</li>
+<li>fix(storage): memberitahukan referensi yang hilang dari referensi yang tahan lama ketika potongan komit dimunculkan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3932</li>
+<li>perbaikan: mengenali ordinal alfa huruf berulang (aa, zz, aaa) di smart_heading oleh @jabrailkhalil di https://github.com/HKUDS/LightRAG/pull/3905</li>
+<li>fix(cache): partisi KG dijawab dengan pemilihan potongan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3877</li>
+<li>fix(merge): jadikan join_unique deterministik sehingga batas source_id pertahankan potongan yang diberi nama @linhongyu510 di https://github.com/HKUDS/LightRAG/pull/3928</li>
+<li>fix(docx): menolak w:ilvl di luar jangkauan sebelum mendorong loop tak terbatas oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3936</li>
+<li>fix(smart_heading): mengklasifikasikan label daftar Romawi dalam tanda kurung menurut @leilei3167 di https://github.com/HKUDS/LightRAG/pull/3938</li>
+<li>fix(chunker): memperbaiki diagnostik drift custom-chunker dan ergonomi pemilihan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3941</li>
+<li>fix(hf): jalankan generate() dan sematkan forward pass dari event loop thread oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3860</li>
+<li>fix(docx): catat jumlah Romawi dan ideografTradisional melewati domainnya oleh @RizgarOzan di https://github.com/HKUDS/LightRAG/pull/3940</li>
+<li>fix(kg): menurunkan bobot edge lama yang digabungkan ke penghitungan buktinya oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3937</li>
+<li>fix(parser/mineru): pertahankan item bagan MinerU alih-alih membuangnya ke @boeschbenjamin-jpg di https://github.com/HKUDS/LightRAG/pull/3775</li>
+<li>fix(parser/mineru): mencatat item teks fallback yang dijatuhkan tanpa jejak oleh @boeschbenjamin-jpg di https://github.com/HKUDS/LightRAG/pull/3789</li>
+<li>tes: bersihkan perlengkapan pelaksana inferensi HF oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3947</li>
+<li>fix(auth): hapus spasi di sekitar AUTH_ACCOUNTS entri oleh @RizgarOzan di https://github.com/HKUDS/LightRAG/pull/3944</li>
+<li>perbaikan: memperbaiki pelolosan LaTeX kelas spasi putih dalam rentang matematika oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3946</li>
+<li>fix(llm): laporkan kerusakan akibat lolosnya LaTeX diikuti dengan karakter non-ASCII oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3952</li>
+<li>fix(milvus): memperluas pembongkaran loop peristiwa ke delete_entity_relation dan pencarian id oleh @AdalbertoDam di https://github.com/HKUDS/LightRAG/pull/3943</li>
+<li>fix(milvus): jalankan koleksi drop() yang dibangun kembali dari thread loop acara (ditumpuk di #3943) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3945</li>
+<li>fix(parser): pertahankan header tabel Markdown dalam konten potongan oleh @Lu1sDV di https://github.com/HKUDS/LightRAG/pull/3951</li>
+<li>fix(opensearch): biarkan pembacaan vektor mengangkat tanda indeks hilang yang basi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3954</li>
+<li>perbaikan: lepaskan token masuk setelah enqueue, sebelum diproses oleh @kokhlo di https://github.com/HKUDS/LightRAG/pull/3953</li>
+<li>fix(chunker): pertahankan blok ketika penyerapan ekor menggabungkan blok tambahan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3972</li>
+<li>fix(api): memerlukan batas kata setelah kunci mode konteks tidak memiliki akhiran oleh @hxxxi-malog di https://github.com/HKUDS/LightRAG/pull/3985</li>
+<li>fix(parser): memancarkan pembatas yang valid LaTeX untuk persamaan Word oleh @RizgarOzan di https://github.com/HKUDS/LightRAG/pull/3977</li>
+<li>fix(markdown): perlakukan pipa yang lolos sebagai teks sel, bukan pemisah kolom oleh @RizgarOzan di https://github.com/HKUDS/LightRAG/pull/3976</li>
+<li>fix(parser): berikan CJK dan pembatas lebar penuh mesin terbang mereka sendiri oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/3992</li>
+<li>fix(kg): menuai masa sewa yang sudah habis sebelum pekerjaan pemindaian dibatalkan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3994</li>
+<li>build(deps): tambahkan grup reaksi di /lightrag_webui dengan 4 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3998</li>
+<li>build(deps): ubah lucide-react dari 1.40.0 ke 1.44.0 di /lightrag_webui di grup komponen ui di 1 direktori oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/3999</li>
+<li>build(deps-dev): masukkan grup build-tools di 1 direktori dengan 5 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4000</li>
+<li>build(deps): masukkan grup frontend-minor-patch di 1 direktori dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4001</li>
+<li>build(deps): bump react-dropzone dari 19.3.0 ke 20.1.0 di /lightrag_webui oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4002</li>
+<li>dokumen: memperbaiki :func: target yang basi dan judul spasi ganda oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/4014</li>
+<li>perbaikan: memperbaiki empat string yang salah eja dalam pengecualian dan log oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/4013</li>
+<li>dokumen: letakkan referensi ke metode parse_native yang dihapus oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/4015</li>
+<li>perbaikan: meneruskan konteks dokumen ke potongan khusus dengan @dafyy321-pixel di https://github.com/HKUDS/LightRAG/pull/4010</li>
+<li>fix(memgraph): dedupe get_all_edges dan iter_edges berdasarkan id hubungan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3982</li>
+<li>fix(neo4j): dedupe get_all_edges dan iter_edges berdasarkan id hubungan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3981</li>
+<li>test(pipeline): buat pernyataan cepat-gagal multimodal yang tidak bergantung pada waktu yang telah berlalu oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4024</li>
+<li>Perbarui README.md oleh @chaohuang-ai di https://github.com/HKUDS/LightRAG/pull/4042</li>
+<li>Perbarui README.md oleh @chaohuang-ai di https://github.com/HKUDS/LightRAG/pull/4044</li>
+<li>perbaikan (pengujian): hentikan pengambilan ganda catatan log lightrag di pytest 9.1 oleh @ YHC66 di https://github.com/HKUDS/LightRAG/pull/4032</li>
+<li>fix(mongo): hormati penomoran halaman ID dokumen, urutkan berdasarkan @S0rryHorizon di https://github.com/HKUDS/LightRAG/pull/4031</li>
+<li>fix(chunker): tolak tumpang tindih &gt;= ukuran potongan oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/4030</li>
+<li>fix(gemini): cocokkan jenis pengecualian google-genai asli oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/4029</li>
+<li>fix(azure): meneruskan max_token_size di azure_openai_embed oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/4027</li>
+<li>perbaikan (evaluasi): laporkan semua kasus NaN RAGAS sebagai gagal, bukan keberhasilan 0.0 oleh @ pablo-legeren di https://github.com/HKUDS/LightRAG/pull/4041</li>
+<li>fix(mongo): bandingkan ambang kosinus dengan kesamaan mentah oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3956</li>
+<li>fix(opensearch): bandingkan ambang kosinus dengan kemiripan mentah dengan @Shizoqua di https://github.com/HKUDS/LightRAG/pull/3957</li>
+<li>perbaikan (penyimpanan): laporkan kesalahan penghapusan snapshot vektor secara akurat oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4036</li>
+<li>fix(api): memperjelas kesalahan startup indeks vektor kosong oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4037</li>
+<li>ci: batasi pengujian asap PostgreSQL ke jalur yang relevan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4038</li>
+<li>refactor(config): beri nama file konfigurasi JSON kv_server_config.json oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4053</li>
+<li>fix(pipeline): menyimpan pencarian sumber parser ruang kerja dalam direktorinya sendiri oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4096</li>
+<li>dokumen: ganti ConfigurationStorage.md dengan ConfigurationStorageContract.md dan slim AGENTS.md oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4070</li>
+<li>tes: hapus sensitivitas beban dari pembatalan dan probe fork oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4095</li>
+<li>fix(multimodal): membagi dua jumlah baris saat memangkas tabel berukuran besar oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4100</li>
+<li>tes: suite offline lebih cepat (probe env, setup CI split, xdist lokal) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4101</li>
+<li>pengujian: pengujian lokal yang lebih cepat dijalankan (lewati pengujian/pengaturan secara default, turunan RSS secara bersamaan, pembuatan .env yang lebih cepat) oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4102</li>
+<li>fix(setup): menyematkan penyimpanan konfigurasi ke jangkar yang dapat dibaca oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4103</li>
+<li>fix(config): penerapan Redis default ke konfigurasi JSON oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4104</li>
+<li>build(deps): ubah react-router-dom dari 7.18.3 ke 7.18.4 di /lightrag_webui di grup reaksi oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4089</li>
+<li>build(deps): tambahkan grup komponen ui di /lightrag_webui dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4090</li>
+<li>build(deps-dev): tambahkan grup build-tools di /lightrag_webui dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4091</li>
+<li>build(deps): tambahkan grup frontend-minor-patch di /lightrag_webui dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4092</li>
+<li>refactor(config): memperjelas nama file jangkar penyimpanan konfigurasi dengan @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4105</li>
+<li>fix(milvus): jangan pernah membuang koleksi yang ada di fallback yang dibuat secara paksa oleh @AdalbertoDam di https://github.com/HKUDS/LightRAG/pull/4146</li>
+<li>fix(postgres): pencarian vektor yang difilter tidak menghasilkan apa pun untuk ruang kerja yang menampung sebagian kecil baris oleh @ModestXin di https://github.com/HKUDS/LightRAG/pull/4210</li>
+<li>build(deps): masukkan katex dari 0.18.7 ke 0.19.0 di /lightrag_webui di grup rendering konten di 1 direktori oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4142</li>
+<li>build(deps-dev): masukkan grup build-tools di 1 direktori dengan 6 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4234</li>
+<li>build(deps): hilangkan ketergantungan pycryptodome yang berlebihan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4315</li>
+<li>build(deps): perbarui persyaratan antropik dari &lt;2.0.0,&gt;=0.18.0 menjadi &gt;=0.18.0,&lt;3.0.0 oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4277</li>
+<li>ci(deps): pindahkan Dependabot ke ekosistem uv dan gagal pada uv.lock yang basi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4316</li>
+<li>build(deps): bump spacy-pkuseg dari 1.0.1 ke 1.0.2 di grup python-minor-patch oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4295</li>
+<li>build(deps): tutup spacy di &lt;3.9 dan kunci ke 3.8.18 oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4296</li>
+<li>build(deps): masukkan grup reaksi di 1 direktori dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4305</li>
+<li>build(deps): masukkan grup frontend-minor-patch di 1 direktori dengan 11 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4321</li>
+<li>build(deps): bump sigstore/cosign-installer dari 4.1.2 ke 4.1.3 di grup tindakan github di 1 direktori oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4313</li>
+<li>build(deps-dev): masukkan grup build-tools di 1 direktori dengan 4 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4317</li>
+<li>build(deps): masukkan grup komponen ui di 1 direktori dengan 15 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4314</li>
+<li>build(deps): masukkan katex dari 0.19.0 ke 0.19.1 di /lightrag_webui di grup rendering konten di 1 direktori oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4318</li>
+<li>build(deps): temui grup penyedia llm dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4319</li>
+<li>build(deps): ubah tiktoken dari 0.12.0 ke 0.14.0 di grup pemrosesan data oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4320</li>
+<li>build(deps): menambah grup penyimpanan dengan 5 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4322</li>
+<li>build(deps): menggabungkan grup kerangka web di 1 direktori dengan 5 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4323</li>
+<li>build(deps): masukkan grup dev-tools di 1 direktori dengan 4 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4324</li>
+<li>build(deps): deklarasikan spacy-pkuseg di api ekstra sehingga uv.lock dimiliki oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4325</li>
+<li>build(ruff): menyematkan aturan lint yang disetel ke default sebelumnya oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4326</li>
+<li>tes (penyimpanan): hentikan pengambilan ganda peringatan penghentian Redis di pytest 9.2 oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4327</li>
+<li>tes: merutekan catatan lightrag ke caplog satu kali, pada versi pytest apa pun oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4328</li>
+<li>tes (penyimpanan): gunakan tangkapan log lightrag bersama dalam pengujian penghentian Redis oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4329</li>
+<li>fix: berhenti menjawab ketika bukti pengambilan akhir kosong oleh @dakjdakd di https://github.com/HKUDS/LightRAG/pull/4202</li>
+<li>fix(query): mengembalikan jawaban non-streaming yang tidak diubah di kg_query dan naif_query oleh @Zhuoxi2000 di https://github.com/HKUDS/LightRAG/pull/4144</li>
+<li>perbaikan: tutup OpenAI clients ketika permintaan yang tertunda dibatalkan oleh @tuanzirwar di https://github.com/HKUDS/LightRAG/pull/4137</li>
+<li>fix(ollama): coba lagi kegagalan permintaan penyematan sementara oleh @Shizoqua di https://github.com/HKUDS/LightRAG/pull/4139</li>
+<li>fix(openai): memunculkan kembali kesalahan penyedia setelah percobaan ulang dilakukan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4336</li>
+<li>fix(webui): pertahankan klasifikasi kegagalan kueri di seluruh persistensi riwayat dengan @dakjdakd di https://github.com/HKUDS/LightRAG/pull/4206</li>
+<li>fix(webui): hanya mengirim giliran yang selesai sebagai riwayat; jadikan draf kueri sebagai satu-satunya sumber kebenaran oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4337</li>
+<li>perbaikan (alat): biarkan --spacy-install bekerja di lingkungan uv tanpa pip oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4344</li>
+<li>fix(llm): menyebarkan pembatalan dari openai streaming pertengahan COT oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4349</li>
+<li>fix(postgres): tolak jenis indeks vektor yang tidak dapat menahan penyematan redup oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4347</li>
+<li>fix(docx): mencatat ketika smart_heading melewatkan dokumen pendek oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4348</li>
+<li>build(deps): temui grup kerangka web dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4339</li>
+<li>build(deps): bump ruff dari 0.17.3 ke 0.17.4 di grup dev-tools oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4340</li>
+<li>fix(setup): tawarkan openai_responses sebagai penyedia LLM di wizard oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4350</li>
+<li>build(deps): masukkan grup python-minor-patch dengan 21 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4341</li>
+<li>fix(tiktoken): default cache ke ~/.tiktoken_cache alih-alih /tmp oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4351</li>
+<li>build(deps): ubah kriptografi dari 48.0.1 ke 50.0.2 oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4342</li>
+<li>perbaikan (evaluasi): tutup komunitas langchain sehingga ragas diimpor lagi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4353</li>
+<li>build(deps): menggabungkan kumpulan data dari 4.8.5 ke 5.1.0 oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4343</li>
+<li>tes: jalankan 1492 tes yang -m offline CI lewati secara diam-diam oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4355</li>
+<li>tes: jauhkan setiap .env dari proses pengujian oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4356</li>
+<li>tes: membungkam penghentian root_path dan peringatan coroutine yang tidak ditunggu oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4357</li>
+<li>build: naikkan kebutuhan-python ke 3.11 dan uji lantai dengan dorongan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4359</li>
+<li>tes: pulihkan identitas modul lightrag.api di seluruh sesi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4358</li>
+<li>build: masukkan anyio dan grpcio di uv.lock untuk membungkam peringatan pengujian oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4360</li>
+<li>tes: hentikan time.sleep yang mengolok-olok menangkap thread lain; jalankan tes RAGAS secara terpisah oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4361</li>
+<li>fix(vlm): mendeteksi dimensi JPEG di luar segmen metadata besar oleh @remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4354</li>
+<li>perbaikan (deps): jatuhkan python-jose dan tambahkan PyJWT, pyasn1, certifi, setuptools untuk CVE oleh @shaqosano di https://github.com/HKUDS/LightRAG/pull/4330</li>
+<li>fix(llm): coba lagi panggilan Zhipu pada kesalahan zai-sdk, bukan openai oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4365</li>
+<li>fix(auth): gunakan rahasia JWT 32-byte dalam pengujian dan dokumentasikan panjangnya oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4367</li>
+<li>fix(llm): menghapus spasi dalam opsi boolean khusus peran yang ditimpa oleh @MohammadHijjawi97 di https://github.com/HKUDS/LightRAG/pull/4311</li>
+<li>fix(chunker): menangani UTF-8 yang tidak valid di header tabel opsional oleh @wToTw123 di https://github.com/HKUDS/LightRAG/pull/4352</li>
+<li>fix(chunker): mundur ketika blok.jsonl menyimpan UTF-8 yang tidak valid oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4369</li>
+<li>perbaikan: pertahankan judul penurunan harga setelah tabel pipa oleh @LimbC-C di https://github.com/HKUDS/LightRAG/pull/4363</li>
+<li>tes: menerapkan penyelarasan baris demi baris terjemahan README oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4370</li>
+<li>fix(llm): menghapus spasi di flag CLI opsi pengikatan boolean oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4371</li>
+<li>fix(redis): tetap aktifkan penjaga penggusuran setelah startup ditolak oleh @remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4334</li>
+<li>fix(markdown): menerima jalur gambar dengan spasi atau tanda kurung seimbang oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4372</li>
+<li>perbaiki (operasikan): terima balasan daftar json_repair saat mengurai kata kunci oleh @shaqosano di https://github.com/HKUDS/LightRAG/pull/4332</li>
+<li>fix(api): terima spasi apa pun setelah awalan mode kueri Ollama oleh @MohammadHijjawi97 di https://github.com/HKUDS/LightRAG/pull/4307</li>
+<li>fix(neo4j): hapus APOC labelFilter sehingga ruang kerja dengan karakter khusus mempertahankan nodenya dengan @zzjiho di https://github.com/HKUDS/LightRAG/pull/4310</li>
+<li>fix(query): mencari toko mode ketika daftar kata kuncinya kosong oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4374</li>
+<li>perbaikan: tolak nilai embedding_batch_num dan max_async non-positif saat startup oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4376</li>
+<li>perbaikan: tolak nilai embedding_batch_num dan max_async non-positif saat startup oleh @xiong-wei1 di https://github.com/HKUDS/LightRAG/pull/4300</li>
+<li>fix(parser): mengenali header tabel HTML kosong khusus entitas oleh @pengpengyi92 di https://github.com/HKUDS/LightRAG/pull/4364</li>
+<li>fix(chunker): gagalkan dokumen pada blok yang rusak. jsonl alih-alih diturunkan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4377</li>
+<li>fix(postgres): memuat AGE pada setiap koneksi grafik dengan @its-amann di https://github.com/HKUDS/LightRAG/pull/4373</li>
+<li>fix(postgres): memigrasikan vektor lama dalam satu transaksi terverifikasi oleh @Aurantium-47 di https://github.com/HKUDS/LightRAG/pull/4368</li>
+<li>fix(parser): jangan pernah mengindeks objek rumus openpyxl dari sel XLSX yang tidak di-cache oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4378</li>
+<li>fix(parser): pertahankan rumus array XLSX yang tidak di-cache oleh @er-s-an di https://github.com/HKUDS/LightRAG/pull/4197</li>
+<li>perbaikan (parser): pulih dari cache gambar asli UTF-8 yang tidak valid yang diwujudkan oleh @passionworkeer di https://github.com/HKUDS/LightRAG/pull/4241</li>
+<li>fix(parser): perlakukan file mentah UTF-8 MinerU/Docling yang tidak valid sebagai basi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4386</li>
+<li>fix(parser): simpan teks sel DOCX yang digabungkan secara horizontal satu kali dalam ekstraksi lama oleh @parthchilwerwar di https://github.com/HKUDS/LightRAG/pull/4385</li>
+<li>fix(parser): menyelaraskan baris DOCX yang melewati kolom grid dalam ekstraksi lama oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4387</li>
+<li>tugas(deps): naikkan lantai python-docx ke 1.1.2 oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4388</li>
+<li>perbaikan(ekstraksi): hapus &lt;br /&gt; dan &lt;p /&gt; dari nama dan deskripsi yang diekstraksi oleh @parthchilwerwar di https://github.com/HKUDS/LightRAG/pull/4384</li>
+<li>fix(parser): membaca kontrol konten DOCX dan melacak penyisipan di ekstraktor lawas oleh @L4XB di https://github.com/HKUDS/LightRAG/pull/4094</li>
+<li>perbaikan (ekstraksi): pertahankan jeda baris dalam deskripsi, ciutkan spasi pada nama entitas oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4389</li>
+<li>fix(postgres): memulihkan kumpulan setelah pemadaman basis data, dengan koneksi ulang penerbangan tunggal oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4390</li>
+<li>fix(postgres): memulihkan kumpulan setelah pemadaman basis data oleh @yarka-guru di https://github.com/HKUDS/LightRAG/pull/4231</li>
+<li>perbaikan: batalkan panggilan antrian dalam penerbangan ketika penelepon mengabaikannya oleh @remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4333</li>
+<li>perbaikan: tolak pengiriman antrian yang diblokir ketika pematian dimulai oleh @remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4338</li>
+<li>fix(pipeline): konkurensi item multimodal terikat dan analisis gagal pada kesalahan item tak terduga oleh @magicyuan876 di https://github.com/HKUDS/LightRAG/pull/4245</li>
+<li>perbaikan: batalkan dan tiriskan tugas analisis item saat panggung keluar lebih awal oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4391</li>
+<li>fix(pipeline): tiriskan anak milik panggung ketika orang tua dibatalkan oleh @dajiaohuang di https://github.com/HKUDS/LightRAG/pull/4161</li>
+<li>fix(webui): pertahankan tanda sisipan kueri saat memasuki mode multiline oleh @passionworkeer di https://github.com/HKUDS/LightRAG/pull/4272</li>
+<li>build(deps-dev): tambahkan grup build-tools di /lightrag_webui dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4380</li>
+<li>build(deps): masukkan grup komponen ui di 1 direktori dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4379</li>
+<li>build(deps): masukkan grup frontend-minor-patch di 1 direktori dengan 5 pembaruan oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4394</li>
+<li>build(deps-dev): bertemu @happy-dom/global-registrator dari 20.14.6 ke 21.0.1 di /lightrag_webui oleh @dependabot[bot] di https://github.com/HKUDS/LightRAG/pull/4383</li>
+<li>fix(graph): menyelesaikan nama entitas manual pada setiap titik masuk grafik dengan @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4395</li>
+<li>perbaikan (ekstraksi): hilangkan spasi yang menghilangkan tanda kutip dalam pada nama dengan @parthchilwerwar di https://github.com/HKUDS/LightRAG/pull/4393</li>
+<li>fix(graph): alamat sumber penggabungan dan penggantian nama entitas dengan nama yang disimpan hanya oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4397</li>
+<li>perbaikan: biarkan antrian penyematan tetap terbuka ketika penyelesaian diinterupsi oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4396</li>
+<li>fix(api): berhenti menggemakan teks pengecualian mentah di baris kesalahan yang dialirkan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4398</li>
+<li>perbaikan (alat): migrasikan cache LLM smart-heading juga oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/4255</li>
+<li>fix(sidecar): tulis parse artefak dengan akhiran baris LF di setiap platform oleh @simpleqt di https://github.com/HKUDS/LightRAG/pull/4261</li>
+<li>fix(parser): streaming xlsx melalui buku kerja read_only dan rilis oleh @shanning123 di https://github.com/HKUDS/LightRAG/pull/4303</li>
+<li>fix(api): lindungi rute Ollama dengan LIGHTRAG_API_KEY secara default oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4399</li>
+<li>perbaikan: membuat penghapusan dokumen yang terputus terlihat dan dapat dicoba lagi oleh @Ovi-Poddar di https://github.com/HKUDS/LightRAG/pull/4312</li>
+<li>fix(parser): jalankan pypdf dalam proses anak dengan sumber daya terbatas oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4400</li>
+<li>fix(config): hapus penolakan startup palsu yang ditemukan saat meninjau dev untuk rilis oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4410</li>
+<li>PR tiruan untuk pengembangan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4406</li>
+<li>fix(milvus): baca pencarian titik dengan konsistensi yang kuat oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4414</li>
+<li>perbaikan (pengaturan): ganti gambar minio/minio yang dihapus dan masukkan Milvus ke v2.6.27 oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4411</li>
+<li>fix(docx): hormati level daftar langsung dengan ID penomoran yang diwarisi oleh @remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4402</li>
+<li>fix(docx): tingkat daftar kehormatan ditulis dengan gaya tanpa ID penomoran oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4415</li>
+<li>perbaikan: simpan sel DOCX kosong di luar penggabungan vertikal dengan @LimbC-C di https://github.com/HKUDS/LightRAG/pull/4413</li>
+<li>fix(chunker): menolak bidang konten sespan yang tidak valid oleh @remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4405</li>
+<li>fix(setup): sematkan template Redis ke redis:8 oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4416</li>
+<li>perbaikan (antropis): hindari mengalikan upaya percobaan ulang SDK dengan @ remote- controlled-man di https://github.com/HKUDS/LightRAG/pull/4404</li>
+<li>fix(docx): menyelaraskan baris tabel asli yang melewati kolom grid terdepan oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4417</li>
+<li>fix(docx): membaca kontrol konten di parser asli, tanpa TOC dan placeholder; tandai bibliografi untuk drop_rf oleh @danielaskdd di https://github.com/HKUDS/LightRAG/pull/4418</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@Yoruxyv memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3799</li>
+<li>@loseintwilight memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3813</li>
+<li>@simpleqt memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3821</li>
+<li>@be-student memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/3836</li>
+<li>@Anormalm memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3850</li>
+<li>@AdalbertoDam memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3864</li>
+<li>@ leilei3167 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3872</li>
+<li>@ zhiwu215 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3880</li>
+<li>@TiSsaa memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3900</li>
+<li>@jabrailkhalil memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/3905</li>
+<li>@linhongyu510 memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/3928</li>
+<li>@RizgarOzan memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3940</li>
+<li>@boeschbenjamin-jpg memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3775</li>
+<li>@Lu1sDV memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3951</li>
+<li>@kokhlo memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/3953</li>
+<li>@hxxxi-malog memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/3985</li>
+<li>@dafyy321-pixel memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/4010</li>
+<li>@YHC66 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4032</li>
+<li>@S0rryHorizon memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4031</li>
+<li>@pablo-legeren memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/4041</li>
+<li>@ModestXin memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4210</li>
+<li>@dakjdakd memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4202</li>
+<li>@Zhuoxi2000 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4144</li>
+<li>@tuanzirwar memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4137</li>
+<li>@remote-control-man memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4354</li>
+<li>@shaqosano memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/4330</li>
+<li>@MohammadHijjawi97 memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/4311</li>
+<li>@wToTw123 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4352</li>
+<li>@LimbC-C memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4363</li>
+<li>@zzjiho memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4310</li>
+<li>@xiong-wei1 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4300</li>
+<li>@its-amann memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4373</li>
+<li>@Aurantium-47 memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4368</li>
+<li>@lottshin memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4346</li>
+<li>@passionworkeer memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4241</li>
+<li>@parthchilwerwar memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4385</li>
+<li>@L4XB memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4094</li>
+<li>@ yarka-guru memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4231</li>
+<li>@dajiaohuang memberikan kontribusi pertama mereka di https://github.com/HKUDS/LightRAG/pull/4161</li>
+<li>@shanning123 memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/4303</li>
+<li>@ Ovi-Poddar memberikan kontribusi pertamanya di https://github.com/HKUDS/LightRAG/pull/4312
+<strong>Changelog Penuh</strong>: https://github.com/HKUDS/LightRAG/compare/v1.5.7...v1.5.8rc1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/HKUDS/LightRAG">HKUDS/LightRAG</a> · <code>v1.5.8rc1</code> · 15-11-2026 · <a href="https://github.com/HKUDS/LightRAG/releases/tag/v1.5.8rc1">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/lightrag/1.5.8rc2"> <span class="k">← Berikutnya</span> <span class="t">v1.5.8rc2</span> </a> <a href="/releases/lightrag/1.5.7"> <span class="k">Sebelumnya →</span> <span class="t">v1.5.7</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/HKUDS/LightRAG/releases/tag/v1.5.8rc1" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/HKUDS/LightRAG" target="_blank" rel="noopener"> <span>HKUDS/LightRAG</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Catatan Penting</a><a href="#" class="lv3">Sorotan</a><a href="#" class="lv3">Perubahan yang Dapat Mengganggu</a><a href="#" class="lv3">Tingkatkan Catatan</a><a href="#" class>Apa yang Baru</a><a href="#" class>Apa yang Berubah</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/lightrag/1.5.8"> <span class="v">v1.5.8</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/lightrag/1.5.8rc2"> <span class="v">v1.5.8rc2</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/lightrag/1.5.8rc1" aria-current="true"> <span class="v">v1.5.8rc1</span> <span class="d">26-11-15</span> </a> </li><li> <a href="/releases/lightrag/1.5.7"> <span class="v">v1.5.7</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/lightrag/1.5.7rc2"> <span class="v">v1.5.7rc2</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/lightrag/1.5.6"> <span class="v">v1.5.6</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/lightrag/1.5.5"> <span class="v">v1.5.5</span> <span class="d">26-07-31</span> </a> </li><li> <a href="/releases/lightrag/1.5.4"> <span class="v">v1.5.4</span> <span class="d">26-06-24</span> </a> </li> </ul> <a href="/id/releases/lightrag" class="mono rail-all"> Lihat semua 82 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

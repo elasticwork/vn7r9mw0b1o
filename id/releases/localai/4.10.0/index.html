@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.10.0 — STAGS NextStack</title><meta name="description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/localai/4.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.10.0 — STAGS NextStack"><meta property="og:description" content="Twenty-eight days and 280 pull requests. The work landed on three fronts: operating a fleet, feeding it models from private sources, and fixing the backends you depend on."><meta property="og:url" content="https://www.stags.cn/id/releases/localai/4.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/localai/4.10.0/#article","headline":"LocalAI v4.10.0 release notes","datePublished":"2026-09-17","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"},"opinion":"集群或私有源部署该升，修了四个 CVE；单节点可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/localai/4.10.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.10.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/localai/4.10.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/localai/4.10.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/localai/4.10.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/localai/4.10.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/localai/4.10.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/localai/4.10.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/localai/4.10.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/localai/4.10.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/localai/4.10.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/localai/4.10.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/localai/4.10.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/localai/4.10.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/localai/4.10.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/localai/4.10.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/localai/4.10.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/localai/4.10.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/localai/4.10.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/localai/4.10.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/localai/4.10.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/localai/4.10.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/localai/4.10.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/localai/4.10.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/localai/4.10.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/localai/4.10.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/localai/4.10.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/localai/4.10.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/localai/4.10.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/localai/4.10.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/localai/4.10.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/localai/4.10.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/localai/4.10.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/localai/4.10.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/localai/4.10.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/localai">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.10.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>7800 kata-kata · 36 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>17 Sep 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span class="k">Sumber</span>mudler/LocalAI </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/localai/4.10.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/localai/4.10.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">集群或私有源部署该升，修了四个 CVE；单节点可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">集群运维</span><span class="tag">私有源</span><span class="tag">benchmark</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>修了四个 CVE 与 M5 崩溃，无破坏性变更</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/mudler/LocalAI/pull/11632" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>LokalAI v4.10.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Operasi armada menggantikan pemantauan simpul datar</strong> — Halaman Node sekarang menyediakan kesehatan klaster, kapasitas, penempatan replika, dan tindakan Pembuangan/Lanjutkan/Hapus secara massal dengan konkurensi terbatas (#12046). Transisi siklus hidup bersifat atomik, sementara titik akhir kini mengembalikan respons 404/409 yang bermakna; otomatisasi harus menangani ini daripada mengharapkan 500-an yang umum.</li>
+<li><strong>Otentikasi sumber pribadi terpusat dan dapat diputar</strong> — Konfigurasikan <code>credentials.yaml</code> melalui <code>--credentials-file</code> atau <code>LOCALAI_CREDENTIALS_FILE</code> untuk registri OCI, galeri, unduhan HTTP, dan sumber <code>github:</code>. Rahasia <code>_env</code> dan <code>_file</code> dibaca pada waktu penggunaan, memungkinkan pemasangan Kubernetes yang diputar tanpa memulai ulang; pengalihan lintas host tidak menerima kredensial. Validasi aturan sebelum meningkatkan versi karena kunci yang tidak dikenal dan kredensial URL sebaris ditolak.</li>
+<li><strong>Pembandingan CLI mendukung pemeriksaan kinerja berulang</strong> — <code>local-ai benchmark MODEL ...</code> mengukur latensi min/mean/maks ujung ke ujung dan token penyelesaian/detik, dengan pemanasan, pengoperasian, dan batas token yang dapat dikonfigurasi. Tabel dan keluaran JSON mendukung integrasi CI; pengalihan diblokir, kunci API disunting, dan laporan dikeluarkan hanya setelah setiap model yang diminta berhasil.</li>
+<li><strong>Integrasi model dan penanganan cepat menjadi lebih eksplisit</strong> — <code>/v1/models/capabilities</code> kini mengekspos <code>context_size</code> untuk penganggaran token sisi cli. Setel <code>template.system_messages_after_first</code> ke <code>merge</code> atau <code>user</code> ketika kerangka agen menambahkan putaran sistem yang merusak templat Qwen3.x. Backend video vllm-cpp juga menggabungkan adaptor LoRA yang dikonfigurasi ke bobot LTX2.5 dan MiniMax-H3 pada waktu muat; adaptor selalu dimuat daripada diaktifkan per permintaan.</li>
+<li><strong>Perbaikan keamanan dan platform mengurangi risiko penerapan</strong> — Pembaruan ketergantungan patch CVE-2026-69192, CVE-2026-46680, CVE-2026-53488, dan GHSA-qwww-vcr4-c8h2. Benjolan <code>go-m1cpu</code> v0.2.2 juga menyelesaikan SIGSEGV startup Apple M5.</li>
+<li><strong>Kompatibilitas</strong> — Tidak ada perubahan besar.</li>
+</ul>
+<h1>🎉 Rilis AI Lokal 4.10.0! 🚀</h1>
+&lt;h1 sejajar=&quot;tengah&quot;&gt;
+  &lt;br&gt;
+  &lt;img tinggi=&quot;300&quot; src=&quot;https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png&quot;&gt;
+  &lt;br&gt;
+  &lt;br&gt;
+&lt;/h1&gt;
+LocalAI 4.10.0 sudah keluar!
+Dua puluh delapan hari dan 280 permintaan penarikan. Pekerjaan ini dilakukan di tiga bidang: mengoperasikan armada, memberi makan model dari sumber swasta, dan memperbaiki backend yang Anda andalkan. Dasbor operasi armada menggantikan daftar node datar dengan kesehatan, kapasitas, model yang berjalan, dan tindakan siklus hidup massal di seluruh klaster. File kredensial memungkinkan `credentials.yaml` mengautentikasi registri OCI, galeri, dan unduhan langsung tanpa menyebarkan token ke seluruh variabel lingkungan. Dan `local-ai benchmark` mengukur latensi dan throughput end-to-end dari CLI.
+Backend ds4 memiliki empat perbaikan yang membuatnya dapat diandalkan di CUDA: kernel sekarang dibuat untuk arsitektur target, inferensi yang ditinggalkan dibatalkan, batasan generasi diterapkan, dan alasan yang telah diisi sebelumnya dipisahkan dari konten. Mode terdistribusi memperoleh tujuh perbaikan stabilisasi di seluruh staging, liveness, model virtual, dan database bidang kendali. Empat CVE telah ditambal, `enable_thinking=false` kini diterapkan di setiap backend teks, dan Apple M5 tidak lagi SIGSEGV saat startup.
+**Highlight:**
+- 📊 **Dasbor operasi armada** - ikhtisar cluster real-time menggantikan daftar node datar. Pita kesehatan agregat, pengukur kapasitas untuk VRAM/RAM/CPU/disk, tab model berjalan yang menunjukkan penempatan replika di seluruh pekerja, pengurasan/melanjutkan/penghapusan massal dengan konkurensi terbatas, dan pemeriksa simpul geser. Pekerja sekarang melaporkan telemetri CPU pada saat registrasi dan detak jantung.
+- 🔑 **File kredensial untuk sumber pribadi** - satu `credentials.yaml` mengautentikasi registri OCI, galeri, unduhan HTTP, dan URI `github:`. Mendukung autentikasi dasar, token pembawa, dan header khusus, dengan rahasia yang dibaca pada waktu penggunaan sehingga pemasangan rahasia K8 yang diputar akan berlaku tanpa memulai ulang, dan penyembunyian penuh dalam log dan pesan kesalahan.
+- 📏 **Perintah `local-ai benchmark` CLI** - mengukur latensi dan throughput end-to-end terhadap model teks yang dikonfigurasi. Melaporkan latensi min/rata-rata/maks dan token penyelesaian/detik di seluruh proses pemanasan dan pengukuran, dengan output tabel dan JSON, pemblokiran pengalihan, dan redaksi kunci API.
+- 🔧 **penggabungan LoRA vllm-cpp pada waktu muat** - `lora_adapters` dan `lora_scales` kini digunakan oleh mesin video vllm-cpp, menggabungkan delta LoRA menjadi bobot DiT pada beban mesin. Berfungsi untuk LTX2.5 dan MiniMax-H3 melalui satu jalur umum.
+- 🌍 **Variabel lingkungan per model** - peta `env:` dalam konfigurasi model memasukkan variabel ke dalam lingkungan proses backend, sehingga `CUDA_VISIBLE_DEVICES` atau `VLLM_CACHE_DIR` dapat disematkan per model tanpa membungkus backend dalam skrip.
+- 💬 **`template.system_messages_after_first`** - kerangka kerja agen yang menambahkan instruksi sistem di tengah percakapan tidak lagi membuat model Qwen3.x mogok. Giliran sistem yang terlambat dapat digabungkan ke dalam pesan sistem utama atau diteruskan seiring giliran pengguna.
+- 🧠 **`context_size` di `/v1/models/capabilities`** - cliZents kini dapat membaca jendela konteks efektif setiap model untuk menganggarkan token dan memotong perintah tanpa menyelidiki konfigurasi model yang out-of-band.
+- 🛡️ **Empat CVE ditambal** - alamat ip 10.3.1 (CVE-2026-69192), containerd 1.7.32 dan 1.7.33 (CVE-2026-46680, CVE-2026-53488), dan router reaksi (GHSA-qwww-vcr4-c8h2).
+- 🍎 **Apple M5 SIGSEGV diperbaiki** - `go-m1cpu` bertemu dengan v0.2.2, memperbaiki kesalahan segmentasi pada perangkat keras Apple M5 saat startup.
+Ditambah peralihan mode fokus dalam pengaturan obrolan, pemutaran ulang pendaftaran wajah untuk registri 1:N, pembuatan ROCm dari `stablediffusion-ggml`, pengeditan aturan penjadwalan terdistribusi di tempat, dimulainya kembali pengunduhan lapisan OCI, dan 140 entri galeri baru.
+---
+## 📊 Rilis ini dalam jumlah
+| | |
+|---|---|
+| Permintaan tarik digabungkan | **280** |
+| Melakukan | 382 |
+| File diubah | 633 (**+46.550** / -3.316) |
+| Jendela pengembangan | 28 hari (20-08-2026 hingga 17-09-2026) |
+| Kontributor manusia | 29, di antaranya **16 kali pertama** |
+| Entri galeri | 1.707 hingga **1.847** (+140) |
+Di mana karya tersebut mendarat:
+| Daerah | Ubah |
+|---|---|
+| `core/` | +25.773 / -1.993 di 314 file |
+| `gallery/` | +6.734 / -417 |
+| `backend/` | +4,932 / -433 di 154 file |
+| `pkg/` | +4,392 / -91 di 55 file |
+| `docs/` | +2,526 / -101 di 48 file |
+| `swagger/` | +322 |
+---
+## 📌TL;DR
+| Daerah | Ringkasan |
+|------|---------|
+| 📊 **Dasbor armada** | Halaman Node ditulis ulang sebagai dasbor operasi armada. ClusterOverview menunjukkan pita kesehatan (sehat/menguras/perhatian) dan pengukur kapasitas untuk VRAM, RAM, CPU, dan disk yang berasal dari respons `GET /api/nodes` tunggal. NodeFleetTable menawarkan baris yang dapat diurutkan, dikelompokkan, diberi halaman dengan pilihan kotak centang di seluruh filter dan halaman, dan Tiriskan/Lanjutkan/Hapus secara massal dengan konkurensi terbatas (batas 8). Tab Running Models menampilkan semua replika yang dimuat pada pekerja sehat yang dikelompokkan berdasarkan model, dengan jumlah replika, jumlah node, permintaan dalam penerbangan, dan jenis backend. Pemeriksa geser untuk node dan model memberikan detail dan penelusuran. Pekerja sekarang melaporkan `cpu_logical_cores`, `cpu_usage_percent` dan `cpu_load_1` pada saat registrasi dan detak jantung. Transisi siklus hidup bersifat atomik: `MarkDraining` membalik status dan menghapus catatan model dalam satu transaksi, `ResumeNode` bersyarat (hanya dikuras hingga sehat), dan titik akhir HTTP mengembalikan 404/409 yang tepat, bukan 500 umum. |
+| 🔑 **File kredensial** | `--credentials-file` / `LOCALAI_CREDENTIALS_FILE` memuat daftar aturan YAML, masing-masing cocok dengan awalan URL dan membawa satu jenis autentikasi: dasar (`username` + `password`/`password_env`/`password_file`), pembawa (`bearer`/`bearer_env`/`bearer_file`), atau header khusus (`header.name` + `header.value`/`_env`/`_file`). Pendaftar OCI berkonsultasi dengan toko terlebih dahulu, lalu konfigurasi docker. Pengunduhan HTTP, galeri, dan URI `github:` diautentikasi melalui `RoundTripper` yang mengkloning permintaan per lompatan pengalihan, sehingga pengalihan lintas host tidak pernah membawa kredensial. Rahasia dibaca pada waktu penggunaan, bukan waktu muat, sehingga pemasangan rahasia K8 yang diputar akan berlaku tanpa memulai ulang. `Credential` dan `Store` mengimplementasikan `String`, `GoString` dan `LogValue` sehingga tidak ada kata kerja `fmt` atau panggilan `slog` yang dapat mencetak materi rahasia. Kunci YAML yang tidak diketahui adalah kesalahan; string yang cocok dengan `user:token@`, `?` atau `#` ditolak saat dimuat. |
+| 📏 **Tolok ukur CLI** | `local-ai benchmark MODEL [MODEL ...]` mengirimkan permintaan `POST /v1/chat/completions` non-streaming di `temperature:0` dengan `--runs` yang dapat dikonfigurasi (default 3), `--warmup` (default 1), `--max-tokens` (default 128) dan `--timeout` (default 5m). Melaporkan latensi min/rata-rata/maks dan token penyelesaian ujung ke ujung/detik per model. Outputnya adalah tabel secara default atau `--json` untuk data terstruktur dengan latensi per sampel dan jumlah token yang dapat dibatalkan. HTTP client menolak pengalihan, kunci API dihapus dari pesan kesalahan, dan laporan lengkap di-buffer dan hanya ditulis setelah semua model berhasil, sehingga kegagalan tidak menghasilkan keluaran parsial. |
+| 🔧 **penggabungan LoRA vllm-cpp** | Bidang konfigurasi `lora_adapters`, `lora_scales`, `lora_adapter` dan `lora_scale` kini digunakan oleh backend video vllm-cpp. `buildLoraExtras` mengonversinya menjadi pasangan nilai kunci `lora_path`/`lora_strength` yang diindeks (adaptor pertama tidak memiliki akhiran, adaptor berikutnya `_2`, `_3`, ...), mengemasnya melalui jahitan ekstra ABI v18, dan menyerahkannya ke `vllmVideoEngineLoad`. vllm.cpp menggabungkan delta LoRA ke dalam bobot DiT saat dimuat. Satu jalur umum melayani LTX2.5 dan MiniMax-H3. Adaptor selalu dimuat; LoRA yang diaktifkan dengan cepat per permintaan berada di luar cakupan. |
+| 🌍 **Vars env per model** | Peta `env:` pada konfigurasi model ditambahkan ke lingkungan proses anak setelah env dasar, sehingga var model menggantikan var sistem yang diwarisi. Disampaikan melalui lapisan pemijahan proses umum di `pkg/model/process.go`, sehingga setiap backend gRPC mewarisinya tanpa kabel per backend. UI merender peta kunci/nilai yang dapat diedit. Variabel model hanya berlaku saat model memunculkan proses backendnya sendiri, bukan saat model menggunakan kembali proses yang diawasi oleh pekerja. |
+| 💬 **Pesan sistem terlambat** | `template.system_messages_after_first` mengontrol apa yang terjadi pada pesan peran sistem setelah blok sistem utama. `&quot;merge&quot;` melipatnya menjadi pesan sistem pertama dengan pemisah `\n\n`; `&quot;user&quot;` menulis ulang mereka sebagai peran `user`; tidak disetel melewati. Memperbaiki pengecualian Jinja (`System message must be at the beginning`) yang dimunculkan oleh templat tokenizer Qwen3.x ketika kerangka kerja agen menambahkan instruksi sistem di tengah percakapan. Berjalan setelah `stripEmptySystemMessages` dan sebelum injeksi tokenizer-template `system_prompt`. |
+| 🧠 **ukuran_konteks terekspos** | `/v1/models/capabilities` sekarang mengisi `entry.ContextSize` dengan `backend.EffectiveContextSize(cfg)` ketika hasilnya positif, membiarkan token anggaran clients dan memotong perintah tanpa menyelidiki konfigurasi model yang out-of-band. |
+| 🛡️ **Perbaikan CVE** | ip-address ke 10.3.1 (CVE-2026-69192), containerd ke 1.7.32 (CVE-2026-46680) lalu 1.7.33 (CVE-2026-53488), react-router ke 7.18.2 / 8.3.0 (GHSA-qwww-vcr4-c8h2). |
+| 🍎 **Apel M5** | `go-m1cpu` bertemu dengan v0.2.2, memperbaiki SIGSEGV di Apple M5 saat startup. |
+| 🧠 **Model** | 140 entri galeri baru: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 sulingan kecil dan Flash Next, UI-Mate 27B, Homura 30B, Ornith 1.5 35B dan 9B, Granite 4.2, Tiel-Coder 35B, Thomson 1.0 Small, PhoneLLM, penyematan WeMM, EXL3 vllm.cpp, Gemma 4 E4B, Orukeet untuk pidato NeMo, dan banyak lagi. |
+---
+## 🚀 Fitur Baru &amp; Peningkatan Besar
+### 📊 Dasbor operasi armada
+Halaman Nodes adalah daftar datar kartu per-node. Ini menunjukkan kepada Anda apa yang didaftarkan tetapi bukan apa yang dilakukan cluster, dan setiap tindakan siklus hidup adalah satu node dalam satu waktu.
+Penulisan ulang adalah dasbor operasi armada dengan dua tab dan poller ringkasan bersama.
+**ClusterOverview** berada di bagian atas. Pita kesehatan mengelompokkan simpul menjadi jumlah yang sehat, menguras tenaga, dan perhatian. Pengukur kapasitas menunjukkan VRAM, RAM, CPU, dan disk, masing-masing melaporkan berapa banyak pekerja yang tidak melaporkan metrik tersebut sehingga jumlahnya jujur ​​dan bukan dirata-ratakan pada node pelaporan. Filter antrean perhatian untuk persetujuan yang tertunda, offline/tidak sehat, VRAM rendah, RAM rendah, dan disk rendah, memunculkan node yang memerlukan tindakan tanpa menghitung dua kali total judul.
+**NodeFleetTable** dapat diurutkan, dikelompokkan (menurut label atau jenis) dan diberi nomor halaman sebanyak 50 baris per halaman, dengan pilihan kotak centang yang tetap ada di seluruh filter dan halaman. Pengurasan Massal, Lanjutkan, dan Hapus dijalankan dengan konkurensi terbatas (batas 8) sehingga armada dengan ribuan registrasi dapat digunakan. Kolom: status pil, alamat, kapasitas (VRAM + RAM), CPU, beban kerja dan detak jantung. Tombol Setujui muncul pada node yang tertunda.
+**Tab model yang berjalan.** Tampilan keseluruhan replika yang dimuat pada pekerja yang sehat, dikelompokkan berdasarkan model: nama model, jumlah replika, jumlah node, permintaan dalam penerbangan, jenis backend, dan terakhir digunakan. Per-model Stop mematikan semua penempatan melalui `POST /backend/shutdown {model}`, yang sekarang mengaktifkan unloader jarak jauh bahkan ketika ada proses lokal, dan menghapus duplikat node sebelum mengirim pesan berhenti.
+**Inspektur.** NodeInspector yang dapat digeser menampilkan kesehatan, label, bilah sumber daya, CPU, jumlah model yang dimuat, backend (pemuatan lambat) dan dalam penerbangan, dengan tindakan Setujui/Kosongkan/Lanjutkan. ModelInspector memperlihatkan penempatan replika yang dikelompokkan berdasarkan node, dengan nama node clickable yang menelusuri NodeInspector.
+Pekerja sekarang melaporkan `cpu_logical_cores`, `cpu_usage_percent` dan `cpu_load_1` pada saat registrasi dan detak jantung. Dasbor menunjukkan kapasitas dan pemanfaatan CPU, dengan inti menganggur yang diturunkan sebagai `cpu_logical_cores * (1 - cpu_usage_percent / 100)`.
+Transisi siklus hidup kini bersifat atomik. `MarkDraining` membalik status dan menghapus rekaman model dalam satu transaksi, bukan sebagai operasi terpisah yang dapat disisipkan dengan `SetNodeModel`. `ResumeNode` bersyarat: hanya menguras ke kondisi sehat, mencegah penimpaan persetujuan yang tertunda atau perubahan status secara bersamaan. Titik akhir HTTP mengembalikan 404 (tidak ditemukan) dan 409 (konflik status) yang tepat, bukan 500 umum.
+&lt;img lebar = &quot;2880&quot; tinggi = &quot;1800&quot; alt = &quot;ui-fleet-dashboard&quot; src = &quot;https://github.com/user-attachments/assets/14311767-9b0e-4c32-82a4-421c76d0f406&quot; /&gt;
+&gt; 🔗 PR: #12046
+### 🔑 File kredensial untuk sumber pribadi
+Backend, model, dan indeks galeri dapat berada di belakang registri OCI pribadi, server HTTP internal, atau repositori GitHub pribadi. Sebelumnya, setiap jalur pengunduhan memiliki mekanisme autentikasi ad-hoc sendiri, dan token tersebar di seluruh variabel lingkungan.
+Satu file `credentials.yaml`, dimuat oleh `--credentials-file` / `LOCALAI_CREDENTIALS_FILE`, mengautentikasi semuanya. Ini adalah daftar aturan YAML tingkat atas. Setiap aturan memiliki awalan URL `match` dan tepat satu jenis autentikasi: dasar (`username` + `password` / `password_env` / `password_file`), pembawa (`bearer` / `bearer_env` / `bearer_file`), atau header khusus (`header.name` + `header.value` / `header.value_env` / `header.value_file`). Persis salah satu bentuk polos, `_env` atau `_file` per rahasia; kunci yang tidak diketahui adalah kesalahan sehingga `pasword_env` yang salah eja gagal dengan keras.
+Registri OCI (gambar backend, model `oci://` dan `ollama://`, pencarian intisari, resume Range, verifikasi cosign) berkonsultasi dengan toko terlebih dahulu, lalu `authn.DefaultKeychain` (konfigurasi docker). Pengunduhan HTTP, galeri, dan URI `github:` diautentikasi melalui `http.RoundTripper` yang memberikan kredensial pada tiruan permintaan. net/http membangun kembali setiap pengalihan pengalihan dari header asli, sehingga pengalihan ke host lain tidak pernah membawa kredensial. Kredensial yang diberikan penelepon (misalnya `HF_TOKEN`) diutamakan: transport meninggalkan header `Authorization` yang sudah ada.
+Rahasia dibaca pada waktu penggunaan, bukan waktu muat, sehingga pemasangan rahasia K8 yang diputar akan berlaku tanpa memulai ulang. `Credential` dan `Store` mengimplementasikan `String`, `GoString` dan `LogValue`, jadi tidak ada kata kerja `fmt` atau panggilan `slog`, termasuk ketika bersarang di bidang yang tidak diekspor, yang dapat mencetak materi rahasia. Kredensial hanya ditujukan ke `https`, atau ke `http` ketika aturan menetapkan `allow_insecure`. String pencocokan yang berisi `user:token@`, `?` (dengan URL yang ditandatangani membawa token) atau `#` ditolak saat dimuat. Kesalahan dekode YAML disunting: nilai skalar yang dikutip (seringkali rahasia) dihilangkan, hanya menyisakan nomor baris dan kata-kata parser.
+&gt; 🔗 PR: #12028
+### 📏 Perintah `local-ai benchmark` CLI
+Perintah benchmark untuk model teks yang dikonfigurasi, menjawab &quot;seberapa cepat model ini pada perangkat keras ini&quot; tanpa meninggalkan terminal.
+`local-ai benchmark MODEL [MODEL ...]` mengirimkan permintaan `POST /v1/chat/completions` non-streaming di `temperature:0` dengan `--runs` yang dapat dikonfigurasi (default 3), `--warmup` (default 1), `--max-tokens` (default 128) dan `--timeout` (default 5m). Ini melaporkan latensi minimum, rata-rata, dan maksimum serta token/detik penyelesaian ujung ke ujung per model.
+Metrik throughput adalah `sum(completion_tokens) / sum(latencies)` di seluruh proses yang diukur. Ini adalah `nil`/`N/A` jika ada sampel yang menghilangkan `completion_tokens` dari penggunaan respons, atau jika total latensi adalah nol. Perintah ini tidak mengukur kecepatan atau waktu dekode saja untuk token pertama; ini adalah tolok ukur client ujung ke ujung yang mencakup pengangkutan HTTP, antrean, pemrosesan cepat, pembuatan, dan penguraian.
+HTTP client menolak pengalihan secara default, sehingga titik akhir yang salah dikonfigurasi di balik pengalihan tidak berhasil secara diam-diam. Kunci API dihapus dari pesan kesalahan, dan kesalahan transportasi mentah disamarkan sebagai `HTTP request failed` untuk menghindari gema kredensial. Laporan lengkap di-buffer dalam `bytes.Buffer` dan hanya ditulis melalui `io.Copy` setelah semua model berhasil, sehingga kegagalan tidak menghasilkan keluaran sebagian. Penanganan sinyal membatalkan permintaan aktif pada SIGINT/SIGTERM.
+Outputnya adalah tabel secara default atau `--json` untuk data terstruktur dengan latensi per sampel dan jumlah token yang dapat dibatalkan. Kunci API tidak disertakan dalam JSON. Untuk membandingkan backend, konfigurasikan alias model terpisah per backend dan teruskan nama alias tersebut.
+&gt; 🔗 PR: #12020
+### 🔧 fusi LoRA vllm-cpp pada waktu muat
+Bidang konfigurasi `lora_adapters` dan `lora_scales` adalah bidang LocalAI standar yang mencantumkan file bobot adaptor LoRA dan pengganda kekuatan per adaptor. Backend video vllm-cpp sekarang menggunakannya untuk pertama kalinya, menggabungkan delta LoRA menjadi bobot DiT (diffusion Transformer) pada beban mesin.
+`buildLoraExtras` mengonversi kolom konfigurasi menjadi pasangan nilai kunci `lora_path` / `lora_strength` yang diindeks. Adaptor pertama tidak memiliki akhiran; yang berikutnya mendapatkan `_2`, `_3`, dll. Jika `lora_adapter` tunggal disetel, ia ditambahkan sebagai adaptor pertama sebelum daftar jamak. Jalur adaptor relatif digabungkan ke jalur model; jalur absolut melewatinya. Kekuatan defaultnya adalah 1.0 ketika tidak ada skala yang disediakan.
+Pasangan tersebut dikemas melalui jahitan ekstra ABI v18 dan diserahkan ke `vllmVideoEngineLoad`. `ResolveDitLoraSpecs` vllm.cpp menggabungkan delta LoRA ke dalam bobot DiT saat beban. Satu jalur umum melayani LTX2.5 dan MiniMax-H3, karena mesin secara otomatis mendeteksi keluarga DiT dari pos pemeriksaan.
+Adaptor selalu dimuat; tidak ada aktivasi per permintaan di jalur ini. LoRA yang diaktifkan dengan prompt runtime (`&lt;lora:name:strength&gt;` gaya punica) berada di luar cakupan dan dilacak secara terpisah.
+&gt; 🔗 PR: #12082
+### 🌍 Variabel lingkungan per model
+Peta `env:` pada konfigurasi model memasukkan variabel ke dalam lingkungan proses backend. Kasus penggunaan utama adalah menyematkan `CUDA_VISIBLE_DEVICES` per model untuk mengontrol penempatan GPU, namun ini berlaku untuk semua backend yang membaca variabel lingkungan.
+```yaml
+name: vllm-model
+backend: vllm
+env:
+  CUDA_VISIBLE_DEVICES: &quot;0,1&quot;
+  VLLM_CACHE_DIR: &quot;/tmp/vllm_cache&quot;
+```
+Peta dikirimkan melalui lapisan pemijahan proses umum di `pkg/model/process.go`, sehingga setiap backend gRPC mewarisinya tanpa kabel per backend. Var model ditambahkan terakhir, setelah env dasar, sehingga model tersebut menggantikan var sistem warisan dengan nama yang sama. UI merender peta kunci/nilai yang dapat diedit.
+Variabel model hanya berlaku saat model memunculkan proses backendnya sendiri, bukan saat model menggunakan kembali proses yang diawasi oleh pekerja. Tidak ada daftar yang diizinkan atau daftar yang tidak diizinkan: konfigurasi model adalah batas operator trust, konsisten dengan postur umum LocalAI.
+&gt; 🔗 PR: #10721
+### 💬 `template.system_messages_after_first`
+Kerangka kerja agen secara sah menambahkan instruksi sistem di tengah percakapan: perintah parameter alat sebelum panggilan, perintah penyesuaian setelah hasil. Rangkaian templat tokenizer Qwen3.x memunculkan `Jinja Exception: System message must be at the beginning` untuk pesan peran sistem apa pun setelah giliran pertama, mengembalikan HTTP 500. Obrolan biasa terlihat sehat; setiap tugas agen gagal.
+`template.system_messages_after_first` mengontrol apa yang terjadi pada pesan peran sistem yang muncul setelah blok sistem terdepan yang berdekatan:
+- `&quot;merge&quot;` melipat pesan sistem yang terlambat menjadi pesan sistem pertama dengan pemisah `\n\n`, menjatuhkannya dari posisi semula.
+- `&quot;user&quot;` menulis ulang setiap pesan sistem yang terlambat ke peran `user`, menjaga posisi dan kontennya.
+- tidak disetel (default) melewati tidak berubah; templat tokenizer memutuskan.
+Normalisasi berjalan di `ChatEndpoint` setelah `stripEmptySystemMessages` dan sebelum injeksi tokenizer-template `system_prompt`, sehingga template Jinja tidak pernah melihat pesan sistem yang tidak pada tempatnya. Itu hanya menyentuh permintaan yang konfigurasi modelnya ikut serta, jadi perilaku default tidak berubah.
+`&quot;user&quot;` adalah mode yang direkomendasikan untuk beban kerja agen: instruksi tetap berada di tempat kerangka kerja menempatkannya, dan model mengikutinya.
+&gt; 🔗 PR: #11906
+### 🧠 `context_size` di `/v1/models/capabilities`
+Titik akhir kemampuan sekarang mengisi `entry.ContextSize` dengan `backend.EffectiveContextSize(cfg)` ketika hasilnya positif. Clients dapat membaca jendela konteks efektif setiap model untuk menganggarkan token, memotong perintah dan riwayat, dan menghindari pengiriman lebih banyak konteks daripada yang diterima model, tanpa harus menyelidiki konfigurasi model out-of-band.
+&gt; 🔗 PR: #12083
+### 🕵️ Putar ulang pendaftaran wajah
+Registri pengenalan wajah 1:N mendapatkan jalur pemutaran ulang. `FaceRegisterRequest` sekarang menerima `Embedding` (vektor yang telah dihitung sebelumnya) dan `RegisteredAt` (stempel waktu asli), sehingga client yang sebelumnya mengekstraksi penyematan melalui `/v1/face/embed` dapat memutar ulang vektor, nama, label, dan stempel waktu yang disimpan secara langsung, melewatkan decoding gambar dan panggilan inferensi `FaceEmbed` seluruhnya.
+Penyimpanan memperoleh ID deterministik dari byte yang disematkan dan namespace penyimpanan melalui `uuid.NewSHA1`, jadi memutar ulang vektor yang sama setelah restart atau pada replika lain akan mengembalikan ID yang sama tanpa membuat duplikat. Server tidak menyimpan registri itu sendiri; clients harus menyimpan dan memutar ulang catatan untuk memulihkan registri setelah restart.
+&gt; 🔗 PR: #11908
+### 🎯 Pengalih mode fokus
+Mode fokus (yang menutup sidebar aplikasi global dan memperkecil header setelah percakapan memiliki setidaknya satu pesan, dengan Esc memulihkannya untuk sementara) sudah ada sebagai perilaku sesi saja. Ini menambahkan tombol opt-out yang persisten di laci pengaturan obrolan, yang didukung oleh `localStorage` di bawah `localai_chat_focus_mode`. Standarnya adalah diaktifkan; dengan tombol nonaktif, tata letak lengkap tetap ada bahkan dalam percakapan aktif.
+&gt; 🔗 PR: #11750
+### 🧰 Fitur lebih kecil yang perlu diketahui
+- **`stablediffusion-ggml` membuat varian ROCm.** Versi ROCm dari backend ggml difusi stabil, memperluas cakupan akselerator melampaui CUDA dan Metal.
+- **Aturan penjadwalan dapat diedit di tempatnya.** Aturan penjadwalan terdistribusi kini dapat diedit di UI, bukan melalui perjalanan bolak-balik ke file konfigurasi.
+- **Aturan penjadwalan yang dikunci oleh alias model.** Aturan penjadwalan terdistribusi dapat dikunci oleh alias model, bukan hanya nama model, sehingga model alias berpartisipasi dalam penjadwalan dengan benar.
+- **Ukuran buffer salinan XIO dapat dikonfigurasi.** Ukuran buffer salinan untuk transfer XIO kini dapat dikonfigurasi, bukan diperbaiki.
+- **Pengunduhan lapisan OCI dilanjutkan.** Pengunduhan lapisan OCI yang terputus akan dilanjutkan, bukan dimulai ulang dari awal.
+- **Pembaruan kemajuan tidak lagi membatasi unduhan.** Pembaruan status membatasi unduhan; jalur kemajuan sekarang dibatasi sehingga tidak bersaing dengan transfer.
+- **Kontrol operasi node dipulihkan.** Kontrol operasi halaman detail node (kuras, lanjutkan, hapus) dipulihkan setelah regresi yang menyembunyikannya, dan tindakan backend diuji melalui menunya.
+&gt; 🔗 PR: #11774, #11667, #11771, #11660, #11688, #11661, #12068, #12069
+---
+## 🐛 Perbaikan Bug (rekap)
+**Keamanan / CVE:**
+- `fix`: tingkatkan alamat ip ke 10.3.1 (CVE-2026-69192) - #11632
+- `fix`: tingkatkan container ke 1.7.32 (CVE-2026-46680) - #11634
+- `fix`: tingkatkan router reaksi ke 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) - #11644
+- `fix`: tingkatkan container ke 1.7.33 (CVE-2026-53488) - #11655
+- `fix(auth)`: melewati autentikasi kunci API untuk permintaan preflight CORS (OPTIONS) - #11113
+**ds4:**
+- `fix(ds4)`: memisahkan alasan yang telah diisi sebelumnya dari konten - #11802
+- `fix(ds4)`: menegakkan batas pembangkitan - #11821
+- `fix(ds4)`: membatalkan inferensi yang ditinggalkan - #11822
+- `fix(ds4)`: membangun kernel CUDA untuk arsitektur target - #11840
+- `fix(ds4)`: menyelesaikan impor repositori Hugging Face - #11340
+**Mode terdistribusi:**
+- `fix(distributed)`: memulihkan pengujian keaktifan node - #11694
+- `fix(distributed)`: bertahan dalam database bidang kendali yang lambat - #11837
+- `fix(distributed)`: audio deteksi suara panggung - #11907
+- `fix(distributed)`: menyelesaikan unggahan model yang terhenti - #11910
+- `fix(distributed)`: penyelesaian jalur untuk model virtual - #11911
+- `fix(distributed)`: pementasan sementara terikat - #11924
+- `fix(distributed)`: meneruskan JPEG base64 mentah melalui staging - #11956
+- `fix(distributed)`: menjaga operasi staging tetap stabil - #11663
+- `fix(distributed)`: menjaga konfigurasi replika model tetap konsisten - #11664
+**Waktu Nyata:**
+- `fix(realtime)`: menerima sinyal GA WebRTC - #11778
+- `fix(realtime)`: lewati respons untuk transkrip kosong - #11940
+- `fix(realtime)`: menyelesaikan profil suara saluran pipa - #11942
+- `fix(realtime)`: mendukung peralihan profil suara - #11948
+**Backend:**
+- `fix(backends)`: honor aktifkan_berpikir=salah dalam sglang dan vllm - #11715
+- `fix(backends)`: honor aktifkan_thinking=false di mlx dan vllm-omni - #11962
+- `fix(diffusers)`: deteksi otomatis CUDA alih-alih default ke CPU - #11891
+- `fix`: lebih memilih runtime Intel diffuser venv SYCL saat startup - #11971
+- `fix(qwen-tts)`: memulihkan cadangan CUDA 13 SDPA - #12067
+- `fix(faster-whisper)`: instal ctranslate2 secara manual dengan dukungan rocm - #9839
+- `fix(whisper)`: argumen alamat mendengarkan posisi kehormatan - #11652
+- `fix(backends)`: file awal sementara yang terikat - #11941
+- `fix(openresponses)`: mendukung pemanasan Codex WebSocket - #11608
+**Galeri dan model:**
+- `fix(gallery)`: menandai model berkemampuan MTP - #11653
+- `fix(gallery)`: menghapus duplikat entri Qwopus - #11670
+- `fix(gallery)`: gunakan F16 mmproj yang diterbitkan untuk qwythos-9b - #11792
+- `fix(gallery)`: mempertahankan default inferensi di mana pemuat membacanya - #11232
+- `fix(gallery)`: model audio-cpp default ke backend:terbaik - #11892
+- `fix(gallery)`: pemulihan entri yang dikalahkan oleh PR batch berlaku - #12016
+- `fix(gallery)`: gunakan penguraian alat Ministral asli - #12022
+- `fix(vram)`: mempertahankan metadata pemeriksaan jarak jauh - #11487
+- `fix(ollama)`: terima :tag terbaru pada pencarian model - #11732
+**UI:**
+- `fix(ui)`: hilangkan perintah sistem yang kosong sehingga default model berlaku - #11838
+- `fix(ui)` : hilangkan rekomendasi GPU yang tidak sesuai - #11945
+- `fix(ui)`: pertahankan rambu persen dalam parameter rute - #11883
+- `fix(ui)`: memulihkan kontrol operasi node - #12068
+- `fix(ui)`: menguji tindakan backend melalui menunya - #12069
+- `fix(ui)`: model ukuran sesuai dengan cluster - #11765
+**Lainnya:**
+- `fix(deps)`: masukkan go-m1cpu ke v0.2.2 untuk memperbaiki SIGSEGV di Apple M5 - #11736
+- `fix(downloader)`: membuat file:// instalasi dapat dijangkau lagi - #11734
+- `fix(detection)`: hindari file gambar sementara - #11938
+- `fix(worker)`: menyelesaikan jalur sementara dalam pengujian - #11944
+- `fix(ci)`: ringkasan rilis Discord terikat - #11695
+- `fix(ci)`: hentikan pembongkaran e2e agar suite hijau tidak gagal - #11816
+- `fix(ci)`: lepaskan build e2e dan pin darwin vllm-metal - #11849
+- `fix(progress)`: menghentikan pembaruan status yang membatasi unduhan - #11661
+- `fix(oci)`: melanjutkan pengunduhan lapisan yang terputus - #11688
+---
+## 🧠 Model
+140 entri galeri baru pada siklus ini, mengambil indeks dari 1.707 menjadi 1.847.
+Pembuatan teks: Qwopus 3.6, OpenResearcher, LFM2.5 DSpark, Qwen3.8 sulingan kecil, Qwen3.8 Flash Next, Qwen3.8 OBLITERATED, Qwen3.8 Cold Fusion, Qwen3.8 GSQ-RCO, UI-Mate 27B, Homura 30B, Ornith 1.5 35B dan 9B (termasuk DIHAPUS), Granit 4.2, Tiel-Coder 35B, Thomson 1.0 Small, PhoneLLM, dan Huihui Qwen3.8 Flash Berikutnya.
+Penyematan: Varian penyematan WeMM.
+EXL3: vllm.cpp model EXL3.
+Visi: Varian Gemma 4 E4B HauhauCS.
+Pidato: Orukeet ditambahkan ke backend pidato NeMo.
+&gt; 🔗 PR: #11662, #11658, #11676, #11675, #11672, #11680, #11691, #11714, #11719, #11723, #11766, #11772, #11763, #11775, #11779, #11754, #11751, #11787, #11803, #11912, #11625, #11903, #11921, #11998, #11716
+---
+## 👒 Ketergantungan
+Submodul dan pin menabrak siklus ini:
+| Proyek | Benjolan |
+|---|---|
+| 0xShug0/audio.cpp | 16 |
+| ggml-org/llama.cpp | 12 |
+| CrispStrobe/CrispASR | 10 |
+| irawrakow/ik_llama.cpp | 8 |
+| leejet/stable-diffusion.cpp | 7 |
+| mudler/vllm.cpp | 6 |
+| ggml-org/whisper.cpp | 6 |
+| antirez/ds4 | 6 |
+| ServeurpersoCom/omnivoice.cpp | 5 |
+| NVIDIA/NeMo-Speech.cpp | 4 |
+| PrismML-Inggris/llama.cpp | 3 |
+| mudler/kedalaman-apa pun.cpp | 2 |
+| roda vllm-project/vllm cu130, vllm-metal (darwin), roda OpenNMT/CTranslate2 ROCm, TheTom/llama-cpp-turboquant | masing-masing 1 |
+Ditambah vllm 0.26.0 ke 0.29.0 di backend Python, obor 2.13.0+xpu ke 2.14.0+xpu, grpcio ke 1.83.1 di seluruh coqui/rerankers/vllm/template, charset-normalizer ke 3.5.1, securego/gosec ke 2.29.0, LocalAGI dan localrecall ke v0.6.5, 16 entri dependabot basi dihapus, pembaruan grup npm_and_yarn, dan default inferensi disegarkan dari unsloth.
+---
+## 📖 Dokumentasi
+Halaman baru untuk perintah benchmark CLI dan panduan file kredensial/sumber pribadi. Dokumen mode terdistribusi mendokumentasikan dasbor armada, telemetri CPU, dan kode kesalahan titik akhir baru. Konfigurasi model memperoleh peta `env:`, dokumentasi `template.system_messages_after_first` dan `context_size`. Panduan DCO mengklarifikasi bahwa otomatisasi yang dioperasikan oleh pengelola dapat dihentikan. Jalur instalasi disederhanakan, contoh proksi terbalik Apache APISIX ditambahkan, jangkar mati dan tautan bagian diperbaiki, nama flag env var dan CLI yang terdokumentasi diperbaiki, dan halaman kontainer diperbaiki untuk kualifikasi gambar Podman. Catatan FAQ mencakup `OPENAI_BASE_URL` untuk mengarahkan clients ke LocalAI, dan Solstone telah ditambahkan ke README dan ADOPTERS.md.
+&gt; 🔗 PR: #11631, #11294, #11850, #11700, #11885, #11884, #11886, #11749, #11904, #11310, #12044, #12045
+---
+## 🙌 Kontributor Baru
+- @localai-org-bot memberikan kontribusi pertama mereka di #11631
+- @DanielSwift1992 memberikan kontribusi pertamanya di #11686
+- @leilei3167 memberikan kontribusi pertamanya di #11715
+- @sz-po memberikan kontribusi pertamanya di #11736
+- @blackd memberikan kontribusi pertamanya di #11750
+- @ginavalen memberikan kontribusi pertamanya di #11806
+- @FiloSpaTeam memberikan kontribusi pertama mereka di #11802
+- @aimansour memberikan kontribusi pertamanya di #11700
+- @simpleqt memberikan kontribusi pertama mereka di #11885
+- @alex-mazzariol memberikan kontribusi pertamanya di #11749
+- @seven7763 memberikan kontribusi pertamanya di #11310
+- @QiuLsG memberikan kontribusi pertama mereka di #11883
+- @SomSamantray memberikan kontribusi pertama mereka di #11652
+- @devv-shayan memberikan kontribusi pertamanya di #11962
+- @Nathan-Roll1 memberikan kontribusi pertama mereka di #11998
+- @quartzjer memberikan kontribusi pertamanya di #12045
+Terima kasih juga kepada @mudler, @anupamme, @mvanhorn, @jimmykarily, @Nold360, @Anai-Guo, @SuperMarioYL, @eglia dan @walcz-de atas kontribusi mereka pada siklus ini.
+&lt;!-- Release note dihasilkan menggunakan konfigurasi di .github/release.yml di master --&gt;
+## Apa yang Berubah
+### Perbaikan bug :bug:
+* perbaikan: tingkatkan alamat ip ke 10.3.1 (CVE-2026-69192) oleh @anupamme di https://github.com/mudler/LocalAI/pull/11632
+* perbaikan: tingkatkan github.com/containerd/containerd ke 1.7.32 (CVE-2026-46680) oleh @anupamme di https://github.com/mudler/LocalAI/pull/11634
+* perbaikan: tingkatkan router reaksi ke 7.18.2, 8.3.0 (GHSA-qwww-vcr4-c8h2) oleh @anupamme di https://github.com/mudler/LocalAI/pull/11644
+* perbaikan (galeri): tandai model berkemampuan MTP oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11653
+* perbaikan: tingkatkan github.com/containerd/containerd ke 1.7.33 (CVE-2026-53488) oleh @anupamme di https://github.com/mudler/LocalAI/pull/11655
+* perbaikan (galeri): hapus duplikat entri Qwopus oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11670
+* fix(vram): mempertahankan metadata pemeriksaan jarak jauh oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11487
+* perbaikan (didistribusikan): memulihkan pengujian keaktifan node oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11694
+* fix(backends): honor aktifkan_thinking=false di sglang dan vllm oleh @ leilei3167 di https://github.com/mudler/LocalAI/pull/11715
+* fix(ollama): terima :tag terbaru pada pencarian model oleh @leilei3167 di https://github.com/mudler/LocalAI/pull/11732
+* fix(deps): masukkan go-m1cpu ke v0.2.2 untuk memperbaiki SIGSEGV di Apple M5 dengan @sz-po di https://github.com/mudler/LocalAI/pull/11736
+* perbaikan (waktu nyata): menerima sinyal GA WebRTC oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11778
+* perbaikan (galeri): gunakan F16 mmproj yang diterbitkan untuk qwythos-9b oleh @ leilei3167 di https://github.com/mudler/LocalAI/pull/11792
+* fix(ds4): pisahkan alasan yang telah diisi sebelumnya dari konten oleh @FiloSpaTeam di https://github.com/mudler/LocalAI/pull/11802
+* fix(ds4): menerapkan batasan generasi dengan @FiloSpaTeam di https://github.com/mudler/LocalAI/pull/11821
+* perbaikan (didistribusikan): bertahan dari database bidang kontrol yang lambat oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11837
+* fix(ui): hilangkan prompt sistem yang kosong sehingga model default diterapkan oleh @ leilei3167 di https://github.com/mudler/LocalAI/pull/11838
+* fix(ds4): batalkan inferensi yang ditinggalkan oleh @FiloSpaTeam di https://github.com/mudler/LocalAI/pull/11822
+* fix(ds4): membangun kernel CUDA untuk arsitektur target oleh @FiloSpaTeam di https://github.com/mudler/LocalAI/pull/11840
+* fix(gallery): mempertahankan inferensi default di mana pemuat membacanya oleh @jimmykarily di https://github.com/mudler/LocalAI/pull/11232
+* perbaikan (pengunduh): membuat file:// instalasi dapat dijangkau lagi (#11701) oleh @Anai-Guo di https://github.com/mudler/LocalAI/pull/11734
+* perbaikan (didistribusikan): audio deteksi suara panggung oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11907
+* perbaikan (didistribusikan): menyelesaikan unggahan model yang terhenti oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11910
+* perbaikan (didistribusikan): penyelesaian jalur untuk model virtual oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11911
+* fix(diffusers): deteksi otomatis CUDA alih-alih default ke CPU oleh @blackd di https://github.com/mudler/LocalAI/pull/11891
+* perbaikan (galeri): model audio-cpp default ke backend: terbaik oleh @blackd di https://github.com/mudler/LocalAI/pull/11892
+* perbaikan (didistribusikan): pementasan sementara yang terikat oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11924
+* perbaikan (deteksi): hindari file gambar sementara oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11938
+* perbaikan (waktu nyata): lewati tanggapan untuk transkrip kosong oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11940
+* perbaikan (waktu nyata): selesaikan profil suara saluran dengan @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11942
+* fix(backends): terikat file awal sementara oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11941
+* fix(pekerja): menyelesaikan jalur sementara dalam pengujian oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11944
+* perbaikan (waktu nyata): mendukung peralihan profil suara oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11948
+* perbaikan (didistribusikan): meneruskan JPEG base64 mentah melalui pementasan oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11956
+* fix(ui): hilangkan rekomendasi GPU yang tidak sesuai dengan @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11945
+* perbaikan: lebih memilih runtime Intel diffusers venv SYCL saat startup oleh @mvanhorn di https://github.com/mudler/LocalAI/pull/11971
+* fix(ds4): menyelesaikan impor repositori Hugging Face oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11340
+* perbaikan (openresponses): mendukung pemanasan Codex WebSocket oleh @aimansour di https://github.com/mudler/LocalAI/pull/11608
+* fix(ui): pertahankan tanda persen di parameter rute dengan @QiuLsG di https://github.com/mudler/LocalAI/pull/11883
+* fix(whisper): hormati argumen alamat mendengarkan posisi oleh @SomSamantray di https://github.com/mudler/LocalAI/pull/11652
+* fix(auth): lewati autentikasi kunci API untuk permintaan preflight CORS (OPTIONS) oleh @SuperMarioYL di https://github.com/mudler/LocalAI/pull/11113
+* fix(backends): honor aktifkan_thinking=false di mlx dan vllm-omni oleh @devv-shayan di https://github.com/mudler/LocalAI/pull/11962
+* fix(faster-whisper): instal ctranslate2 secara manual dengan dukungan rocm sebelum menginstal dependensi lain oleh @eglia di https://github.com/mudler/LocalAI/pull/9839
+* perbaikan (galeri): memulihkan entri yang rusak karena PR batch diterapkan oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12016
+* perbaikan (galeri): gunakan penguraian alat Ministral asli oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12022
+* fix(ui): memulihkan kontrol operasi node oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12068
+* fix(qwen-tts): pulihkan fallback CUDA 13 SDPA oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12067
+* fix(ui): menguji tindakan backend melalui menunya dengan @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12069
+### Fitur Baru yang Menarik 🎉
+* feat(ui): tambahkan opsi 'Mode fokus' dalam pengaturan obrolan untuk terus-menerus mengaktifkan penciutan otomatis sidebar oleh @blackd di https://github.com/mudler/LocalAI/pull/11750
+* feat(wajah): memutar ulang pendaftaran wajah yang disimpan oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11908
+* [obrolan] prestasi: template.system_messages_after_first — menggabungkan atau meneruskan sistem yang terlambat secara bergantian @walcz-de di https://github.com/mudler/LocalAI/pull/11906
+* Prestasi [model-config]: tambahkan dukungan variabel lingkungan untuk backend oleh @Nold360 di https://github.com/mudler/LocalAI/pull/10721
+* feat(cli): model teks yang dikonfigurasikan benchmark oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12020
+* feat(unduhan): mengautentikasi registri, galeri, dan unduhan dari file kredensial oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12028
+* feat(node): tambahkan dasbor operasi armada oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12046
+* prestasi: mengekspos ukuran_konteks di /v1/models/capabilities oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12083
+* [vllm-cpp] menyambungkan lora_adapters/lora_scales ke dalam fusi waktu muat DiT oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12082
+### 🧠 Model
+* prestasi (galeri): tambahkan varian Qwopus 3.6 oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11662
+* feat(galeri): tambahkan varian OpenResearcher oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11658
+* prestasi (galeri): tambahkan varian LFM2.5 DSpark oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11676
+* prestasi (galeri): tambahkan sulingan kecil Qwen3.8 oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11675
+* prestasi (galeri): tambahkan varian UI-Mate 27B oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11672
+* prestasi (galeri): tambahkan Homura 30B oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11680
+* prestasi (galeri): tambahkan varian Qwen3.8 OBLITERATED oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11691
+* prestasi (galeri): tambahkan varian Ornith 1.5 35B oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11714
+* prestasi (galeri): tambahkan varian Granit 4.2 oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11719
+* prestasi (galeri): tambahkan varian Tiel-Coder 35B oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11723
+* prestasi (galeri): tambahkan Thomson 1.0 Varian kecil oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11766
+* prestasi (galeri): tambahkan varian PhoneLLM oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11772
+* prestasi (galeri): tambahkan Qwen3.8 Flash Berikutnya oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11763
+* prestasi (galeri): tambahkan varian penyematan WeMM oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11775
+* prestasi (galeri): tambahkan varian Granite 4.2 oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11779
+* prestasi (galeri): tambahkan Qwen3.8 Cold Fusion oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11754
+* prestasi (galeri): tambahkan varian LFM2.5 8B DSpark oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11751
+* prestasi (galeri): tambahkan varian Qwen3.8 GSQ-RCO oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11787
+* feat (galeri): tambahkan Ornith 1.5 9B DIHAPUS oleh @ localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11803
+* prestasi (galeri): tambahkan model EXL3 vllm.cpp oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11912
+* prestasi (galeri): tambahkan varian Ornith 1.5 35B oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11625
+* prestasi (galeri): tambahkan varian Gemma 4 E4B HauhauCS oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11903
+* prestasi (galeri): tambahkan Huihui Qwen3.8 Flash Berikutnya oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11921
+* Prestasi [galeri]: tambahkan Orukeet ke backend pidato NeMo oleh @Nathan-Roll1 di https://github.com/mudler/LocalAI/pull/11998
+### 📖 Dokumentasi dan contoh
+* dokumen (situs web): menyederhanakan jalur instalasi dengan @localai-org-bot di https://github.com/mudler/LocalAI/pull/11631
+* dokumen: tambahkan contoh proksi terbalik Apache APISIX oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11294
+* dokumen(dco): biarkan otomatisasi yang dioperasikan pengelola ditandatangani oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11850
+* dokumen (llama-cpp): memperjelas decoding spekulatif multimodal oleh @aimansour di https://github.com/mudler/LocalAI/pull/11700
+* dokumen: memperbaiki jangkar mati dan tautan bagian mati oleh @simpleqt di https://github.com/mudler/LocalAI/pull/11885
+* dokumen: memperbaiki tautan mati di templat PR dan dokumen backend oleh @simpleqt di https://github.com/mudler/LocalAI/pull/11884
+* dokumen: perbaiki nama flag env var dan CLI yang terdokumentasi dengan @simpleqt di https://github.com/mudler/LocalAI/pull/11886
+* Perbarui container.md untuk memperbaiki kualifikasi gambar podman oleh @alex-mazzariol di https://github.com/mudler/LocalAI/pull/11749
+* dokumen (integrasi): tambahkan bagian Paket Distribusi oleh @blackd di https://github.com/mudler/LocalAI/pull/11904
+* dokumen(faq): catatan OPENAI_BASE_URL env var untuk mengarahkan clients ke LocalAI oleh @seven7763 di https://github.com/mudler/LocalAI/pull/11310
+* Tambahkan tautan dan gambar aplikasi Solstone ke README oleh @mudler di https://github.com/mudler/LocalAI/pull/12044
+* Tambahkan solstone ke ADOPTERS.md oleh @quartzjer di https://github.com/mudler/LocalAI/pull/12045
+### 👒 Ketergantungan
+* tugas(deps): perbarui persyaratan charset-normalizer dari &gt;=3.4.9 ke &gt;=3.5.1 di /backend/python/vllm oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11637
+* tugas(deps): hapus 16 entri dependabot untuk direktori yang sudah tidak ada lagi oleh @DanielSwift1992 di https://github.com/mudler/LocalAI/pull/11686
+* tugas (deps): bump vllm dari 0.26.0 ke 0.28.0 di /backend/python/vllm oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11752
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `6b3edaaf32cc19e5bb2d819c788bd557eddc8eba` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11793
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `eacbd8234c6654cdbf2c377f72b2106875479bdc` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11796
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `18b3e3f8456748a6380dc4c13817df244b695d39` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11799
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `3c58ae373a0081c884099f435fb16ca720852bf7` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11809
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `6a544bdb89eb5a3512ac922241439e45f24d74d4` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11797
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `bf3315fe4aaa16dc1125f580c29aff90a8900b36` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11794
+* tugas: :arrow_up: Perbarui mudler/kedalaman-anything.cpp ke `02ba082274e001a63e50de5a1eb0ccc50c6af4b1` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11810
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `78c545eb80409b91291642ddb23b3a6dc044fd34` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11811
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `3497b7cc44753e2c141d8fe60ac42cec433e3281` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11818
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `839ea1ceddb787778b6bd86a38a917a1aab74d8f` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11817
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `3466812d1f06728effe7c0f3c0671117f461672d` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11798
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `f334cff70a68ea3d2e40d6638733e8c1ec434164` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11830
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `6bf3abb580982f4fd2e4525ef37802ee0ce28981` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11828
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `caf7eae5282d840d77e9f91a56df7d2ef28fa612` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11842
+* tugas: :arrow_up: Perbarui NVIDIA/NeMo-Speech.cpp ke `56b60d432f1731d6d5b28a4c5a31cbaf871daba1` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11846
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `ff3945c94cab9191199a5d531a32c4e9535c094b` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11829
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `c18b7f737aac0a2855e9f963a427498739ad40fe` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11843
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `9cffdcc801582616250520966699cb5b25d28243` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11845
+* tugas (deps): masukkan grup npm_and_yarn di 1 direktori dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11835
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `fe215a8ccdce6b844d2a3a3bbde08ae76a6284bf` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11864
+* tugas (deps): ubah grpcio dari 1.83.0 ke 1.83.1 di /backend/python/coqui oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11856
+* tugas (deps): ubah grpcio dari 1.82.1 ke 1.83.1 di /backend/python/rerankers oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11852
+* tugas (deps): ubah grpcio dari 1.83.0 ke 1.83.1 di /backend/python/vllm oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11853
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `8fe1ab805555c72aaf06d83828b523dfc6ed796d` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11861
+* tugas: :arrow_up: Perbarui ServeurpersoCom/omnivoice.cpp ke `78ce63c90d36b94a765073e8cbe0d241fc114590` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11865
+* tugas: :arrow_up: Perbarui NVIDIA/NeMo-Speech.cpp ke `69d7fd46b253043ed6649bf35d68407448912a8e` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11863
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `52a939a2a762224e255d366c1182b2af4dd1a032` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11877
+* tugas (deps): ubah grpcio dari 1.82.1 ke 1.83.1 di /backend/python/common/template oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11858
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `cd98afb3264044aeff33618df486c81de1bee7e7` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11878
+* tugas (deps): masukkan grup npm_and_yarn di 1 direktori dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11869
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `427291b5b34cd914a31b3fd3b61a68f6184f4b9f` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11866
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `c6d4265ae2ee2b8931b09d7d25d5c65c75c36a41` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11862
+* tugas (deps): bump torch dari 2.13.0+xpu ke 2.14.0+xpu di /backend/python/common/template oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11859
+* tugas: :arrow_up: Perbarui NVIDIA/NeMo-Speech.cpp ke `ffa38cb2408f1e832a36d46fef5e3e1e80d07e6c` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11887
+* tugas: :arrow_up: Perbarui ServeurpersoCom/omnivoice.cpp ke `040c8b344d8c670ce1475194751d119b5ef82c78` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11890
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `c41ffefb44c16345c0ac57a0030f4cd3b5fbc4b8` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11888
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `74a7c897f049c17e7080423aa2111776eff6ebbf` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11889
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `f6277c1695a83cf388a8282c1c1a8757cf626f18` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11899
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `465e49b9cea78a68b9c244ffb48d0ee24a82873d` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11897
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `9ab705347c1775e7599ede7eb81a6255ec7dccb5` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11808
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `d8fb10c02977c8ca999f3fb4e02df9ecf10f7ba6` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11898
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `67672dc5b76f8bc17785a19d3dc6d1463fc2902c` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11920
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `d04e8950c1ec8d30248cbe996682b3182fb1adf6` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11919
+* tugas: :arrow_up: Perbarui mudler/kedalaman-anything.cpp ke `14f7461d1f704761a038ac9f50dbde8fdb7275e2` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11918
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `f62ca29a308724cde5bc99134ede19104b2a3260` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11917
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `301acd87b036764973b8bfba71e0a21818036d33` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11916
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `9c6a282337cc83f227cc10428867a478947706ad` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11915
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `c44b60b8053bbf2a5c1e014f11323fb3f2485177` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11937
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `6289c516273979173abbc062209a81dd3706b804` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11936
+* tugas: :arrow_up: Perbarui NVIDIA/NeMo-Speech.cpp ke `a5b6953c4a579a2bbd1c0913ad8a85c2a4d99953` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11935
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `05e508a70e3600b01454c647cdb122133ba8e64c` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11933
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `1a2a8604a6c6c6413c06bf9adfc2f64329af4366` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11932
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `f3f1a8f2760f28325a5ec20c05b171e5b7c83a29` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11934
+* tugas (deps): masukkan grup npm_and_yarn di 1 direktori dengan 2 pembaruan oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11957
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `fa5aaac9266a98c68f8a5c9fcd1ba6ff65875416` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11955
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `3e416d7f5a9d4cc3195e8171dbf891541ca59c6a` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11952
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `434ddbbc0e30522e897670681e503b797c12b7c1` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11953
+* tugas: :arrow_up: Perbarui roda vllm-project/vllm cu130 ke `0.29.0` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11954
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `efb04233dab73aeee4b2912042a90e7b36329061` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11964
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `3bb386eb68ffee0a5dc7db21da0735d594929eeb` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11967
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `df03399b885831b2a1603b3abb0d8c156808e363` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11966
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `b68d58624d227682eb4b95ef8bcf569cd1311eb5` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11965
+* tugas(deps): ubah securego/gosec dari 2.27.1 ke 2.29.0 oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11854
+* tugas (deps): bump vllm dari 0.28.0 ke 0.29.0 di /backend/python/vllm oleh @dependabot[bot] di https://github.com/mudler/LocalAI/pull/11961
+* tugas (deps): bertemu LocalAGI dan localrecall ke v0.6.5 oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11985
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `7f410a3793c5bba8eb198e962ce7a3d6095f9d89` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12012
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `ab87fba65a4ade1ef30ccaa881458a0914aae557` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12011
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `5ba81ac54fb071b835680973f8868546b4db372b` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12010
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `1da4dc82fa7996d4edda05890dca65aeceaafd6d` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12009
+* tugas: :arrow_up: Perbarui roda ROCm OpenNMT/CTranslate2 ke `v4.8.2` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12004
+* tugas: :arrow_up: Perbarui ServeurpersoCom/omnivoice.cpp ke `2ebbdcf281ce4b632e326011974da5a8b35c6b27` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12006
+* tugas: :arrow_up: Perbarui vllm-metal (darwin) ke `v0.29.0` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12007
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `a4db74cfd13c8674a7815608baaa505e673ce930` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12035
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `ff1bcc4555ff99c4383329b0b21b52a18cc8b3cd` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12033
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `a04f46fa423e45712c8c7e430eff422479f314a3` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12013
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `60990ee784101f74f6d1775575e9e89dfb26f73a` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12014
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `5f436dddb440a288ee5611d7d1eca564a6aca9f4` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12008
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `42d6c0ab92fe6595776b28e3f7c8925db79b31f5` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12034
+* tugas: :arrow_up: Perbarui PrismML-Eng/llama.cpp ke `d8f26eec76da6d09bb708bcba51ef64b8cd868a3` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12005
+* tugas: :arrow_up: Perbarui TheTom/llama-cpp-turboquant ke `407f3237bfb3eeaff61546797de3d8c1a96be748` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12003
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `7434a014237e55b2e0d36edc2ace6acfb82fea1c` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12052
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `97cea0919f1b5abfa2395f5791f88a05a0151223` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12054
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `582a63ca8b6f76235f1b8636e734930218c78c05` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12056
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `67c81102777296fdd506945860eb3030b9fad71a` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12053
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `9139e2ae58a41503968a500f36f75895c1ba63fc` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12062
+* tugas: :arrow_up: Perbarui PrismML-Eng/llama.cpp ke `6ac5eb087009a762a3f61876f7dc152bc8600bf4` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12055
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `96ffdc41ceb055e1c2d3d96667ae6d9f0ccb710b` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12057
+* tugas: :arrow_up: Perbarui ServeurpersoCom/omnivoice.cpp ke `3d341e55d365423476f8739d396b9a03d5277055` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12059
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `1d549b3cecc2d98d76d4ddc2edca0d1512f5d7a0` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12060
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `59c23bce0d82be3a922023ab811194f05b3e2faa` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12061
+* tugas: :arrow_up: Perbarui ServeurpersoCom/omnivoice.cpp ke `3c30bdcfe6cc53121bd7a7b377bf8b55f526efa3` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12079
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `d85a1d7e91e5bc2f83a796542a8d5c436d32c99f` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12078
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `89dfbc05d1466f6c7517986c6ff85179507431f8` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12077
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `4af143229384fb6da3f373dc87de145ae954609b` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12073
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `da54572229bcf64ba367d96c7ef15770376c4280` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12076
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `b54db871e8478d0a3450132fa793d30cc336b321` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12074
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `38a5b42d9a3e82e0a586bcd1caed121f36c87a73` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12075
+* tugas: :arrow_up: Perbarui PrismML-Eng/llama.cpp ke `7dffb158de30ebb8ef9d64f33c6b0b2d7c1e6313` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12072
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `8db1d1d155cb0400a86a86b9c62d0defb3a6148b` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12093
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `ba3499e7c7f6013a73738cad530b252d59675f49` oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/12092
+### Perubahan Lainnya
+* dokumen (blog): tambahkan postingan rilis 4.9 dan demonya clips oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11629
+* dokumen: :arrow_up: perbarui versi dokumen mudler/LocalAI oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11643
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `d59d455fd8ea09e5a2e87ce2a9d668267ffb5ccd` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11618
+* tugas: inferensi bump default dari unsloth oleh @github-actions[bot] di https://github.com/mudler/LocalAI/pull/11654
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `43001a7e0f452d80f4588e613f13332940dd4d3a` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11649
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11645
+* feat(xio): membuat ukuran buffer salinan dapat dikonfigurasi oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11660
+* perbaikan (kemajuan): hentikan pembaruan status yang membatasi unduhan oleh @ localai-bot di https://github.com/mudler/LocalAI/pull/11661
+* perbaikan (didistribusikan): menjaga operasi pementasan tetap stabil oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11663
+* feat(ui): edit aturan penjadwalan yang diterapkan oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11667
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11665
+* perbaikan (didistribusikan): jaga agar replika model tetap konsisten dengan konfigurasi oleh @ localai-bot di https://github.com/mudler/LocalAI/pull/11664
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `74bb374a8cc74284348d76a0a6e944180fbe6b07` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11650
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `4d383be1bff107e823ffc19120dcb6c78d493c0f` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11666
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `233fe1fc9b48a09e361d3594520838ca266537fe` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11648
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11690
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `c1d4597a80e300b803dc642519718f2c999589da` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11685
+* tugas(situs web): segarkan penghitung dengan @localai-bot di https://github.com/mudler/LocalAI/pull/11697
+* fix(ci): ringkasan rilis Discord terikat oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11695
+* fix(oci): melanjutkan pengunduhan lapisan yang terputus oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11688
+* tugas: :arrow_up: Perbarui CrispStrobe/CrispASR ke `ae4474dd8306384a0e697183d863dfc52e69a2fb` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11684
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `288a2712316470847a730e55db9ac9e5062a2b03` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11683
+* feat(swagger): perbarui swagger oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11682
+* tugas(galeri model): :robot: tambahkan 1 model baru melalui agen galeri oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11692
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11707
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `0ed847d3140baead542abe3e5e6fe841013e7340` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11708
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `d25ffac094a9d5a240940b4955ea79ad9b7b4c78` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11710
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `f280b26983ad0fdb705a0d9ebf0503e76f2899b0` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11646
+* prestasi (galeri): tambahkan varian Ornith 1.5 397B oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11716
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `08b500b958a3f1102e6500e5c425e65517d6fb7e` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11726
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `c79e58899bf13db4d78fd06372da23cc13f55b28` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11722
+* tugas: :arrow_up: Perbarui ggml-org/whisper.cpp ke `978113305b2ead22249b881deafa131dc8884911` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11711
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11730
+* Memperbaiki pekerjaan CI &quot;tests-apple&quot; yang tidak stabil di rangkaian pengujian modeladmin oleh @mudler dengan @Copilot di https://github.com/mudler/LocalAI/pull/11717
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `eab8ee41f889ef7823af517e8098fb8a9b3cf601` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11724
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `50d640568388f876b0d63ee6ddb6bc86d997ec64` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11725
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `6738e0b4639199f3ff0998815e4d32bfa7fe5be2` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11647
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11742
+* tugas: :arrow_up: Perbarui PrismML-Eng/llama.cpp ke `312bb2a93ea2bf798333fa859614fbf913ecb9e2` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11740
+* tugas: :arrow_up: Perbarui roda vllm-project/vllm cu130 ke `0.28.0` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11741
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `ef40550042973817ac391ca95a2ff041f512257b` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11743
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `925e1179947ea0c0ebfb0032df18af3a729822be` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11744
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `db21cbdd60f3d2ff62114bc863781ff8073ac39b` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11746
+* tugas: :arrow_up: Perbarui mudler/kedalaman-anything.cpp ke `739992d10bf9472c46dcd4622b14d2b20766c58d` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11758
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `7cff686d3732bfef5ce18bc4a6115fbceda29c14` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11757
+* tugas: :arrow_up: Perbarui leejet/stable-diffusion.cpp ke `be0e34480dada95f8ce9a021bbb95c5de85d67c7` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11760
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `17751c0e8c48a3d56dcf05eeb60464409ecc69ce` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11759
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `e70802a01f03f0ed31a26338a5664796f3824371` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11755
+* fix(ui): model ukuran sesuai dengan cluster dan memindahkan label node ke pemilih dengan @localai-bot di https://github.com/mudler/LocalAI/pull/11765
+* tugas: :arrow_up: Perbarui irawrakow/ik_llama.cpp ke `15dddc60b3fc937a9e2a210359ecce392ccdf446` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11767
+* tugas: :arrow_up: Perbarui antirez/ds4 ke `8db89fe083ae4d17c9a2428ccd29803d3ae8f577` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11768
+* tugas: :arrow_up: Perbarui ggml-org/llama.cpp ke `d7bd3bfcad3e29c7e49fd26f38c79ee3e9a3fd6b` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11770
+* feat(didistribusikan): aturan penjadwalan utama dengan alias model oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11771
+* tugas: inferensi bump default dari unsloth oleh @github-actions[bot] di https://github.com/mudler/LocalAI/pull/11773
+* tugas: :arrow_up: Perbarui 0xShug0/audio.cpp ke `89a0e9803380880305e9e1b83c93614f9df2c893` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11769
+* tugas: :arrow_up: Perbarui mudler/vllm.cpp ke `150b37852c123f7855fb219b37347572ca9427e7` oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11745
+* feat(stablediffusion-ggml): buat varian ROCm oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11774
+* tugas(galeri model): :robot: tambahkan 1 model baru melalui agen galeri oleh @localai-bot di https://github.com/mudler/LocalAI/pull/11777
+* refactor(pekerja): ulangi pasangan label simpul dengan SplitSeq oleh @ginavalent di https://github.com/mudler/LocalAI/pull/11806
+* fix(ci): hentikan pembongkaran e2e agar suite hijau tidak gagal oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11816
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11831
+* fix(ci): unbreak build e2e dan pin darwin vllm-metal oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11849
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11868
+* tugas(galeri model): :robot: tambahkan 1 model baru melalui agen galeri oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11880
+* feat(swagger): perbarui swagger oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11914
+* tugas (situs web): segarkan penghitung oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11902
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11939
+* tugas (galeri model): :arrow_up: perbarui checksum oleh @localai-org-maint-bot di https://github.com/mudler/LocalAI/pull/11968
+## Kontributor Baru
+* @localai-org-bot memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11631
+* @DanielSwift1992 memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11686
+* @ leilei3167 memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11715
+* @sz-po memberikan kontribusi pertamanya di https://github.com/mudler/LocalAI/pull/11736
+* @blackd memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11750
+* @ginavalen memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11806
+* @FiloSpaTeam memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11802
+* @aimansour memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11700
+* @simpleqt memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11885
+* @alex-mazzariol memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11749
+* @ seven7763 memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11310
+* @QiuLsG memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11883
+* @SomSamantray memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11652
+* @ devv-shayan memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11962
+* @Nathan-Roll1 memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/11998
+* @quartzjer memberikan kontribusi pertama mereka di https://github.com/mudler/LocalAI/pull/12045
+**Changelog Penuh**: https://github.com/mudler/LocalAI/compare/v4.9.0...v4.10.0
+---
+&gt; **Sumber** [mudler/LocalAI](https://github.com/mudler/LocalAI) · `v4.10.0` · 17-09-2026 · [rilis upstream](https://github.com/mudler/LocalAI/releases/tag/v4.10.0)
+*Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.11.0"> <span class="k">← Berikutnya</span> <span class="t">v4.11.0</span> </a> <a href="/releases/localai/4.9.0"> <span class="k">Sebelumnya →</span> <span class="t">v4.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.10.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>📊 Rilis ini dalam jumlah</a><a href="#" class>📌TL;DR</a><a href="#" class>🚀 Fitur Baru &amp; Peningkatan Besar</a><a href="#" class="lv3">📊 Dasbor operasi armada</a><a href="#" class="lv3">🔑 File kredensial untuk sumber pribadi</a><a href="#" class="lv3">📏 Perintah local-ai benchmark CLI</a><a href="#" class="lv3">🔧 fusi LoRA vllm-cpp pada waktu muat</a><a href="#" class="lv3">🌍 Variabel lingkungan per model</a><a href="#" class="lv3">💬 template.systemmessagesafterfirst</a><a href="#" class="lv3">🧠 contextsize di /v1/models/capabilities</a><a href="#" class="lv3">🕵️ Putar ulang pendaftaran wajah</a><a href="#" class="lv3">🎯 Pengalih mode fokus</a><a href="#" class="lv3">🧰 Fitur lebih kecil yang perlu diketahui</a><a href="#" class>🐛 Perbaikan Bug (rekap)</a><a href="#" class>🧠 Model</a><a href="#" class>👒 Ketergantungan</a><a href="#" class>📖 Dokumentasi</a><a href="#" class>🙌 Kontributor Baru</a><a href="#" class>Apa yang Berubah</a><a href="#" class="lv3">Perbaikan bug :bug:</a><a href="#" class="lv3">Fitur Baru yang Menarik 🎉</a><a href="#" class="lv3">🧠 Model</a><a href="#" class="lv3">📖 Dokumentasi dan contoh</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0" aria-current="true"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/id/releases/localai" class="mono rail-all"> Lihat semua 19 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

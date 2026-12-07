@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.8.0 — STAGS NextStack</title><meta name="description" content="After many cycles of KTOTrainer ↔ DPOTrainer alignment work, KTO graduates from trl.experimental.kto to the top-level trl package."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/trl/1.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.8.0 — STAGS NextStack"><meta property="og:description" content="After many cycles of KTOTrainer ↔ DPOTrainer alignment work, KTO graduates from trl.experimental.kto to the top-level trl package."><meta property="og:url" content="https://www.stags.cn/id/releases/trl/1.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/trl/1.8.0/#article","headline":"trl v1.8.0 release notes","datePublished":"2026-07-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/trl/1.8.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.8.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.8.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.8.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.8.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.8.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.8.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.8.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.8.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.8.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.8.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.8.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.8.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.8.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.8.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.8.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.8.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.8.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.8.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.8.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.8.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.8.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.8.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.8.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.8.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.8.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.8.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.8.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.8.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.8.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.8.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.8.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.8.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.8.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.8.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.8.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>2911 kata-kata · 14 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>9 Jul 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">Sumber</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/trl/1.8.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/trl/1.8.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><p>#trl v1.8.0</p>
+<h2>Fitur</h2>
+<h3>🎓 KTO sekarang menjadi pelatih yang stabil</h3>
+<p>Setelah banyak siklus pekerjaan penyelarasan <code>KTOTrainer</code> ↔ <code>DPOTrainer</code>, KTO lulus dari <code>trl.experimental.kto</code> ke paket <code>trl</code> tingkat atas. API yang sama dengan DPO/GRPO/SFT — impor berpindah dari eksperimental, pengujian berpindah ke pohon pengujian utama, dokumen tidak lagi menandainya sebagai eksperimental. Jalur eksperimental masih berfungsi dan mengeluarkan <code>FutureWarning</code> (penghapusan di v2.0.0).</p>
+<pre><code class="language-python"># Before
+from trl.experimental.kto import KTOConfig, KTOTrainer
+
+# Now
+from trl import KTOConfig, KTOTrainer
+</code></pre>
+<p>Berdasarkan telemetri kami, KTO adalah pelatih ke-4 yang paling banyak digunakan di TRL — kelulusan ini sudah terlambat.
+oleh @albertvillanova di https://github.com/huggingface/trl/pull/6175, https://github.com/huggingface/trl/pull/6287 dan https://github.com/huggingface/trl/pull/6345</p>
+<h3>Penghargaan milik lingkungan &amp; dukungan multi-lingkungan</h3>
+<p>Tiga perubahan yang saling terkait membuat pelatihan RL agen dengan lingkungan jauh lebih ergonomis.
+<strong>Hadiah milik lingkungan.</strong> Jika env <code>environment_factory</code> Anda menentukan metode <code>get_reward()</code> yang dicadangkan (tanpa argumen → <code>float</code>), metode ini dipanggil satu kali per peluncuran yang selesai dan diperlakukan sebagai sumber hadiah. <code>reward_funcs</code> menjadi opsional — tidak ada lagi kebocoran status env yang kembali ke fungsi hadiah milik pelatih.</p>
+<pre><code class="language-python">class WordleEnv:
+    def reset(self, **kwargs):
+        self._target = sample(words); self._solved = False
+
+    def get_reward(self) -&gt; float:       # optional, reserved (not a tool)
+        return 1.0 if self._solved else 0.0
+
+    def guess(self, word: str) -&gt; str:   # exposed as a tool
+        self._solved = word == self._target; ...
+
+trainer = GRPOTrainer(
+    model=model,
+    train_dataset=dataset,
+    environment_factory=WordleEnv,       # no reward_funcs needed
+)
+</code></pre>
+<p><strong>Dukungan multi-lingkungan.</strong> <code>environment_factory</code> kini menerima <code>dict[str, factory]</code> selain satu callable. Setiap baris himpunan data memilih lingkungannya melalui kolom <code>environment</code>, dan <strong>hanya alat env tersebut yang ditampilkan dalam perintah baris tersebut</strong> — sehingga tugas pengkodean dan permainan dapat dilatih bersama dalam satu proses tanpa membocorkan skema alat satu sama lain. Penggunaan panggilan tunggal tidak berubah.
+Pengkabelan yang sama mendarat di GRPO, AsyncGRPO, DPPO, dan GRPO-with-replay-buffer.
+Hadiah yang dimiliki oleh @qgallouedec di https://github.com/huggingface/trl/pull/6238; multi-env di https://github.com/huggingface/trl/pull/6001 dan https://github.com/huggingface/trl/pull/6002</p>
+<h3>Regularisasi entropi untuk GRPO</h3>
+<p><code>GRPOConfig</code> sekarang mendukung regularisasi entropi statis dan adaptif (<a href="https://huggingface.co/papers/2505.22617">Skywork-OR1</a>). Bonus ini mendorong eksplorasi dan membantu mencegah keruntuhan kebijakan yang prematur.</p>
+<pre><code class="language-python">GRPOConfig(
+    entropy_coef=0.01,          # static
+    # or:
+    use_adaptive_entropy=True,  # adjust to target entropy
+    entropy_target=1.5,
+    entropy_coef_delta=0.01,
+    entropy_coef_min=0.0,
+    entropy_coef_max=0.1,
+)
+</code></pre>
+<p>Mode adaptif menyesuaikan koefisien satu kali per langkah pengoptimal dari entropi agregat jendela (sadar akumulasi gradien) dan mempertahankan <code>entropy_coef</code> di pos pemeriksaan untuk melanjutkan. Tidak kompatibel dengan kernel Liger.
+oleh @albertvillanova di https://github.com/huggingface/trl/pull/6140</p>
+<h3>Argumen pelatih <code>quantization_config</code> (QLoRA yang disederhanakan)</h3>
+<p>QLoRA tidak lagi perlu mengakses <code>model_init_kwargs</code> atau memuat model secara manual.</p>
+<pre><code class="language-python">SFTTrainer(
+    model=&quot;meta-llama/Llama-2-7b-hf&quot;,
+    quantization_config=BitsAndBytesConfig(load_in_4bit=True),
+    peft_config=LoraConfig(),
+    train_dataset=dataset,
+)
+</code></pre>
+<p>Ditambahkan ke <code>SFTTrainer</code>, <code>DPOTrainer</code>, <code>GRPOTrainer</code>, <code>RLOOTrainer</code>, <code>RewardTrainer</code>, dan <code>KTOTrainer</code>. Berada di sebelah <code>peft_config</code> (bahan QLoRA lain yang tidak dapat diserialisasikan), mengalir ke <code>from_pretrained</code>, dan meningkat jika juga disetel di <code>args.model_init_kwargs</code>. Juga menghilangkan jalur <code>get_kbit_device_map()</code> yang berlebihan — QLoRA berlatih secara identik tanpa jalur tersebut di semua konfigurasi yang diuji.
+oleh @qgallouedec di https://github.com/huggingface/trl/pull/6157 dan https://github.com/huggingface/trl/pull/6276</p>
+<h3>Kerugian tambahan MoE meluas ke DPO dan KTO</h3>
+<p>v1.7 menambahkan kerugian tambahan penyeimbang beban router ke <code>GRPOTrainer</code> / <code>RLOOTrainer</code> / <code>AsyncGRPOTrainer</code>. Sekarang model ini juga ada di <code>DPOTrainer</code> dan <code>KTOTrainer</code>, jadi model MoE pasca-pelatihan dengan data preferensi menjaga keseimbangan para ahli.
+oleh @qgallouedec di https://github.com/huggingface/trl/pull/6208 dan https://github.com/huggingface/trl/pull/6275</p>
+<h3><code>chunked_nll</code> yang ramah neuron melalui pengepakan token bentuk statis</h3>
+<p>Jalur NLL yang dipotong memiliki pengindeksan yang bergantung pada data yang merusak kompilasi XLA/Neuron. PR ini mengerjakan ulang untuk mengemas token yang valid ke depan melalui <code>argsort</code> yang stabil pada masker validitas, mengulangi seluruh potongan <code>ceil(n_valid / chunk_size) * chunk_size</code> (tensor, tidak ada sinkronisasi Python-int), dan menggunakan <code>ignore_index=-100</code> di dalam setiap potongan. Perilaku GPU tidak berubah; Neuron sekarang juga berfungsi — jejak memori kecil yang sama (~1.33 GiB vs alternatif 5.94 GiB yang naif) tanpa kompilasi ulang per-mask.
+oleh @michaelbenayoun di https://github.com/huggingface/trl/pull/6314</p>
+<h3>Pengelompokan dinamis yang sadar pengepakan di AsyncGRPO</h3>
+<p>Batching mikro AsyncGRPO menjadi sadar pengepakan dan terikat token di atas jalur bebas padding dari v1.7:</p>
+<ul>
+<li><strong>Σ Lᵢ² penyeimbangan baris</strong> — penugasan pertama yang paling lama dan serakah memberikan setiap baris DP Σ Lᵢ² yang sama dan bukan jumlah token yang sama (perhatiannya adalah O(L²), FFN adalah O(L), jadi jumlah token yang sama tidak menyamakan jam dinding). <strong>Orang-orang yang tersesat di lintas peringkat menghilang; +19% MFU pada 4B dalam benchmark.</strong></li>
+<li><strong>Pengemasan anggaran token</strong> (ikut serta) — membatasi setiap baris pada token <code>token_budget</code> dengan jumlah sampel variabel, memisahkan memori puncak dari <code>per_device_train_batch_size</code>. Berguna dalam rezim yang terikat memori (tidak ada pos pemeriksaan gradien, konteks panjang, model sangat besar).
+Keduanya memanfaatkan akumulasi gradien yang ada pada Pelatih HF — tanpa operasi loop pelatihan, kolektif FSDP/EP tetap mengikuti jejak.
+oleh @AmineDiro di https://github.com/huggingface/trl/pull/6092</li>
+</ul>
+<h3>Dukungan VLM di <code>GOLDTrainer</code></h3>
+<p><code>GOLDTrainer</code> kini mendukung model bahasa vision secara end-to-end.
+oleh @Strongich di https://github.com/huggingface/trl/pull/5969</p>
+<h3>Alat pendukung memanggil KTO</h3>
+<p>oleh @qgallouedec di https://github.com/huggingface/trl/pull/6259</p>
+<h3>Mendukung PEFT + Liger di DPO dan KTO</h3>
+<p>oleh @albertvillanova di https://github.com/huggingface/trl/pull/6159 dan https://github.com/huggingface/trl/pull/6277</p>
+<h3>Per kumpulan data <code>fraction</code> dalam campuran kumpulan data</h3>
+<p>Anda sekarang dapat menimbang <code>DatasetMixtureConfig</code> berdasarkan pecahan, bukan hanya dengan penghitungan eksplisit.
+oleh @qgallouedec di https://github.com/huggingface/trl/pull/6199</p>
+<h3>SFT: terpotong selama persiapan kumpulan data</h3>
+<p>Melanjutkan pemfaktoran ulang label dari v1.7 (#6037), pemotongan berpindah dari collator dan ke persiapan kumpulan data. <code>SFTTrainer</code> dan <code>DPOTrainer</code> kini terpotong secara konsisten pada fase yang sama.
+oleh @qgallouedec di https://github.com/huggingface/trl/pull/6155</p>
+<h3>Menyederhanakan tokenisasi [1-5/N]</h3>
+<p>Sebuah terobosan besar yang menggabungkan tokenisasi DPO/SFT/Reward/KTO menjadi satu implementasi bersama:</p>
+<ul>
+<li>Hapus parameter <code>is_vlm</code> yang berlebihan — https://github.com/huggingface/trl/pull/6298</li>
+<li>Jadikan <code>_tokenize</code> sebagai fungsi tingkat modul — https://github.com/huggingface/trl/pull/6301</li>
+<li>Faktorkan <code>_tokenize</code> menjadi satu fungsi bersama — https://github.com/huggingface/trl/pull/6302</li>
+<li>Bundel kwarg <code>apply_chat_template</code> — https://github.com/huggingface/trl/pull/6305</li>
+<li>Berikan <code>chat_template</code> sebagai <code>apply_chat_template_kwargs</code> — https://github.com/huggingface/trl/pull/6315
+Semua oleh @albertvillanova. Terkait: menyelaraskan kolator di seluruh DPO / SFT / Reward / KTO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6178.</li>
+</ul>
+<h3>Lainnya</h3>
+<ul>
+<li>Dukung <code>DatasetDict</code> dan <code>IterableDatasetDict</code> sebagai <code>eval_dataset</code> dalam pelatih oleh @albertvillanova di https://github.com/huggingface/trl/pull/6322</li>
+<li>Muat otomatis <code>processing_class</code> di pelatih CPO/ORPO ketika dihilangkan oleh @DaoyuanLi2816 di https://github.com/huggingface/trl/pull/6087</li>
+<li>Tambahkan <code>trust_remote_code</code> ke <code>GRPOConfig</code> oleh @muupan di https://github.com/huggingface/trl/pull/4186</li>
+<li>Integrasikan penguraian respons baru API oleh @qgallouedec di https://github.com/huggingface/trl/pull/5791</li>
+<li>Memunculkan kesalahan yang jelas ketika kolator ChatML memotong seluruh prompt oleh @qgallouedec di https://github.com/huggingface/trl/pull/6310</li>
+<li>Munculkan kesalahan yang jelas ketika ukuran kosakata siswa dan guru GKD berbeda dengan @sergiopaniego di https://github.com/huggingface/trl/pull/6252</li>
+<li>Tambahkan penjaga pembelajaran cepat untuk PEFT dengan Liger di GRPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6186</li>
+<li><code>[async GRPO]</code> Pengamatan <code>reset()</code> per generasi oleh @qgallouedec di https://github.com/huggingface/trl/pull/6072</li>
+<li>Default AsyncGRPO <code>token_budget</code> ke vLLM <code>max_model_len</code> oleh @AmineDiro di https://github.com/huggingface/trl/pull/6218</li>
+<li>Jatuhkan dukungan vLLM 0.14 oleh @qgallouedec di https://github.com/huggingface/trl/pull/6209</li>
+<li>Jatuhkan dukungan vLLM 0.15 oleh @qgallouedec di https://github.com/huggingface/trl/pull/6239</li>
+<li>Catat metrik <code>entropy</code> dan <code>num_tokens</code> di KTO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6257 dan https://github.com/huggingface/trl/pull/6256</li>
+<li>Standarisasi impor <code>TrainerCallback</code> ke jalur tingkat atas publik oleh @qgallouedec di https://github.com/huggingface/trl/pull/6249</li>
+<li>Hapus <code>get_kbit_device_map()</code> yang berlebihan oleh @qgallouedec di https://github.com/huggingface/trl/pull/6158</li>
+<li>Faktorkan <code>get_dataset_column_names</code> dari pelatih inti dan eksperimental oleh @albertvillanova di https://github.com/huggingface/trl/pull/6272 dan https://github.com/huggingface/trl/pull/6273</li>
+</ul>
+<h2>Penghentian dan penghapusan</h2>
+<ul>
+<li><strong>Hapus <code>GFPOTrainer</code></strong> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6309 — tidak ada penggunaan yang diketahui, dan perilakunya dapat direproduksi dengan menyesuaikan <code>reward_funcs</code>.</li>
+<li><strong>Hapus <code>PAPOTrainer</code></strong> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6235</li>
+<li><strong>Hapus integrasi toolkit pasca-pelatihan</strong> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6308</li>
+<li><strong>Hapus skrip <code>sft_video_llm.py</code></strong> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6193</li>
+</ul>
+<h2>Perbaikan</h2>
+<ul>
+<li><strong>Memperbaiki kolokasi GRPO + vLLM + PEFT hang pada perangkat keras non-NVLink</strong> oleh @albertvillanova di https://github.com/huggingface/trl/pull/6139 dan https://github.com/huggingface/trl/pull/6187</li>
+<li><strong>Sejajarkan CPO / ORPO / BCO / Distilasi / TPO dengan DPO: perbaiki kesalahan tipe campuran ZeRO-3 + PEFT</strong> oleh @DaoyuanLi2816 di https://github.com/huggingface/trl/pull/6192</li>
+<li><strong>Perbaiki patch <code>chunked_nll</code> yang menyembunyikan kwarg VLM dari <code>generate</code></strong> oleh @Strongich di https://github.com/huggingface/trl/pull/6156</li>
+<li><strong>Memperbaiki pembuatan mode server vLLM di <code>OnlineDPOTrainer</code></strong> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6228</li>
+<li><strong>Perbaiki aktivasi offload penyimpanan dedupe penggunaan kembali</strong> oleh @winglian di https://github.com/huggingface/trl/pull/6241</li>
+<li><strong>Perbarui perhitungan probabilitas gabungan untuk mengikuti aturan Bayes</strong> oleh @vman049 di https://github.com/huggingface/trl/pull/5905</li>
+<li>Memperbaiki sidik jari kumpulan data dalam tokenisasi DPO/SFT oleh @qgallouedec di https://github.com/huggingface/trl/pull/6206</li>
+<li>Memperbaiki tipe data untuk model PPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6202</li>
+<li>Perbaiki penjaga <code>precompute_ref_log_probs</code> untuk kumpulan data berulang yang disarangkan dalam dict oleh @albertvillanova di https://github.com/huggingface/trl/pull/6307</li>
+<li>Memperbaiki kwarg kuantisasi guru dan menjaga panggilan balik eval dalam contoh GKD oleh @sergiopaniego di https://github.com/huggingface/trl/pull/6251</li>
+<li>Naikkan <code>quantization_config</code> + model yang sudah dipakai di <code>DPOTrainer</code> / <code>KTOTrainer</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6312</li>
+<li>Perbaiki contoh yang salah dalam dokumen distilasi oleh @sergiopaniego di https://github.com/huggingface/trl/pull/6334</li>
+<li>Perbaiki petunjuk jenis <code>KTOTrainer._prepare_dataset</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6207</li>
+<li>Perbaiki peringatan PEFT <code>ensure_weight_tying</code> di liger + tes PEFT GRPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6188</li>
+<li>Memperbaiki peringatan liger token_accuracy CI palsu dalam pengujian SFT oleh @albertvillanova di https://github.com/huggingface/trl/pull/6189</li>
+<li>Perbaiki pengujian <code>add_response_schema</code> untuk persyaratan awalan <code>parse_response</code> baru oleh @qgallouedec di https://github.com/huggingface/trl/pull/6236</li>
+<li>Perbaiki konfigurasi kecil DeepSeek-V3 untuk MLA: <code>num_key_value_heads = num_attention_heads</code> oleh @albertvillanova di https://github.com/huggingface/trl/pull/6268</li>
+<li>Naikkan <code>ValueError</code> daripada <code>NotImplementedError</code> untuk Liger DPO dengan PEFT oleh @albertvillanova di https://github.com/huggingface/trl/pull/6225</li>
+</ul>
+<h2>Dokumentasi dan Contoh</h2>
+<ul>
+<li>Dokumen: perbaiki persyaratan Pekerjaan — saldo kredit positif, bukan paket Pro/Tim/Perusahaan oleh @davanstrien di https://github.com/huggingface/trl/pull/6306</li>
+<li>Dokumen: klarifikasi dtype default antara transformator v5 dan TRL oleh @casinca di https://github.com/huggingface/trl/pull/5457</li>
+<li>Dokumentasikan bahwa <code>max_steps</code> diperlukan untuk kumpulan data kereta yang dapat diubah oleh @albertvillanova di https://github.com/huggingface/trl/pull/6333</li>
+<li>Sejajarkan dokumen KTO dengan DPO dan perbaiki kata-kata metrik yang dicatat oleh @qgallouedec di https://github.com/huggingface/trl/pull/6258</li>
+<li>Sejajarkan kata-kata bantuan/docstring <code>epsilon</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6014 (jendela v1.7)</li>
+<li>Perbaiki docstring KTO <code>max_length</code> (arah pemotongan) oleh @qgallouedec di https://github.com/huggingface/trl/pull/6254</li>
+<li>Perbaiki petunjuk tipe KTO <code>compute_metrics</code> (<code>EvalLoopOutput</code> → <code>EvalPrediction</code>) oleh @qgallouedec di https://github.com/huggingface/trl/pull/6253</li>
+</ul>
+<h2>CI</h2>
+<ul>
+<li>Pembongkaran liger dalam uji eksperimental oleh @cmpatino di https://github.com/huggingface/trl/pull/6203</li>
+<li>Urutkan impor bersyarat berdasarkan @qgallouedec di https://github.com/huggingface/trl/pull/6180</li>
+<li>Menyelaraskan format versi dalam alur kerja CI oleh @albertvillanova di https://github.com/huggingface/trl/pull/6223</li>
+<li>Perbarui CI <code>huggingface/doc-builder</code> oleh @albertvillanova di https://github.com/huggingface/trl/pull/6304</li>
+<li>Perbaiki Unggah Dokumentasi PR: bump <code>doc-builder</code> pin oleh @ mishig25 di https://github.com/huggingface/trl/pull/6317</li>
+<li>Perbaiki / tetapkan pemilik eksplisit dalam keterampilan CI Sync TRL oleh @albertvillanova di https://github.com/huggingface/trl/pull/6200 dan https://github.com/huggingface/trl/pull/6201</li>
+<li>Perbaiki CI <code>test_chatml_collator_truncates_keeping_completion_end</code> oleh @albertvillanova di https://github.com/huggingface/trl/pull/6318</li>
+<li>Tes DPO/KTO init gagal dengan <code>compute_metrics</code> dan Liger oleh @albertvillanova di https://github.com/huggingface/trl/pull/6231 dan https://github.com/huggingface/trl/pull/6232</li>
+<li>Tambahkan <code>TestKTOTrainerSlow</code> dengan <code>test_train_vlm_gemma_3n</code> oleh @albertvillanova di https://github.com/huggingface/trl/pull/6162</li>
+<li>Tes <code>DataCollatorForChatML</code> muncul ketika penyelesaian mengisi jendela oleh @albertvillanova di https://github.com/huggingface/trl/pull/6319</li>
+<li>Meningkatkan konsistensi inisialisasi Kernel Liger di DPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6242</li>
+<li>Menyelaraskan penamaan kekalahan Liger di seluruh pelatih inti dan eksperimental oleh @albertvillanova di https://github.com/huggingface/trl/pull/6243, https://github.com/huggingface/trl/pull/6245 dan https://github.com/huggingface/trl/pull/6244</li>
+<li>Tingkatkan grup tindakan dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/huggingface/trl/pull/6214, https://github.com/huggingface/trl/pull/6285</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@ vman049 memberikan kontribusi pertamanya di https://github.com/huggingface/trl/pull/5905</li>
+<li>@Strongich memberikan kontribusi pertama mereka di https://github.com/huggingface/trl/pull/5969</li>
+<li>@michaelbenayoun memberikan kontribusi pertamanya di https://github.com/huggingface/trl/pull/6314</li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>⬆️ Versi Bump dev oleh @qgallouedec di https://github.com/huggingface/trl/pull/6185</li>
+<li>Perbaiki kolokasi GRPO + vLLM + PEFT hang pada perangkat keras non-NVLink oleh @albertvillanova di https://github.com/huggingface/trl/pull/6139</li>
+<li>Hapus RUNNING_NAME dari KTO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6179</li>
+<li>Sejajarkan CPO/ORPO/BCO/Distilasi/TPO dengan DPO: perbaiki kesalahan tipe campuran ZeRO-3 + PEFT oleh @DaoyuanLi2816 di https://github.com/huggingface/trl/pull/6192</li>
+<li>Sejajarkan kunci kolator KTO dengan konvensi DPO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6182</li>
+<li>Pindahkan <code>_get_kl_completion_ids</code> ke <code>_get_kl_dataset</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6181</li>
+<li>Sejajarkan dokumen dan tanda tangan KTOTrainer eksperimental dengan DPOTrainer oleh @qgallouedec di https://github.com/huggingface/trl/pull/6183</li>
+<li>Tambahkan batching dinamis sadar pengepakan ke AsyncGRPO oleh @AmineDiro di https://github.com/huggingface/trl/pull/6092</li>
+<li>Pembongkaran Liger dalam Uji Eksperimental oleh @cmpatino di https://github.com/huggingface/trl/pull/6203</li>
+<li>Urutkan impor bersyarat berdasarkan @qgallouedec di https://github.com/huggingface/trl/pull/6180</li>
+<li>Sejajarkan TPO dengan DPO: Tambahkan evaluasi() override oleh @DaoyuanLi2816 di https://github.com/huggingface/trl/pull/6195</li>
+<li>Muat otomatis <code>processing_class</code> di pelatih CPO/ORPO ketika dihilangkan oleh @DaoyuanLi2816 di https://github.com/huggingface/trl/pull/6087</li>
+<li>Memperbaiki sidik jari kumpulan data dalam tokenisasi DPO/SFT oleh @qgallouedec di https://github.com/huggingface/trl/pull/6206</li>
+<li>Teruskan GPU device_ids ke perbaikan penghalang di GRPO + vLLM colocation + PEFT oleh @albertvillanova di https://github.com/huggingface/trl/pull/6187</li>
+<li>Perbaiki peringatan PEFT sure_weight_tying di liger + tes PEFT GRPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6188</li>
+<li>Memperbaiki peringatan liger token_accuracy CI palsu dalam pengujian SFT oleh @albertvillanova di https://github.com/huggingface/trl/pull/6189</li>
+<li>Perbaiki penghentian keterampilan CI Sync TRL oleh @albertvillanova di https://github.com/huggingface/trl/pull/6200</li>
+<li>Tetapkan pemilik eksplisit dalam keterampilan CI Sync TRL oleh @albertvillanova di https://github.com/huggingface/trl/pull/6201</li>
+<li>Memperbaiki tipe data untuk model PPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6202</li>
+<li>Perbaikan: perbarui perhitungan probabilitas gabungan untuk mengikuti aturan Bayes oleh @vman049 di https://github.com/huggingface/trl/pull/5905</li>
+<li>Bump grup tindakan di 1 direktori dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/huggingface/trl/pull/6214</li>
+<li>Hapus skrip sft_video_llm.py oleh @qgallouedec di https://github.com/huggingface/trl/pull/6193</li>
+<li>Jatuhkan dukungan vLLM 0.14 oleh @qgallouedec di https://github.com/huggingface/trl/pull/6209</li>
+<li>Integrasikan penguraian respons baru API oleh @qgallouedec di https://github.com/huggingface/trl/pull/5791</li>
+<li>[dokumen] Perjelas default dtype antara trf v5 dan TRL oleh @casinca di https://github.com/huggingface/trl/pull/5457</li>
+<li>Menyelaraskan format versi dalam alur kerja CI oleh @albertvillanova di https://github.com/huggingface/trl/pull/6223</li>
+<li>Sejajarkan KTO dengan DPO: Sejajarkan validasi liger dan compute_metrics oleh @albertvillanova di https://github.com/huggingface/trl/pull/6224</li>
+<li>Naikkan ValueError alih-alih NotImplementedError untuk Liger DPO dengan PEFT oleh @albertvillanova di https://github.com/huggingface/trl/pull/6225</li>
+<li>Mendukung banyak lingkungan [1/2]: Mengumpulkan dan membangun dikte alat lingkungan pada waktu batch oleh @qgallouedec di https://github.com/huggingface/trl/pull/6001</li>
+<li>Uji DPO init gagal dengan compute_metrics dan Liger oleh @albertvillanova di https://github.com/huggingface/trl/pull/6231</li>
+<li>Sejajarkan KTO dengan DPO: Tes init gagal dengan compute_metrics dan Liger oleh @albertvillanova di https://github.com/huggingface/trl/pull/6232</li>
+<li>[async GRPO] Pengamatan reset() per generasi oleh @qgallouedec di https://github.com/huggingface/trl/pull/6072</li>
+<li>Perbaiki pengujian <code>add_response_schema</code> untuk persyaratan awalan <code>parse_response</code> baru oleh @qgallouedec di https://github.com/huggingface/trl/pull/6236</li>
+<li>Sejajarkan KTO dengan DPO: Tambahkan TestKTOTrainerSlow dengan test_train_vlm_gemma_3n oleh @albertvillanova di https://github.com/huggingface/trl/pull/6162</li>
+<li>Dukung PEFT dengan Liger di DPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6159</li>
+<li>Jatuhkan awalan <code>policy_</code> dari logps/logits internal kerugian KTO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6204</li>
+<li>Perbaiki petunjuk tipe KTOTrainer._prepare_dataset oleh @qgallouedec di https://github.com/huggingface/trl/pull/6207</li>
+<li>Meningkatkan konsistensi inisialisasi Kernel Liger di DPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6242</li>
+<li>Menyelaraskan penamaan kekalahan Liger di seluruh pelatih inti oleh @albertvillanova di https://github.com/huggingface/trl/pull/6243</li>
+<li>Menyelaraskan penamaan kekalahan Liger di seluruh pelatih eksperimental oleh @albertvillanova di https://github.com/huggingface/trl/pull/6245</li>
+<li>Sejajarkan KTO dengan DPO: Sejajarkan _tokenize oleh @albertvillanova di https://github.com/huggingface/trl/pull/6212</li>
+<li>Sejajarkan KTO dengan DPO: Align error untuk Liger dengan PEFT oleh @albertvillanova di https://github.com/huggingface/trl/pull/6226</li>
+<li>Hapus <code>get_kbit_device_map()</code> yang berlebihan oleh @qgallouedec di https://github.com/huggingface/trl/pull/6158</li>
+<li>Perbaiki pembuatan mode server vLLM di <code>OnlineDPOTrainer</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6228</li>
+<li>Gunakan <code>is_liger_kernel_available</code> yang dilindungi trl di DPOTrainer oleh @qgallouedec di https://github.com/huggingface/trl/pull/6247</li>
+<li>Token_budget AsyncGRPO default ke vLLM max_model_len oleh @AmineDiro di https://github.com/huggingface/trl/pull/6218</li>
+<li>Perbaiki konfigurasi kecil DeepSeek-V3 untuk MLA: num_key_value_heads =num_attention_heads oleh @albertvillanova di https://github.com/huggingface/trl/pull/6268</li>
+<li>Sejajarkan KTO dengan DPO: Sejajarkan penamaan Liger loss oleh @albertvillanova di https://github.com/huggingface/trl/pull/6244</li>
+<li>Munculkan kesalahan yang jelas ketika ukuran kosakata siswa dan guru GKD berbeda dengan @sergiopaniego di https://github.com/huggingface/trl/pull/6252</li>
+<li>SFT: Pangkas selama persiapan kumpulan data, bukan pemeriksaan oleh @qgallouedec di https://github.com/huggingface/trl/pull/6155</li>
+<li>Tambahkan penjaga pembelajaran cepat untuk PEFT dengan Liger di GRPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6186</li>
+<li>Tambahkan kerugian tambahan penyeimbangan beban MoE ke <code>DPOTrainer</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6208</li>
+<li>Tambahkan argumen pelatih <code>quantization_config</code> (rampingkan QLoRA) oleh @qgallouedec di https://github.com/huggingface/trl/pull/6157</li>
+<li>Sejajarkan KTO dengan DPO: Panggilan alat dukungan oleh @qgallouedec di https://github.com/huggingface/trl/pull/6259</li>
+<li>Sejajarkan KTO dengan DPO: Sejajarkan kesalahan untuk Liger dengan precompute_ref_logps oleh @albertvillanova di https://github.com/huggingface/trl/pull/6270</li>
+<li>Hapus get_dataset_column_names yang tidak digunakan dari DPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6271</li>
+<li>Faktorkan get_dataset_column_names dari pelatih inti oleh @albertvillanova di https://github.com/huggingface/trl/pull/6272</li>
+<li>Faktorkan get_dataset_column_names dari pelatih eksperimental oleh @albertvillanova di https://github.com/huggingface/trl/pull/6273</li>
+<li>Sejajarkan KTO dengan DPO: Log metrik <code>entropy</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6257</li>
+<li>Sejajarkan dokumen KTO dengan DPO dan perbaiki kata-kata metrik yang dicatat oleh @qgallouedec di https://github.com/huggingface/trl/pull/6258</li>
+<li>Sejajarkan KTO dengan DPO: Validasi konfigurasi kernel Liger sebelum inisialisasi trainer oleh @albertvillanova di https://github.com/huggingface/trl/pull/6227</li>
+<li>Sejajarkan KTO dengan DPO: Hapus komentar yang salah tempat di KTO <code>_get_train_sampler</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6255</li>
+<li>Sejajarkan KTO dengan DPO: Perbaiki docstring KTO <code>max_length</code> (arah pemotongan) oleh @qgallouedec di https://github.com/huggingface/trl/pull/6254</li>
+<li>Sejajarkan KTO dengan DPO: Perbaiki petunjuk tipe KTO <code>compute_metrics</code> (<code>EvalLoopOutput</code> → <code>EvalPrediction</code>) oleh @qgallouedec di https://github.com/huggingface/trl/pull/6253</li>
+<li>Sejajarkan KTO dengan DPO: Sejajarkan model yang diimpor oleh @qgallouedec di https://github.com/huggingface/trl/pull/6248</li>
+<li>Sejajarkan KTO dengan DPO: Sejajarkan impor <code>F</code> dengan repo lainnya oleh @qgallouedec di https://github.com/huggingface/trl/pull/6246</li>
+<li>Memperbaiki kwarg kuantisasi guru dan menjaga callback eval dalam contoh GKD oleh @sergiopaniego di https://github.com/huggingface/trl/pull/6251</li>
+<li>Sejajarkan TPO eksperimental _tokenize dengan pelatih inti oleh @albertvillanova di https://github.com/huggingface/trl/pull/6213</li>
+<li>Sejajarkan KTO dengan DPO: Dukung PEFT dengan Liger oleh @albertvillanova di https://github.com/huggingface/trl/pull/6277</li>
+<li>Sejajarkan KTO dengan DPO: klarifikasi dtype default di docstring <code>model</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6278</li>
+<li>Sejajarkan KTO dengan DPO: Log metrik <code>num_tokens</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6256</li>
+<li>Standarisasi impor <code>TrainerCallback</code> ke jalur tingkat atas publik oleh @qgallouedec di https://github.com/huggingface/trl/pull/6249</li>
+<li>Perbaiki aktivasi offload penyimpanan dedupe penggunaan kembali oleh @winglian di https://github.com/huggingface/trl/pull/6241</li>
+<li>Sejajarkan KTO dengan DPO: Kerugian tambahan penyeimbangan beban MoE oleh @qgallouedec di https://github.com/huggingface/trl/pull/6275</li>
+<li>Menyelaraskan pengumpul data di seluruh DPO / SFT / Reward / KTO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6178</li>
+<li>Jatuhkan dukungan vLLM 0.15 oleh @qgallouedec di https://github.com/huggingface/trl/pull/6239</li>
+<li>Tambahkan regularisasi entropi ke GRPO oleh @albertvillanova di https://github.com/huggingface/trl/pull/6140</li>
+<li>Tingkatkan grup tindakan dengan 3 pembaruan oleh @dependabot[bot] di https://github.com/huggingface/trl/pull/6285</li>
+<li>Hapus shim KTO dari stabil oleh @albertvillanova di https://github.com/huggingface/trl/pull/6287</li>
+<li>Promosikan KTO ke API yang stabil oleh @albertvillanova di https://github.com/huggingface/trl/pull/6175</li>
+<li>Dukungan VLM [EMAS] untuk GOLDTrainer oleh @Strongich di https://github.com/huggingface/trl/pull/5969</li>
+<li>Dokumen: perbaiki persyaratan Pekerjaan — saldo kredit positif, bukan paket Pro/Tim/Perusahaan oleh @davanstrien di https://github.com/huggingface/trl/pull/6306</li>
+<li>Sederhanakan tokenisasi [1/N]: Hapus parameter is_vlm yang berlebihan oleh @albertvillanova di https://github.com/huggingface/trl/pull/6298</li>
+<li>Perbarui CI huggingface/doc-builder oleh @albertvillanova di https://github.com/huggingface/trl/pull/6304</li>
+<li>Sederhanakan tokenisasi [2/N]: Jadikan _tokenize fungsi tingkat modul oleh @albertvillanova di https://github.com/huggingface/trl/pull/6301</li>
+<li>Munculkan kesalahan yang jelas ketika kolator ChatML memotong seluruh perintah oleh @qgallouedec di https://github.com/huggingface/trl/pull/6310</li>
+<li>Hapus pelatih PAPO oleh @qgallouedec di https://github.com/huggingface/trl/pull/6235</li>
+<li>Tambahkan trust_remote_code ke GRPOConfig oleh @muupan di https://github.com/huggingface/trl/pull/4186</li>
+<li>Sederhanakan tokenisasi [3/N]: Faktorkan _tokenize menjadi satu fungsi bersama oleh @albertvillanova di https://github.com/huggingface/trl/pull/6302</li>
+<li>Sederhanakan tokenisasi [4/N]: Bundel apply_chat_template kwargs oleh @albertvillanova di https://github.com/huggingface/trl/pull/6305</li>
+<li>Perbaiki penjaga precompute_ref_log_probs untuk kumpulan data berulang yang disarangkan dalam dict oleh @albertvillanova di https://github.com/huggingface/trl/pull/6307</li>
+<li>Perbaiki Unggah Dokumentasi PR: pin pembuat dokumen oleh @ mishig25 di https://github.com/huggingface/trl/pull/6317</li>
+<li>Menghapus GFPOTrainer oleh @qgallouedec di https://github.com/huggingface/trl/pull/6309</li>
+<li>Perbaiki CI test_chatml_collator_truncates_keeping_completion_end: tidak ada token cepat yang tersisa setelah pemotongan oleh @albertvillanova di https://github.com/huggingface/trl/pull/6318</li>
+<li>Tambahkan <code>fraction</code> per kumpulan data ke campuran kumpulan data oleh @qgallouedec di https://github.com/huggingface/trl/pull/6199</li>
+<li>Uji DataCollatorForChatML muncul ketika penyelesaian mengisi jendela oleh @albertvillanova di https://github.com/huggingface/trl/pull/6319</li>
+<li>Sederhanakan tokenisasi [5/N]: Teruskan chat_template sebagai apply_chat_template_kwargs oleh @albertvillanova di https://github.com/huggingface/trl/pull/6315</li>
+<li>Mendukung banyak lingkungan [2/2]: Pemilihan lingkungan per contoh oleh @qgallouedec di https://github.com/huggingface/trl/pull/6002</li>
+<li>Hapus integrasi toolkit pasca-pelatihan oleh @qgallouedec di https://github.com/huggingface/trl/pull/6308</li>
+<li>Hadiah milik lingkungan oleh @qgallouedec di https://github.com/huggingface/trl/pull/6238</li>
+<li>Sejajarkan KTO dengan DPO: argumen pelatih <code>quantization_config</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6276</li>
+<li>Mendukung DatasetDict dan IterableDatasetDict sebagai eval_dataset di pelatih oleh @albertvillanova di https://github.com/huggingface/trl/pull/6322</li>
+<li>Dokumentasikan bahwa max_steps diperlukan untuk kumpulan data kereta yang dapat diubah oleh @albertvillanova di https://github.com/huggingface/trl/pull/6333</li>
+<li>Naikkan <code>quantization_config</code> + model yang sudah dipakai di <code>DPOTrainer</code>/ <code>KTOTrainer</code> oleh @qgallouedec di https://github.com/huggingface/trl/pull/6312</li>
+<li>Perbaiki patch chunked_nll yang menyembunyikan kwarg VLM dari yang dihasilkan oleh @Strongich di https://github.com/huggingface/trl/pull/6156</li>
+<li><code>chunked_nll</code> yang ramah neuron melalui pengemasan token bentuk statis oleh @michaelbenayoun di https://github.com/huggingface/trl/pull/6314</li>
+<li>Perbaiki contoh yang salah dalam dokumen distilasi oleh @sergiopaniego di https://github.com/huggingface/trl/pull/6334</li>
+<li>Dokumen: perlakukan KTO sebagai pelatih stabil oleh @qgallouedec di https://github.com/huggingface/trl/pull/6345</li>
+<li>Rilis: v1.8 oleh @qgallouedec di https://github.com/huggingface/trl/pull/6346
+<strong>Changelog Penuh</strong>: https://github.com/huggingface/trl/compare/v1.7.0...v1.8.0</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/huggingface/trl">huggingface/trl</a> · <code>v1.8.0</code> · 09-07-2026 · <a href="https://github.com/huggingface/trl/releases/tag/v1.8.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.9.0"> <span class="k">← Berikutnya</span> <span class="t">v1.9.0</span> </a> <a href="/releases/trl/1.7.1"> <span class="k">Sebelumnya →</span> <span class="t">v1.7.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.8.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Fitur</a><a href="#" class="lv3">🎓 KTO sekarang menjadi pelatih yang stabil</a><a href="#" class="lv3">Penghargaan milik lingkungan &amp; dukungan multi-lingkungan</a><a href="#" class="lv3">Regularisasi entropi untuk GRPO</a><a href="#" class="lv3">Argumen pelatih quantizationconfig (QLoRA yang disederhanakan)</a><a href="#" class="lv3">Kerugian tambahan MoE meluas ke DPO dan KTO</a><a href="#" class="lv3">chunkednll yang ramah neuron melalui pengepakan token bentuk statis</a><a href="#" class="lv3">Pengelompokan dinamis yang sadar pengepakan di AsyncGRPO</a><a href="#" class="lv3">Dukungan VLM di GOLDTrainer</a><a href="#" class="lv3">Alat pendukung memanggil KTO</a><a href="#" class="lv3">Mendukung PEFT + Liger di DPO dan KTO</a><a href="#" class="lv3">Per kumpulan data fraction dalam campuran kumpulan data</a><a href="#" class="lv3">SFT: terpotong selama persiapan kumpulan data</a><a href="#" class="lv3">Menyederhanakan tokenisasi [1-5/N]</a><a href="#" class="lv3">Lainnya</a><a href="#" class>Penghentian dan penghapusan</a><a href="#" class>Perbaikan</a><a href="#" class>Dokumentasi dan Contoh</a><a href="#" class>CI</a><a href="#" class>Kontributor Baru</a><a href="#" class>Apa yang Berubah</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/id/releases/trl" class="mono rail-all"> Lihat semua 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

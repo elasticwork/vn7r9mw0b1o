@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>airflow 3.1.0 — STAGS NextStack</title><meta name="description" content="We are thrilled to announce the release of Apache Airflow 3.1.0, an update that puts humans at the center of data workflows."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/airflow/3.1.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="airflow 3.1.0 — STAGS NextStack"><meta property="og:description" content="We are thrilled to announce the release of Apache Airflow 3.1.0, an update that puts humans at the center of data workflows."><meta property="og:url" content="https://www.stags.cn/id/releases/airflow/3.1.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/airflow/3.1.0/#article","headline":"airflow 3.1.0 release notes","datePublished":"2025-09-25","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/airflow"},"opinion":"日志解析或自定义 notifier 的得升并审查；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/airflow/3.1.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/airflow/airflow_3.1.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/airflow/3.1.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/airflow/3.1.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/airflow/3.1.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/airflow/3.1.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/airflow/3.1.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/airflow/3.1.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/airflow/3.1.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/airflow/3.1.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/airflow/3.1.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/airflow/3.1.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/airflow/3.1.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/airflow/3.1.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/airflow/3.1.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/airflow/3.1.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/airflow/3.1.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/airflow/3.1.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/airflow/3.1.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/airflow/3.1.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/airflow/3.1.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/airflow/3.1.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/airflow/3.1.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/airflow/3.1.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/airflow/3.1.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/airflow/3.1.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/airflow/3.1.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/airflow/3.1.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/airflow/3.1.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/airflow/3.1.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/airflow/3.1.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/airflow/3.1.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/airflow/3.1.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/airflow/3.1.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/airflow/3.1.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/airflow">airflow</a> </nav> <h1 class="detail-title"> <span class="p">airflow</span> 3.1.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>2778 kata-kata · 13 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>25 Sep 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/airflow" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/airflow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/airflow/3.1.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/airflow/3.1.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">日志解析或自定义 notifier 的得升并审查；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">HITL审批</span><span class="tag">日志解析器</span><span class="tag">自定义notifier</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>推进 SQLAlchemy2.0/psycopg3 与全量 structlog，解析器与 notifier 要审查</span> </div>  </section>    <section data-strength="strong" class="prose analysis-body"><h1>aliran udara 3.1.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Persetujuan manusia dalam loop menjadi kelas satu</strong> — AIP memperkenalkan <code>HITLOperator</code>, <code>ApprovalOperator</code>, dan <code>HITLEntryOperator</code> (#52868) dengan UI khusus dan formulir berpagar RBAC (#53035), titik akhir API yang dapat difilter (#53376, #53923), dan status tindakan <code>No Response Received</code> baru (#55149). Ini menggantikan peretasan persetujuan eksternal ad-hoc dengan gerbang jeda dan lanjutkan asli; mengharapkan tabel/izin tindakan baru yang diperlukan muncul saat peningkatan dan pikirkan di mana DAG Anda sekarang memblokir masukan manusia.</li>
+<li><strong>Peringatan tenggat waktu (AIP-86) mengaktifkan pemantauan SLA proaktif</strong> — Tenggat waktu dimodelkan sebagai objek kelas satu yang terkait dengan eksekusi DAG (#50925, #50093) dengan titik referensi yang dapat dikonfigurasi dan callback notifikasi (#50677, #50093), dukungan Notifier async (#53831), dan permukaan UI/API (#53951, #53903, #53201, #55086). Anda sekarang dapat memperingatkan <em>sebelum</em> tenggat waktu alih-alih melakukan polling untuk proses yang terlewat — perhatikan bahwa jalur pemberi notifikasi asinkron yang baru mungkin memerlukan pembaruan pemberi notifikasi khusus.</li>
+<li><strong>UI React sekarang dapat diperluas melalui plugin (AIP-68)</strong> — Sistem plugin React baru (#52255), tampilan eksternal iframe (#51003, #51889), dan integrasi dasbor aplikasi React kustom (#54131, #54144) memungkinkan Anda menyematkan halaman dan tindakan Anda sendiri di UI modern. Jika Anda memelihara plugin, perhatikan peringatan validasi baru yang muncul di <code>/plugins</code> (#55673), dan jangan menganggap port tampilan gaya FAB lama secara otomatis.</li>
+<li><strong>Modernisasi runtime dan ketergantungan</strong> — Python 3.13 kini didukung (#46891) bersama dengan kompatibilitas SQLAlchemy 2.0 (#52233, #52518, #54940) dan opsi driver <code>psycopg3</code> Postgres baru (#52976). Jika Anda disematkan ke versi Python atau ORM/driver yang lebih lama, uji serialisasi DAG dan konektivitas DB dengan hati-hati — SQLAlchemy 2.0 mengubah perilaku kueri sentuh secara tersembunyi.</li>
+<li><strong>Semua logging Airflow beralih ke structlog</strong> — Perpindahan besar-besaran ke logging terstruktur (#52651, #55434, #55431, #55638) mengubah bentuk log, bersamaan dengan redaksi token JWT (#55499), jaminan bidang <code>filename</code>/<code>lineno</code> (#55581), dan stempel waktu yang diperbaiki ketika <code>default_timezone</code> bukan UTC (#54431). Pengurai log hilir, dasbor, dan aturan peringatan yang dibuat berdasarkan format teks lama perlu ditinjau; tugas stdout/stderr sekarang dapat difilter di penampil log (#55508).</li>
+<li><strong>Jalur peningkatan dari 2.x secara substansial diperkeras</strong> — Serangkaian perbaikan migrasi mencakup penurunan versi DB dengan tabel FAB yang ada (#55738), konversi penurunan versi DAG v3→v2 berseri (#55975), tugas-tugas yatim piatu yang tersisa dari 2.x (#55848), pemicu kustom menggunakan panggilan koneksi sinkron (#55799), pelestarian format log selama peningkatan (#55824), dan garis miring karakter dalam kunci Variabel (#55324). Pemblokir pemutakhiran 2.x yang umum dan jelas ini — masih memverifikasi migrasi dan pemicu khusus dalam penahapan sebelum peralihan.
+Tidak ada perubahan besar yang disebutkan dalam rilis ini.
+Kami sangat gembira mengumumkan peluncuran <strong>Apache Airflow 3.1.0</strong>, sebuah pembaruan yang menempatkan manusia sebagai pusat data
+alur kerja.
+Baca selengkapnya tentang apa yang dihadirkan 3.1.0 di https://airflow.apache.org/blog/airflow-3.1.0/
+📦 PyPI: https://pypi.org/project/apache-airflow/3.1.0/ <br />
+📚 Dokumen Aliran Udara Inti: https://airflow.apache.org/docs/apache-airflow/3.1.0/ <br />
+📚 Tugas SDK Dokumen: https://airflow.apache.org/docs/task-sdk/1.1.0/ <br />
+🛠️ Release Note: https://airflow.apache.org/docs/apache-airflow/3.1.0/release_notes.html <br />
+🚏 Kendala: https://github.com/apache/airflow/tree/constraints-3.1.0
+Apache Airflow 3.1.0 mewakili upaya komunitas yang luar biasa, menampilkan ekosistem dinamis yang mendorong kemajuan proyek ini dengan <strong>163 kontributor</strong> membuat rilis ini dapat dilakukan dengan <strong>1.400+ komitmen</strong>.</li>
+</ul>
+<h2>Tangkapan layar</h2>
+<p><img src="https://github.com/user-attachments/assets/f2d35ca7-99fe-45ef-b21f-97f1149bd08a" alt="i18n-demo" />
+<img src="https://github.com/user-attachments/assets/8c4ffb84-b7b8-4c36-b2a6-c7bf25b01d66" alt="ular" />
+<img src="https://github.com/user-attachments/assets/b0961c48-e475-4953-9c7c-41392d9d5163" alt="kalender" />
+&lt;img lebar = &quot;1600&quot; tinggi = &quot;775&quot; alt = &quot;favorit&quot; src = &quot;https://github.com/user-attachments/assets/0dec07d2-56b6-4b02-adcc-6431d89fa52c&quot; /&gt;
+&lt;img lebar = &quot;1871&quot; tinggi = &quot;1118&quot; alt = &quot;gantt&quot; src = &quot;https://github.com/user-attachments/assets/3a53106f-352c-477c-9398-f2f7c5ae8b16&quot; /&gt;
+<img src="https://github.com/user-attachments/assets/bcdd8c8d-92a6-4c7b-985c-5eb52fd5798a" alt="hitl" /></p>
+<h2>Fitur Baru</h2>
+<ul>
+<li>Tambahkan tampilan Kalender dan bagan Gantt ke UI React modern dengan pemfilteran yang ditingkatkan (#54252, #51667)</li>
+<li>Tambahkan dukungan Python 3.13 untuk runtime dan dependensi Airflow (#46891)</li>
+<li>Tambahkan <code>SQLAlchemy 2.0</code> support with various compatibility fixes for <code>Python 3.13</code> (#52233, #52518, #54940)</li>
+<li>Tambahkan dukungan untuk driver postgres <code>psycopg3</code> (#52976)</li>
+<li>Tambahkan kemampuan untuk melacak &amp; menampilkan pengguna yang memicu pengoperasian DAG (#51738, #53510, #54164, #55112)</li>
+<li>Tambahkan tombol untuk pengelompokan log di penampil log tugas untuk pengorganisasian yang lebih baik (#51146)</li>
+<li>Tambahkan perbaikan pemfilteran tag dengan opsi pilihan Apa Pun/Semua (#51162)</li>
+<li>Tambahkan pemfilteran komprehensif untuk eksekusi DAG, contoh tugas, dan log audit (#53652, #54210, #55082)</li>
+<li>Tambahkan penjelajahan <code>XCom</code> dengan pemfilteran dan navigasi yang ditingkatkan (#54049)</li>
+<li>Tambahkan tindakan instans tugas massal dan titik akhir penghapusan (#50443, #50165, #50235)</li>
+<li>Tambahkan fungsionalitas penghapusan proses DAG melalui UI (#50368)</li>
+<li>Tambahkan tombol uji koneksi untuk validasi koneksi (#51055)</li>
+<li>Tambahkan dukungan hyperlink untuk URL dalam nilai XCom (#54288)</li>
+<li>Tambahkan kolom kumpulan ke daftar contoh tugas dan tingkatkan integrasi kumpulan (#51185, #51031)</li>
+<li>Tambahkan pengelompokan log drag-and-drop dan peningkatan visualisasi log (#51146)</li>
+<li>Tambahkan dukungan warna untuk tampilan XCom JSON (#51323)</li>
+<li>Tambahkan kolom konfigurasi ke halaman eksekusi DAG (#51270)</li>
+<li>Tambahkan visibilitas dan manajemen catatan yang ditingkatkan di header tugas (#51764, #54163)</li>
+<li>Memperkenalkan sistem plugin React (AIP-68) untuk ekstensi UI modern (#52255)</li>
+<li>Tambahkan dukungan untuk plugin tampilan eksternal melalui integrasi iframe (#51003, #51889)</li>
+<li>Tambahkan kemampuan integrasi dasbor untuk aplikasi React kustom (#54131, #54144)</li>
+<li>Tambahkan alat dan dokumentasi pengembangan plugin yang komprehensif (#53643)</li>
+<li>Mengimplementasikan rangkaian operator HITL lengkap (<code>HITLOperator</code>, <code>ApprovalOperator</code>, <code>HITLEntryOperator</code>) untuk alur kerja pengambilan keputusan manusia (#52868)</li>
+<li>Tambahkan integrasi UI HITL dengan akses berbasis peran dan penanganan formulir (#53035)</li>
+<li>Tambahkan titik akhir HITL API dengan pemfilteran dan dukungan kueri (#53376, #53923)</li>
+<li>Tambahkan fungsi utilitas HITL untuk menghasilkan URL ke halaman tindakan yang diperlukan (#54827)</li>
+<li>Meningkatkan pengalaman pengguna HITL dengan perbaikan bug, penyempurnaan UI, dan konsistensi model data (#55463, #55539, #55575, #55546, #55543, #55536, #55535)</li>
+<li>Tambahkan dukungan pengurutan dan pemfilteran untuk titik akhir detail HITL (#55217)</li>
+<li>Tambahkan status tindakan yang diperlukan &quot;Tidak Ada Respons Diterima&quot; (#55149)</li>
+<li>Tambahkan filter operator untuk contoh tugas HITL (#54773)</li>
+<li>Menerapkan sistem peringatan tenggat waktu untuk pemantauan DAG proaktif (AIP-86) (#53951, #53903, #53201, #55086)</li>
+<li>Tambahkan titik referensi yang dapat dikonfigurasi dan panggilan balik notifikasi (#50677, #50093)</li>
+<li>Tambahkan penghitungan tenggat waktu dan pelacakan dalam siklus hidup eksekusi DAG (#51638, #50925)</li>
+<li>Tambahkan dukungan terjemahan UI yang komprehensif untuk 16 bahasa (#51266, #51038, #51219, #50929, #50981, #51793 dan banyak lagi)</li>
+<li>Tambahkan dukungan tata letak kanan-ke-kiri (RTL) untuk bahasa Arab dan Ibrani (#51376)</li>
+<li>Tambahkan antarmuka pemilihan bahasa dan deteksi preferensi browser (#51369)</li>
+<li>Tambahkan validasi kelengkapan terjemahan dan pemeriksaan otomatis (#51166, #51131)</li>
+<li>Tambahkan data kalender titik akhir API untuk visualisasi eksekusi DAG (#52748)</li>
+<li>Tambahkan titik akhir untuk melihat DAG berjalan hingga selesai (#51920, #53346)</li>
+<li>Tambahkan fungsi pencarian pola ID proses DAG (#52437)</li>
+<li>Tambahkan kemampuan multi-penyortiran untuk meningkatkan navigasi data (#53408)</li>
+<li>Tambahkan penghapusan koneksi massal API dan UI (#51201)</li>
+<li>Tambahkan halaman detail grup tugas di seluruh proses DAG (#50412, #50309)</li>
+<li>Tambahkan pelacakan peristiwa aset dengan stempel waktu peristiwa terakhir (#50060, #50279)</li>
+<li>Tambahkan titik akhir <code>has_import_errors</code> filter to Core API GET <code>/dags</code> (#54563)</li>
+<li>Tambahkan filter dag_version ke titik akhir get_dag_runs (#54882)</li>
+<li>Tambahkan pencarian pola untuk titik akhir log peristiwa (#55114)</li>
+<li>Tambahkan dukungan dry_run dengan penanganan log audit yang konsisten (#55116)</li>
+<li>Tambahkan fungsi utilitas untuk penghitungan filter generik (#54817)</li>
+<li>Tambahkan navigasi keyboard untuk antarmuka tampilan Grid (#51784)</li>
+<li>Tambahkan penanganan kesalahan yang ditingkatkan untuk kegagalan impor plugin (#49643)</li>
+<li>Tambahkan validasi plugin di <code>/plugins</code> API dengan peringatan untuk plugin yang tidak valid (#55673)</li>
+<li>Meningkatkan aksesibilitas untuk pembaca layar dan teknologi bantu dengan deteksi bahasa yang tepat (#55839)</li>
+<li>Tambahkan manajemen variabel yang ditingkatkan dengan operasi upsert (#48547)</li>
+<li>Tambahkan dukungan favorit/pin untuk organisasi dasbor DAG (#51264)</li>
+<li>Tambahkan dukungan tema sistem dengan deteksi preferensi OS otomatis (#52649)</li>
+<li>Tambahkan pintasan tombol pintas untuk beralih antara tampilan Grid dan Grafik (#54667)</li>
+<li>Tambahkan tombol filter DAG antrean ke halaman DAG (#55052)</li>
+<li>Tambahkan visibilitas durasi penguraian DAG di UI (#54752)</li>
+<li>Tambahkan dukungan tautan pemilik di DAG Header UI untuk navigasi yang lebih baik (#50627)</li>
+<li>Tambahkan alias <code>dag_display_name</code> untuk meningkatkan konsistensi API (#50332, #50065, #50014, #49933, #49641)</li>
+<li>Tambahkan kemampuan pencarian yang ditingkatkan dengan konstanta SearchParamsKeys (#55218)</li>
+<li>Tambahkan aturan pemicu ALL_DONE_MIN_ONE_SUCCESS untuk ketergantungan tugas yang fleksibel (#53959)</li>
+<li>Tambahkan parameter fail_when_dag_is_paused ke TriggerDagRunOperator untuk kontrol yang lebih baik (#48214)</li>
+<li>Tambahkan operasi <code>XCom</code> validation to prevent empty keys in <code>XCom.set()</code> and <code>XCom.get()</code> (#46929)</li>
+<li>Tambahkan menu plugin yang dapat dilipat ketika ada beberapa plugin (#55265)</li>
+<li>Tambahkan kategori plugin tampilan eksternal (admin, jelajahi, dokumen, pengguna) (#52737)</li>
+<li>Tambahkan integrasi plugin iframe ke halaman DAG (#52795)</li>
+<li>Tambahkan tampilan kesalahan plugin di UI dengan penanganan kesalahan komprehensif (#49643, #49436)</li>
+<li>Tambahkan log tugas gagal yang dapat dilipat untuk mencegah luapan kesalahan React (#54377)</li>
+<li>Tambahkan sistem legenda dinamis untuk tampilan kalender (#55155)</li>
+<li>Tambahkan React UI untuk fungsionalitas Edge (#53563)</li>
+<li>Tambahkan tampilan tindakan tertunda ke DAG UI (#55041)</li>
+<li>Tambahkan kolom deskripsi untuk parameter filter (#54903)</li>
+<li>Tambahkan dukungan bahasa Catalan ke Airflow UI (#55013)</li>
+<li>Tambahkan dukungan bahasa Hungaria ke Airflow UI (#54716)</li>
+<li>Tambahkan validasi map_index di categorize_task_instances (#54791)</li>
+<li>Tambahkan peningkatan UX tampilan Grid (#54846)</li>
+<li>Tambahkan peningkatan HITL UX untuk pengalaman pengguna yang lebih baik (#54990)</li>
+<li>Tambahkan dukungan asinkron untuk Pemberitahu (AIP-86) (#53831)</li>
+<li>Tambahkan kemampuan pemfilteran untuk tampilan tugas (#54484)</li>
+<li>Tambahkan dukungan pemfilteran berbasis aset ke titik akhir DAG API (#54263)</li>
+<li>Tambahkan plugin iframe ke navigasi (#51706)</li>
+<li>Tambahkan dukungan tata letak RTL (kanan ke kiri) untuk bahasa Arab dan Ibrani (#51376)</li>
+<li>Tambahkan tombol uji koneksi ke UI (#51055)</li>
+<li>Tambahkan titik akhir tindakan massal contoh tugas (#50443)</li>
+<li>Tambahkan fungsionalitas penghapusan massal koneksi (#51201)</li>
+<li>Tambahkan kolom kumpulan ke daftar contoh tugas (#51185)</li>
+<li>Tambahkan <code>iframe_views</code> ke dukungan plugin backend (#51003)</li>
+<li>Tambahkan pintasan keyboard untuk menghapus dan menandai status untuk contoh tugas dan pengoperasian DAG (#50885)</li>
+<li>Tambahkan hubungan tenggat waktu ke proses DAG dan model tenggat waktu (#50925, #50093)</li>
+<li>Tambahkan UI penghapusan proses DAG (#50368)</li>
+<li>Tambahkan UI penghapusan instans tugas dan titik akhir (#50235, #50165)</li>
+<li>Alihkan semua pencatatan aliran udara ke structlog (#52651, #55434, #55431, #55638)</li>
+<li>Tambahkan Bilah Filter ke Log Audit (#55487)</li>
+<li>Tambahkan Filter UI untuk Tampilan Aset (#54640)</li>
+<li>Perbarui palet warna dan manfaatkan token semantik Chakra (#53981, #55739)</li>
+<li>Tingkatkan UI tampilan kalender dengan tooltips yang disempurnakan dan perbaikan visual (#55476)</li>
+</ul>
+<h2>Perbaikan Bug</h2>
+<ul>
+<li>Perbaiki pemfilteran daftar DAG untuk menyertakan <code>QUEUED</code> runs with null <code>start_date</code> (#52668)</li>
+<li>Perbaiki kegagalan penghapusan XCom untuk contoh tugas yang dipetakan melalui penghapusan massal API (#51850)</li>
+<li>Perbaiki kegagalan penghapusan XCom untuk contoh tugas yang dipetakan (#54954)</li>
+<li>Perbaiki penanganan batas waktu tugas dalam tugas SDK (#54089)</li>
+<li>Perbaiki contoh tugas mencoba entri duplikat API (#50597)</li>
+<li>Memperbaiki validasi koneksi dan pengecekan tipe selama konstruksi (#54759)</li>
+<li>Perbaiki tampilan indeks contoh tugas yang dipetakan di tab Contoh Tugas (#55363)</li>
+<li>Perbaiki ketidakcocokan status bagan Gantt dengan tampilan Grid (#55300)</li>
+<li>Perbaiki masalah tampilan warna status bagan Gantt (#55296)</li>
+<li>Perbaiki pemetaan XCom untuk kelompok tugas yang dipetakan secara dinamis (#51556)</li>
+<li>Memperbaiki <code>ti_successes</code> yang hilang dan metrik terkait di Tugas 3.0 Aliran Udara SDK (#55322)</li>
+<li>Perbaiki izin operasi massal untuk koneksi, kumpulan dan variabel (#55278)</li>
+<li>Perbaiki dukungan <code>clearTaskInstances</code> API: Restore <code>include_past</code>/<code>future</code> di UI (#54416)</li>
+<li>Memperbaiki migrasi ketika XCom mempunyai nilai NaN (#53812)</li>
+<li>Perbaiki skema UI terkait HITL yang dihasilkan oleh kait prek (#55204)</li>
+<li>Perbaiki penanganan tanpa pencatatan yang konsisten untuk tugas dengan try_number=0 di API dan UI (#55035)</li>
+<li>Perbaiki konversi zona waktu dalam parameter pemicu datetime (#54593)</li>
+<li>Perbaiki muatan log audit untuk tindakan jeda/batalkan jeda DAG (#55091)</li>
+<li>Perbaiki mendorong Tidak Ada sebagai nilai XCom (#55080)</li>
+<li>Perbaiki pemrosesan penjadwal dari tugas-tugas yang sedang berjalan dan terjebak dalam keadaan RESTARTING (#55084)</li>
+<li>Perbaiki kegagalan penghapusan XCom untuk contoh tugas yang dipetakan (#54954)</li>
+<li>Perbaiki tepi grafik keluar harus keluar berlawanan dengan tepi masuk (#54789)</li>
+<li>Perbaiki tautan eksternal di tombol Navigasi (#52220)</li>
+<li>Perbaiki Kesalahan saat melihat rincian DAG dari bundel yang tidak lagi dikonfigurasi (#52086)</li>
+<li>Perbaiki kompatibilitas dengan versi numpy dan pandas baru (#52071)</li>
+<li>Memperbaiki pemulihan koneksi dari URI ketika host mempunyai protokol (#51953)</li>
+<li>Perbaiki proses DAG terakhir yang tidak muncul pada daftar DAG (#51115)</li>
+<li>Perbaiki contoh tugas mencoba API mengembalikan entri duplikat (#50597)</li>
+<li>Memperbaiki masalah hilangnya dan memuat tampilan Grafik (#53886, #54756)</li>
+<li>Perbaiki format tampilan templat yang dirender agar lebih mudah dibaca (#53657)</li>
+<li>Perbaiki fungsionalitas tombol perluas/ciutkan tampilan Grid (#54257)</li>
+<li>Perbaiki masalah visibilitas dan pemosisian tooltip (#53913)</li>
+<li>Memperbaiki manajemen fokus navigasi keyboard grid (#54271)</li>
+<li>Memperbaiki registrasi plugin untuk objek yang tidak valid dan registrasi middleware (#55264, #55399)</li>
+<li>Perbaiki tautan eksternal untuk plugin dengan rute URL yang tidak ditentukan (#55221)</li>
+<li>Memperbaiki konsistensi tampilan bahasa dan representasi bendera (#51560, #51177)</li>
+<li>Memperbaiki rendering tata letak RTL untuk antarmuka Arab dan Ibrani (#51853)</li>
+<li>Perbaiki pemotongan ekspor grafik ketika tampilan sebagian (#55012)</li>
+<li>Perbaiki penampil log &quot;Toggle Source&quot; untuk menyembunyikan hanya kolom sumber, tidak semua kolom log terstruktur (#55474)</li>
+<li>Output pada stdout/stderr dari dalam tugas sekarang dapat difilter dalam daftar Sumber di tampilan log UI (#55508)</li>
+<li>Sunting token JWT dalam log tugas (#55499)</li>
+<li>Perbaiki tampilan grid untuk menangani nama tugas yang panjang (#55332)</li>
+<li>Izinkan karakter garis miring pada tombol Variabel mirip dengan Airflow 2.x (#55324)</li>
+<li>Perbaiki pembatalan cache Grid untuk operasi tugas multi-jalankan (#55504)</li>
+<li>Perbaiki masalah rendering diagram Gantt (#55554)</li>
+<li>Perbaiki akses <code>XCom</code> dalam panggilan balik prosesor DAG untuk pemberi notifikasi (#55542)</li>
+<li>Perbaiki penyelarasan panah dalam mode RTL untuk bahasa kanan-ke-kiri (#55619)</li>
+<li>Perbaiki tambahan formulir koneksi yang tidak menyimpulkan tipe yang benar di UI (#55492)</li>
+<li>Perbaiki stempel waktu log yang salah di UI ketika <code>default_timezone</code> bukan UTC (#54431)</li>
+<li>Perbaiki penanganan dari priority_weight untuk panggilan balik prosesor DAG (#55436)</li>
+<li>Perbaiki permintaan yang tidak ada gunanya dari tampilan Gantt ketika tidak ada Run ID (#55668)</li>
+<li>Pastikan nama file dan <code>lineno</code> panggilan logger ada di Log Tugas (#55581)</li>
+<li>Perbaiki DAG yang menghilang setelah eksekusi panggilan balik dalam deteksi basi (#55698)</li>
+<li>Perbaiki penurunan versi DB ke Airflow 2 ketika tabel hebat ada (#55738)</li>
+<li>Perbaiki titik akhir statistik UI yang menyebabkan masalah pemuatan dasbor (#55733)</li>
+<li>Memperbaiki keluaran konsol yang tidak diinginkan ketika DAG tidak ditemukan di tabel <code>serialized_dag</code> (#54972)</li>
+<li>Memperbaiki penanganan penjadwal pada tugas-tugas yang ditinggalkan dari Airflow 2 selama peningkatan (#55848)</li>
+<li>Perbaiki format pencatatan untuk menghormati konfigurasi yang ada selama peningkatan untuk mencegah perubahan format log yang tidak terduga (#55824)</li>
+<li>Memperbaiki tampilan Grid mogok ketika informasi versi DAG hilang (#55771)</li>
+<li>Memperbaiki kompatibilitas untuk pemicu khusus yang bermigrasi dari Airflow 2.x yang menggunakan panggilan koneksi sinkron (#55799)</li>
+<li>Memperbaiki proses DAG yang dipicu dari UI yang salah ditandai sebagai pemicu REST API dan bukannya pemicu UI (#54650)</li>
+<li>Perbaiki respons XCom API yang gagal ketika menemukan objek yang tidak dapat diserialisasikan dengan kembali ke representasi string (#55880)</li>
+<li>Perbaiki tampilan antrean aset di UI yang memperlihatkan stempel waktu yang salah untuk kejadian antrean yang dihapus (#54652)</li>
+<li>Perbaiki migrasi basis data SQLite yang gagal karena penanganan kendala kunci asing (#55883)</li>
+<li>Perbaiki kegagalan deserialisasi DAG saat menggunakan nilai aturan_bobot non-default seperti 'mutlak' (#55906)</li>
+<li>Perbaiki pengambilan koneksi async dalam konteks pemicu yang mencegah pemblokiran loop kejadian (#55812)</li>
+<li>Memperbaiki kompatibilitas penurunan versi Airflow dengan menangani konversi format DAG berseri dari v3 ke v2 (#55975)</li>
+<li>Perbaiki filter 'Semua Tingkat Log' tidak berfungsi di penampil log tugas (#55851)</li>
+<li>Perbaiki masalah tumpang tindih bilah gulir tampilan Grid pada browser Firefox (#55960)</li>
+<li>Perbaiki ketidaksejajaran diagram Gantt dengan tata letak tampilan Grid (#55995)</li>
+<li>Perbaiki nama tugas tampilan Grid menjadi sangat runtuh dan tidak terbaca ketika menampilkan banyak proses DAG (#55997)</li>
+<li>Perbaiki kondisi balapan <code>LocalExecutor</code> di mana tugas dapat dimulai sebelum status basis data dilakukan (#56010)</li>
+<li>Gunakan SecretCache untuk koneksi dan akses variabel dalam tugas sdk (#55972)</li>
+</ul>
+<h2>Lain-lain</h2>
+<ul>
+<li>Pindahkan masker rahasia ke distribusi bersama untuk modularitas yang lebih baik (#54449)</li>
+<li>Pindahkan pemberitahuan email dari penjadwal ke prosesor DAG untuk arsitektur yang lebih baik (#55238)</li>
+<li>Tambahkan pengoptimalan pemuatan UI grafik dengan titik akhir info proses terbaru (#53429)</li>
+<li>Optimalkan ukuran bundel UI dengan memindahkan terjemahan ke pemuatan dinamis (#51735)</li>
+<li>Relokasi komponen Tugas SDK untuk meningkatkan pemisahan (#55174, #54795)</li>
+<li>Refaktorisasi utilitas aturan pemicu dan konsolidasi aturan bobot (#54797, #53393)</li>
+<li>Hapus modul Airflow 2.x yang tidak digunakan lagi dan impor lawas (#50482)</li>
+<li>Membersihkan kode yang tidak digunakan dan meningkatkan organisasi modul (#52176, #52173, #53031)</li>
+<li>Tambahkan dukungan SQLAlchemy 2.0 CI untuk kompatibilitas di masa mendatang (#52233)</li>
+<li>Meningkatkan perlengkapan pengujian dan pengujian komunikasi SDK (#54795, #50603)</li>
+<li>Tambahkan linting kelengkapan terjemahan dan alat validasi (#51166)</li>
+<li>Tingkatkan ke versi terbaru dari dependensi penting (#55350)</li>
+<li>Pindahkan opsi konfigurasi server web ke bagian API (#50693, #50656)</li>
+<li>Meningkatkan penanganan bundel DAG dan dukungan pembuatan versi (#47592)</li>
+<li>Tambahkan alat manajemen basis data CLI untuk operasi basis data eksternal (#50657)</li>
+<li>Tambahkan dokumentasi dan contoh operator HITL yang komprehensif (#54618)</li>
+<li>Tambahkan penjaga untuk mendaftarkan middleware dari plugin (#55399)</li>
+<li>Optimalkan perluasan grup Gantt dengan de-bouncing dan rendering yang ditangguhkan (#55334)</li>
+<li>Membedakan antara pemicu dan pengamat yang sedang berjalan untuk visibilitas yang lebih baik (#55376)</li>
+<li>Menghapus konfigurasi yang tidak digunakan: <code>dag_stale_not_seen_duration</code> (#55601, #55684)</li>
+<li>Perbarui strategi client kueri UI untuk meningkatkan kinerja (#55528)</li>
+<li>Menyatukan format tanggal-waktu di seluruh UI untuk konsistensi (#55572)</li>
+<li>Tandai Aplikasi React sebagai Eksperimental untuk rilis Airflow 3.1 (#55478)</li>
+<li>Meningkatkan pesan kesalahan OOM untuk diagnosis kegagalan tugas yang lebih jelas (#55602)</li>
+<li>Tampilkan nama pengguna responden untuk jejak audit yang lebih baik dalam alur kerja HITL (#55509)</li>
+<li>Berkas batasan tidak mengandung ketergantungan pengembang lagi (#53631)</li>
+<li>Tambahkan hyperlink ke kolom <code>dag_id</code> di halaman Proses DAG dan Contoh Tugas untuk navigasi yang lebih baik (#55648)</li>
+<li>Tambahkan dukungan desain web responsif (RWD) ke tampilan Grid (#55745)</li>
+</ul>
+<h2>Hanya Dokumen yang Berubah</h2>
+<ul>
+<li>Tambahkan tutorial dan contoh operator Human-in-the-Loop yang komprehensif (#54618)</li>
+<li>Tambahkan konfigurasi peringatan tenggat waktu dan dokumentasi penggunaan (#53727)</li>
+<li>Jadikan istilah Dag konsisten dalam tugas dokumen-sdk (#55100)</li>
+<li>Tambahkan panduan migrasi untuk meningkatkan dari fungsionalitas SLA lama ke peringatan tenggat waktu (#55743)</li>
+<li>Tambahkan dokumentasi batasan pemicu bundel DAG (#55232)</li>
+<li>Tambahkan panduan penggunaan peringatan tenggat waktu dan praktik terbaik (#53727)</li>
+<li>Hapus instruksi <code>--preview</code> flag from <code>ruff check</code> untuk jalur peningkatan Airflow 3 (#55516)</li>
+<li>Tambahkan dokumentasi untuk parameter konteks (#55377)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/apache/airflow">apache/airflow</a> · <code>3.1.0</code> · 25-09-2025 · <a href="https://github.com/apache/airflow/releases/tag/3.1.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/airflow/3.1.1"> <span class="k">← Berikutnya</span> <span class="t">3.1.1</span> </a> <a href="/releases/airflow/3.0.6"> <span class="k">Sebelumnya →</span> <span class="t">3.0.6</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/airflow/releases/tag/3.1.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/airflow" target="_blank" rel="noopener"> <span>apache/airflow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Tangkapan layar</a><a href="#" class>Fitur Baru</a><a href="#" class>Perbaikan Bug</a><a href="#" class>Lain-lain</a><a href="#" class>Hanya Dokumen yang Berubah</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/airflow/1.0.0"> <span class="v">v1.0.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/airflow/3.4.0"> <span class="v">3.4.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/airflow/3.3.2"> <span class="v">3.3.2</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/airflow/3.3.1"> <span class="v">3.3.1</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/airflow/3.3.0"> <span class="v">3.3.0</span> <span class="d">26-07-06</span> </a> </li><li> <a href="/releases/airflow/1.22.0"> <span class="v">1.22.0</span> <span class="d">26-06-13</span> </a> </li><li> <a href="/releases/airflow/0.1.5"> <span class="v">0.1.5</span> <span class="d">26-06-03</span> </a> </li><li> <a href="/releases/airflow/3.2.2"> <span class="v">3.2.2</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/id/releases/airflow" class="mono rail-all"> Lihat semua 80 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

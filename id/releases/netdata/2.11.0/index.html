@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.11.0 — STAGS NextStack</title><meta name="description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/netdata/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.11.0 — STAGS NextStack"><meta property="og:description" content="Summary · Highlights · Network Monitor Dashboard (Technical Preview) · Network Flows: NetFlow, IPFIX and sFlow (Technical Preview)"><meta property="og:url" content="https://www.stags.cn/id/releases/netdata/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/netdata/2.11.0/#article","headline":"netdata v2.11.0 release notes","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/netdata/2.11.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_2.11.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/netdata/2.11.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/netdata/2.11.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/netdata/2.11.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/netdata/2.11.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/netdata/2.11.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/netdata/2.11.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/netdata/2.11.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/netdata/2.11.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/netdata/2.11.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/netdata/2.11.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/netdata/2.11.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/netdata/2.11.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/netdata/2.11.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/netdata/2.11.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/netdata/2.11.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/netdata/2.11.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/netdata/2.11.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/netdata/2.11.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/netdata/2.11.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/netdata/2.11.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/netdata/2.11.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/netdata/2.11.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/netdata/2.11.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/netdata/2.11.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/netdata/2.11.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/netdata/2.11.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/netdata/2.11.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/netdata/2.11.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/netdata/2.11.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/netdata/2.11.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/netdata/2.11.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/netdata/2.11.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/netdata/2.11.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/netdata">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.11.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>11756 kata-kata · 54 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>12 Agu 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span class="k">Sumber</span>netdata/netdata </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/netdata/2.11.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/netdata/2.11.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><p>#netdata v2.11.0</p>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Netdata berkembang dari &quot;di dalam mesin&quot; ke jaringan</strong> — v2.11.0 memperkenalkan Monitor Jaringan, Aliran Jaringan (NetFlow v5/v9, IPFIX, sFlow), Topologi Jaringan dan Pemetaan Ketergantungan Aplikasi sebagai <em>pratinjau teknis</em>, ditambah SNMP Trap Listener yang mendekode 800+ profil vendor dan cakupan perangkat SNMP yang berkembang dari 229 menjadi 273 profil. Hal ini penting karena visibilitas jaringan kini menggunakan model per detik, yang dihosting sendiri, dan tanpa konfigurasi yang sama dengan metrik host — namun pratinjau secara eksplisit masih bergerak dalam cakupan, pengemasan, dan dukungan, jadi perlakukan pratinjau tersebut sebagai sesuatu yang dapat dievaluasi, bukan berdasarkan kontrak produksi.</li>
+<li><strong>Log menjadi pilar kelas satu di satu mesin</strong> — Penyerapan, penyimpanan, dan kueri log OTLP ditambahkan ke tab <strong>Log</strong> yang ada bersama penerima <code>journald</code>, <code>filelog</code>, dan <code>syslog</code>, dengan retensi yang dapat dikonfigurasi dan konversi log-ke-metrik. Perubahan utamanya bersifat arsitektural: satu mesin berkardinalitas tinggi kini mendukung jurnal systemd, peristiwa Windows, log OpenTelemetry, perangkap SNMP, dan aliran jaringan — lima jenis sinyal pada satu permukaan kueri, semuanya disimpan di infrastruktur Anda sendiri.</li>
+<li><strong>Perubahan kolektor dan API dengan implikasi migrasi</strong> — kolektor AWS CloudWatch baru (47 profil layanan, 800+ metrik, penemuan yang difilter tag, kebijakan kueri untuk membatasi biaya API) melengkapi rangkaian cloud utama; kolektor Prometheus dibuat ulang dengan mesin pelabelan ulang penuh, pelabelan ulang metrik tingkat pekerjaan, dan parser jalur tunggal yang dimigrasikan ke kerangka kolektor V2, sehingga siapa pun yang memiliki profil Prometheus khusus harus memeriksa ulang profil tersebut dengan <code>prometheus-profile-format</code> baru. Kueri API memperoleh <code>limit</code> untuk kueri dimensi N teratas dan pengelompokan waktu <code>latest</code> dengan jalur cepat cache kolektor, ditambah perbaikan kardinalitas/pengelompokan demi kebenaran.</li>
+<li><strong>Skala, AI, dan penguatan keamanan di Cloud dan agen</strong> — Anda dapat menyambungkan server MCP Anda sendiri (GitHub, PagerDuty, Atlassian Cloud, custom) ke Space untuk Netdata AI (hanya alat baca-saja, yang diberlakukan oleh Netdata), dengan tampilan Manajemen Armada baru dan Node/Peringatan yang dibuat ulang untuk ruangan dengan 50.000 node, aturan pembungkaman berlabuh zona waktu aman DST, dan aplikasi seluler dibuka secara gratis rencana. Di bawahnya, titik akhir MCP mendapatkan ACL dan token pembawa khusus, dan upaya stabilitas/keamanan memori 87 bagian yang mencakup mesin database, streaming, ACLK, kesehatan, ML, dan libnetdata — relevan jika Anda menjalankan penerapan besar atau sensitif terhadap keamanan.</li>
+<li><strong>Panduan peningkatan: kuat untuk sebagian besar orang, dengan peringatan platform yang eksplisit</strong> — layak untuk ditingkatkan bagi pengguna jaringan/SNMP atau log dan siapa pun yang berada di jalur armada besar atau multi-cloud. Sebutkan perubahan dukungan: v2.11.0 menandai <strong>berakhirnya dukungan penuh untuk RHEL 7.x, CentOS 7.x, dan Amazon Linux 2</strong> (ditambah pemberitahuan penghentian), sehingga pengguna tersebut harus merencanakan migrasi sebelum mengadopsinya. Lapisan perflib Windows yang dibangun kembali dan dikerjakan ulang oleh macOS asli juga berarti pengguna titik akhir pada OS tersebut harus memverifikasi kolektornya. Tidak ada apa pun di sini yang menunjukkan rilis tanpa pengoperasian atau hanya metadata.</li>
+</ul>
+<h2>Daftar Isi</h2>
+<ul>
+<li><a href="#v2110-rilis-ringkasan">Ringkasan</a></li>
+<li><a href="#v2110-rilis-sorotan">Sorotan</a>
+<ul>
+<li><a href="#v2110-highlight-network-monitor">Dasbor Monitor Jaringan (Pratinjau Teknis)</a></li>
+<li><a href="#v2110-highlight-network-flows">Arus Jaringan: NetFlow, IPFIX dan sFlow (Pratinjau Teknis)</a></li>
+<li><a href="#v2110-highlight-topology">Topologi Jaringan dan Ketergantungan Aplikasi (Pratinjau Teknis)</a></li>
+<li><a href="#v2110-highlight-snmp-traps">Pendengar Jebakan SNMP</a></li>
+</ul>
+</li>
+<li><a href="#v2110-highlight-snmp-coverage">Cakupan Perangkat SNMP yang Diperluas</a>
+<ul>
+<li><a href="#v2110-highlight-otel-logs">Log: Penyerapan OpenTelemetry dan Mesin Log Terpadu</a></li>
+<li><a href="#v2110-highlight-cloudwatch">AWS CloudWatch Collector</a></li>
+<li><a href="#v2110-highlight-kolektor-baru">Kolektor Baru</a></li>
+<li><a href="#v2110-highlight-endpoints">Pemantauan Titik Akhir: macOS, Windows, FreeBSD dan Linux</a></li>
+<li><a href="#v2110-highlight-prometheus">Perombakan Kolektor Prometheus</a></li>
+<li><a href="#v2110-highlight-queries">Mesin Kueri dan API</a></li>
+<li><a href="#v2110-highlight-cloud-ai">Netdata Cloud: Pemecahan Masalah AI dan MCP</a></li>
+<li><a href="#v2110-highlight-cloud-alerts">Netdata Cloud: Peringatan dan Pemberitahuan</a></li>
+<li><a href="#v2110-highlight-cloud-nav">Netdata Cloud: Manajemen dan Skala Armada</a></li>
+<li><a href="#v2110-highlight-cloud-dashboards">Netdata Cloud: Dasbor dan Bagan</a></li>
+<li><a href="#v2110-highlight-security">Pengerasan Keamanan</a></li>
+<li><a href="#v2110-highlight-rhel7-eol">Akhir dari Dukungan Penuh untuk RHEL 7.x, CentOS 7.x, dan Amazon Linux 2</a></li>
+</ul>
+</li>
+<li>[Ucapan Terima Kasih](#v2110-ucapan terima kasih)</li>
+<li><a href="#v2110-kontribusi">Kontribusi</a>
+<ul>
+<li><a href="#v2110-kontribusi-kolektor">Kolektor</a></li>
+<li><a href="#v2110-contributions-packaging">Pengemasan/Instalasi</a></li>
+<li><a href="#v2110-kontribusi-dokumentasi">Dokumentasi</a></li>
+<li><a href="#v2110-contributions-other">Perubahan Penting Lainnya</a></li>
+</ul>
+</li>
+<li><a href="#v2110-pemberitahuan-penghentian">Pemberitahuan penghentian penggunaan</a></li>
+<li><a href="#v2110-opsi-dukungan">Opsi dukungan</a></li>
+</ul>
+<h2>Ringkasan Rilis &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</h2>
+<p>Netdata selalu sangat baik dalam satu hal: memberi tahu Anda, per detik dan tanpa konfigurasi,
+apa yang terjadi <strong>di dalam</strong> mesin. v2.11.0 adalah rilis yang tidak lagi menjadi batasan.
+Ada dua hal yang terjadi di sini, dan keduanya mengubah apa <em>itu</em> Netdata.
+<strong>Pertama, Netdata mempelajari jaringan.</strong> Dasbor <strong>Monitor Jaringan</strong> baru menghadirkan inventaris perangkat, metrik, topologi,
+arus, perangkap dan peringatan ke satu tempat. Di belakangnya, <strong>Network Flows</strong> menerima NetFlow, IPFIX, dan sFlow dari router Anda,
+switch dan firewall dan mengubah catatan mentah menjadi gambaran lengkap tentang siapa yang berbicara dengan siapa. <strong>Topologi Jaringan</strong> berjalan
+perangkat Anda melalui SNMP dan menggambar peta Layer 2 dan Layer 3 — tetangga LLDP, database penerusan, OSPF dan BGP
+kedekatan — sementara <strong>Pemetaan Ketergantungan Aplikasi</strong> melakukan hal yang sama untuk perangkat lunak Anda, membaca host Linux Anda
+kernel untuk memetakan apa yang dibicarakan oleh setiap proses, container, dan beban kerja Kubernetes, tanpa instrumen apa pun. <strong>Perangkap SNMP
+Listener</strong> menjadikan Netdata sebagai penerima jebakan yang menerjemahkan jebakan dari 800+ profil vendor ke dalamnya
+bagan dan pesan yang dapat dibaca, bukan OID mentah. Dengan memenuhi semua itu, cakupan perangkat SNMP tumbuh dari <strong>229 menjadi 273
+profil</strong>. Aturan Netdata yang biasa masih berlaku: profil sudah ditulis, pengumpulan dan penyimpanan tetap Anda sendiri
+infrastruktur, dan hanya sedikit yang perlu dikonfigurasi selain memberi tahu Netdata di mana perangkat tersebut berada. Monitor Jaringan, Jaringan
+Alur dan Topologi Jaringan dikirimkan sebagai <strong>pratinjau teknis</strong> — cukup lengkap untuk dijalankan saat ini, terbuka untuk setiap pengguna Netdata
+saat dalam pratinjau, dan masih bergerak cepat.
+<strong>Kedua, dan sama pentingnya, log menjadi pilar kelas satu platform.</strong> Rilis ini menambahkan <strong>OpenTelemetry
+logs</strong> — Catatan log OTLP diserap, disimpan, dan ditanyakan dari tab <strong>Log</strong> yang sama yang sudah melayani jurnal systemd
+dan acara Windows, dengan penerima <code>journald</code>, <code>filelog</code>, dan <code>syslog</code>, retensi yang dapat dikonfigurasi, konversi log-ke-metrik
+dan penguraian untuk garis tidak terstruktur. Perubahan yang lebih dalam bersifat arsitektural: mesin log berkardinalitas tinggi dengan segi yang sama sekarang
+mendukung <strong>jurnal systemd, peristiwa Windows, log OpenTelemetry, jebakan SNMP, dan aliran jaringan</strong>. Lima sangat berbeda
+jenis sinyal, satu permukaan kueri, semuanya disimpan di infrastruktur Anda sendiri.
+Di sekitar keduanya, rilis ini melengkapi kumpulan cloud utama dengan <strong>AWS CloudWatch collector</strong> baru — yang merupakan pasangannya
+kolektor Azure Monitor ditambahkan di v2.10.0 — dan membangun kembali <strong>Prometheus collector</strong> di sekitar mesin pelabelan ulang yang sebenarnya
+dengan profil aplikasi. Di balik semua itu terdapat upaya stabilitas dan keamanan memori terbesar yang pernah kami berikan
+dalam satu rilis: 87 bagian tambahan di seluruh mesin database, streaming, ACLK, kesehatan, ML, dan libnetdata.
+Kemampuan pemantauan endpoint Netdata yang kuat telah ditingkatkan. <strong>Pemantauan macOS dibangun kembali secara asli</strong>: terpadu
+mencatat kerangka OSLog Apple, GPU, sensor SMC dan IOHID, kipas, daya dan baterai, tekanan termal, dan NVMe
+kesehatan, tidak ada satupun yang dapat dijangkau sebelumnya tanpa turun ke <code>log show</code> dan <code>powermetrics</code> dengan tangan. Windows ditambahkan
+<strong>Direktori Aktif</strong> dan <strong>SMB</strong> pemantauan pada lapisan perflib yang dikerjakan ulang, FreeBSD menambahkan <strong>pemantauan panggilan sistem</strong>, dan
+Linux menambahkan <strong>pemantauan subsistem audit</strong>. Satu agen, empat sistem operasi titik akhir, masing-masing resolusi per detik.
+Di <strong>Netdata Cloud</strong>, pemecahan masalah AI menjadi lebih akurat dan relevan: kini Anda dapat menghubungkan server MCP Anda sendiri
+ke Netdata Space Anda — GitHub, PagerDuty dan Atlassian, serta server kustom Anda sendiri — dan Netdata AI akan menggunakannya saat
+menyelidiki. Selain itu, tampilan baru <strong>Manajemen Armada</strong> menjadikan simpul sebagai segi enam status, tampilan Node dan Peringatan diubah menjadi
+dibangun kembali agar tetap lancar di <strong>ruangan 50.000 node</strong>, aturan pembungkaman memperoleh penjadwalan berdasarkan zona waktu, dan aplikasi seluler
+terbuka untuk semua orang dengan paket gratis.
+| Fitur | Sorotan | Detail |
+|:-----------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Dasbor Monitor Jaringan | Satu tempat untuk seluruh jaringan&lt;br/&gt;<em>Pratinjau Teknis</em> | • Sekilas tentang inventaris perangkat, vendor, kesehatan, dan pembicara terkemuka&lt;br/&gt;• Ikhtisar, Perangkat, Metrik, Topologi, NetFlow, Perangkap dan Peringatan sub-tab&lt;br/&gt;• Lalu lintas per perangkat dan per antarmuka, kecepatan dan tingkat kesalahan |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">Arus Jaringan</a> | NetFlow v5/v9, IPFIX, sFlow&lt;br/&gt;<em>Pratinjau Teknis</em> | • Plugin analisis aliran throughput tinggi baru dengan jurnal empat tingkatnya&lt;br/&gt;• Akuntansi Cisco ASA NSEL&lt;br/&gt;• Pengayaan dengan rentang IP penyedia cloud, data BGP/RIPE RIS, dan pelabelan IP pribadi |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">Topologi Jaringan</a> | Penemuan topologi L2 dan L3&lt;br/&gt;<em>Pratinjau Teknis</em> | • Topologi Lapisan 2 berbasis LLDP, FDB, dan STP&lt;br/&gt;• Segmen subnet L3 ditambah kedekatan OSPF dan BGP&lt;br/&gt;• Pencarian vendor MAC OUI dan pengayaan DNS terbalik |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">Pemetaan Ketergantungan Aplikasi</a> | Peta layanan per host, tanpa instrumentasi&lt;br/&gt;<em>Pratinjau Teknis</em> | • Apa yang dibicarakan oleh setiap proses, baca dari tabel soket kernel&lt;br/&gt;• Diatribusikan per container, image, unit systemd, dan pod/beban kerja Kubernetes (Linux)&lt;br/&gt;• Kelompokkan ulang peta berdasarkan nama proses, container, atau PID |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">Pendengar Perangkap SNMP</a> | 800+ profil jebakan vendor | • Penguraian kode jebakan berbasis profil ke dalam bagan dan entri log&lt;br/&gt;• Pengayaan jebakan dan penerusan ke SIEM&lt;br/&gt;• Dapat dikonfigurasi melalui UI Konfigurasi Dinamis |
+| Cakupan Perangkat SNMP yang Diperluas | 273 profil perangkat, naik dari 229 | • Peningkatan Cisco Catalyst, Cisco Nexus, FortiGate dan Check Point&lt;br/&gt;• Pemantauan sesi BGP dan pemantauan lisensi perangkat jaringan&lt;br/&gt;• Nama konteks SNMPv3, pemetaan nilai bitmask, mode <code>ping_only</code> |
+| Log | Satu mesin, lima jenis sinyal | • penyerapan, kueri, dan penyimpanan log OpenTelemetry (OTLP)&lt;br/&gt;• penerima jurnal, filelog, dan syslog; konversi log-ke-metrik&lt;br/&gt;• Mesin dengan aspek yang sama kini mendukung jurnal, peristiwa Windows, jebakan, dan alur |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">Kolektor AWS CloudWatch</a> | 47 profil layanan, 800+ metrik | • Penemuan sumber daya otomatis dengan pemfilteran tag dan dukungan multi-akun&lt;br/&gt;• Peringatan kesehatan stok, termasuk. kesehatan target penyeimbang beban dan MSK&lt;br/&gt;• Kebijakan kueri untuk mengontrol biaya API pada metrik renggang |
+| Kolektor Baru | Jaringan Cato, PAN-OS, dan lainnya | • Pemantauan SASE dan firewall untuk Cato Networks dan Palo Alto PAN-OS&lt;br/&gt;• Pengumpul titik akhir baru untuk macOS, Windows, Linux, dan FreeBSD&lt;br/&gt;• Penemuan layanan HTTP, peta panas rentang, dan agregasi seri bagan |
+| Pemantauan Titik Akhir | macOS, Windows, FreeBSD, Linux | • Log macOS asli, GPU, sensor, kipas, daya, termal, dan kesehatan NVMe&lt;br/&gt;• Windows Active Directory dan SMB pada lapisan perflib yang dikerjakan ulang&lt;br/&gt;• Panggilan sistem FreeBSD; Subsistem audit Linux dan pemantauan <code>nfds</code> |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">Perombakan Kolektor Prometheus</a> | Pelabelan ulang dan profil aplikasi | • Mesin pelabelan ulang penuh dengan pelabelan ulang metrik tingkat pekerjaan&lt;br/&gt;• Deteksi aplikasi berbasis profil untuk konteks bagan&lt;br/&gt;• Parser aliran satu jalur, dimigrasikan ke kerangka kolektor V2 |
+| Mesin Kueri dan API | Kueri dan kebenaran N teratas | • Parameter <code>limit</code> baru untuk kueri dimensi N teratas&lt;br/&gt;• Pengelompokan waktu <code>latest</code> baru dengan jalur cepat collector-cache&lt;br/&gt;• Pembatasan kardinalitas deterministik dan perbaikan agregasi grup per |
+| Netdata Cloud: Pemecahan Masalah AI dan MCP | Bawa server MCP Anda sendiri | • Hubungkan GitHub, PagerDuty, dan Atlassian Cloud ke Space melalui OAuth&lt;br/&gt;• Netdata AI menggunakan alat yang terhubung dalam percakapan dan laporan&lt;br/&gt;• Alat hanya baca, yang diterapkan oleh Netdata&lt;br/&gt;• Perkiraan kapasitas multi-algoritma dengan pemilihan otomatis |
+| Netdata Cloud: Peringatan dan Pemberitahuan | Pembungkaman, label, kesalahan konfigurasi | • Aturan pembungkaman aman DST yang terikat pada zona waktu dan kedaluwarsa otomatis&lt;br/&gt;• Label host disertakan dalam setiap saluran notifikasi&lt;br/&gt;• Admin ruang diberi tahu tentang peringatan yang salah dikonfigurasi&lt;br/&gt;• Integrasi Email Grup baru untuk milis bersama&lt;br/&gt;• Aplikasi seluler kini gratis untuk semua |
+| Netdata Cloud: Manajemen dan Skala Armada | Kamar 50.000 node | • Tampilan Manajemen Armada Node Baru dengan segi enam grup node&lt;br/&gt;• Halaman beranda yang dibangun kembali dengan peta armada geografis&lt;br/&gt;• Node dan Peringatan tetap lancar pada kardinalitas yang sangat tinggi |
+| Netdata Cloud: Dasbor dan Bagan | Kartu dan agregasi baru | • Timeline Status, peta panas, penghitungan peringatan, perincian node, dan kartu inventaris&lt;br/&gt;• Daftar putar dasbor, plus impor dan ekspor&lt;br/&gt;• Persentase grup dan agregasi waktu <code>latest</code> |
+| Stabilitas, Keamanan dan Kinerja | Keandalan produksi | • Startup agen yang lebih cepat melalui pemuatan konteks host yang dioptimalkan&lt;br/&gt;• Endpoint MCP dilindungi oleh ACL khusus dan token pembawa&lt;br/&gt;• Upaya keamanan memori yang besar di seluruh mesin database, streaming, dan ACLK |</p>
+<h2>Sorotan Rilis &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</h2>
+<h3>Dasbor Monitor Jaringan — Pratinjau Teknis &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!CATATAN]
+<strong>Pratinjau Teknis.</strong> Kemampuan berikut — <strong>Monitor Jaringan</strong>, <strong>Alur Jaringan</strong>, <strong>Topologi Jaringan</strong> dan
+<strong>Pemetaan Ketergantungan Aplikasi</strong> — dikirimkan sebagai pratinjau teknis. Semua yang dijelaskan di sini berfungsi saat ini dan terbuka untuk
+setiap pengguna Netdata saat di preview. Yang masih bergerak adalah bentuk di sekelilingnya: kami memperluas cakupan,
+menyempurnakan antarmuka, dan mencari tahu bagaimana kemampuan ini pada akhirnya dikemas dan didukung, sesuai harapan
+cakupan dan ketersediaan untuk terus berkembang selama beberapa rilis berikutnya. Umpan balik pratinjau memiliki bobot yang nyata, harap beri tahu
+kami yang Anda perlukan melalui salah satu <a href="#v2110-support-options">saluran dukungan</a> di bawah.
+Segala sesuatu di bawah ini muncul melalui satu tempat baru di antarmuka: tab khusus <strong>Monitor Jaringan</strong> yang menghadirkan
+inventaris perangkat, metrik, topologi, aliran, dan perangkap bersama-sama alih-alih membiarkannya sebagai alat terpisah.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/network-monitor-dashboard.png" alt="Dasbor Monitor Jaringan menampilkan jumlah perangkat berdasarkan jenis, kesehatan jaringan, kesalahan dan penurunan, perangkat berdasarkan vendor, perangkat teratas berdasarkan lalu lintas, dan inventaris perangkat" />
+| Sub-Tab | Apa yang Ditunjukkannya |
+|:--------------|:--------------------------------------------------------------------------|
+| <strong>Ikhtisar</strong> | Jumlah perangkat berdasarkan jenis, kesehatan jaringan, kesalahan dan penurunan, perangkat berdasarkan vendor, perangkat teratas berdasarkan lalu lintas, dan inventaris perangkat lengkap |
+| <strong>Perangkat</strong> | Setiap perangkat jaringan yang ditemukan, beserta vendor, jenis dan alamat |
+| <strong>Metrik</strong> | Metrik per perangkat dan per antarmuka: lalu lintas masuk/keluar, kecepatan antarmuka, tingkat kesalahan dan pembuangan |
+| <strong>Topologi</strong> | Peta Layer 2 dan Layer 3 yang ditemukan |
+| <strong>Arus Bersih</strong> | Analisis aliran, dengan pencarian penuh yang dijelaskan di bawah |
+| <strong>Perangkap</strong> | Perangkap SNMP yang didekodekan sebagai bagan dan entri log yang dapat dicari |
+| <strong>Peringatan</strong> | Peringatan muncul pada perangkat jaringan |
+Hasilnya adalah seorang insinyur yang menyelidiki masalah jaringan dimulai dari <em>&quot;perangkat apa yang saya miliki dan apakah itu
+sehat&quot;</em> dan menelusuri aliran, topologi, atau jebakan tanpa meninggalkan halaman.</p>
+</blockquote>
+<h3>Aliran Jaringan: NetFlow, IPFIX dan sFlow — Pratinjau Teknis &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata sekarang dapat menerima dan menganalisis catatan aliran jaringan. Yang baru
+Plugin <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">Network Flows</a> menerima <strong>NetFlow v5/v9, IPFIX, dan sFlow</strong> dari
+router, switch, dan firewall, dan mengubahnya menjadi tampilan yang dapat dicari dan tersaring tentang siapa yang berbicara dengan siapa di jaringan Anda.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/netflow-sankey.png" alt="Arus Jaringan Tampilan Sankey mengelompokkan aliran berdasarkan AS sumber, protokol, dan AS tujuan, dengan sidebar filter bersegi" />
+Aliran dapat dikelompokkan dan diurutkan pada bidang apa pun dan ditampilkan sebagai tabel, diagram Sankey, deret waktu, atau negara, negara bagian, dan
+peta kota.</p>
+<h4>Apa yang Anda Dapatkan</h4>
+<p>| Fitur | Detail |
+|:-------------|:-------------------------------------------------------------------------------------------------|
+| <strong>Penyerapan Multi-Protokol</strong> | NetFlow v5 dan v9, IPFIX, dan sFlow pada pendengar yang dapat dikonfigurasi |
+| <strong>Cisco ASA NSEL</strong> | Catatan akuntansi firewall, termasuk koneksi dan kejadian NAT |
+| <strong>Jurnal Lokal Empat Tingkat</strong> | Catatan mentah ditambah rollup 1 menit, 5 menit dan 1 jam, disimpan di agen |
+| <strong>Pengayaan</strong> | Rentang IP penyedia cloud, data perutean BGP/RIPE RIS, pelabelan IP pribadi, dan DNS terbalik |
+| <strong>Penelusuran Segi</strong> | Filter dan kelompokkan alur secara interaktif dari tab <strong>Live</strong> |
+| <strong>Bagan Akuntansi</strong> | Metrik per pendengar dan per sumber pada rekaman yang diterima, diproses, dan dihapus |</p>
+<h4>Tempat Data Berada</h4>
+<p>Data aliran tetap berada di agen. Koleksi dan jurnal empat tingkat tetap bersifat lokal di bawah <code>journal_dir</code> yang dikonfigurasi —
+secara default <code>${NETDATA_CACHE_DIR}/flows</code>, biasanya <code>/var/cache/netdata/flows/</code> untuk paket asli.</p>
+<blockquote>
+<p>[!PENTING]
+Selama <strong>Pratinjau Teknologi</strong>, <strong>Alur Jaringan</strong> juga tersedia pada tingkat Komunitas gratis dan memerlukan agen yang terhubung ke Netdata Cloud dan &gt; pengguna yang masuk yang peran Ruangnya mengizinkan fungsi sensitif. Jika Anda melihat <strong>Hubungkan agen ini ke Netdata untuk menggunakan fungsi ini</strong>, berarti plugin &gt; berfungsi — pemblokirannya adalah kontrol akses, bukan kegagalan.  Menghubungkan agen tidak memindahkan atau membongkar penyimpanan alirannya. Lihat
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows/installation">persyaratan akses</a> untuk detailnya.
+Plugin dikirimkan dalam versi statis dan Docker.</p>
+</blockquote>
+<h3>Topologi Jaringan dan Dependensi Aplikasi — Pratinjau Teknis &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata kini menggambar infrastruktur Anda — dua kali. Mesin topologi SNMP baru membuat <strong>peta Lapisan 2 dan Lapisan 3</strong> milik Anda
+jaringan dari perangkat itu sendiri. Di host Linux Anda, Network Viewer membuat peta kedua: <strong>apa setiap proses,
+container dan beban kerja Kubernetes sedang berbicara dengan</strong>, baca langsung dari kernel.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-topology-overview.png" alt="Peta topologi jaringan SNMP menunjukkan perangkat Cisco, Juniper, dan Aruba yang ditemukan serta kedekatannya, dengan mode peta dan strategi inferensi" /></p>
+<h4>Penemuan Topologi</h4>
+<p>| Lapisan | Ditemukan Dari | Menghasilkan |
+|:-------------|:------------------------------------------||:-------------------------------------------------------------|
+| <strong>Lapisan 2</strong> | Tetangga LLDP, database penerusan (FDB), STP | Kedekatan switch-to-switch dan switch-to-host |
+| <strong>Lapisan 3</strong> | Pengalamatan antarmuka dan data subnet | Segmen subnet L3 dan kedekatan subnet |
+| <strong>Perutean</strong> | Tabel tetangga OSPF, tabel rekan BGP | Tautan kedekatan OSPF dan BGP antar router |
+Perangkat yang ditemukan diperkaya dengan pencarian vendor MAC OUI dan DNS terbalik, sehingga peta diberi label dengan vendor asli dan
+nama host daripada alamat mentah.</p>
+<h4>Pemetaan Ketergantungan Aplikasi</h4>
+<p>Tampilan topologi yang sama yang menggambarkan switch Anda juga menggambarkan perangkat lunak Anda. Pada host yang dipantau, Netdata membaca
+tabel soket langsung kernel dan mengubahnya menjadi peta ketergantungan: apa yang dibicarakan oleh setiap proses, melalui port mana —
+diatribusikan, di Linux, ke <strong>container, image, unit systemd, atau pod Kubernetes, namespace, dan beban kerja</strong> yang memilikinya.
+Tidak ada yang perlu diinstrumentasikan. <strong>Tidak ada agen bahasa, tidak ada sidecar, tidak ada perubahan kode, tidak ada jaringan layanan.</strong> Ini dia
+soket yang sudah dimiliki kernel Anda, dihitung secara baru setiap kali Anda membuka peta dan digambar sebagai grafik — pada host tempat Anda berada
+sudah memantau, tanpa pengaturan.</p>
+<ul>
+<li><strong>Atribusi ke beban kerja</strong> — setiap proses di peta membawa baris perintahnya dan pengguna yang menjalankannya,
+ditambah container, image, unit systemd atau pod Kubernetes, namespace, dan beban kerja di belakangnya.</li>
+<li><strong>Kelompokkan peta sesuai keinginan Anda</strong> — ciutkan berdasarkan nama proses, kontainer, atau PID. Sebuah layanan menjalankan delapan pekerja
+proses adalah satu kotak ketika Anda menginginkan arsitekturnya, dan delapan ketika Anda membutuhkan satu pekerja yang berperilaku buruk.</li>
+<li><strong>Agregat atau terinci</strong> — grafik ketergantungan secara default, atau grafik yang sama ditambah bukti soket individual
+di balik setiap tautan.</li>
+<li><strong>Linux, FreeBSD dan macOS</strong> — container dan atribusi Kubernetes hanya untuk Linux; di FreeBSD dan macOS petanya
+diambil dari proses dan titik akhir. Di Windows, tabel Koneksi Jaringan dan Protokol Jaringan tetap ada
+tersedia, yang terakhir membawa SMB.
+Saat ini setiap host menggambar petanya sendiri: proses pada host yang sama dihubungkan satu sama lain secara langsung, dan melakukan peering di tempat lain
+muncul sesuai alamatnya.</li>
+</ul>
+<blockquote>
+<p>[!TIPS]
+Lihat dokumentasi <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">Topologi Jaringan</a>.
+untuk pengaturan dan perangkat yang didukung, dan
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">Pemetaan Ketergantungan Aplikasi</a>
+untuk cakupan peta koneksi dan pada platform apa.</p>
+</blockquote>
+<h3>Pendengar Perangkap SNMP &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata sekarang dapat bertindak sebagai <strong>penerima perangkap SNMP</strong>. Yang baru
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP Trap Listener</a> menerima jebakan dari perangkat jaringan, menerjemahkan kodenya
+menggunakan profil, dan mengubahnya menjadi bagan dan entri log yang dapat dicari.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-trap-logs.png" alt="Perangkap SNMP diterjemahkan ke dalam bagan distribusi peristiwa dan pesan log yang dapat dibaca, dengan faset untuk nama perangkap, tingkat keparahan, vendor, dan IP sumber" />
+Alih-alih OID buram, jebakan muncul sebagai <code>IF-MIB::linkDown</code> dengan pesan <em>&quot;Tautan ke bawah pada antarmuka 30 aktif
+MikroTik-router&quot;</em> — dipetakan berdasarkan nama jebakan, dapat difilter, dan dapat dicari bersama log Anda yang lain.
+| Fitur | Detail |
+|:------------|:---------------------------------------------------------------------------|
+| <strong>800+ Profil Vendor</strong> | Definisi perangkap yang mencakup berbagai vendor peralatan jaringan |
+| <strong>Decoding Berbasis Profil</strong> | Perangkap dicocokkan dengan profil dan ditampilkan sebagai bagan dan bidang yang bermakna, bukan OID mentah |
+| <strong>Pengayaan</strong> | Sumber jebakan diperkaya dan dihapus duplikatnya |
+| <strong>Penerusan SIEM</strong> | Meneruskan jebakan yang didekodekan ke SIEM |
+| <strong>Konfigurasi UI</strong> | Konfigurasikan pendengar melalui UI Konfigurasi Dinamis |</p>
+<blockquote>
+<p>[!TIPS]
+Lihat <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">dokumentasi Perangkap SNMP</a> untuk konfigurasi pendengar, bidangnya
+referensi, pengayaan, dan penerusan SIEM.</p>
+</blockquote>
+<h3>Cakupan Perangkat SNMP yang Diperluas &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</h3>
+<p>Profil perangkat SNMP berkembang dari <strong>229 menjadi 273</strong> pada rilis ini, dan mesin profil memperoleh beberapa kemampuan.</p>
+<ul>
+<li><strong>Peningkatan vendor</strong>: Cisco Catalyst, Cisco Nexus, Fortinet FortiGate, Check Point, dan Netgear (penemuan topologi).</li>
+<li><strong>Pemantauan sesi BGP</strong> untuk perangkat jaringan.</li>
+<li><strong>Pemantauan lisensi perangkat jaringan</strong>, sehingga Anda dapat memperingatkan sebelum lisensi berakhir.</li>
+<li>Dukungan <strong>nama konteks SNMPv3</strong>.</li>
+<li><strong>Konfigurasi pemetaan terstruktur</strong> dan <strong>pemetaan nilai bitmask</strong>, sehingga bitfield status vendor menjadi status yang dapat dibaca.</li>
+<li><strong>Mode <code>ping_only</code></strong> untuk perangkat yang ingin Anda jangkau tanpa harus berjalan SNMP penuh.</li>
+<li>Koleksi yang lebih andal: <code>snmpEngineTime</code> sebagai sumber uptime utama, <code>MaxOIDs</code> default yang lebih rendah yaitu 20, diperbaiki
+coba lagi serialisasi, dan toleransi untuk nilai baris yang diketik opsional tidak valid.</li>
+</ul>
+<h3>Log: Penyerapan OpenTelemetry dan Mesin Log Terpadu &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</h3>
+<p>Netdata telah menyerap <strong>metrik</strong> OpenTelemetry melalui OTLP. v2.11.0 menambahkan <strong>log</strong>: Catatan log OTLP diterima,
+disimpan melalui jalur penyimpanan khusus, dan ditanyakan dari tab <strong>Log</strong> bersama jurnal systemd dan acara Windows
+log. Default retensi dan penyimpanan dapat dikonfigurasi, dan <code>otel-plugin</code> kini juga dibuat dan diaktifkan di <strong>macOS</strong>.
+Dalam prakteknya, Kolektor OpenTelemetry dapat meneruskan log ke Netdata dari <code>journald</code>, <code>filelog</code> dan <code>syslog</code>
+penerima, dan Anda dapat membentuknya saat masuk — mengonversi log menjadi metrik, atau menguraikan garis tidak terstruktur menjadi bidang
+Anda kemudian dapat memfilter.</p>
+<h4>Satu Mesin, Lima Jenis Sinyal</h4>
+<p>Perubahan yang lebih penting adalah perubahan yang ada di bawahnya. Mesin log berkardinalitas tinggi dari Netdata — jurnal
+file, ekstraksi faset, dan pemfilteran interaktif — menjadi substrat umum untuk segala sesuatu yang berbentuk log:
+| Sumber | Status di v2.11.0 |
+|:------------|:----------------------------------------------------------------|
+| <strong>jurnal systemd</strong> | Didirikan; rilis ini memperbaiki retensi memori setelah kueri dan validasi akses jurnal |
+| <strong>Acara Windows</strong> | Didirikan; perbaikan rendering baris dalam rilis ini |
+| <strong>Log OpenTelemetry</strong> | <strong>Baru</strong> — Penyerapan OTLP dengan penyimpanan dan jalur kuerinya sendiri |
+| <strong>Perangkap SNMP</strong> | <strong>Baru</strong> — jebakan yang didekodekan menjadi entri log yang dapat dicari, bukan hanya bagan |
+| <strong>Aliran jaringan</strong> | <strong>Baru</strong> — catatan aliran masuk ke jurnal empat tingkat dengan pencarian segi yang sama |
+Inilah sebabnya mengapa catatan NetFlow, jebakan <code>IF-MIB::linkDown</code> yang didekodekan, dan baris log aplikasi semuanya memfilter, mengelompokkan, dan mencari
+dengan cara yang sama. Hal ini juga berarti peningkatan pada mesin — pengindeksan, penghitungan retensi, perilaku memori — bermanfaat bagi semuanya
+lima sekaligus. Dasar untuk fungsi log virtual juga disertakan dalam rilis ini.</p>
+&lt;!-- Lima halaman dokumen/opentelemetry/ baru (penyerapan otlp, pengumpulan metrik, pengumpulan log, log ke metrik,
+     transformasi) digabungkan di #23321 pada 10-08-2026 dan masih berjumlah 404 di learn.netdata.cloud pada saat penulisan.
+     Tambahkan tautan di sini setelah Learn menyerapnya. --&gt;
+<h3>AWS CloudWatch Collector &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</h3>
+<p>Pantau properti AWS Anda dari Netdata dengan yang baru
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">Kolektor CloudWatch</a>. Bunyinya
+metrik platform dari CloudWatch API dengan <strong>penemuan sumber daya otomatis</strong>: arahkan ke akun Anda, dan ia akan menemukannya
+sumber daya Anda, mencocokkannya dengan profil bawaan, dan mulai mengumpulkan.
+Ini melengkapi kumpulan cloud utama — Netdata v2.10.0 menambahkan Azure Monitor, dan rilis ini menambahkan mitra AWS-nya.</p>
+<h4>Apa yang Anda Dapatkan</h4>
+<p>| Fitur | Detail |
+|:---------------------------------|:--------------------------------------------------------------------------------------------|
+| <strong>47 Profil Layanan Bawaan</strong> | 800+ metrik di seluruh komputasi, container, database, jaringan, penyimpanan, perpesanan, AI/ML, dan penagihan |
+| <strong>Penemuan Otomatis</strong> | Menemukan sumber daya dan mengaktifkan profil yang cocok tanpa konfigurasi per sumber daya |
+| <strong>Multi-Akun</strong> | Kumpulkan dari beberapa akun AWS dalam satu pekerjaan kolektor |
+| <strong>Pemfilteran Tag Sumber Daya</strong> | Penemuan cakupan berdasarkan tag sumber daya, dan secara opsional lampirkan tag sebagai label bagan |
+| <strong>Target Eksplisit</strong> | Deklarasikan target pasti, aturan pengumpulan, dan pilihan metrik tepat bila Anda tidak ingin penemuan |
+| <strong>Kebijakan Kueri</strong> | Kebijakan per aturan dan per pilihan mengontrol seberapa jarang metrik dikueri, sehingga menghemat biaya CloudWatch API |
+| <strong>Peringatan Bawaan</strong> | Peringatan kesehatan stok, termasuk kesehatan target penyeimbang beban dan kondisi klaster MSK |
+| <strong>Metrik Aktivitas Kolektor</strong> | Metrik yang mengetahui profil pada penggunaan API milik kolektor, sehingga Anda dapat melihat berapa biayanya |
+| <strong>Konfigurasi UI</strong> | Konfigurasi melalui Netdata Dynamic Configuration UI tanpa mengedit file |</p>
+<h4>Layanan yang Didukung</h4>
+<p>| Kategori | Layanan melalui Profil |
+|:---------|:--------------------------------------------------------------------------------------------|
+| <strong>Hitung</strong> | EC2, Penskalaan Otomatis, Lambda, Fungsi Langkah |
+| <strong>Wadah</strong> | ECS, EKS (termasuk bidang kendali) |
+| <strong>Database</strong> | RDS, DocumentDB, DynamoDB (termasuk per operasi), ElastiCache, Redshift, OpenSearch |
+| <strong>Jaringan</strong> | ALB (termasuk target dan kesehatan target), NLB, ELB, NAT Gateway, VPN Situs-ke-Situs, CloudFront, API Gateway |
+| <strong>Tautan Pribadi</strong> | Subnet titik akhir dan titik akhir, layanan dengan pengelompokan per-AZ, per-load-balancer, dan per-VPC-endpoint |
+| <strong>Penyimpanan</strong> | S3 (termasuk metrik permintaan), EBS (termasuk I/O yang terhenti), EFS |
+| <strong>Pesan</strong> | SQS, SNS, EventBridge, Kinesis, Firehose, MSK (termasuk per cluster) |
+| <strong>AI &amp; ML</strong> | Batuan Dasar |
+| <strong>Penagihan</strong> | Metrik biaya total, per layanan, per akun tertaut, dan per akun tertaut per layanan |</p>
+<blockquote>
+<p>[!TIPS]
+Untuk opsi pengaturan dan autentikasi, lihat
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">Dokumentasi kolektor CloudWatch</a>.
+Untuk menulis profil Anda sendiri, lihat
+<a href="https://learn.netdata.cloud/docs/collecting-metrics/aws-cloudwatch-profile-format">Format Profil AWS CloudWatch</a>.</p>
+</blockquote>
+<h3>Kolektor Baru &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</h3>
+<p>| Kolektor | Monitor |
+|:-----------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------|
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/cato-networks">Jaringan Cato</a> | Situs Cato SASE, terowongan dan lalu lintas |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/device-metrics/integrations/palo-alto-networks-pan-os">Palo Alto PAN-OS</a> | Kesehatan, sesi, dan throughput firewall PAN-OS |
+| Subsistem audit Linux | Audit peristiwa dari subsistem audit kernel Linux |
+| Direktori Aktif (windows.plugin) | Kesehatan dan replikasi pengontrol domain |
+| Protokol SMB (windows.plugin) | Server SMB dan aktivitas client |
+| Panggilan sistem FreeBSD | Aktivitas panggilan sistem di FreeBSD |
+| perangkat keras dan log macOS | Sensor dan kipas GPU, SMC dan IOHID, sumber daya, tekanan termal, kesehatan NVMe, dan log terpadu macOS — lihat <a href="#v2110-highlight-endpoints">Pemantauan Titik Akhir</a> di bawah |
+Yang juga baru dalam kerangka kolektor: <strong>Penemuan layanan HTTP</strong>, <strong>dukungan kolektor instans tunggal</strong>, keranjang histogram
+dirender sebagai <strong>peta panas rentang</strong>, <strong>agregasi rangkaian bagan</strong>, dan label bagan yang dapat diubah.</p>
+<h3>Pemantauan Titik Akhir: macOS, Windows, FreeBSD, dan Linux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</h3>
+<p>Beberapa kolektor di atas termasuk dalam dorongan yang lebih besar yang berjalan melalui seluruh siklus ini: membawa setiap titik akhir
+sistem operasi hingga kedalaman yang selalu dimiliki Netdata di Linux. Agen yang sama, resolusi per detik yang sama, sama
+perilaku konfigurasi nol — apakah titik akhir adalah server Linux, Mac di build farm, atau domain Windows
+pengontrol atau host FreeBSD.
+| Peron | Apa yang Terjadi dalam Siklus Ini |
+|:------------|:--------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>macOS</strong> | Perombakan asli: log terpadu, GPU, sensor dan kipas, daya dan baterai, tekanan termal, kesehatan NVMe, dan metrik per aplikasi — dirinci di bawah |
+| <strong>Jendela</strong> | Pemantauan protokol Direktori Aktif dan SMB, lapisan perflib yang dikerjakan ulang dengan metrik memori dan terjemahan jalur yang hilang, serta tabel koneksi dan protokol Windows di Network Viewer |
+| <strong>FreeBSD</strong> | Pemantauan panggilan sistem, dukungan peta koneksi di Network Viewer, dan perbaikan build dan kontra-akurasi |
+| <strong>Linux</strong> | Pemantauan subsistem audit Linux, pemantauan <code>nfds</code> (deskriptor file terbuka) per aplikasi, dan dasar untuk plugin eBPF Go baru |</p>
+<h4>macOS: Log Asli, Sensor, GPU, dan Kesehatan Perangkat Keras</h4>
+<p>macOS adalah bagian terbesar. Silikon Apple memasukkan Mac ke dalam build farm, armada CI, dan saluran render, tetapi macOS
+pemantauan tetap dangkal — untuk log dan telemetri perangkat keras Anda turun ke <code>log show</code> dan <code>powermetrics</code> secara manual dan
+baca sendiri hasilnya. Netdata sekarang mengumpulkannya secara asli, dengan grafik, peringatan, dan retensi yang sama seperti semuanya
+yang lain.
+| Daerah | Yang Kini Dikumpulkan Netdata |
+|:------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>Log Terpadu</strong> | Baca <strong>kerangka kerja OSLog</strong> Apple, bukan dengan menguraikan keluaran <code>log show</code>. Histogram tingkat keparahan, pemfilteran tersaring pada bidang level, proses, PID, pengirim, subsistem, kategori, rangkaian pesan, aktivitas dan plang, pencarian teks lengkap dan live tail — di tab <strong>Log</strong> yang sama dengan journald dan acara Windows |
+| <strong>GPU (Apple Silicon)</strong> | Pemanfaatan residensi aktif, frekuensi jam tertimbang waktu, residensi kondisi kinerja, penarikan daya, dan suhu cetakan |
+| <strong>Sensor dan Kipas</strong> | Suhu, tegangan, arus, daya, dan kecepatan kipas dari <strong>SMC</strong> dan <strong>IOHID</strong>, dirangkum per subsistem dengan detail opsional per sensor |
+| <strong>Tekanan Termal</strong> | Status nominal, sedang, berat, tidak aktif dan terjebak, tingkat termal per subsistem untuk CPU, GPU, dan I/O, serta pernyataan panas prosesor |
+| <strong>Daya dan Baterai</strong> | Pengisian daya, voltase, arus, jumlah siklus, dan suhu per baterai atau UPS — jumlah siklus berfungsi ganda sebagai indikator keausan pada armada laptop yang menua |
+| <strong>Kesehatan Penyimpanan</strong> | Kesehatan NVMe dibaca secara asli melalui <strong>IOKit</strong> — perkiraan daya tahan, cadangan yang tersedia, suhu gabungan, penghitungan daya dan siklus daya, pematian yang tidak aman, pembacaan dan penulisan data, dan kesalahan media — plus <code>smartctl</code> hingga <code>ndsudo</code> |
+| <strong>Metrik Per Aplikasi</strong> | CPU, memori, dan I/O disk, dikelompokkan seperti cara macOS sendiri mengelompokkan berbagai hal: app bundle, framework helper, daemon, ekstensi driver, dan binari pihak ketiga |
+| <strong>Jaringan</strong> | Koneksi langsung dengan proses yang dimilikinya, statistik TCP dan UDP, dan tampilan topologi proses-ke-titik akhir, pada backend Darwin <code>libproc</code> |
+Juga di macOS dalam rilis ini: <strong>otel-plugin kini dibuat dan diaktifkan</strong>, sehingga Mac dapat menyerap metrik OpenTelemetry
+dan mencatat seperti host lainnya; <code>apps.plugin</code> memperoleh <strong>pengelompokan proses kardinalitas terbatas</strong> untuk mesin dengan beban berat
+proses churn; Penskalaan persen <code>disk.util</code> telah diperbaiki; dan <code>nd-run</code> <code>setenv</code> SIGSEGV dan buffer tumpukan <code>mach_smi</code>
+overflow keduanya diperbaiki.
+Karena pekerjaan ini di-backport ke <strong>2.10.4</strong>, banyak pengguna macOS yang sudah memilikinya.</p>
+<blockquote>
+<p>[!TIPS]
+<a href="https://www.netdata.cloud/blog/macos-monitoring/">Pemantauan macOS asli: Log, Sensor, GPU &amp; Kesehatan Perangkat Keras</a>
+menelusuri seluruh perombakan macOS, bagan demi bagan, dengan alasan di balik setiap metrik.</p>
+</blockquote>
+<h4>jendela</h4>
+<ul>
+<li><strong>Pemantauan Direktori Aktif</strong> di <code>windows.plugin</code> — kesehatan dan replikasi pengontrol domain.</li>
+<li><strong>Pemantauan protokol SMB</strong> — Server SMB dan aktivitas client.</li>
+<li><strong>Perflib dikerjakan ulang</strong>, dengan metrik memori yang hilang dan terjemahan jalur ditambahkan.</li>
+<li><strong>Network Viewer di Windows</strong> — tabel Koneksi Jaringan dan Protokol Jaringan, yang terakhir membawa data SMB.</li>
+<li>Dibawa dari baris patch 2.10.x: perbaikan penginstal MSI, deteksi perangkat keras Windows, dan baris peristiwa Windows
+rendering.</li>
+</ul>
+<h4>GratisBSD</h4>
+<ul>
+<li><strong>Pemantauan panggilan sistem</strong>, disumbangkan oleh <a href="https://github.com/DavidMarec">@DavidMarec</a>.</li>
+<li><strong>Dukungan Penampil Jaringan</strong>, sehingga host FreeBSD menggambar peta koneksi dari proses dan titik akhir mereka, seperti yang dilakukan macOS.</li>
+<li>Kompilasi agen di FreeBSD diperbaiki, ditambah ketidakcocokan ukuran counter dan <code>freebsd_ipfw</code> off-by-one.
+####Linux</li>
+<li><strong>Pemantauan subsistem audit Linux</strong> melalui <code>debugfs.plugin</code> — peristiwa audit dari subsistem audit kernel.</li>
+<li><strong>Pemantauan <code>nfds</code></strong> di <code>apps.plugin</code>, untuk deskriptor file terbuka per aplikasi, disumbangkan oleh
+<a href="https://github.com/arch-yunus">@arch-yunus</a>.</li>
+<li>Dasar untuk <strong>plugin eBPF Go baru</strong> (<code>ebpfgo.plugin</code>), dan transportasi cgroups–eBPF dipindahkan dari memori bersama ke
+netipc IPC.</li>
+<li>Kolektor Go <code>sensors</code> telah dihapus; Sensor perangkat keras Linux telah dikumpulkan oleh modul C libsensors di
+<code>debugfs.plugin</code> sejak v2.2.0, jadi tidak ada perubahan bagi pengguna.
+Lintas platform: fungsi <code>sensors</code> lintas OS bersama dan konteks histogram suhu umum, sehingga perangkat keras
+pembacaan sensor terlihat dan menanyakan dengan cara yang sama terlepas dari platform mana yang melaporkannya.</li>
+</ul>
+<h3>Perombakan Kolektor Prometheus &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</h3>
+<p>Kolektor Prometheus dibangun kembali pada kerangka kolektor V2 dan mendapatkan bagian yang terus diminta pengguna:</p>
+<ul>
+<li><strong>Melabel ulang mesin</strong>, pada tingkat pekerjaan dan tingkat profil. Opsi <code>label_prefix</code> yang lama tidak lagi mendukungnya.</li>
+<li><strong>Profil aplikasi</strong> (<code>promprofiles</code>) yang mendeteksi eksportir dan memberikan metriknya konteks diagram yang tepat, bukan
+satu tumpukan grafik yang tidak dapat dibedakan.</li>
+<li><strong>Jenis pelabelan ulang dan penggantian milik profil</strong>, sehingga profil memiliki aturan pelabelan ulangnya sendiri dan memutuskan bagaimana metriknya
+tidak mencakup dipetakan — tidak diperlukan konfigurasi per pekerjaan untuk mendapatkan hasil yang dikurasi.</li>
+<li><strong>Pemilih autogen profil</strong> untuk menghasilkan konteks bagan dari profil.</li>
+<li><strong>Pengurai aliran satu jalur</strong>, menggantikan penguraian scrape multi-lintasan sebelumnya.</li>
+</ul>
+<blockquote>
+<p>[!TIPS]
+Lihat <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format">Format Profil Prometheus</a> untuk
+menulis profil Anda sendiri, dan <a href="https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling">Prometheus Metric Relabeling</a>
+untuk aturan pelabelan ulang.</p>
+</blockquote>
+<h3>Mesin Kueri dan API &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</h3>
+<ul>
+<li><strong>Parameter <code>limit</code></strong> pada kueri data, untuk kueri dimensi N teratas yang efisien.</li>
+<li><strong>Pengelompokan waktu <code>latest</code> baru</strong>, dengan jalur cepat cache kolektor sehingga kueri &quot;apa yang terjadi saat ini&quot; tidak menyentuh
+mesin basis data.</li>
+<li><strong>Pembatasan kardinalitas deterministik</strong>: <code>cardinality_limit</code> tidak lagi mogok, hanya membatasi kumpulan data hasil secara default,
+memutuskan hubungan secara deterministik, dan melaporkan hasil parsial pada lipatan yang beragam. Potongan lipatan terlihat di <code>jsonwrap</code> v2.</li>
+<li><strong>Kebenaran pengelompokan berdasarkan</strong>: perbaikan pada pengelompokan persentase pada tingkat pengelompokan kedua dengan filter dimensi, untuk
+<code>view.dimensions.sts.avg</code> di seluruh agregasi <code>sum</code>/<code>min</code>/<code>max</code>/<code>extremes</code>/<code>percentage</code>, dan tingkat anomali per baris dengan
+penjaga penyebut nol.</li>
+<li><strong>Anotasi PARTIAL yang akurat</strong>: anotasi PARTIAL yang salah pada data lengkap telah diperbaiki, metadata pemangkasan sebagian mentah telah diperbaiki
+diekspos, dan titik penyimpanan pra-jendela dikecualikan dari kumpulan kueri tingkat pertama.</li>
+<li><strong>Pemilihan tingkat yang benar</strong> untuk jendela sub-resolusi.</li>
+<li><strong><code>csvjsonarray</code></strong> kini selalu mengeluarkan stempel waktu numerik dan JSON yang valid saat <code>label-quotes</code> dilewati.</li>
+</ul>
+<h3>Netdata Cloud: Pemecahan Masalah AI dan MCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</h3>
+<blockquote>
+<p>[!CATATAN]
+Netdata Cloud dikirimkan secara terus-menerus, bukan berdasarkan irama rilis Agen. Bagian Cloud di bawah mencakup semuanya
+yang dikirimkan antara v2.10.0 (8 April 2026) dan rilis ini. Jika Anda menggunakan Netdata Cloud, Anda sudah memiliki semuanya —
+tidak ada apa pun di sini yang memerlukan peningkatan. Item bertanda <strong>Beta</strong> tersedia untuk semua orang; label mencerminkan betapa barunya mereka,
+dan berarti antarmuka dan cakupannya akan terus berubah selama beberapa rilis berikutnya.
+<strong>Kemampuan MCP client — Beta.</strong> Peringatan memberi tahu Anda <em>apa</em> yang berubah. Ini jarang memberi tahu Anda <em>mengapa</em> — biasanya jawaban seperti itu
+ada dalam permintaan penarikan yang dikirimkan beberapa menit sebelumnya, atau insiden sudah terbuka di PagerDuty. Dengan
+<a href="https://learn.netdata.cloud/docs/netdata-ai/mcp/mcp-connections">Koneksi MCP</a>, Netdata Cloud bertindak sebagai <strong>MCP
+client</strong> dan membaca sistem tersebut secara langsung saat menyelidiki.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/mcp-connections.png" alt="Pengaturan Koneksi MCP, menawarkan GitHub, PagerDuty, Atlassian Cloud, dan integrasi server MCP khusus" />
+Perhatikan bahwa ini adalah kebalikan dari integrasi yang mungkin sudah Anda gunakan. Menghubungkan Claude atau Cursor <strong>ke</strong> MCP Netdata sendiri
+server telah dimungkinkan untuk sementara waktu; di sini, <strong>Netdata menghubungi server Anda</strong>.
+| Kemampuan | Detail |
+|:-------------------------------|:--------------------------------------------------------------------------------------------------------------|
+| <strong>Integrasi Standar</strong> | GitHub, PagerDuty, dan Atlassian Cloud untuk Jira, Confluence, dan Bitbucket — terhubung melalui OAuth, tidak ada token untuk ditempel |
+| <strong>Server MCP Khusus</strong> | Arahkan ke titik akhir HTTPS MCP mana pun, dengan kredensial terenkripsi, pengujian koneksi, pemeriksaan kesehatan, dan pemilihan alat |
+| <strong>Hanya-Baca, Diberlakukan</strong> | Netdata hanya mengaktifkan alat read-only. Alat yang membuat, mengubah, atau menghapus ditemukan tetapi <strong>tidak dapat</strong> diaktifkan dari UI |
+| <strong>Digunakan oleh Laporan dan Obrolan</strong> | Alat yang terhubung tersedia untuk Netdata AI dalam percakapan AI dan laporan yang dihasilkan |
+| <strong>Berpagar Admin</strong> | Dikonfigurasi per Ruang pada <strong>Pengaturan → AI → Koneksi MCP</strong>, dengan izin khusus admin |
+| <strong>Di Tempat</strong> | Fitur AI dan Insights kini diaktifkan pada instalasi lokal yang telah dikonfigurasi |
+Mengapa hal ini penting: penyelidikan yang biasanya berhenti pada <em>&quot;Saturasi CPU dimulai pada 14:02&quot;</em> kini dapat dilanjutkan ke <em>&quot;…yang mana
+bertepatan dengan penerapan PR GitHub ini, dan sudah ada insiden PagerDuty yang terbuka untuk itu.&quot;</em>
+[!PENTING]
+Koneksi MCP memerlukan akses <strong>paket berbayar</strong> dan <strong>Admin ruang</strong> Netdata Cloud untuk mengonfigurasinya.
+Bersamaan dengan MCP, <strong>perkiraan kapasitas ditulis ulang</strong> untuk menjalankan beberapa algoritme perkiraan dan memilih secara otomatis
+model yang berperforma terbaik per metrik, dibandingkan menerapkan satu model di semua tempat. Perintah investigasi bertambah menjadi 10.000
+karakter, dan laporan memperoleh alat perkiraan khusus.</p>
+</blockquote>
+<h3>Netdata Cloud: Peringatan dan Pemberitahuan &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>Aturan pembungkaman</strong> menerima serangkaian perubahan terbesar:</p>
+<ul>
+<li><strong>Penjadwalan berlabuh zona waktu.</strong> Aturan kini terikat pada zona waktu, sehingga periode pemeliharaan berulang berfungsi dengan benar
+melintasi transisi DST dan jendela multi-hari tidak lagi melayang.</li>
+<li><strong>Opsi notifikasi, bukan tingkat keparahan</strong>, memberikan kontrol yang lebih baik terhadap apa yang disembunyikan oleh aturan.</li>
+<li><strong>Penghapusan otomatis saat habis masa berlakunya</strong>, sehingga keheningan sementara tidak terakumulasi, dengan entri &quot;aturan kedaluwarsa&quot; dalam aktivitas
+memberi makan.</li>
+<li><strong>Penulis aturan dicatat</strong> dan ditampilkan, sehingga Anda dapat mengetahui siapa yang membungkam apa.</li>
+<li><strong>Pemilihan node berdasarkan ruangan</strong> dan multi-pilih, alih-alih memilih node satu per satu.
+<strong>Pemberitahuan</strong> sekarang membawa <strong>label host</strong> — di seluruh email, Slack, Mattermost, Rocket.Chat, dan mobile push (hingga 100
+label per email). Peringatan datang sudah membawa lingkungan, wilayah, cluster, atau tim tempat node tersebut berada,
+jadi perutean dan triase tidak lagi memerlukan pencarian. Notifikasi push Slack dan Mattermost juga menampilkan pratinjau pesan.
+<strong>Peringatan yang salah dikonfigurasi</strong> tidak lagi senyap. Administrator ruang diberi tahu ketika peringatan salah dikonfigurasi — misalnya
+contoh lansiran macet dalam keadaan terangkat — dengan tautan langsung ke tab khusus yang mencantumkannya.</li>
+</ul>
+&lt;!-- Dokumen Email Grup digabungkan menjadi #23439 pada 12:08 tanggal 11-08-2026 dan Learn belum menyerapnya pada saat penulisan.
+     Setelah aktif, tautkan nama di bawah ini ke:
+     https://learn.netdata.cloud/docs/alerts-&amp;-notifications/notifications/centralized-cloud-notifications/group-email
+     (pola jalur dikonfirmasi terhadap halaman saudara yang diterbitkan; hanya halaman ini yang masih 404). --&gt;
+<p>Integrasi pemberitahuan <strong>Email Grup</strong> yang baru mengirimkan peringatan ke seluruh ruang ke alamat grup atau milis bersama,
+<strong>secara terpisah dari pengaturan pemberitahuan email pribadi masing-masing anggota</strong> — jadi alias panggilan atau daftar distribusi tim
+menerima peringatan tanpa
+setiap anggota harus mengkonfigurasinya sendiri. Konfigurasikan per Kamar dan per jenis notifikasi di bawah <strong>Pengaturan ruang →
+Peringatan &amp; Pemberitahuan</strong>. Alamat diverifikasi dengan token dari email percobaan, yang berarti Anda memerlukan akses ke sana
+kotak surat; integrasi memerlukan paket berbayar dan akses admin Space.
+<strong>Evaluasi peringatan</strong> — menguji definisi peringatan terhadap data historis sebelum menerapkannya, yang diperkenalkan di v2.10.0 —
+kini mengevaluasi <strong>beberapa definisi dalam satu permintaan</strong>, sehingga menyetel serangkaian peringatan terkait tidak lagi berarti satu
+masing-masing pulang pergi. Ekspresi <code>AND</code>/<code>OR</code>/<code>NOT</code> Netdata diterjemahkan dengan benar, dan kesalahan rentang waktu menjadi lebih jelas. Itu
+Tampilan peringatan juga memperoleh filter status dan kartu peringatan yang dapat dikonfigurasi.
+Terakhir, <strong>aplikasi seluler Netdata kini tersedia untuk semua orang dengan paket gratis</strong>. Sebelumnya dibatasi untuk berbayar
+rencana.</p>
+<h3>Netdata Cloud: Manajemen dan Skala Armada &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</h3>
+<p>Tampilan node Cloud dibangun kembali untuk mencapai node yang tepat dengan cepat di infrastruktur yang sangat besar.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/fleet-management.png" alt="Tampilan Manajemen Armada menampilkan 23.495 server sebagai segi enam status, dikelompokkan berdasarkan status armada dengan kartu per lokasi" /></p>
+<ul>
+<li><strong>Tampilan Manajemen Armada Node</strong>, dengan node dirender sebagai <strong>segi enam grup</strong> yang mencerminkan status dan tautan lurus
+melalui peringatan yang relevan atau tab Node.</li>
+<li><strong>Halaman beranda yang dibangun kembali</strong>, termasuk kartu peta geografis untuk armada yang didistribusikan.</li>
+<li><strong>Kelompokkan node berdasarkan status peringatan</strong>, selain dimensi pengelompokan yang ada.</li>
+<li><strong>Tab ikhtisar SNMP</strong>, menampilkan perangkat SNMP — termasuk pengelompokan per antarmuka pada satu node.</li>
+<li><strong>Taksonomi metrik terus sejalan dengan Agen</strong>, sehingga kolektor baru rilis ini dapat dijelajahi di Cloud sejak hari pertama —
+AWS CloudWatch, log transaksi MSSQL, dan klaster vSphere, penyimpanan data, dan kumpulan sumber daya semuanya memiliki entri taksonomi.
+Dalam skala besar: <strong>Tampilan Node dan Peringatan dibangun kembali agar tetap lancar di ruangan dengan 50.000 node</strong>, didukung oleh sejumlah besar
+perombakan jalur kueri dalam layanan grafik — perutean per node dan per konteks, mencakup indeks, memori dioptimalkan
+agregasi, dan pushdown top-N dengan top-k terdistribusi di seluruh agen. Ruang besar memuat dan berinteraksi lebih cepat.
+Pada administrasi: Setelan ruang mendapatkan tab khusus <strong>Undangan pengguna</strong>, <strong>penyediaan SCIM</strong> telah diperbaiki
+cocok dengan RFC (pencocokan peka huruf besar-kecil untuk filter dan pengurutan, jalur PATCH <code>emails[...].value</code> yang difilter, dan tidak aktif
+akun yang disertakan dalam penelusuran pengguna), dan <strong>UI Konfigurasi Dinamis kini menyembunyikan kata sandi</strong> saat mengonfigurasi kolektor
+dari Awan.</li>
+</ul>
+<h3>Netdata Cloud: Dasbor dan Bagan &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</h3>
+<p><strong>Dasbor Baru — Beta.</strong> Pengalaman dasbor khusus telah dibangun kembali: pustaka kartu yang jauh lebih besar dan siap pakai
+tata letak untuk memulai, dan alat untuk mengelola dasbor dalam skala besar.
+| Tambahan | Apa Fungsinya |
+|:-------------------------|:---------------------------------------------------------------------------------------------------|
+| <strong>Kartu Timeline Negara Bagian</strong> | Menjadikan konteks tunggal apa pun sebagai garis waktu negara bagian — baik untuk naik/turun, kesehatan, dan status dari waktu ke waktu |
+| <strong>Bagan peta panas</strong> | Render peta panas dengan caching, dipasangkan dengan peta panas rentang histogram baru Agen |
+| <strong>Kartu penghitungan peringatan</strong> | Kartu stat yang bersumber dari jumlah peringatan langsung |
+| <strong>Perincian node dan kartu inventaris</strong> | Komposisi dan inventaris armada sebagai komponen dashboard kelas satu |
+| <strong>Kartu peta armada</strong> | Distribusi geografis, dengan kontrol yang dapat dikonfigurasi dan ambang batas pengukur yang tetap |
+| <strong>Daftar Putar</strong> | Putar melalui serangkaian dasbor secara otomatis — untuk tampilan dinding dan layar NOC |
+| <strong>Impor dan ekspor</strong> | Pindahkan dasbor antar ruang, atau simpan di kontrol versi |
+| <strong>Templat dan tata letak</strong> | Mulai dari tata letak yang sudah jadi — Infrastruktur, Kontainer, Jaringan, Aplikasi, Operasi, atau Node — alih-alih kanvas kosong |
+Dua agregasi baru muncul di sisi kueri: <strong>agregasi persentase grup</strong>, yang menampilkan setiap dimensi sebagai dimensinya
+bagian grup, bukan nilai absolut, dan <strong><code>latest</code> agregasi waktu</strong>, mitra Cloud untuk
+Pengelompokan waktu <code>latest</code> baru dari agen. Akurasi live-tail telah diperbaiki sehingga grafik live tidak lagi kosong atau ditampilkan sebagian
+jendela ekor, dan ambang batas di mana dimensi diciutkan menjadi <code>OTHERS</code> dinaikkan sepuluh kali lipat, sehingga grafik berkardinalitas tinggi
+terus tampilkan nama dimensi sebenarnya lebih lama lagi.</p>
+<h3>Penguatan Keamanan &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</h3>
+<p>| Ubah | Dampak |
+|:--------------------------------------------------------------------------------|:------------------------------------------------------------------------------|
+| <strong>MCP ACL khusus dengan penerapan token pembawa</strong> | Titik akhir MCP tidak lagi dapat dijangkau tanpa token |
+| <strong>Metadata MCP anonim terbatas</strong> | Penelepon yang logout akan melihat tampilan metadata yang berkurang |
+| <strong>Penjaga bom dekompresi WebSocket (CWE-409)</strong> | Bingkai terkompresi yang berbahaya tidak dapat lagi menghabiskan memori |
+| <strong>Pemeriksaan eskalasi hak istimewa <code>ndsudo</code></strong> | Upaya eskalasi melalui <code>ndsudo</code> ditolak |
+| <strong>Validasi <code>NETDATA_HOST_PREFIX</code></strong> | Divalidasi dalam <code>local_listeners</code>, dan format diperiksa untuk mencegah injeksi <code>%</code> ke string printf |
+| <strong><code>/api/v3/settings</code> di belakang <code>HTTP_ACL_DASHBOARD</code></strong> | Daftar koneksi yang diizinkan diberlakukan; permintaan perubahan status anonim diblokir |
+| <strong>gRPC ditingkatkan untuk CVE-2026-33186</strong> | Menghapus kerentanan yang diketahui dari pohon ketergantungan Go |
+| <strong>Sanitasi argumen <code>kickstart.sh</code></strong> | Argumen pemasang yang dapat mencapai konteks istimewa akan divalidasi atau dibersihkan; mengklaim konfigurasi tidak lagi ditulis dari input pengguna sebagai root, dan menggunakan file sementara yang aman |
+| <strong>Rangkaian perluasan keamanan CodeQL</strong> | Cakupan analisis statis yang lebih luas di CI |</p>
+<h3>Berakhirnya Dukungan Penuh untuk RHEL 7.x, CentOS 7.x, dan Amazon Linux 2 &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt;</h3>
+<p>Seri rilis 2.11.x akan menjadi rilis stabil terakhir dari Agen Netdata yang menyediakan paket RPM bawaan untuk
+Red Hat Enterprise Linux 7.x, CentOS 7.x, Amazon Linux 2, dan platform lain yang kompatibel. Secara resmi, sesuai platform kami yang biasa
+kebijakan dukungan, dukungan kami untuk RHEL 7.x dan CentOS 7.x seharusnya sudah berakhir lebih dari dua tahun yang lalu ketika Red Hat mengakhiri
+Dukungan Pemeliharaan 2 fase dukungan untuk platform. Kami memilih pada saat itu untuk melanjutkan dukungan kami sampai batas tertentu
+memiliki sejumlah besar pelanggan yang masih menggunakan platform tersebut dan tidak memiliki cara yang baik bagi mereka untuk beralih ke platform lain
+jenis instalasi. Namun saat ini, kami memiliki dukungan yang layak untuk mengganti jenis instalasi, persentasenya jauh lebih rendah
+pengguna yang menggunakan platform tersebut, dan kami mulai mengalami masalah teknis karena dukungan berkelanjutan untuk platform tersebut
+sekarang berusia lebih dari satu dekade. Mengingat faktor-faktor ini dan akhir masa pakai Amazon Linux 2 (yang menyebabkan hal serupa
+masalah teknis) awal tahun ini, kami akhirnya memutuskan untuk mengakhiri dukungan penuh untuk platform ini.
+Paket RPM asli untuk platform ini tidak akan dipublikasikan untuk rilis stabil yang dimulai dengan versi 2.12.0 dari Netdata
+Agen, dan diperkirakan akan berhenti dipublikasikan dalam versi malam hari dalam beberapa minggu ke depan setelah rilis
+versi 2.11.0. Paket yang ada akan terus tersedia di masa mendatang, namun pada akhirnya akan dihapus
+baik. Penginstalan baru akan secara otomatis beralih menggunakan build statis pada saat yang sama ketika kami berhenti memublikasikan RPM asli
+paket untuk bangunan malam. Pengguna dengan instalasi yang sudah ada dianjurkan untuk mengalihkan sistem tersebut ke versi statis juga,
+petunjuk tentang cara melakukannya dapat ditemukan
+<a href="https://learn.netdata.cloud/docs/netdata-agent/installation/linux/switch-install-types-and-release-channels">di sini</a>.
+Pembuatan lokal untuk platform ini harus terus berfungsi setidaknya hingga rilis versi 2.12.0, tetapi setelah itu kami
+akan mulai menghapus kode dukungan khusus platform untuk build di RHEL 7.x, CentOS 7.x, dan Amazon Linux 2.
+Hal ini tidak memengaruhi pengguna yang menggunakan versi terbaru Red Hat Enterprise Linux, CentOS, Amazon Linux, atau platform setara.
+Hal ini tidak memengaruhi pengguna yang menggunakan build statis atau image Docker kami di platform ini. Itu akan terus berhasil
+apa adanya tanpa perlu campur tangan pengguna, dan build statis kami adalah pendekatan yang direkomendasikan untuk menggunakan Netdata pada hal ini
+platform ke depan.</p>
+<h2>Ucapan Terima Kasih &lt;a id=&quot;v2110-acknowledgments&quot;&gt;&lt;/a&gt;</h2>
+<p>Kami ingin mengucapkan terima kasih kepada kontributor kami yang berdedikasi dan berbakat yang membentuk komunitas luar biasa ini. Waktu dan keahlian
+bahwa Anda menjadi sukarelawan sangat penting bagi kesuksesan kami.</p>
+<ul>
+<li><a href="https://github.com/jmestwa-coder">@jmestwa-coder</a> untuk membatasi offset header jurnal v2 sebelum CRC membaca dan menghindari
+pembacaan di luar batas di <code>url_percent_escape_decode</code>.</li>
+<li><a href="https://github.com/DavidMarec">@DavidMarec</a> untuk menambahkan pemantauan panggilan sistem FreeBSD dan memperbaiki penghitung plugin FreeBSD
+ketidakcocokan ukuran.</li>
+<li><a href="https://github.com/Kelpy2004">@Kelpy2004</a> untuk memperbaiki pencarian kesehatan <code>sum</code> pada dimensi tambahan dan
+Penguraian nama <code>/proc/interrupts</code>.</li>
+<li><a href="https://github.com/artem">@artem</a> untuk memperbaiki stack buffer overflow di kolektor macOS <code>mach_smi</code>.</li>
+<li><a href="https://github.com/arch-yunus">@arch-yunus</a> untuk menambahkan pemantauan <code>nfds</code> dan memperbaiki bug deskriptor file di
+<code>apps.plugin</code>.</li>
+<li><a href="https://github.com/AJCxZ0">@AJCxZ0</a> untuk membungkam output <code>curl</code> di <code>netdata-updater.sh</code>.</li>
+<li><a href="https://github.com/lavr">@lavr</a> untuk mengizinkan <code>pg_ls_dir</code> mengeksekusi hak istimewa untuk file slot replikasi di PostgreSQL
+kolektor.</li>
+<li><a href="https://github.com/wangtsingx">@wangtsingx</a> untuk memperbaiki pesan kesalahan yang menyesatkan pada kegagalan dekode PEM di <code>x509check</code>.</li>
+<li><a href="https://github.com/Hashim1999164">@Hashim1999164</a> untuk memperbaiki kesalahan ketik ketergantungan <code>python.d</code> DEB dan duplikat <code>ndsudo</code>
+masuk.</li>
+<li><a href="https://github.com/Func86">@Func86</a> untuk mengurangi ukuran gambar Docker dengan mengatur bit izin pada tahap pembuat.</li>
+<li><a href="https://github.com/kkzhsh">@kkzhsh</a> untuk memperbaiki kesalahan kompilasi <code>NetdataYAML.cmake</code>.</li>
+<li><a href="https://github.com/Zhao73">@Zhao73</a> untuk memperbaiki kesalahan ketik dokumentasi.</li>
+<li>Keamanan OrbisaI untuk melaporkan dan meningkatkan gRPC ke alamat CVE-2026-33186.
+&lt;!-- Login penulis komit adalah orbisai0security; akun itu dan PR #22587 keduanya hilang dari GitHub (404), jadi ini     kredit sengaja dibatalkan tautannya. --&gt;</li>
+</ul>
+&lt;!-- Kontributor komunitas ditentukan secara resmi, bukan ditebak: setiap PR yang digabungkan dalam rentang tersebut dicantumkan melalui
+     GitHub mencari API, login penulisnya terselesaikan, dan setiap login diuji terhadap `orgs/netdata/members/&lt;login&gt;`. data bersih
+     oleh karena itu anggota org dikecualikan dari daftar ini (stelfrag, ilyam8, ktsaou, thiagoftsm, vkalintiris, Ferroin,
+     Ancairon, Shyamvalsan, kanelatechnical, juacker, car12o, netdatabot). @Copilot menulis 6 PR tetapi merupakan pengkodean AI
+     agen, sehingga dikreditkan secara inline di Kontribusi saja, sesuai dengan cara v2.10.0 menanganinya. --&gt;
+<h2>Kontribusi &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</h2>
+<h3>Kolektor &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</h3>
+&lt;detail terbuka&gt;
+&lt;summary&gt;&lt;b&gt;Kolektor dan Plugin Baru&lt;/b&gt;&lt;/summary&gt;
+- Menambahkan plugin analisis aliran NetFlow/IPFIX/sFlow dengan jurnal lokal empat tingkat, akuntansi Cisco ASA NSEL, pengayaan dari rentang IP penyedia cloud dan data BGP/RIPE RIS, pencarian tersaring, dan bagan akuntansi (netflow.plugin). ([#22111](https://github.com/netdata/netdata/pull/22111), [#23201](https://github.com/netdata/netdata/pull/23201), [#22665](https://github.com/netdata/netdata/pull/22665), [#22703](https://github.com/netdata/netdata/pull/22703), [#22719](https://github.com/netdata/netdata/pull/22719), [#22925](https://github.com/netdata/netdata/pull/22925), [#23241](https://github.com/netdata/netdata/pull/23241), [#23246](https://github.com/netdata/netdata/pull/23246), [#23313](https://github.com/netdata/netdata/pull/23313), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan kolektor AWS CloudWatch dengan 47 profil layanan, penemuan sumber daya otomatis, dukungan multi-akun, pemfilteran dan label tag sumber daya, target eksplisit dan aturan pengumpulan, pemilihan metrik yang tepat, kebijakan kueri per aturan dan per pilihan, metrik keikutsertaan deklaratif, peringatan kesehatan stok, dan metrik aktivitas kolektor (go.d/cloudwatch). ([#22874](https://github.com/netdata/netdata/pull/22874), [#22944](https://github.com/netdata/netdata/pull/22944), [#22948](https://github.com/netdata/netdata/pull/22948), [#22949](https://github.com/netdata/netdata/pull/22949), [#23004](https://github.com/netdata/netdata/pull/23004), [#23011](https://github.com/netdata/netdata/pull/23011), [#23024](https://github.com/netdata/netdata/pull/23024), [#23028](https://github.com/netdata/netdata/pull/23028), [#23031](https://github.com/netdata/netdata/pull/23031), [#23086](https://github.com/netdata/netdata/pull/23086), [#23090](https://github.com/netdata/netdata/pull/23090), [#23092](https://github.com/netdata/netdata/pull/23092), [#23094](https://github.com/netdata/netdata/pull/23094), [#23110](https://github.com/netdata/netdata/pull/23110), [#23113](https://github.com/netdata/netdata/pull/23113), [#23119](https://github.com/netdata/netdata/pull/23119), [#23122](https://github.com/netdata/netdata/pull/23122), [#23123](https://github.com/netdata/netdata/pull/23123), [#23125](https://github.com/netdata/netdata/pull/23125), [#23338](https://github.com/netdata/netdata/pull/23338), [#23340](https://github.com/netdata/netdata/pull/23340), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan mesin dan kolektor topologi SNMP L2/L3, menemukan kedekatan Layer 2 dari LLDP/FDB/STP, segmen dan kedekatan subnet L3, serta tautan kedekatan OSPF dan BGP, dengan pencarian vendor MAC OUI dan pengayaan DNS terbalik (go.d/snmp_topology). ([#22109](https://github.com/netdata/netdata/pull/22109), [#22215](https://github.com/netdata/netdata/pull/22215), [#22780](https://github.com/netdata/netdata/pull/22780), [#22783](https://github.com/netdata/netdata/pull/22783), [#22790](https://github.com/netdata/netdata/pull/22790), [#22822](https://github.com/netdata/netdata/pull/22822), [#22988](https://github.com/netdata/netdata/pull/22988), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan pendengar jebakan SNMP dengan penyerapan jebakan berbasis profil, 800+ profil jebakan vendor, pengayaan, penerusan SIEM, dan dukungan konfigurasi dinamis (go.d/snmp_traps). ([#22652](https://github.com/netdata/netdata/pull/22652), [#22693](https://github.com/netdata/netdata/pull/22693), [#22702](https://github.com/netdata/netdata/pull/22702), [#22849](https://github.com/netdata/netdata/pull/22849), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan fungsi penampil jaringan dan topologi streaming dengan kontrak muatan topologi v1 yang terdokumentasi, pengelompokan kontainer dalam topologi koneksi, dan bidang peran pada jenis aktor presentasi (topologi). ([#22110](https://github.com/netdata/netdata/pull/22110), [#22217](https://github.com/netdata/netdata/pull/22217), [#22496](https://github.com/netdata/netdata/pull/22496), [#22601](https://github.com/netdata/netdata/pull/22601), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan kolektor Cato Networks untuk situs SASE, terowongan dan pemantauan lalu lintas (go.d/cato_networks). ([#22373](https://github.com/netdata/netdata/pull/22373), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan kolektor Palo Alto PAN-OS (go.d/panos). ([#22389](https://github.com/netdata/netdata/pull/22389), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan pemantauan subsistem audit Linux (debugfs.plugin). ([#22077](https://github.com/netdata/netdata/pull/22077), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan pemantauan Direktori Aktif ke plugin Windows (windows.plugin). ([#22093](https://github.com/netdata/netdata/pull/22093), [@thiagoftsm](https://github.com/thiagoftsm))
+- Menambahkan pemantauan protokol SMB ke plugin Windows (windows.plugin). ([#22236](https://github.com/netdata/netdata/pull/22236), [@thiagoftsm](https://github.com/thiagoftsm))
+- Menambahkan pemantauan panggilan sistem pada FreeBSD (freebsd.plugin). ([#23082](https://github.com/netdata/netdata/pull/23082), [@DavidMarec](https://github.com/DavidMarec))
+- Menambahkan sensor perangkat keras macOS dan pengumpul log: daya GPU, jam dan suhu, sensor dan kipas SMC dan IOHID, sumber daya dan tekanan termal, NVMe SMART, dan log macOS, dengan fallback `powermetrics` melalui `ndsudo`, fungsi `sensors` lintas OS, konteks histogram suhu bersama, dan pengelompokan proses kardinalitas terbatas untuk `apps.plugin` pada host dengan churn proses tinggi (macos.plugin, macos-logs.plugin). Di-backport ke 2.10.4. ([#22475](https://github.com/netdata/netdata/pull/22475), [#23085](https://github.com/netdata/netdata/pull/23085), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan dasar plugin eBPF Go baru (ebpfgo.plugin). ([#22469](https://github.com/netdata/netdata/pull/22469), [@thiagoftsm](https://github.com/thiagoftsm))
+&lt;/detail&gt;
+&lt;detail terbuka&gt;
+&lt;ringkasan&gt;&lt;b&gt;Peningkatan&lt;/b&gt;&lt;/ringkasan&gt;
+- Merombak kolektor Prometheus: bermigrasi ke kerangka kerja V2, menambahkan mesin pelabelan ulang dengan pelabelan ulang metrik tingkat pekerjaan dan milik profil, katalog promprofiles, deteksi aplikasi berbasis profil untuk konteks bagan, tipe fallback milik profil, pemilih autogen profil, dan parser aliran single-pass terpadu; juga memperbaiki ringkasan tanpa kuantil dan menyimpan penghitung yang diketik yang namanya diakhiri dengan `info` (go.d/prometheus). ([#22640](https://github.com/netdata/netdata/pull/22640), [#22651](https://github.com/netdata/netdata/pull/22651), [#22660](https://github.com/netdata/netdata/pull/22660), [#22664](https://github.com/netdata/netdata/pull/22664), [#22668](https://github.com/netdata/netdata/pull/22668), [#22682](https://github.com/netdata/netdata/pull/22682), [#22694](https://github.com/netdata/netdata/pull/22694), [#23016](https://github.com/netdata/netdata/pull/23016), [#23255](https://github.com/netdata/netdata/pull/23255), [#23405](https://github.com/netdata/netdata/pull/23405), [#23410](https://github.com/netdata/netdata/pull/23410), [#23419](https://github.com/netdata/netdata/pull/23419), [#23441](https://github.com/netdata/netdata/pull/23441), [@ilyam8](https://github.com/ilyam8))
+- Cakupan perangkat SNMP yang diperluas dari 229 menjadi 273 profil, dengan peningkatan untuk Cisco Catalyst, Cisco Nexus, Fortinet FortiGate dan Check Point, ditambah pemantauan sesi BGP dan pemantauan lisensi perangkat jaringan (go.d/snmp). ([#22122](https://github.com/netdata/netdata/pull/22122), [#22170](https://github.com/netdata/netdata/pull/22170), [#22190](https://github.com/netdata/netdata/pull/22190), [#22191](https://github.com/netdata/netdata/pull/22191), [#22192](https://github.com/netdata/netdata/pull/22192), [#22193](https://github.com/netdata/netdata/pull/22193), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan dukungan nama konteks SNMPv3, konfigurasi pemetaan terstruktur dengan pemetaan nilai bitmask, opsi `ping_only`, dan pembantu mesin profil yang dapat digunakan kembali (go.d/snmp). ([#22175](https://github.com/netdata/netdata/pull/22175), [#22177](https://github.com/netdata/netdata/pull/22177), [#22180](https://github.com/netdata/netdata/pull/22180), [#22181](https://github.com/netdata/netdata/pull/22181), [#22200](https://github.com/netdata/netdata/pull/22200), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan penyerapan log OpenTelemetry dan subsistem kueri, mengaktifkan otel-plugin di macOS, dan menambahkan ekspor log OTLP opsional dari peristiwa agen yang diterima (otel.plugin). ([#22720](https://github.com/netdata/netdata/pull/22720), [#23172](https://github.com/netdata/netdata/pull/23172), [#23184](https://github.com/netdata/netdata/pull/23184), [#23185](https://github.com/netdata/netdata/pull/23185), [#23250](https://github.com/netdata/netdata/pull/23250), [@vkalintiris](https://github.com/vkalintiris))
+- Memperluas koneksi Network Viewer ke Windows dengan data SMB dan ke FreeBSD, menstabilkan topologi di sekitar self-listeners, dan mengintegrasikan plugin eBPF dengan network viewer (network-viewer, ebpf.plugin). ([#22253](https://github.com/netdata/netdata/pull/22253), [#22470](https://github.com/netdata/netdata/pull/22470), [#22585](https://github.com/netdata/netdata/pull/22585), [#22608](https://github.com/netdata/netdata/pull/22608), [#22632](https://github.com/netdata/netdata/pull/22632), [#22715](https://github.com/netdata/netdata/pull/22715), [@thiagoftsm](https://github.com/thiagoftsm), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan penemuan layanan HTTP dan dukungan kerangka kolektor instans tunggal, dengan pengujian operasional untuk konfigurasi HTTP, DynCfg, dan secretstore (go.d). ([#22256](https://github.com/netdata/netdata/pull/22256), [#22752](https://github.com/netdata/netdata/pull/22752), [#23317](https://github.com/netdata/netdata/pull/23317), [#23324](https://github.com/netdata/netdata/pull/23324), [#23327](https://github.com/netdata/netdata/pull/23327), [#23333](https://github.com/netdata/netdata/pull/23333), [#23349](https://github.com/netdata/netdata/pull/23349), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan keranjang histogram yang dipetakan sebagai peta panas rentang, agregasi seri bagan, label bagan yang dapat diubah, label instans opsional, dan dukungan `context_namespace` untuk konteks bagan yang dibuat secara otomatis; memperbaiki perpotongan kontributor yang tidak berlabel dan resolusi algoritma dari jenis metrik runtime (go.d/chartengine). ([#22642](https://github.com/netdata/netdata/pull/22642), [#23013](https://github.com/netdata/netdata/pull/23013), [#23087](https://github.com/netdata/netdata/pull/23087), [#23341](https://github.com/netdata/netdata/pull/23341), [#23414](https://github.com/netdata/netdata/pull/23414), [#23424](https://github.com/netdata/netdata/pull/23424), [#23425](https://github.com/netdata/netdata/pull/23425), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- Memigrasikan kolektor vSphere ke framework v2 dan memperluas cakupannya, dengan bantuan overlay topologi (go.d/vsphere). ([#22458](https://github.com/netdata/netdata/pull/22458), [#22625](https://github.com/netdata/netdata/pull/22625), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan metrik eksekusi pekerjaan Agen SQL dan pemantauan log transaksi ke kolektor MSSQL (go.d/mssql). ([#22319](https://github.com/netdata/netdata/pull/22319), [#22730](https://github.com/netdata/netdata/pull/22730), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan pengubah `urienc` keikutsertaan untuk menyandikan persen referensi rahasia, untuk kredensial yang berisi karakter yang dicadangkan URI (go.d). ([#22750](https://github.com/netdata/netdata/pull/22750), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan metrik cakupan vnode untuk beban kerja Azure Monitor (go.d/azure_monitor). ([#22402](https://github.com/netdata/netdata/pull/22402), [@ilyam8](https://github.com/ilyam8))
+- Mengolah ulang dan meningkatkan perflib pada Windows, dan menambahkan metrik memori yang hilang dan terjemahan jalur (windows.plugin). ([#22164](https://github.com/netdata/netdata/pull/22164), [#22194](https://github.com/netdata/netdata/pull/22194), [#23189](https://github.com/netdata/netdata/pull/23189), [#23205](https://github.com/netdata/netdata/pull/23205), [@thiagoftsm](https://github.com/thiagoftsm))
+- Mengganti transportasi memori bersama cgroups-eBPF dengan netipc IPC, dan menambahkan pembantu Go dengan nama cgroup (cgroups.plugin, ebpf.plugin). ([#22221](https://github.com/netdata/netdata/pull/22221), [#22685](https://github.com/netdata/netdata/pull/22685), [@ktsaou](https://github.com/ktsaou))
+- Membuat penggantian peringatan stok dapat dilepas tanpa memulai ulang (dyncfg/kesehatan). ([#22511](https://github.com/netdata/netdata/pull/22511), [@stelfrag](https://github.com/stelfrag))
+- Menambahkan perintah protokol `FUNCTION_DEL` ke plugins.d (plugins.d). ([#21685](https://github.com/netdata/netdata/pull/21685), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan mode pengujian Fungsi offline untuk NetFlow dan jurnal systemd (netflow.plugin, systemd-journal.plugin). ([#22638](https://github.com/netdata/netdata/pull/22638), [@ktsaou](https://github.com/ktsaou))
+- Merekonsiliasi ketersediaan fungsi instance dan menarik fungsi bersama yang tidak tersedia, sehingga dasbor tidak lagi menawarkan fungsi yang tidak dapat dijalankan (go.d). ([#22870](https://github.com/netdata/netdata/pull/22870), [#22871](https://github.com/netdata/netdata/pull/22871), [#22853](https://github.com/netdata/netdata/pull/22853), [@ilyam8](https://github.com/ilyam8))
+- Menjalankan perintah collector dyncfg secara bersamaan di jalur per kunci dan memindahkan domain jobmgr dyncfg ke eksekutor yang diklaim, sehingga mengurangi latensi konfigurasi (go.d). ([#22964](https://github.com/netdata/netdata/pull/22964), [#22966](https://github.com/netdata/netdata/pull/22966), [#23299](https://github.com/netdata/netdata/pull/23299), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan POC kerangka taksonomi kolektor untuk integrasi (integrasi). ([#22489](https://github.com/netdata/netdata/pull/22489), [@ilyam8](https://github.com/ilyam8))
+&lt;/detail&gt;
+&lt;detail terbuka&gt;
+&lt;ringkasan&gt;&lt;b&gt;Perbaikan Bug&lt;/b&gt;&lt;/summary&gt;
+- Memperbaiki topologi SNMP membalikkan pemanasan DNS, titik akhir yang diturunkan dari indeks, perlombaan data snapshot pada label perangkat, pelestarian jenis aktor kemampuan, dan penemuan topologi switch Netgear melalui LLDP/FDB/STP (go.d/snmp_topology). ([#22366](https://github.com/netdata/netdata/pull/22366), [#22371](https://github.com/netdata/netdata/pull/22371), [#22714](https://github.com/netdata/netdata/pull/22714), [#22826](https://github.com/netdata/netdata/pull/22826), [#22839](https://github.com/netdata/netdata/pull/22839), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki keluaran grafik topologi streaming dan pencarian cgroup relatif namespace untuk topologi (topologi). ([#22432](https://github.com/netdata/netdata/pull/22432), [#22727](https://github.com/netdata/netdata/pull/22727), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki siklus hidup jobmgr dan rekonsiliasi konfigurasi, perlombaan pensiun pra-aktivasi, dan klasifikasi penghentian-penolakan (go.d/jobmgr). ([#23238](https://github.com/netdata/netdata/pull/23238), [#23279](https://github.com/netdata/netdata/pull/23279), [#23362](https://github.com/netdata/netdata/pull/23362), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki kolektor CloudWatch yang tidak dapat dikonfigurasi dari UI dyncfg (go.d/cloudwatch). ([#23314](https://github.com/netdata/netdata/pull/23314), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki faktor skala untuk `arubaWiredTempSensorTemperature` dan toleransi untuk nilai baris opsional yang tidak valid (go.d/snmp). ([#22846](https://github.com/netdata/netdata/pull/22846), [#23376](https://github.com/netdata/netdata/pull/23376), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki penskalaan persen macOS `disk.util`, dan menghentikan pencatatan kesalahan setiap siklus untuk zombie macOS (macos.plugin, apps.plugin). ([#23292](https://github.com/netdata/netdata/pull/23292), [#23297](https://github.com/netdata/netdata/pull/23297), [@ktsaou](https://github.com/ktsaou), [@vkalintiris](https://github.com/vkalintiris))
+- Memperbaiki koleksi SMART macOS NVMe: memperbaiki siklus hidup objek IOKit sehingga antarmuka dan entri registri dilepaskan di setiap jalur, membatasi penemuan sebelum perangkat dibaca, menerima perangkat pengganti setelah pemangkasan, menyimpan sampel yang dikumpulkan sebelum kesalahan pembongkaran, dan mengizinkan jalur perangkat `IOService:/` yang dibutuhkan `smartctl` melalui `ndsudo` melalui validator yang dibuat khusus. `ndsudo` sekarang juga diinstal dengan versi macOS asli, sehingga koleksi SMART berfungsi ketika plugin Go dan skrip dinonaktifkan (macos.plugin, daemon). ([#23445](https://github.com/netdata/netdata/pull/23445), [#23447](https://github.com/netdata/netdata/pull/23447), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki kolektor Cato untuk mendukung snapshot Cato SDK v0.3.2 (go.d/cato_networks). ([#23280](https://github.com/netdata/netdata/pull/23280), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki batas waktu fungsi yang melebihi batas yang dijepit alih-alih mengembalikan 400 (go.d/functions). ([#23258](https://github.com/netdata/netdata/pull/23258), [@ilyam8](https://github.com/ilyam8))
+- Mencegah plugin menimpa fungsi dyncfg yang dicadangkan (plugins.d). ([#23224](https://github.com/netdata/netdata/pull/23224), [@stelfrag](https://github.com/stelfrag))
+- Nama dimensi bucket histogram terpadu (go.d). ([#23021](https://github.com/netdata/netdata/pull/23021), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki kekurangan akuntansi retensi DBEngine (netflow.plugin). ([#22914](https://github.com/netdata/netdata/pull/22914), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki batas layanan kemampuan audit debugfs (debugfs.plugin). ([#22831](https://github.com/netdata/netdata/pull/22831), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki filter faset jurnal statis dan penanganan kesalahan akses file jurnal dan validasi (systemd-journal.plugin). ([#22310](https://github.com/netdata/netdata/pull/22310), [#22456](https://github.com/netdata/netdata/pull/22456), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- Entri pembukuan `ND_REMAPPING` dikecualikan dari indeks jurnal, menghindari `ValueGuardInUse` saat mengindeks jurnal hotel, dan memerlukan jalur direktori jurnal absolut (indeks-jurnal, penulis-log-jurnal). ([#22513](https://github.com/netdata/netdata/pull/22513), [#22621](https://github.com/netdata/netdata/pull/22621), [#22771](https://github.com/netdata/netdata/pull/22771), [@vkalintiris](https://github.com/vkalintiris))
+- Memperbaiki penanganan shutdown eBPF dan cgroup, jalur keluar dan pesan log (ebpf.plugin, cgroups.plugin). ([#22242](https://github.com/netdata/netdata/pull/22242), [#22414](https://github.com/netdata/netdata/pull/22414), [#22574](https://github.com/netdata/netdata/pull/22574), [@stelfrag](https://github.com/stelfrag), [@Copilot](https://github.com/Copilot), [@thiagoftsm](https://github.com/thiagoftsm))
+- Memperbaiki perlombaan lingkungan batas waktu nama cgroup (cgroups.plugin). ([#23156](https://github.com/netdata/netdata/pull/23156), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki bug ZFS di plugin diskspace (diskspace.plugin). ([#22188](https://github.com/netdata/netdata/pull/22188), [@thiagoftsm](https://github.com/thiagoftsm))
+- Memperbaiki entri non-Hard-drive yang diurai sebagai disk fisik (go.d/adaptecraid). ([#22355](https://github.com/netdata/netdata/pull/22355), [@ilyam8](https://github.com/ilyam8))
+- Memperbaiki penanganan SSID yang mengandung spasi (go.d/ap). ([#22472](https://github.com/netdata/netdata/pull/22472), [@Copilot](https://github.com/Copilot))
+- Memperbaiki penguraian nama `/proc/interrupts` (proc.plugin). ([#22556](https://github.com/netdata/netdata/pull/22556), [@Kelpy2004](https://github.com/Kelpy2004))
+- Mengizinkan `pg_ls_dir` mengeksekusi hak istimewa untuk file slot replikasi (go.d/postgres). ([#22488](https://github.com/netdata/netdata/pull/22488), [@lavr](https://github.com/lavr))
+- Memperbaiki pesan kesalahan yang menyesatkan pada kegagalan dekode PEM (go.d/x509check). ([#23134](https://github.com/netdata/netdata/pull/23134), [@wangtsingx](https://github.com/wangtsingx))
+- Memperbaiki kompilasi agen di FreeBSD (freebsd.plugin). ([#23221](https://github.com/netdata/netdata/pull/23221), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki penemuan direktori log OTEL plugin jurnal systemd, lalu menghapus penemuan jurnal OTel sepenuhnya sekarang karena otel-plugin memiliki jalur itu (systemd-journal.plugin). ([#22569](https://github.com/netdata/netdata/pull/22569), [#22572](https://github.com/netdata/netdata/pull/22572), [@stelfrag](https://github.com/stelfrag))
+- Juga diperbaiki di baris patch 2.10.x dan disertakan di sini: pengumpulan suhu dan daya `nvidia_smi` dengan varian driver 580 XML, stack buffer overflow macOS `mach_smi`, penghitungan deskriptor file `apps.plugin` dengan pemantauan `nfds` baru, ketidakcocokan ukuran counter FreeBSD dan `freebsd_ipfw`/klaim off-by-one, pengawas `freeipmi.plugin` underflow rendah waktu aktif, retensi memori `systemd-journal.plugin` setelah kueri, penghitungan PID eBPF kebocoran kumpulan memori bersama dan putaran CPU 100%, iterasi peta PID eBPF FD, perlombaan pembersihan plugin dan pemeriksaan batas slot, inisialisasi titik pemasangan ruang disk, sumber waktu aktif SNMP `snmpEngineTime` dan default `MaxOIDs`, transien 503 dyncfg dan perilaku handoff, `powerstore` `extra_details`, batas offset header jurnal v2 sebelum CRC dibaca, dan jalur soket `fail2ban` berpindah ke `ndsudo`. ([#22179](https://github.com/netdata/netdata/pull/22179), [#22183](https://github.com/netdata/netdata/pull/22183), [#22201](https://github.com/netdata/netdata/pull/22201), [#22203](https://github.com/netdata/netdata/pull/22203), [#22207](https://github.com/netdata/netdata/pull/22207), [#22231](https://github.com/netdata/netdata/pull/22231), [#22232](https://github.com/netdata/netdata/pull/22232), [#22291](https://github.com/netdata/netdata/pull/22291), [#22298](https://github.com/netdata/netdata/pull/22298), [#22436](https://github.com/netdata/netdata/pull/22436), [#22447](https://github.com/netdata/netdata/pull/22447), [#22490](https://github.com/netdata/netdata/pull/22490), [#22553](https://github.com/netdata/netdata/pull/22553), [#22598](https://github.com/netdata/netdata/pull/22598), [#22710](https://github.com/netdata/netdata/pull/22710), [#22666](https://github.com/netdata/netdata/pull/22666), [#22745](https://github.com/netdata/netdata/pull/22745), [#23044](https://github.com/netdata/netdata/pull/23044), [#23047](https://github.com/netdata/netdata/pull/23047), [#23089](https://github.com/netdata/netdata/pull/23089))
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;ringkasan&gt;&lt;b&gt;Lainnya&lt;/b&gt;&lt;/ringkasan&gt;
+- Membangun kembali manajer pekerjaan go.d di sekitar kernel perintah pemilik tunggal, merutekan penjadwalan dan perintah melalui lapisan eksekutor, menjalankan pekerjaan kolektor pemblokiran sebagai efek yang diawasi, memindahkan perutean siklus hidup efek ke dalam kernel transisi, dan menarik snapshot vnode pada batas waktu proses (go.d/jobmgr). ([#22951](https://github.com/netdata/netdata/pull/22951), [#22952](https://github.com/netdata/netdata/pull/22952), [#22979](https://github.com/netdata/netdata/pull/22979), [#22986](https://github.com/netdata/netdata/pull/22986), [#22990](https://github.com/netdata/netdata/pull/22990), [#23203](https://github.com/netdata/netdata/pull/23203), [@ilyam8](https://github.com/ilyam8))
+- Merestrukturisasi pengumpul topologi SNMP: mengekstrak model grafik, paket bentuk, penyaji v1, paket pengayaan dan Fungsi, mengetik detail internal, memigrasikannya ke instans tunggal V2, dan menghapus jalur kode mati (go.d/snmp_topology). ([#22611](https://github.com/netdata/netdata/pull/22611), [#22614](https://github.com/netdata/netdata/pull/22614), [#22753](https://github.com/netdata/netdata/pull/22753), [#22762](https://github.com/netdata/netdata/pull/22762), [#22773](https://github.com/netdata/netdata/pull/22773), [#22774](https://github.com/netdata/netdata/pull/22774), [#22775](https://github.com/netdata/netdata/pull/22775), [#22776](https://github.com/netdata/netdata/pull/22776), [#22791](https://github.com/netdata/netdata/pull/22791), [#22792](https://github.com/netdata/netdata/pull/22792), [#22795](https://github.com/netdata/netdata/pull/22795), [#22796](https://github.com/netdata/netdata/pull/22796), [#22797](https://github.com/netdata/netdata/pull/22797), [#22798](https://github.com/netdata/netdata/pull/22798), [#22801](https://github.com/netdata/netdata/pull/22801), [#22802](https://github.com/netdata/netdata/pull/22802), [#22803](https://github.com/netdata/netdata/pull/22803), [#22804](https://github.com/netdata/netdata/pull/22804), [#22806](https://github.com/netdata/netdata/pull/22806), [#22807](https://github.com/netdata/netdata/pull/22807), [#22827](https://github.com/netdata/netdata/pull/22827), [#22829](https://github.com/netdata/netdata/pull/22829), [#22832](https://github.com/netdata/netdata/pull/22832), [#22833](https://github.com/netdata/netdata/pull/22833), [#22834](https://github.com/netdata/netdata/pull/22834), [@ilyam8](https://github.com/ilyam8))
+- Merestrukturisasi pengumpul perangkap SNMP untuk menetapkan batas kepemilikan: menginternalisasi penerima, katalog profil, runtime metrik profil dan backend keluaran, mengisolasi runtime pekerjaan dan menjebak dedup/telemetri, dan mengurangi permukaan profil (go.d/snmp_traps). ([#23358](https://github.com/netdata/netdata/pull/23358), [#23359](https://github.com/netdata/netdata/pull/23359), [#23360](https://github.com/netdata/netdata/pull/23360), [#23361](https://github.com/netdata/netdata/pull/23361), [#23363](https://github.com/netdata/netdata/pull/23363), [#23375](https://github.com/netdata/netdata/pull/23375), [#23377](https://github.com/netdata/netdata/pull/23377), [#23387](https://github.com/netdata/netdata/pull/23387), [#23389](https://github.com/netdata/netdata/pull/23389), [@ilyam8](https://github.com/ilyam8))
+- Mengolah ulang lapisan metrik metrik dengan siklus hidup deskriptor yang transaksional dan terbatas, membagi tata letak sumber berdasarkan kepemilikan, dan menghilangkan perataan multiskop berulang dan alokasi perataan terstruktur (go.d/metrix). ([#23053](https://github.com/netdata/netdata/pull/23053), [#23075](https://github.com/netdata/netdata/pull/23075), [#23242](https://github.com/netdata/netdata/pull/23242), [#23278](https://github.com/netdata/netdata/pull/23278), [@ilyam8](https://github.com/ilyam8), [@ktsaou](https://github.com/ktsaou))
+- Deklarasi dan publikasi fungsi go.d yang dikerjakan ulang: membagi deklarasi API, mengganti `AgentWide` dengan `MethodScope`, menyalurkan rekonsiliasi melalui manajer tugas, dan mengikat fungsi instance tunggal ke tugas runtime (go.d). ([#22767](https://github.com/netdata/netdata/pull/22767), [#22856](https://github.com/netdata/netdata/pull/22856), [#22857](https://github.com/netdata/netdata/pull/22857), [#22868](https://github.com/netdata/netdata/pull/22868), [#22869](https://github.com/netdata/netdata/pull/22869), [@ilyam8](https://github.com/ilyam8))
+- Berbagi status DNS terbalik dan SNMP di seluruh kolektor SNMP, dan berbagi pemeriksaan ping antara kolektor ping dan snmp (go.d/snmp). ([#22189](https://github.com/netdata/netdata/pull/22189), [#22770](https://github.com/netdata/netdata/pull/22770), [#23385](https://github.com/netdata/netdata/pull/23385), [@ilyam8](https://github.com/ilyam8))
+- Melewati batas siklus hidup yang dinonaktifkan di mesin bagan (go.d/chartengine). ([#23282](https://github.com/netdata/netdata/pull/23282), [@ktsaou](https://github.com/ktsaou))
+- Memigrasikan driver MongoDB Go ke v2 dan penggunaan Docker API ke modul Moby (go.d/mongodb, go.d). ([#22738](https://github.com/netdata/netdata/pull/22738), [#22742](https://github.com/netdata/netdata/pull/22742), [@ilyam8](https://github.com/ilyam8))
+- Memperbarui jurnal systemd bervendor SDK melalui 0.7.8 dan perpustakaan NetIPC bervendor (netflow.plugin, libnetdata). ([#22649](https://github.com/netdata/netdata/pull/22649), [#22680](https://github.com/netdata/netdata/pull/22680), [#22713](https://github.com/netdata/netdata/pull/22713), [#22729](https://github.com/netdata/netdata/pull/22729), [#22731](https://github.com/netdata/netdata/pull/22731), [#22785](https://github.com/netdata/netdata/pull/22785), [#22859](https://github.com/netdata/netdata/pull/22859), [#22936](https://github.com/netdata/netdata/pull/22936), [#22993](https://github.com/netdata/netdata/pull/22993), [#23033](https://github.com/netdata/netdata/pull/23033), [#23093](https://github.com/netdata/netdata/pull/23093), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan cakupan pengujian untuk manajer pekerjaan, dyncfg, skenario topologi SNMP, manifes kompatibilitas Prometheus V1, perilaku skema Azure Monitor, dan seri bagan (go.d). ([#22641](https://github.com/netdata/netdata/pull/22641), [#22794](https://github.com/netdata/netdata/pull/22794), [#22843](https://github.com/netdata/netdata/pull/22843), [#22851](https://github.com/netdata/netdata/pull/22851), [#22950](https://github.com/netdata/netdata/pull/22950), [#22991](https://github.com/netdata/netdata/pull/22991), [#23316](https://github.com/netdata/netdata/pull/23316), [#23319](https://github.com/netdata/netdata/pull/23319), [#23320](https://github.com/netdata/netdata/pull/23320), [#23328](https://github.com/netdata/netdata/pull/23328), [#23346](https://github.com/netdata/netdata/pull/23346), [@ilyam8](https://github.com/ilyam8))
+- Menghapus kolektor Go `sensors`, digantikan sejak v2.2.0 oleh modul C libsensors di `debugfs.plugin` (go.d/sensors). ([#23237](https://github.com/netdata/netdata/pull/23237), [@ilyam8](https://github.com/ilyam8))
+- Merender nilai kuantil ringkasan tidak terbatas sebagai celah, dan membiarkan dimensi templat mewarisi float dari meta metrik seri (go.d/framework). ([#22643](https://github.com/netdata/netdata/pull/22643), [#22681](https://github.com/netdata/netdata/pull/22681), [@ilyam8](https://github.com/ilyam8))
+- Penyesuaian ketersediaan vnode dyncfg dan membagi validasi nama pekerjaan dyncfg per domain (go.d). ([#22247](https://github.com/netdata/netdata/pull/22247), [#22415](https://github.com/netdata/netdata/pull/22415), [@ilyam8](https://github.com/ilyam8), [@stelfrag](https://github.com/stelfrag))
+- Peningkatan posisi deskripsi aturan layanan dalam penemuan layanan (go.d/sd). ([#22413](https://github.com/netdata/netdata/pull/22413), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan `charttpl` `Group.Clone()` dan `Spec.MarshalTemplate()` (go.d). ([#22882](https://github.com/netdata/netdata/pull/22882), [@ilyam8](https://github.com/ilyam8))
+- Peningkatan penanganan file jurnal dan logging di DBENGINE (dbengine). ([#22152](https://github.com/netdata/netdata/pull/22152), [@stelfrag](https://github.com/stelfrag))
+- Mempersiapkan dasar untuk fungsi log virtual (systemd-journal.plugin). ([#22584](https://github.com/netdata/netdata/pull/22584), [@ktsaou](https://github.com/ktsaou))
+&lt;/detail&gt;
+### Pengemasan/Pemasangan &lt;a id=&quot;v2110-contributions-packaging&quot;&gt;&lt;/a&gt;
+&lt;detail terbuka&gt;
+&lt;summary&gt;&lt;b&gt;Semua perubahan&lt;/b&gt;&lt;/summary&gt;
+- Paket RPM yang dimigrasikan dibuat dari `netdata.spec.in` ke CPack, dan membuat paket RPM melalui CPack di CI (pengemasan). ([#23194](https://github.com/netdata/netdata/pull/23194), [#23290](https://github.com/netdata/netdata/pull/23290), [@vkalintiris](https://github.com/vkalintiris))
+- Mengaktifkan plugin netflow dan plugin scripts.d dalam versi statis dan Docker (build). ([#22852](https://github.com/netdata/netdata/pull/22852), [#22892](https://github.com/netdata/netdata/pull/22892), [@ilyam8](https://github.com/ilyam8))
+- Mengganti penggabungan SQLite yang disediakan vendor dengan pembuatan waktu pembuatan, dan meningkatkan SQLite ke 3.53.3 (build). ([#21779](https://github.com/netdata/netdata/pull/21779), [#23218](https://github.com/netdata/netdata/pull/23218), [@vkalintiris](https://github.com/vkalintiris), [@stelfrag](https://github.com/stelfrag))
+- Meningkatkan versi Go minimum menjadi 1.26.2 dan memperbarui toolchain Go (build). ([#23204](https://github.com/netdata/netdata/pull/23204), [#23210](https://github.com/netdata/netdata/pull/23210), [#23215](https://github.com/netdata/netdata/pull/23215), [@ilyam8](https://github.com/ilyam8), [@thiagoftsm](https://github.com/thiagoftsm))
+- Memindahkan ruang kerja Rust ke edisi 2024 dengan MSRV 1.91, dependensi ruang kerja terpusat, dan menyimpan tabel baris alih-alih debuginfo lengkap (build). ([#22907](https://github.com/netdata/netdata/pull/22907), [#23148](https://github.com/netdata/netdata/pull/23148), [@ilyam8](https://github.com/ilyam8), [@vkalintiris](https://github.com/vkalintiris))
+- Menambahkan flag cmake `ENABLE_ND_MCP` untuk membangun nd-mcp secara independen dari go.d.plugin (build). ([#22313](https://github.com/netdata/netdata/pull/22313), [@Copilot](https://github.com/Copilot))
+- Menghentikan status runtime pembuat pengiriman paket statis, memperbaiki kepemilikan direktori otel, dan menghapus artefak otel-signal-viewer yang usang pada peningkatan statis (pengemasan). ([#23251](https://github.com/netdata/netdata/pull/23251), [#23440](https://github.com/netdata/netdata/pull/23440), [@vkalintiris](https://github.com/vkalintiris))
+- Menghapus Fedora 42 dan openSUSE Leap 15.6 dari CI dan paket build, serta menyinkronkan CI dengan versi Alpine (CI) yang didukung secara resmi. ([#22211](https://github.com/netdata/netdata/pull/22211), [#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240), [@Ferroin](https://github.com/Ferroin))
+- EPEL yang ditangani dengan benar di RHEL 7, dan mempertahankan `PWD` sambil memastikan direktori sementara diatur dalam `kickstart.sh` (pengemasan). ([#23222](https://github.com/netdata/netdata/pull/23222), [#23235](https://github.com/netdata/netdata/pull/23235), [@Ferroin](https://github.com/Ferroin))
+- Secara eksplisit memicu `systemctl daemon-reload` dari paket RPM bila diperlukan, karena beberapa sistem berbasis RPM tidak memiliki pengamat file untuk mengantrinya (pengemasan). ([#23300](https://github.com/netdata/netdata/pull/23300), [@Ferroin](https://github.com/Ferroin))
+- `kickstart.sh` yang diperkeras: argumen yang dapat dievaluasi dalam konteks istimewa kini divalidasi secara ketat jika memungkinkan dan dibersihkan jika tidak, mengklaim konfigurasi tidak lagi ditulis dari input pengguna saat dijalankan sebagai root, dan ditulis melalui file sementara yang aman (pengemasan). ([#23223](https://github.com/netdata/netdata/pull/23223), [@Ferroin](https://github.com/Ferroin))
+- Peningkatan penanganan kesalahan dalam skrip kickstart saat mengambil file, dan meningkatkan versi paket konfigurasi repositori yang digunakannya (pengemasan). ([#22420](https://github.com/netdata/netdata/pull/22420), [#22424](https://github.com/netdata/netdata/pull/22424), [@Ferroin](https://github.com/Ferroin))
+- Membuat peringatan dan kesalahan fatal lebih terlihat pada saat instalasi (pengemasan). ([#23252](https://github.com/netdata/netdata/pull/23252), [@Ferroin](https://github.com/Ferroin))
+- Menambahkan salinan penurunan harga paket Windows EULA (kemasan). ([#22421](https://github.com/netdata/netdata/pull/22421), [@Ferroin](https://github.com/Ferroin))
+- Memperbarui ikal statis yang dibundel ke 8.20.0 (build). ([#22473](https://github.com/netdata/netdata/pull/22473), [@Copilot](https://github.com/Copilot))
+- Membuat libnetdata dapat ditautkan secara mandiri (libnetdata). ([#22528](https://github.com/netdata/netdata/pull/22528), [@vkalintiris](https://github.com/vkalintiris))
+- Memperbaiki pemeriksaan IBM MQ FetchContent yang melanggar pembangunan kembali bertahap, dan berbagai macam perbaikan CI untuk penanganan perpustakaan IBM MQ (build, CI). ([#22223](https://github.com/netdata/netdata/pull/22223), [#22491](https://github.com/netdata/netdata/pull/22491), [@ktsaou](https://github.com/ktsaou), [@Ferroin](https://github.com/Ferroin))
+- Memperbaiki kesalahan ketik ketergantungan `python.d` DEB dan duplikat entri `ndsudo` (kemasan). ([#23289](https://github.com/netdata/netdata/pull/23289), [@Hashim1999164](https://github.com/Hashim1999164))
+- Memperbaiki kesalahan kompilasi `NetdataYAML.cmake` (build). ([#21295](https://github.com/netdata/netdata/pull/21295), [@kkzhsh](https://github.com/kkzhsh))
+- Mengurangi ukuran gambar Docker dengan mengatur bit izin pada tahap pembuat (pengemasan). ([#21902](https://github.com/netdata/netdata/pull/21902), [@Func86](https://github.com/Func86))
+- Memperbaiki nama makro Rust di spek `_have_rust` gate (kemasan). ([#22515](https://github.com/netdata/netdata/pull/22515), [@vkalintiris](https://github.com/vkalintiris))
+- Mengecualikan `go.mod` dan `go.sum` dari alur kerja pengemasan, menonaktifkan kompresi untuk unggahan artefak GHA dari file yang sudah dikompresi, memaksa pembaru untuk benar-benar memperbarui dalam pemeriksaan CI, dan menambahkan pemeriksaan `go fix` ditambah alur kerja perlengkapan SNMP yang dikerjakan ulang yang mencakup pengujian mesin topologi dan berbagai pembaruan dan perbaikan CI (CI). ([#22172](https://github.com/netdata/netdata/pull/22172), [#22426](https://github.com/netdata/netdata/pull/22426), [#22427](https://github.com/netdata/netdata/pull/22427), [#22441](https://github.com/netdata/netdata/pull/22441), [#22661](https://github.com/netdata/netdata/pull/22661), [#22816](https://github.com/netdata/netdata/pull/22816), [#23272](https://github.com/netdata/netdata/pull/23272), [#23422](https://github.com/netdata/netdata/pull/23422), [@ilyam8](https://github.com/ilyam8), [@Ferroin](https://github.com/Ferroin), [@stelfrag](https://github.com/stelfrag))
+- Mengaktifkan rangkaian perluasan keamanan CodeQL, menyelaraskan jalur pengabaiannya, dan memfilter hasil build dari analisis CodeQL (CI). ([#22245](https://github.com/netdata/netdata/pull/22245), [#23336](https://github.com/netdata/netdata/pull/23336), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- Menambahkan versi SQLite untuk membuat detail dan pesan log startup (daemon). ([#22208](https://github.com/netdata/netdata/pull/22208), [@stelfrag](https://github.com/stelfrag))
+- Juga diperbaiki di baris patch 2.10.x dan disertakan di sini: masalah penginstal Windows MSI, mengklaim hanya ketika token dan ruang disediakan, pencarian alat Visual Studio di beberapa versi, penanganan kesalahan pengambilan `netdata-updater`, dan keluaran `curl` yang dibungkam. ([#22422](https://github.com/netdata/netdata/pull/22422), [#22639](https://github.com/netdata/netdata/pull/22639), [#22723](https://github.com/netdata/netdata/pull/22723), [#22751](https://github.com/netdata/netdata/pull/22751), [#22754](https://github.com/netdata/netdata/pull/22754))
+&lt;/detail&gt;
+### Dokumentasi &lt;a id=&quot;v2110-contributions-documentation&quot;&gt;&lt;/a&gt;
+&lt;detail terbuka&gt;
+&lt;summary&gt;&lt;b&gt;Semua perubahan&lt;/b&gt;&lt;/summary&gt;
+- Menambahkan bagian dokumentasi Pemantauan Kinerja Jaringan dengan katalog integrasi SNMP, ikhtisar kemampuan, submenu Integrasi, tangkapan layar, dan ikon merek katalog yang diperbaiki serta ubin perangkap SNMP (docs/npm). ([#22840](https://github.com/netdata/netdata/pull/22840), [#22854](https://github.com/netdata/netdata/pull/22854), [#22860](https://github.com/netdata/netdata/pull/22860), [#22863](https://github.com/netdata/netdata/pull/22863), [@ktsaou](https://github.com/ktsaou), [@shyamvalsan](https://github.com/shyamvalsan))
+- Menulis ulang dokumentasi Aliran Jaringan dengan bagian integrasi, tolok ukur, dan konten, memperbaiki pratinjau penerapan MDX, dan mendokumentasikan gerbang autentikasi Cloud untuk agen mandiri, instalasi Docker, dan pemecahan masalah paket yang tidak ditemukan. ([#22439](https://github.com/netdata/netdata/pull/22439), [#22445](https://github.com/netdata/netdata/pull/22445), [#22449](https://github.com/netdata/netdata/pull/22449), [#22454](https://github.com/netdata/netdata/pull/22454), [#22925](https://github.com/netdata/netdata/pull/22925), [#22960](https://github.com/netdata/netdata/pull/22960), [#22982](https://github.com/netdata/netdata/pull/22982), [#23208](https://github.com/netdata/netdata/pull/23208), [@ktsaou](https://github.com/ktsaou), [@nedi-app](https://github.com/apps/nedi-app))
+- Menambahkan dokumentasi perangkap SNMP yang mencakup konfigurasi, instalasi, referensi lapangan, pengayaan, penerusan SIEM, validasi dan kualitas data, ditambah panduan arsitektur pengembang. ([#22702](https://github.com/netdata/netdata/pull/22702), [#23391](https://github.com/netdata/netdata/pull/23391), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Koneksi MCP yang terdokumentasi, Netdata Cloud sebagai MCP client, ​​kolom URL akun, dan pengaturan satu baris Kode Claude. ([#22220](https://github.com/netdata/netdata/pull/22220), [#23049](https://github.com/netdata/netdata/pull/23049), [#23393](https://github.com/netdata/netdata/pull/23393), [@shyamvalsan](https://github.com/shyamvalsan), [@juacker](https://github.com/juacker))
+- Mendokumentasikan halaman integrasi CloudWatch dan format profil, serta format profil Prometheus. ([#23126](https://github.com/netdata/netdata/pull/23126), [#23248](https://github.com/netdata/netdata/pull/23248), [@ilyam8](https://github.com/ilyam8))
+- Retensi log OTel yang terdokumentasi dan konfigurasi penyimpanan default, dan menambahkan kumpulan dokumentasi OpenTelemetry baru yang mencakup penyerapan OTLP, pengumpulan metrik, pengumpulan log, konversi log-ke-metrik dan transformasi saluran, ditambah referensi plugin otel. ([#23165](https://github.com/netdata/netdata/pull/23165), [#23321](https://github.com/netdata/netdata/pull/23321), [@vkalintiris](https://github.com/vkalintiris), [@nedi-app](https://github.com/apps/nedi-app))
+- Merombak README `cgroups.plugin` untuk akurasi, termasuk override `cgroup.name`, dan menerbitkannya ke Learn. ([@nedi-app](https://github.com/apps/nedi-app))
+- Menambahkan keterampilan dan cara asisten AI: `query-netdata`, `integrations`, `learn`, `agent-events`, dan `mirror`, ditambah keterampilan audit coverity/sonarqube/graphql, keterampilan membangun biner statis, keterampilan menulis kolektor, dan lima cara baru. ([#22296](https://github.com/netdata/netdata/pull/22296), [#22386](https://github.com/netdata/netdata/pull/22386), [#22423](https://github.com/netdata/netdata/pull/22423), [#22880](https://github.com/netdata/netdata/pull/22880), [#23245](https://github.com/netdata/netdata/pull/23245), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan resep manifes paritas go.d V1-ke-V2 dan pola kolektor V2, alur dokumen berbasis metadata untuk penemuan layanan, dan membungkus dokumen go.d yang ditulis tangan pada 120 kolom. ([#22345](https://github.com/netdata/netdata/pull/22345), [#22600](https://github.com/netdata/netdata/pull/22600), [#22656](https://github.com/netdata/netdata/pull/22656), [#23249](https://github.com/netdata/netdata/pull/23249), [@ilyam8](https://github.com/ilyam8))
+- Menambahkan dokumen Netdata dan keamanan siber, serta memperbarui dokumentasi penginstal dan plugin Windows. ([#22210](https://github.com/netdata/netdata/pull/22210), [@thiagoftsm](https://github.com/thiagoftsm))
+- Memperbaiki tautan Pelajari metadata, tautan rusak, perutean Pembelajaran Penemuan Layanan dan rute Pelajari duplikat, serta tabrakan nama integrasi. ([#22455](https://github.com/netdata/netdata/pull/22455), [#22889](https://github.com/netdata/netdata/pull/22889), [#22895](https://github.com/netdata/netdata/pull/22895), [#22898](https://github.com/netdata/netdata/pull/22898), [#23243](https://github.com/netdata/netdata/pull/23243), [@ilyam8](https://github.com/ilyam8), [@Ancairon](https://github.com/Ancairon))
+- Memperbaiki kesalahan ketik dokumentasi. ([#22599](https://github.com/netdata/netdata/pull/22599), [@Zhao73](https://github.com/Zhao73))
+- Sekitar 170 peningkatan dokumentasi lebih lanjut yang ditargetkan di Netdata Cloud (peran, ruang dan ruangan, penagihan, autentikasi, dan MFA), kesehatan dan peringatan (referensi bidang notifikasi, peringatan bit anomali, notifikasi CLEAR, pemecahan masalah peringatan stok), streaming dan sentralisasi (termasuk penerapan induk Docker), Windows, instalasi dan pembaruan (termasuk macOS Homebrew), StatsD, eksportir, bagan dan perilaku grup per, retensi dan ukuran basis data, dan persyaratan sistem. ([@nedi-app](https://github.com/apps/nedi-app), dan lainnya)
+&lt;/detail&gt;
+### Perubahan Penting Lainnya &lt;a id=&quot;v2110-contributions-other&quot;&gt;&lt;/a&gt;
+&lt;detail terbuka&gt;
+&lt;ringkasan&gt;&lt;b&gt;Peningkatan&lt;/b&gt;&lt;/ringkasan&gt;
+- Menambahkan parameter `limit` ke kueri data untuk dimensi N teratas, dan pengelompokan waktu `latest` baru dengan jalur cepat kolektor-cache (api). ([#23128](https://github.com/netdata/netdata/pull/23128), [#23257](https://github.com/netdata/netdata/pull/23257), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan MCP ACL khusus dan menerapkan perlindungan token pembawa pada titik akhir MCP, metadata terbatas yang diekspos ke penelepon anonim, dan menambahkan uji regresi untuk verifikasi akses fungsi (MCP). ([#21880](https://github.com/netdata/netdata/pull/21880), [#22891](https://github.com/netdata/netdata/pull/22891), [#23225](https://github.com/netdata/netdata/pull/23225), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+- Menambahkan pelindung bom dekompresi ke penanganan pesan WebSocket (CWE-409) (web). ([#22828](https://github.com/netdata/netdata/pull/22828), [@stelfrag](https://github.com/stelfrag))
+- Menambahkan pemeriksaan eskalasi hak istimewa di `ndsudo` dan pemeriksaan status konversi JSON di `proto_2_json`, dan memvalidasi `NETDATA_HOST_PREFIX` di `local_listeners` dan formatnya untuk mencegah `%` di string printf (daemon). ([#22667](https://github.com/netdata/netdata/pull/22667), [#22923](https://github.com/netdata/netdata/pull/22923), [#23342](https://github.com/netdata/netdata/pull/23342), [@stelfrag](https://github.com/stelfrag))
+- Menambahkan `netdata-support-bundle`, cara satu perintah untuk menghasilkan bundel dukungan (perkakas) yang sudah disanitasi. ([#23157](https://github.com/netdata/netdata/pull/23157), [@shyamvalsan](https://github.com/shyamvalsan))
+- Pemuatan konteks host yang dioptimalkan selama startup agen dan peningkatan pemuatan host, memotong waktu startup (dbengine, daemon). ([#22446](https://github.com/netdata/netdata/pull/22446), [#23116](https://github.com/netdata/netdata/pull/23116), [@stelfrag](https://github.com/stelfrag))
+- Pencarian DB kesehatan yang dioptimalkan (kesehatan). ([#22246](https://github.com/netdata/netdata/pull/22246), [@stelfrag](https://github.com/stelfrag))
+- Menggunakan kembali arena onewayalloc di seluruh host dalam loop deteksi ML (ML). ([#22250](https://github.com/netdata/netdata/pull/22250), [@stelfrag](https://github.com/stelfrag))
+- Menambahkan grafik streaming per anak pada orang tua ditambah status host bebas kunci, dan diagnostik pemutusan penerima dengan kunci gabung per anak (pulsa, streaming). ([#22769](https://github.com/netdata/netdata/pull/22769), [#22784](https://github.com/netdata/netdata/pull/22784), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan bagan untuk memantau pesan ACLK dalam penerbangan, meningkatkan buffer MQTT masuk sesuai permintaan, dan mengurangi salinan memori saat memproses permintaan cloud (ACLK). ([#22493](https://github.com/netdata/netdata/pull/22493), [#22757](https://github.com/netdata/netdata/pull/22757), [#22878](https://github.com/netdata/netdata/pull/22878), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan pembuatan manifes fungsi dengan penanganan manifes node ACLK, dan meningkatkan keandalan dan kecepatan pengiriman manifes node, sehingga Netdata Cloud mempelajari fungsi mana yang diekspos oleh node tanpa pemeriksaan berulang (daemon, ACLK). ([#23303](https://github.com/netdata/netdata/pull/23303), [#23438](https://github.com/netdata/netdata/pull/23438), [@stelfrag](https://github.com/stelfrag))
+- Penandaan node ephemeral yang disebarkan ke Netdata Cloud (daemon). ([#23259](https://github.com/netdata/netdata/pull/23259), [@ktsaou](https://github.com/ktsaou))
+- Peningkatan data terlatih ML anak-ke-orang tua, host ML dan akses bagan, serta kueri penghapusan model ML (ML). ([#22156](https://github.com/netdata/netdata/pull/22156), [#22530](https://github.com/netdata/netdata/pull/22530), [#22559](https://github.com/netdata/netdata/pull/22559), [#22763](https://github.com/netdata/netdata/pull/22763), [@stelfrag](https://github.com/stelfrag))
+- Menerapkan kembali prototipe peringatan ketika label host atau bagan berubah, dan menghapus label basi setelah label host dimuat ulang (kesehatan). ([#22570](https://github.com/netdata/netdata/pull/22570), [#22571](https://github.com/netdata/netdata/pull/22571), [@stelfrag](https://github.com/stelfrag))
+- Peningkatan `UUIDMAP_PARTITIONS` menjadi 32 (libnetdata). ([#22675](https://github.com/netdata/netdata/pull/22675), [@stelfrag](https://github.com/stelfrag))
+- Menghapus metadata host yang tertunda pada pematian yang baik (daemon). ([#23120](https://github.com/netdata/netdata/pull/23120), [@ktsaou](https://github.com/ktsaou))
+- Retensi metrik yang direkam dimulai ketika halaman pertama mendapat data (dbengine). ([#23096](https://github.com/netdata/netdata/pull/23096), [@ktsaou](https://github.com/ktsaou))
+- Peningkatan kompatibilitas Windows (windows.plugin). ([#21972](https://github.com/netdata/netdata/pull/21972), [@thiagoftsm](https://github.com/thiagoftsm))
+- Memperbaiki snapshot konteks yang diperlukan pada ACLK connect (ACLK). ([#21904](https://github.com/netdata/netdata/pull/21904), [@stelfrag](https://github.com/stelfrag))
+&lt;/detail&gt;
+&lt;detail terbuka&gt;
+&lt;ringkasan&gt;&lt;b&gt;Perbaikan Bug&lt;/b&gt;&lt;/summary&gt;
+- Pembatasan kardinalitas tetap: mogok, hanya membatasi kumpulan data hasil secara default, pemutusan ikatan deterministik, pelaporan parsial pada lipatan campuran, dan memperlihatkan potongan lipatan di `jsonwrap` v2 (api). ([#23108](https://github.com/netdata/netdata/pull/23108), [#23129](https://github.com/netdata/netdata/pull/23129), [#23131](https://github.com/netdata/netdata/pull/23131), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki kebenaran agregasi grup demi: persentase pada tingkat pengelompokan kedua dengan filter dimensi, `view.dimensions.sts.avg` di seluruh `sum`/`min`/`max`/`extremes` dan persentase, serta tingkat anomali per baris dengan pelindung penyebut nol (api). ([#23035](https://github.com/netdata/netdata/pull/23035), [#23037](https://github.com/netdata/netdata/pull/23037), [#23097](https://github.com/netdata/netdata/pull/23097), [#23104](https://github.com/netdata/netdata/pull/23104), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki anotasi PARTIAL yang salah pada data lengkap, mengekspos metadata pemangkasan sebagian mentah, dan mengecualikan titik penyimpanan pra-jendela dari keranjang pertama kueri tingkat (api). ([#22953](https://github.com/netdata/netdata/pull/22953), [#23114](https://github.com/netdata/netdata/pull/23114), [#23127](https://github.com/netdata/netdata/pull/23127), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki pemilihan tingkat kueri untuk jendela sub-resolusi (dbengine). ([#22495](https://github.com/netdata/netdata/pull/22495), [@ktsaou](https://github.com/ktsaou))
+- Membuat stempel waktu `csvjsonarray` selalu numerik, dan lolos dari nama dimensi dalam pemformat JSON v1 (api). ([#23117](https://github.com/netdata/netdata/pull/23117), [#23216](https://github.com/netdata/netdata/pull/23216), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki `method=anomaly-rate` untuk menyiratkan opsi bit anomali di setiap jalur (bobot). ([#23212](https://github.com/netdata/netdata/pull/23212), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki nilai `time_t` yang dicatat dengan `%ld` di subsistem streaming, yang menghasilkan stempel waktu dan durasi yang salah dalam log pada platform 32-bit di mana `time_t` lebih lebar dari `long`; mereka sekarang menggunakan `PRId64` dengan cast `int64_t` eksplisit (streaming). ([#23397](https://github.com/netdata/netdata/pull/23397), [@stelfrag](https://github.com/stelfrag))
+- Memastikan kepemilikan eksklusif atas vnode lokal selama streaming (vnode). ([#23388](https://github.com/netdata/netdata/pull/23388), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki backlog pendengaran dan menambahkan tes pendengar backlog untuk server spawn (daemon). ([#23380](https://github.com/netdata/netdata/pull/23380), [@stelfrag](https://github.com/stelfrag))
+- Menghentikan `nd-run` membersihkan lingkungannya sendiri, memperbaiki macOS SIGSEGV di `setenv` (daemon). ([#23423](https://github.com/netdata/netdata/pull/23423), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki dua kebocoran memori pada churn bagan/dimensi dalam mode RAM dan semua mesin, dan pembersihan metadata dalam mode RAM (dbengine). ([#23254](https://github.com/netdata/netdata/pull/23254), [#23256](https://github.com/netdata/netdata/pull/23256), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki pembaruan label `_is_parent` pada semburan penerima (streaming). ([#22902](https://github.com/netdata/netdata/pull/22902), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki pengecualian soket dari jalur polling pipa di Windows sehingga penerimaan streaming berfungsi (streaming). ([#22789](https://github.com/netdata/netdata/pull/22789), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki fallback soket UDP ketika penangan `inet_diag` hilang (penampil jaringan). ([#23091](https://github.com/netdata/netdata/pull/23091), [@ktsaou](https://github.com/ktsaou))
+- Memperbaiki pembacaan di luar batas di `url_percent_escape_decode` (libnetdata). ([#22965](https://github.com/netdata/netdata/pull/22965), [@jmestwa-coder](https://github.com/jmestwa-coder))
+- Memperbaiki pencarian kesehatan `sum` pada dimensi tambahan, dan `sum` pada dimensi tambahan untuk dimensi yang diarsipkan (kesehatan). ([#22554](https://github.com/netdata/netdata/pull/22554), [#22580](https://github.com/netdata/netdata/pull/22580), [@Kelpy2004](https://github.com/Kelpy2004), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki logika migrasi label untuk menangani perubahan nilai kunci dan penghapusan duplikat (dbengine). ([#22586](https://github.com/netdata/netdata/pull/22586), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki pemesanan memori untuk penerbitan `aclk_host_config` (ACLK). ([#22429](https://github.com/netdata/netdata/pull/22429), [@stelfrag](https://github.com/stelfrag))
+- Mencegah status host terhenti selama pembersihan grafik usang dan menghapus gerbang replikasi per host yang berlebihan darinya (dbengine). ([#22467](https://github.com/netdata/netdata/pull/22467), [#22539](https://github.com/netdata/netdata/pull/22539), [@stelfrag](https://github.com/stelfrag))
+- Memeriksa nama program yang hilang saat menerima koneksi streaming (streaming). ([#22520](https://github.com/netdata/netdata/pull/22520), [@stelfrag](https://github.com/stelfrag))
+- Menyesuaikan urutan pematian MCP, dan mengembalikan 202 tanpa isi untuk MCP Streamable HTTP POST yang hanya notifikasi, memungkinkan headernya di CORS preflight (MCP). ([#22258](https://github.com/netdata/netdata/pull/22258), [#22452](https://github.com/netdata/netdata/pull/22452), [#22597](https://github.com/netdata/netdata/pull/22597), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou), [@Copilot](https://github.com/Copilot))
+- Menutup database ML setelah pekerja metasync selesai (ML). ([#22562](https://github.com/netdata/netdata/pull/22562), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki hotspot keamanan SonarCloud dan penanganan namespace jaringan cgroup (daemon). ([#22460](https://github.com/netdata/netdata/pull/22460), [@ktsaou](https://github.com/ktsaou))
+- Peningkatan `google.golang.org/grpc` ke 1.79.3 untuk CVE-2026-33186 (build). ([d6fb820b](https://github.com/netdata/netdata/commit/d6fb820b52bb91790ef6c234baf1aea382a1ef86), Keamanan OrbisaI)
+- Tidak memaksa int menjadi ganda selama perataan, dan memperbaiki pesan bantuan respons (otel.plugin). ([#22418](https://github.com/netdata/netdata/pull/22418), [#22820](https://github.com/netdata/netdata/pull/22820), [@vkalintiris](https://github.com/vkalintiris))
+- Juga diperbaiki di baris patch 2.10.x dan disertakan di sini: ACLK SIGABRT dan putaran CPU tanpa batas, `packet_id` yang tidak diinisialisasi saat kegagalan publikasi, balapan DBENGINE PGC dan pengerasan file yang rusak, validasi data SQLite, kebuntuan pembuatan dimensi, kerusakan pengambilalihan vnode, penerima streaming membuang data yang dikirimkan, bingkai ZSTD yang terlalu besar, kebocoran penghitung replikasi, batas tunggu pemberitahuan peringatan, perlindungan kerusakan basis data ML, `/api/v3/settings` ACL, `csvjsonarray` JSON tidak valid, ARAL dan kamus balapan, perbaikan masking penangan fatal, penjaga buffer kosong `simple_pattern`, rendering baris peristiwa Windows, deteksi perangkat keras Windows, penanganan UUID SQLite dan pelaporan kesalahan, dan rotasi file data pada kesalahan tulis yang tidak dapat dipulihkan. ([#22108](https://github.com/netdata/netdata/pull/22108), [#22212](https://github.com/netdata/netdata/pull/22212), [#22233](https://github.com/netdata/netdata/pull/22233), [#22294](https://github.com/netdata/netdata/pull/22294), [#22309](https://github.com/netdata/netdata/pull/22309), [#22324](https://github.com/netdata/netdata/pull/22324), [#22326](https://github.com/netdata/netdata/pull/22326), [#22367](https://github.com/netdata/netdata/pull/22367), [#22400](https://github.com/netdata/netdata/pull/22400), [#22417](https://github.com/netdata/netdata/pull/22417), [#22419](https://github.com/netdata/netdata/pull/22419), [#22428](https://github.com/netdata/netdata/pull/22428), [#22438](https://github.com/netdata/netdata/pull/22438), [#22448](https://github.com/netdata/netdata/pull/22448), [#22466](https://github.com/netdata/netdata/pull/22466), [#22478](https://github.com/netdata/netdata/pull/22478), [#22492](https://github.com/netdata/netdata/pull/22492), [#22504](https://github.com/netdata/netdata/pull/22504), [#22509](https://github.com/netdata/netdata/pull/22509), [#22514](https://github.com/netdata/netdata/pull/22514), [#22626](https://github.com/netdata/netdata/pull/22626), [#22671](https://github.com/netdata/netdata/pull/22671), [#22679](https://github.com/netdata/netdata/pull/22679), [#22688](https://github.com/netdata/netdata/pull/22688), [#22725](https://github.com/netdata/netdata/pull/22725), [#22756](https://github.com/netdata/netdata/pull/22756), [#22830](https://github.com/netdata/netdata/pull/22830), [#22835](https://github.com/netdata/netdata/pull/22835), [#22872](https://github.com/netdata/netdata/pull/22872), [#22879](https://github.com/netdata/netdata/pull/22879), [#22896](https://github.com/netdata/netdata/pull/22896), [#22942](https://github.com/netdata/netdata/pull/22942), [#23048](https://github.com/netdata/netdata/pull/23048), [#23056](https://github.com/netdata/netdata/pull/23056), [#23074](https://github.com/netdata/netdata/pull/23074), [#23115](https://github.com/netdata/netdata/pull/23115), [#23118](https://github.com/netdata/netdata/pull/23118))
+&lt;/detail&gt;
+&lt;detail&gt;
+&lt;ringkasan&gt;&lt;b&gt;Lainnya&lt;/b&gt;&lt;/ringkasan&gt;
+- Memberikan upaya stabilitas dan keamanan memori yang besar dan berkelanjutan di seluruh mesin database, streaming, ACLK, kesehatan, ML, dan libnetdata, yang mencakup 87 bagian tambahan. ([#22900](https://github.com/netdata/netdata/pull/22900)–[#23226](https://github.com/netdata/netdata/pull/23226), [@stelfrag](https://github.com/stelfrag))
+- Memperbaiki bug keamanan dan kebenaran memori yang muncul oleh audit Coverity dan Sonar di 20 bagian, ditambah pembersihan Coverity dan Sonar tambahan. ([#22266](https://github.com/netdata/netdata/pull/22266), [#22267](https://github.com/netdata/netdata/pull/22267), [#22268](https://github.com/netdata/netdata/pull/22268), [#22270](https://github.com/netdata/netdata/pull/22270), [#22279](https://github.com/netdata/netdata/pull/22279), [#22280](https://github.com/netdata/netdata/pull/22280), [#22281](https://github.com/netdata/netdata/pull/22281), [#22293](https://github.com/netdata/netdata/pull/22293), [#22329](https://github.com/netdata/netdata/pull/22329)–[#22340](https://github.com/netdata/netdata/pull/22340), [#22760](https://github.com/netdata/netdata/pull/22760), [#22835](https://github.com/netdata/netdata/pull/22835), [@stelfrag](https://github.com/stelfrag), [@ktsaou](https://github.com/ktsaou))
+- Menghapus array dengan panjang variabel di seluruh klaim, daemon, dbengine, kesehatan, libnetdata, streaming, dan web untuk kompatibilitas C11+ (build). ([#22114](https://github.com/netdata/netdata/pull/22114), [#22209](https://github.com/netdata/netdata/pull/22209), [#22218](https://github.com/netdata/netdata/pull/22218), [#22276](https://github.com/netdata/netdata/pull/22276), [@thiagoftsm](https://github.com/thiagoftsm))
+- Memfaktorkan ulang `SPINLOCK_TRACKED` untuk menyimpan nama fungsi situs perolehan secara inline, dan menambahkan pengujian unit deterministik untuk rw-spinlock API (libnetdata). ([#22659](https://github.com/netdata/netdata/pull/22659), [#22890](https://github.com/netdata/netdata/pull/22890), [@stelfrag](https://github.com/stelfrag))
+- Mengganti `bzero` dan `usleep` yang tidak digunakan lagi dengan pembungkus portabel (libnetdata). ([#22566](https://github.com/netdata/netdata/pull/22566), [@stelfrag](https://github.com/stelfrag))
+- Bagi mesin kueri menjadi file yang lebih kecil (api). ([#22187](https://github.com/netdata/netdata/pull/22187), [@ktsaou](https://github.com/ktsaou))
+- Fungsi pembersihan bagan/dimensi/label yang difaktorkan ulang, dan membersihkan kode ARAL ketika `NETDATA_ARAL_INTERNAL_CHECKS` diaktifkan (dbengine, libnetdata). ([#22431](https://github.com/netdata/netdata/pull/22431), [#22435](https://github.com/netdata/netdata/pull/22435), [#22581](https://github.com/netdata/netdata/pull/22581), [@stelfrag](https://github.com/stelfrag))
+- Skema aclk yang digabungkan dan disesuaikan dengan tata letak proto Buf v2 (ACLK). ([#22662](https://github.com/netdata/netdata/pull/22662), [@stelfrag](https://github.com/stelfrag))
+- Menghapus pesan status redundan untuk status koneksi ACLK, dan mengalihkan log pos pemeriksaan konteks aktif dari `NOTICE` ke `DEBUG` (ACLK, dbengine). ([#22758](https://github.com/netdata/netdata/pull/22758), [#23247](https://github.com/netdata/netdata/pull/23247), [@stelfrag](https://github.com/stelfrag))
+- Menghapus `mcp-web-client` dan `mcp-test-client` dari pohon (MCP). ([#22257](https://github.com/netdata/netdata/pull/22257), [@ktsaou](https://github.com/ktsaou))
+- Menambahkan sistem Pernyataan Kerja (SOW) untuk kontributor, menjadikan SOW dan spesifikasi hanya lokal dengan tautan asal per pohon kerja, mem-bootstrap repositori untuk kompatibilitas agen AI lintas alat, dan menambahkan templat masalah tugas teknis. ([#22295](https://github.com/netdata/netdata/pull/22295), [#22363](https://github.com/netdata/netdata/pull/22363), [#22388](https://github.com/netdata/netdata/pull/22388), [#22606](https://github.com/netdata/netdata/pull/22606), [#22615](https://github.com/netdata/netdata/pull/22615), [#22630](https://github.com/netdata/netdata/pull/22630), [#22873](https://github.com/netdata/netdata/pull/22873), [#22899](https://github.com/netdata/netdata/pull/22899), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Menstabilkan pengujian penghentian metrik runtime dan memperbaiki unittest konfigurasi dinamis (pengujian). ([#22169](https://github.com/netdata/netdata/pull/22169), [#22506](https://github.com/netdata/netdata/pull/22506), [@ktsaou](https://github.com/ktsaou), [@stelfrag](https://github.com/stelfrag))
+&lt;/detail&gt;
+## Pemberitahuan penghentian &lt;a id=&quot;v2110-deprecation-notice&quot;&gt;&lt;/a&gt;
+### Diubah dalam rilis ini
+- Opsi `label_prefix` kolektor Prometheus dihapus. Gunakan yang baru
+  [melabel ulang mesin](https://learn.netdata.cloud/docs/collecting-metrics/prometheus-metric-relabeling)
+  sebagai gantinya. ([#22668](https://github.com/netdata/netdata/pull/22668))
+- Kolektor Go `sensors` dilepas. Sensor perangkat keras Linux telah dikumpulkan oleh modul C libsensors di
+  `debugfs.plugin` sejak v2.2.0, jadi tidak diperlukan tindakan apa pun. ([#23237](https://github.com/netdata/netdata/pull/23237))
+- Fedora 42 dan openSUSE Leap 15.6 tidak lagi dibuat atau diuji, setelah masa pakai upstream berakhir.
+  ([#22239](https://github.com/netdata/netdata/pull/22239), [#22240](https://github.com/netdata/netdata/pull/22240))
+- `systemd-journal.plugin` tidak lagi menemukan jurnal OpenTelemetry; `otel-plugin` sekarang memiliki jalur itu. Log Otel
+  terus dikumpulkan dan ditanyakan seperti sebelumnya, jadi tidak diperlukan tindakan apa pun.
+  ([#22572](https://github.com/netdata/netdata/pull/22572))
+- Dimulai dengan rilis ini, Netdata telah beralih menggunakan CPack untuk pembuatan paket RPM, menghadirkan RPM kami
+  pembuatan paket sejalan dengan cara kami menangani paket DEB selama beberapa waktu sekarang. Ini seharusnya hanya relevan
+  untuk orang-orang yang membuat paket RPM Netdata mereka sendiri menggunakan kode kemasan RPM kami yang ada. RPM lama
+  kode kemasan disimpan untuk rilis ini, tetapi tidak digunakan untuk o
+---
+&gt; **Sumber** [netdata/netdata](https://github.com/netdata/netdata) · `v2.11.0` · 12-08-2026 · [rilis hulu](https://github.com/netdata/netdata/releases/tag/v2.11.0)
+*Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.11.1"> <span class="k">← Berikutnya</span> <span class="t">v2.11.1</span> </a> <a href="/releases/netdata/2.10.4"> <span class="k">Sebelumnya →</span> <span class="t">v2.10.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Daftar Isi</a><a href="#" class>Ringkasan Rilis &lt;a id=&quot;v2110-release-summary&quot;&gt;&lt;/a&gt;</a><a href="#" class>Sorotan Rilis &lt;a id=&quot;v2110-release-highlights&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Dasbor Monitor Jaringan — Pratinjau Teknis &lt;a id=&quot;v2110-highlight-network-monitor&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Aliran Jaringan: NetFlow, IPFIX dan sFlow — Pratinjau Teknis &lt;a id=&quot;v2110-highlight-network-flows&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Topologi Jaringan dan Dependensi Aplikasi — Pratinjau Teknis &lt;a id=&quot;v2110-highlight-topology&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Pendengar Perangkap SNMP &lt;a id=&quot;v2110-highlight-snmp-traps&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Cakupan Perangkat SNMP yang Diperluas &lt;a id=&quot;v2110-highlight-snmp-coverage&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Log: Penyerapan OpenTelemetry dan Mesin Log Terpadu &lt;a id=&quot;v2110-highlight-otel-logs&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">AWS CloudWatch Collector &lt;a id=&quot;v2110-highlight-cloudwatch&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Kolektor Baru &lt;a id=&quot;v2110-highlight-new-collectors&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Pemantauan Titik Akhir: macOS, Windows, FreeBSD, dan Linux &lt;a id=&quot;v2110-highlight-endpoints&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Perombakan Kolektor Prometheus &lt;a id=&quot;v2110-highlight-prometheus&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Mesin Kueri dan API &lt;a id=&quot;v2110-highlight-queries&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Pemecahan Masalah AI dan MCP &lt;a id=&quot;v2110-highlight-cloud-ai&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Peringatan dan Pemberitahuan &lt;a id=&quot;v2110-highlight-cloud-alerts&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Manajemen dan Skala Armada &lt;a id=&quot;v2110-highlight-cloud-nav&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Netdata Cloud: Dasbor dan Bagan &lt;a id=&quot;v2110-highlight-cloud-dashboards&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Penguatan Keamanan &lt;a id=&quot;v2110-highlight-security&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Berakhirnya Dukungan Penuh untuk RHEL 7.x, CentOS 7.x, dan Amazon Linux 2 &lt;a id=&quot;v2110-highlight-rhel7-eol&quot;&gt;&lt;/a&gt;</a><a href="#" class>Ucapan Terima Kasih &lt;a id=&quot;v2110-acknowledgments&quot;&gt;&lt;/a&gt;</a><a href="#" class>Kontribusi &lt;a id=&quot;v2110-contributions&quot;&gt;&lt;/a&gt;</a><a href="#" class="lv3">Kolektor &lt;a id=&quot;v2110-contributions-collectors&quot;&gt;&lt;/a&gt;</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0" aria-current="true"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/id/releases/netdata" class="mono rail-all"> Lihat semua 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

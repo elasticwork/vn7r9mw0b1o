@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 0.17.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 0.17.0 contains over 250 new features, performance enhancements, bug fixes, and major documentation improvements from 52 contributors."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/druid/0.17.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 0.17.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 0.17.0 contains over 250 new features, performance enhancements, bug fixes, and major documentation improvements from 52 contributors."><meta property="og:url" content="https://www.stags.cn/id/releases/druid/0.17.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/druid/0.17.0/#article","headline":"druid 0.17.0 release notes","datePublished":"2020-01-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/druid/0.17.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-0.17.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/0.17.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/0.17.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/0.17.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/0.17.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/0.17.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/0.17.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/0.17.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/0.17.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/0.17.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/0.17.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/0.17.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/0.17.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/0.17.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/0.17.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/0.17.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/0.17.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/0.17.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/0.17.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/0.17.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/0.17.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/0.17.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/0.17.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/0.17.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/0.17.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/0.17.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/0.17.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/0.17.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/0.17.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/0.17.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/0.17.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/0.17.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/0.17.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/0.17.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 0.17.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>2556 kata-kata · 12 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>27 Jan 2020</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/0.17.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/druid/0.17.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>druid druid-0.17.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Mengganggu perubahan pada rencana</strong> — Ini bukan patch drop-in. Jenis kueri asli <code>Select</code> yang tidak digunakan lagi akan dihapus: tulis ulang kueri <code>Select</code> asli sebagai <code>Scan</code> (SQL <code>Select</code> tidak perlu diubah — perencana sudah menggunakan <code>Scan</code> secara tersembunyi). Konsol koordinator/penguasa lama dihapus dan digantikan dengan konsol web baru. <code>targetCompactionSizeBytes</code> dihapus dari konfigurasi pemadatan dan <code>maxRowsPerSegment</code> menjadi wajib untuk pemadatan otomatis; spesifikasi pemadatan yang dikirimkan secara manual harus mengalihkan <code>tuningConfig</code> dari <code>index</code> ke <code>index_parallel</code> (berlaku setelah peningkatan). Calcite ditingkatkan ke 1.21 dan dapat mengasumsikan penanganan null yang sesuai dengan SQL, jadi pastikan klaster Anda berjalan dalam mode penanganan null yang kompatibel dengan SQL. Pencatatan siklus hidup/kueri/penyerapan juga diatur ulang — tinjau jika integrasi eksternal mengurai pesan log. Siapa pun yang menggunakan fitur ini harus memperlakukan 0.17.0 sebagai migrasi terencana.</li>
+<li><strong>Pemadatan ulang satu kali setelah peningkatan (pemadatan otomatis status)</strong> — Koordinator kini melacak metadata partisi untuk melewati pemadatan redundan, namun karena metadata tersebut tidak ada sebelum 0.17.0, setiap sumber data dengan pemadatan otomatis yang diaktifkan akan memadatkan ulang seluruh kumpulan segmennya setelah peningkatan. Harapkan lonjakan sementara tugas pemadatan yang antri dan penggunaan penyimpanan dalam yang lebih tinggi (segmen lama dipertahankan kecuali dihapus secara eksplisit sesuai dokumen manajemen data). Operator yang mengaktifkan pemadatan otomatis harus menganggarkan dana untuk transisi ini; cluster tanpanya tidak akan terpengaruh. Pemadatan otomatis paralel opsional melalui <code>maxNumConcurrentSubTasks</code> dan <code>splitHintSpec</code>/<code>SegmentsSplitHintSpec</code> tersedia pasca-peningkatan untuk throughput yang lebih tinggi.</li>
+<li><strong>Penyerapan batch asli dikerjakan ulang</strong> — Kerangka kerja internal baru menambahkan dukungan ORC dan Parket awal serta kemampuan untuk membaca tugas batch asli dari HDFS. Sumber dan format kini dideklarasikan melalui <code>InputSource</code>/<code>InputFormat</code>, perubahan konfigurasi/model nyata yang memerlukan peninjauan dokumen, dan tugas indeks paralel mendapatkan partisi rentang <code>single_dim</code>. Layak ditingkatkan jika Anda menyerap data Parket/ORC atau HDFS; tim yang menggunakan batch JSON/CSV biasa tanpa kebutuhan seperti itu dapat menunda manfaat khusus ini.</li>
+<li><strong>Peningkatan kinerja dan pengoperasian</strong> — Broker dapat secara oportunis menggabungkan hasil secara paralel melalui <code>druid.processing.merge.useParallelMergePool</code> (diaktifkan secara default, dengan kontrol konteks per kueri). Historis membuat <code>druid.segmentCache.lazyLoadOnStart</code> memangkas waktu startup pada klaster dengan banyak segmen dan <code>druid.segmentCache.locationSelectorStrategy</code> (<code>roundRobin</code>/<code>leastBytesUsed</code>) untuk cache multi-lokasi. Pemeriksaan kondisi baru yang tidak diautentikasi (<code>/druid/broker/v1/readiness</code>, <code>/druid/historical/v1/readiness</code>, plus <code>/status/selfDiscovered</code> dan <code>/status/selfDiscovered/status</code>) dan MiddleManager <code>druid.worker.category</code> dengan pemilih pekerja yang sadar kategori meningkatkan kontrol penerapan.</li>
+<li><strong>Fitur baru, perbaikan keamanan, dan keputusan peningkatan</strong> — Menambahkan autentikasi/otorisasi LDAP melalui ekstensi inti <code>druid-basic-security</code> (validator kredensial LDAP dan penyedia peran dengan grup→Pemetaan peran Druid), ekstensi kontribusi emitor metrik Dropwizard, dan tabel sistem <code>sys.supervisors</code>; sejumlah pembaruan ketergantungan juga mengatasi kerentanan keamanan (PR #8878, PR #8980). Dengan 250+ perubahan dari 52 kontributor, ini adalah rilis fitur yang penting — bukan perubahan yang tidak boleh dilakukan, diberi tag ulang, atau hanya metadata. Tingkatkan versi jika Anda memerlukan format penyerapan baru, LDAP, keunggulan kinerja, atau peningkatan keamanan — hal ini bermanfaat bagi sebagian besar klaster, namun lakukan secara hati-hati agar tidak terjadi perubahan besar dan biaya pemadatan satu kali; pengguna 0.16.x yang stabil dengan pemadatan otomatis diaktifkan dan tidak memerlukan fitur ini sebaiknya merencanakan peluncurannya daripada terburu-buru.
+Apache Druid 0.17.0 berisi lebih dari 250 fitur baru, peningkatan kinerja, perbaikan bug, dan peningkatan dokumentasi besar dari 52 kontributor. Lihat <a href="https://github.com/apache/incubator-druid/compare/0.16.1-incubating...0.17.0-incubating">daftar lengkap perubahan</a> dan <a href="https://github.com/apache/incubator-druid/milestone/35">semua yang ditandai pada pencapaian</a>.</li>
+</ul>
+<h1>Sorotan</h1>
+<h2>Peningkatan penyerapan batch</h2>
+<p>Druid 0.17.0 menyertakan pembaruan signifikan pada sistem penyerapan batch asli. Pembaruan ini menambahkan kerangka kerja internal untuk mendukung format biner non-teks, dengan dukungan awal untuk ORC dan Parket. Selain itu, tugas batch asli sekarang dapat membaca data dari HDFS.
+Pengerjaan ulang ini mengubah cara sumber penyerapan dan format data ditentukan dalam tugas penyerapan. Untuk menggunakan fitur baru, silakan lihat dokumentasi di InputSources dan InputFormats.
+Silakan lihat dokumentasi berikut untuk detailnya:
+https://druid.apache.org/docs/0.17.0/ingestion/data-formats.html#input-format
+https://druid.apache.org/docs/0.17.0/ingestion/native-batch.html#input-sources
+https://druid.apache.org/docs/0.17.0/ingestion/native-batch.html#partitionsspec
+https://github.com/apache/druid/issues/8812</p>
+<h3>Partisi rentang dimensi tunggal untuk penyerapan batch asli paralel</h3>
+<p>Tugas indeks paralel sekarang mendukung spesifikasi partisi tipe <code>single_dim</code>, yang memungkinkan partisi berbasis rentang pada satu dimensi.
+Silakan lihat https://druid.apache.org/docs/0.17.0/ingestion/native-batch.html untuk detailnya.</p>
+<h2>Perubahan pemadatan</h2>
+<h3>Petunjuk pembagian tugas indeks paralel</h3>
+<p>Tugas pengindeksan paralel kini memiliki konfigurasi baru, <code>splitHintSpec</code>, di <code>tuningConfig</code> untuk memungkinkan operator memberikan petunjuk guna mengontrol jumlah data yang dibaca setiap subtugas fase pertama. Saat ini ada satu jenis spesifikasi petunjuk terpisah, <code>SegmentsSplitHintSpec</code>, yang digunakan untuk menyerap kembali segmen Druid.</p>
+<h3>Pemadatan otomatis paralel</h3>
+<p>Pemadatan otomatis kini dapat menggunakan tugas pengindeksan paralel, sehingga memungkinkan hasil pemadatan yang lebih besar.
+Untuk mengontrol tingkat paralelisme, pemadatan otomatis<code>tuningConfig</code> memiliki parameter baru, <code>maxNumConcurrentSubTasks</code> dan <code>splitHintSpec</code>.
+Silakan lihat https://druid.apache.org/docs/0.17.0/configuration/index.html#compaction-dynamic-configuration untuk detailnya.
+https://github.com/apache/incubator-druid/pull/8570</p>
+<h3>Pemadatan otomatis stateful</h3>
+<p>Pemadatan otomatis kini menggunakan partisiSpec untuk melacak perubahan yang dilakukan oleh tugas pemadatan sebelumnya, sehingga koordinator dapat mengurangi operasi pemadatan yang berlebihan.
+Silakan lihat https://github.com/apache/druid/issues/8489 untuk detailnya.
+Jika Anda mengaktifkan pemadatan otomatis, silakan lihat informasi di bawah &quot;Perubahan pemadatan otomatis status&quot; di bagian &quot;Meningkatkan ke Druid 0.17.0&quot; sebelum memutakhirkan.</p>
+<h2>Penggabungan kueri paralel pada broker</h2>
+<p>Broker Druid sekarang dapat menggabungkan hasil kueri secara paralel menggunakan beberapa thread.
+Silakan lihat <code>druid.processing.merge.useParallelMergePool</code> di bagian Broker pada <a href="https://druid.apache.org/docs/0.17.0/configuration/index.html">referensi konfigurasi</a> untuk detail tentang cara mengonfigurasi fitur baru ini.
+Penggabungan paralel diaktifkan secara default (dikontrol oleh properti <code>druid.processing.merge.useParallelMergePool</code>), dan sebagian besar pengguna tidak perlu mengubah properti konfigurasi lanjutan apa pun yang dijelaskan dalam referensi konfigurasi.
+Selain itu, paralelisme gabungan dapat dikontrol per kueri menggunakan konteks kueri. Informasi tentang parameter konteks kueri baru dapat ditemukan di https://druid.apache.org/docs/0.17.0/querying/query-context.html.
+https://github.com/apache/incubator-druid/pull/8578</p>
+<h2>Penanganan null yang kompatibel dengan SQL</h2>
+<p>Di 0.17.0, kami telah menambahkan dokumentasi resmi untuk mode penanganan null yang kompatibel dengan SQL Druid.
+Silakan lihat https://druid.apache.org/docs/0.17.0/configuration/index.html#sql-compatible-null-handling dan https://druid.apache.org/docs/0.17.0/design/segments.html#sql-compatible-null-handling untuk detailnya.
+Beberapa bug yang ada pada mode yang sebelumnya tidak terdokumentasi ini telah diperbaiki, khususnya seputar penanganan null di kolom numerik. Kami menyarankan agar pengguna mulai mempertimbangkan untuk mentransisikan klaster mereka ke mode baru ini setelah meningkatkan ke 0.17.0.
+Daftar lengkap bug penanganan null yang diperbaiki di 0.17.0 dapat ditemukan di https://github.com/apache/druid/issues?utf8=%E2%9C%93&amp;q=label%3A%22Area+-+Null+Handling%22+milestone%3A0.17.0+</p>
+<h2>Ekstensi LDAP</h2>
+<p>Druid sekarang mendukung otentikasi LDAP. Otorisasi menggunakan grup LDAP juga didukung dengan memetakan grup LDAP ke peran Druid.</p>
+<ul>
+<li>Otentikasi LDAP ditangani dengan menentukan validator kredensial tipe LDAP.</li>
+<li>Otorisasi menggunakan LDAP ditangani dengan menentukan penyedia peran tipe LDAP, dan menentukan pemetaan peran grup LDAP-&gt;Druid dalam Druid.
+Integrasi LDAP memerlukan ekstensi inti <code>druid-basic-security</code>. Silakan lihat https://druid.apache.org/docs/0.17.0/development/extensions-core/druid-basic-security.html untuk detailnya.
+Karena ini adalah rilis pertama dengan dukungan LDAP, dan terdapat banyak variasi ekosistem LDAP, beberapa kasus penggunaan dan fitur LDAP mungkin belum didukung. Silakan ajukan masalah jika Anda memerlukan peningkatan pada fungsi baru ini.
+https://github.com/apache/incubator-druid/pull/6972</li>
+</ul>
+<h2>Pemancar dropwizard</h2>
+<p>Pemancar metrik Dropwizard baru telah ditambahkan sebagai ekstensi kontribusi.
+Jenis metrik Dropwizard yang saat ini didukung adalah penghitung, pengukur, meteran, pengatur waktu, dan histogram. Metrik ini dapat dikeluarkan menggunakan konsol atau reporter JMX.
+Silakan lihat https://druid.apache.org/docs/0.17.0/design/extensions-contrib/dropwizard.html untuk detailnya.
+https://github.com/apache/incubator-druid/pull/7363</p>
+<h2>Sumber daya penemuan diri</h2>
+<p>Sepasang titik akhir baru telah ditambahkan ke semua layanan Druid yang mengembalikan informasi tentang apakah layanan Druid telah menerima konfirmasi bahwa layanan tersebut telah ditambahkan ke cluster, dari mekanisme penemuan layanan pusat (saat ini ZooKeeper). Titik akhir ini dapat berguna sebagai pemeriksaan kesehatan/kesiapan.
+Titik akhir yang baru adalah:</p>
+<ul>
+<li><code>/status/selfDiscovered/status</code></li>
+<li><code>/status/selfDiscovered</code>
+Silakan lihat Druid <a href="https://druid.apache.org/docs/0.17.0/operations/api-reference.html">referensi API</a> untuk detailnya.
+https://github.com/apache/incubator-druid/pull/6702
+https://github.com/apache/incubator-druid/pull/9005</li>
+</ul>
+<h2>Tabel sistem supervisor</h2>
+<p>Pengawas tugas (misalnya pengawas Kafka atau Kinesis) kini dicatat dalam tabel sistem di tabel <code>sys.supervisors</code> baru.
+Silakan lihat https://druid.apache.org/docs/0.17.0/querying/sql.html#supervisors-table untuk detailnya.
+https://github.com/apache/incubator-druid/pull/8547</p>
+<h2>Awal sejarah yang cepat dengan pemuatan yang lambat</h2>
+<p>Properti konfigurasi boolean baru untuk historikal, <code>druid.segmentCache.lazyLoadOnStart</code>, telah ditambahkan.
+Properti baru ini memungkinkan historis untuk menunda pemuatan segmen hingga segmen tersebut pertama kali ditanyakan, sehingga secara signifikan dapat mengurangi waktu permulaan historis untuk klaster dengan jumlah segmen yang banyak.
+Silakan lihat <a href="https://druid.apache.org/docs/0.17.0/configuration/index.html">referensi konfigurasi</a> untuk detailnya.
+https://github.com/apache/incubator-druid/pull/6988</p>
+<h2>Perubahan distribusi cache segmen historis</h2>
+<p>Properti bersejarah baru, <code>druid.segmentCache.locationSelectorStrategy</code>, telah ditambahkan.
+Jika terdapat beberapa lokasi penyimpanan segmen yang ditentukan dalam <code>druid.segmentCache.locations</code>, properti <code>locationSelectorStrategy</code> yang baru memungkinkan pengguna menentukan strategi apa yang digunakan untuk mengisi lokasi tersebut. Opsi yang didukung saat ini adalah <code>roundRobin</code> dan <code>leastBytesUsed</code>.
+Silakan lihat <a href="https://druid.apache.org/docs/0.17.0/configuration/index.html">referensi konfigurasi</a> untuk detailnya.
+https://github.com/apache/incubator-druid/pull/8038</p>
+<h2>Titik akhir kesiapan baru</h2>
+<p>Titik akhir Broker baru telah ditambahkan: <code>/druid/broker/v1/readiness</code>.
+Titik akhir Historis baru telah ditambahkan: <code>/druid/historical/v1/readiness</code>.
+Titik akhir ini serupa dengan titik akhir <code>/druid/broker/v1/loadstatus</code> dan <code>/druid/historical/v1/loadstatus</code> yang sudah ada.
+Perbedaannya adalah tidak memerlukan pemeriksaan autentikasi/otorisasi, dan sebagai pengganti badan JSON, mereka hanya mengembalikan kode respons HTTP 200 sukses atau 503.
+https://github.com/apache/incubator-druid/pull/8841</p>
+<h2>Mendukung penetapan tugas berdasarkan kategori MiddleManager</h2>
+<p>Sekarang dimungkinkan untuk menentukan properti nama &quot;kategori&quot; untuk setiap MiddleManager. Strategi pemilihan pekerja baru yang sadar kategori telah ditambahkan, memungkinkan pengguna mengontrol bagaimana tugas ditetapkan ke MiddleManagers berdasarkan kategori yang dikonfigurasi.
+Silakan lihat dokumentasi untuk <code>druid.worker.category</code> di <a href="https://druid.apache.org/docs/0.17.0/configuration/index.html">referensi konfigurasi</a>, dan tautan berikut, untuk detail lebih lanjut:
+https://druid.apache.org/docs/0.17.0/configuration/index.htmlEqual-Distribution-With-Category-Spec
+https://druid.apache.org/docs/0.17.0/configuration/index.html#Fill-Capacity-With-Category-Spec
+https://druid.apache.org/docs/0.17.0/configuration/index.html#WorkerCategorySpec
+https://github.com/apache/druid/pull/7066</p>
+<h2>Pembaruan kerentanan keamanan</h2>
+<p>Sejumlah besar dependensi telah diperbarui ke versi yang lebih baru untuk mengatasi kerentanan keamanan.
+Silakan lihat PR di bawah untuk detailnya:
+-https://github.com/apache/incubator-druid/pull/8878
+-https://github.com/apache/incubator-druid/pull/8980</p>
+<h1>Meningkatkan ke Druid 0.17.0</h1>
+<h2>Pilih kueri asli telah diganti</h2>
+<p>Jenis kueri Select native yang tidak digunakan lagi telah dihapus di 0.17.0.
+Jika Anda memiliki kueri asli yang menggunakan Select, Anda perlu memodifikasinya untuk menggunakan Pindai. Lihat dokumentasi kueri pemindaian (https://druid.apache.org/docs/0.17.0/querying/scan-query.html) untuk detail sintaksis dan format output.
+Untuk kueri Druid SQL yang menggunakan Select, tidak diperlukan perubahan; perencana SQL sudah menggunakan jenis kueri Pindai di balik sampul kueri Pilih.
+https://github.com/apache/incubator-druid/pull/8739</p>
+<h2>Konsol lama telah dihapus</h2>
+<p>Konsol koordinator dan tuan lama telah dihapus, dan telah diganti dengan konsol web baru pada koordinator dan tuan.
+https://github.com/apache/incubator-druid/pull/8838</p>
+<h2>Peningkatan Kalsit 1.21, penanganan null Druid SQL</h2>
+<p>Druid 0.17.0 memperbarui Kalsit ke versi 1.21. Versi Calcite yang lebih baru ini dapat membuat optimasi tambahan yang mengasumsikan perilaku penanganan null yang sesuai dengan SQL saat merencanakan kueri.
+Jika Anda menggunakan Druid SQL dan mengandalkan perilaku penanganan null, harap baca informasi di https://druid.apache.org/docs/0.17.0/configuration/index.html#sql-compatible-null-handling dan pastikan bahwa klaster Druid Anda berjalan dalam mode penanganan null yang sesuai dengan SQL sebelum memutakhirkan.
+https://github.com/apache/incubator-druid/pull/8566</p>
+<h2>Penyesuaian pencatatan</h2>
+<p>Druid 0.17.0 telah merapikan siklus hidupnya, pembuatan kueri, dan pencatatan penyerapan.
+Silakan lihat https://github.com/apache/incubator-druid/pull/8889 untuk daftar detail perubahan. Jika Anda mengandalkan pesan log tertentu untuk integrasi eksternal, harap tinjau perubahan logging baru sebelum melakukan peningkatan.
+Kumpulan pesan log yang lengkap masih dapat dilihat ketika logging diatur ke tingkat DEBUG. File konfigurasi log4j2 templat yang menunjukkan cara mengaktifkan logging DEBUG per paket disediakan di folder konfigurasi <code>_common</code> dalam klaster contoh di bawah <code>conf/druid</code>.</p>
+<h2>Perubahan pemadatan otomatis stateful</h2>
+<p>Logika penjadwalan pemadatan otomatis di 0.17.0 melacak informasi partisi segmen tambahan di penyimpanan metadata Druid yang tidak ada di versi lama. Informasi ini digunakan untuk menentukan apakah sekumpulan segmen telah dipadatkan berdasarkan konfigurasi pemadatan otomatis klaster saat ini.
+Jika metadata baru ini tidak ada, sekumpulan segmen akan selalu dijadwalkan untuk pemadatan awal dan metadata baru ini akan dibuat setelah segmen tersebut dipadatkan, sehingga penjadwal dapat melewatinya nanti jika konfigurasi pemadatan otomatis tidak diubah.
+Karena metadata partisi segmen tambahan ini tidak ada sebelum 0.17.0, logika penjadwalan pemadatan otomatis akan memadatkan ulang semua segmen dalam sumber data satu kali setelah peningkatan ke 0.17.0.
+Pemadatan ulang pada seluruh kumpulan segmen untuk setiap sumber data yang pemadatan otomatisnya diaktifkan berarti:</p>
+<ul>
+<li>Akan ada periode transisi setelah peningkatan di mana lebih banyak tugas pemadatan total yang harus diantri dibandingkan kondisi normal</li>
+<li>Penggunaan penyimpanan dalam akan meningkat seiring seluruh kumpulan segmen dipadatkan ulang (kumpulan segmen lama masih disimpan dalam penyimpanan dalam kecuali dihapus secara eksplisit).
+Pengguna disarankan untuk mewaspadai peningkatan sementara dalam tugas pemadatan terjadwal dan dampaknya terhadap penggunaan penyimpanan dalam. Dokumentasi tentang penghapusan segmen lama terdapat di https://druid.apache.org/docs/0.17.0/ingestion/data-management.html#deleting-data</li>
+</ul>
+<h2>Properti <code>targetCompactionSizeBytes</code> dihapus</h2>
+<p>Properti <code>targetCompactionSizeBytes</code> telah dihapus dari tugas pemadatan dan konfigurasi pemadatan otomatis. Untuk pemadatan otomatis, <code>maxRowsPerSegment</code> kini menjadi konfigurasi wajib. Untuk tugas pemadatan non-otomatis, <code>partitionsSpec</code> apa pun dapat digunakan.
+https://github.com/apache/incubator-druid/pull/8573</p>
+<h2>Penyetelan tugas pemadatanConfig</h2>
+<p>Karena perubahan pemadatan otomatis paralel yang diperkenalkan oleh #8570, setiap spesifikasi tugas pemadatan yang dikirimkan secara manual perlu diperbarui untuk menggunakan tipe index_parallel untuk bagian tuningConfig alih-alih indeks. Perubahan spesifikasi ini harus diterapkan setelah klaster ditingkatkan ke 0.17.0.
+Konfigurasi pemadatan otomatis yang ada tetap tidak berubah setelah pembaruan; pemadatan otomatis akan membuat tugas pemadatan non-paralel hingga konfigurasi pemadatan otomatis diperbarui untuk menggunakan paralelisme pasca peningkatan.
+Untuk mengontrol tingkat paralelisme, pemadatan otomatis<code>tuningConfig</code> memiliki parameter baru, <code>maxNumConcurrentSubTasks</code> dan <code>splitHintSpec</code>.
+Silakan lihat https://druid.apache.org/docs/0.17.0/configuration/index.html#compaction-dynamic-configuration untuk detailnya.</p>
+<h2>Tugas pemadatan ioConfig</h2>
+<p>Tugas pemadatan sekarang memerlukan <code>ioConfig</code> dalam spesifikasi tugas.
+Silakan lihat https://druid.apache.org/docs/0.17.0/ingestion/data-management.html#compaction-ioconfig untuk detailnya.
+<code>ioConfig</code> tidak harus ditambahkan ke konfigurasi pemadatan otomatis yang ada, koordinator setelah peningkatan akan secara otomatis membuat spesifikasi tugas dengan bagian <code>ioConfig</code>.
+https://github.com/apache/incubator-druid/pull/8571</p>
+<h2>Mengganti nama bidang spesifikasi partisi</h2>
+<p>Bidang <code>targetPartitionSize</code> dan <code>maxSegmentSize</code> dalam spesifikasi partisi sudah tidak digunakan lagi. Mereka telah diubah namanya masing-masing menjadi <code>targetNumRowsPerSegment</code> dan <code>maxRowsPerSegment</code>.
+https://github.com/apache/incubator-druid/pull/8507</p>
+<h2>Metrik cache tidak aktif secara default</h2>
+<p>Metrik cache kini dinonaktifkan secara default. Untuk mengaktifkan metrik cache, tambahkan <code>&quot;org.apache.druid.client.cache.CacheMonitor&quot;</code> ke properti <code>druid.monitoring.monitors</code>.
+https://github.com/apache/incubator-druid/pull/8561</p>
+<h2>Supervisor API telah diubah agar konsisten dengan tugas API</h2>
+<p>Spesifikasi tugas supervisor sekarang harus menempatkan bagian <code>dataSchema</code>, <code>tuningConfig</code>, dan <code>ioConfig</code> sebagai subbidang dari bidang <code>spec</code>. Silakan lihat https://github.com/apache/incubator-druid/pull/8810 untuk contohnya.
+Format lama masih diterima di 0.17.0.</p>
+<h2>Segmen semantik API berubah</h2>
+<p>Titik akhir <code>/datasources/{dataSourceName}/segments</code> di Koordinator kini mengembalikan semua segmen yang digunakan (termasuk yang dibayangi) pada interval yang ditentukan, bukan hanya segmen yang terlihat.
+https://github.com/apache/incubator-druid/pull/8564</p>
+<h2>Penyedia kata sandi untuk otentikasi dasar HttpEmitterConfig</h2>
+<p>Properti <code>druid.emitter.http.basicAuthentication</code> sekarang menerima <a href="https://druid.apache.org/docs/0.17.0/operations/password-provider.html">penyedia kata sandi</a>. Kami menyarankan memperbarui konfigurasi Anda untuk menggunakan penyedia kata sandi jika menggunakan pemancar HTTP.
+https://github.com/apache/incubator-druid/pull/8618</p>
+<h2>Perubahan transformasi ekspresi multinilai</h2>
+<p>Menggunakan kembali kolom multi-nilai dalam ekspresi tidak lagi menghasilkan ledakan kartesius yang tidak perlu. Silakan lihat tautan berikut untuk detailnya.
+https://github.com/apache/druid/issues/8947
+https://github.com/apache/incubator-druid/pull/8957</p>
+<h2>Penyerapan Kafka/Kinesis selama peningkatan berkelanjutan</h2>
+<p>Selama peningkatan berkelanjutan, jika ada tugas yang menjalankan 0.17.0 dan tuan menjalankan versi yang lebih lama, dan tugas membuat kemajuan dalam membaca data dari alirannya tetapi menolak semua catatan yang dilihatnya (misalnya, semuanya tidak dapat diurai), Anda akan melihat NullPointerExceptions pada tuan yang menjalankan versi lama ketika tugas memperbarui tuan dengan offset alirannya saat ini.
+Sebelumnya, ada bug di area ini (https://github.com/apache/incubator-druid/issues/8765) di mana tugas-tugas tersebut gagal mengkomunikasikan offset mereka saat ini kepada tuan. Protokol penerbitan tugas/tuan telah diperbarui untuk memperbaikinya, tetapi tuan yang lebih lama tidak mengenali perubahan protokol ini.
+Kondisi ini seharusnya cukup jarang terjadi.</p>
+<h2>Perubahan versi Hadoop default</h2>
+<p>Druid 0.17.0 sekarang menggabungkan perpustakaan Hadoop 2.8.5, bukan 2.8.3.
+Jika Anda mereferensikan pustaka 2.8.3 yang dibundel dalam konfigurasi Anda melalui properti <code>druid.indexer.task.defaultHadoopCoordinates</code>, atau properti <code>hadoopDependencyCoordinates</code> dalam spesifikasi penyerapan Hadoop, Anda perlu memperbarui referensi ini agar mengarah ke pustaka 2.8.5 yang dibundel.</p>
+<h2>Metode ParseSpec.verify dihapus</h2>
+<p>Jika Anda mempertahankan ekstensi khusus yang menyediakan implementasi untuk antarmuka <code>ParseSpec</code>, metode <code>verify</code> telah dihapus, dan anotasi <code>@Override</code> pada metode tersebut harus dihapus dalam implementasi khusus apa pun.
+https://github.com/apache/druid/pull/8744</p>
+<h1>Masalah yang diketahui</h1>
+<h3>Memfilter kolom panjang dalam mode penanganan null yang kompatibel dengan SQL</h3>
+<p>Saat ini kami mengetahui adanya bug dengan penerapan tipe filter tertentu pada nilai null dari kolom panjang ketika penanganan null yang kompatibel dengan SQL diaktifkan (https://github.com/apache/druid/issues/9255).
+Silakan ajukan masalah jika Anda mengalami masalah penanganan null lainnya.</p>
+<h3>Pratinjau spesifikasi penyerapan di konsol web</h3>
+<p>Spesifikasi pratinjau yang ditampilkan untuk tugas penyerapan batch asli yang dibuat di Data Loader konsol web tidak diformat dengan benar dan akan gagal jika Anda menyalinnya dan mengirimkannya secara manual. Namun, mengirimkan spesifikasi ini melalui Data Loader akan mengirimkan spesifikasi yang diformat dengan benar.
+https://github.com/apache/druid/issues/9144</p>
+<h3>Masalah umum lainnya</h3>
+<p>Untuk daftar lengkap masalah yang terbuka, silakan lihat https://github.com/apache/druid/labels/Bug</p>
+<h1>Kredit</h1>
+<h2>Terima kasih kepada semua orang yang berkontribusi pada rilis ini!
+@a2l007
+@abhishekrb19
+@aditya-r-m
+@AlexanderSaydakov
+@asdf2014
+@capistrant
+@ccaominh
+@clintropolis
+@denever
+@ellooooo
+@FaxianZhao
+@fjy
+@Fokko
+@fstolba
+@gianm
+@gkc2104
+@kacamata
+@GraceKoo
+@himanshug
+@jihoonson
+@jnaous
+@ jon-wei
+@karthikbhat13
+@legendtkl
+@leventov
+@ maytasm3
+@mcbrewster
+@mitchlloyd
+@mohammadjkhan
+@nishantmonu51
+@pdeva
+@pjain1
+@pzhdfy
+@QiuMM
+@qutang1
+@ renevan10
+@richardstartin
+@samarthjain
+@SandishKumarHN
+@sashidhar
+@sekingme
+@SEKIRO-J
+@ suneet-s
+@surekhasahara
+@tijoparacka
+@vogievetsky
+@xingbowu
+@xvrl
+@yuanlihan
+@yunwan
+@yurmix
+@zhenxiao</h2>
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/apache/druid">apache/druid</a> · <code>druid-0.17.0</code> · 27-01-2020 · <a href="https://github.com/apache/druid/releases/tag/druid-0.17.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/0.17.1"> <span class="k">← Berikutnya</span> <span class="t">0.17.1</span> </a> <a href="/releases/druid/0.16.1-incubating"> <span class="k">Sebelumnya →</span> <span class="t">0.16.1-incubating</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/0.17.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Peningkatan penyerapan batch</a><a href="#" class="lv3">Partisi rentang dimensi tunggal untuk penyerapan batch asli paralel</a><a href="#" class>Perubahan pemadatan</a><a href="#" class="lv3">Petunjuk pembagian tugas indeks paralel</a><a href="#" class="lv3">Pemadatan otomatis paralel</a><a href="#" class="lv3">Pemadatan otomatis stateful</a><a href="#" class>Penggabungan kueri paralel pada broker</a><a href="#" class>Penanganan null yang kompatibel dengan SQL</a><a href="#" class>Ekstensi LDAP</a><a href="#" class>Pemancar dropwizard</a><a href="#" class>Sumber daya penemuan diri</a><a href="#" class>Tabel sistem supervisor</a><a href="#" class>Awal sejarah yang cepat dengan pemuatan yang lambat</a><a href="#" class>Perubahan distribusi cache segmen historis</a><a href="#" class>Titik akhir kesiapan baru</a><a href="#" class>Mendukung penetapan tugas berdasarkan kategori MiddleManager</a><a href="#" class>Pembaruan kerentanan keamanan</a><a href="#" class>Pilih kueri asli telah diganti</a><a href="#" class>Konsol lama telah dihapus</a><a href="#" class>Peningkatan Kalsit 1.21, penanganan null Druid SQL</a><a href="#" class>Penyesuaian pencatatan</a><a href="#" class>Perubahan pemadatan otomatis stateful</a><a href="#" class>Properti targetCompactionSizeBytes dihapus</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/id/releases/druid" class="mono rail-all"> Lihat semua 71 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

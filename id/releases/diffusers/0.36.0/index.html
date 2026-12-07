@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>diffusers v0.36.0 — STAGS NextStack</title><meta name="description" content="The release features a number of new image and video pipelines, a new caching method, a new training script, new kernels - powered attention backends, and more."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/diffusers/0.36.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="diffusers v0.36.0 — STAGS NextStack"><meta property="og:description" content="The release features a number of new image and video pipelines, a new caching method, a new training script, new kernels - powered attention backends, and more."><meta property="og:url" content="https://www.stags.cn/id/releases/diffusers/0.36.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/diffusers/0.36.0/#article","headline":"diffusers v0.36.0 release notes","datePublished":"2025-12-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/diffusers"},"opinion":"要新模型的可升并迁 Stable Cascade；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/diffusers/0.36.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/diffusers/diffusers_v0.36.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/diffusers/0.36.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/diffusers/0.36.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/diffusers/0.36.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/diffusers/0.36.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/diffusers/0.36.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/diffusers/0.36.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/diffusers/0.36.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/diffusers/0.36.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/diffusers/0.36.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/diffusers/0.36.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/diffusers/0.36.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/diffusers/0.36.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/diffusers/0.36.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/diffusers/0.36.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/diffusers/0.36.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/diffusers/0.36.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/diffusers/0.36.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/diffusers/0.36.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/diffusers/0.36.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/diffusers/0.36.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/diffusers/0.36.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/diffusers/0.36.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/diffusers/0.36.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/diffusers/0.36.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/diffusers/0.36.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/diffusers/0.36.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/diffusers/0.36.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/diffusers/0.36.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/diffusers/0.36.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/diffusers/0.36.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/diffusers/0.36.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/diffusers/0.36.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/diffusers/0.36.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/diffusers">diffusers</a> </nav> <h1 class="detail-title"> <span class="p">diffusers</span> v0.36.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>3062 kata-kata · 14 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>8 Des 2025</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span class="k">Sumber</span>huggingface/diffusers </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/diffusers/0.36.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/diffusers/0.36.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">要新模型的可升并迁 Stable Cascade；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">图像编辑新模型</span><span class="tag">训练脚本</span><span class="tag">注意力后端</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>Stable Cascade 已弃用需规划迁移</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/huggingface/diffusers/pull/12703" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>diffuser v0.36.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Model pembuatan dan pengeditan gambar baru</strong> — Menambahkan saluran untuk <code>Flux2</code>, <code>Z-Image</code> (#12703), <code>QwenImage Edit Plus</code>, <code>Bria FIBO</code> (#12545), <code>Kandinsky Image Lite</code> (#12664), dan <code>ChronoEdit</code> (#12593). Keuntungan utamanya adalah pengkondisian referensi multi-gambar, kontrol cepat terstruktur, dan pengeditan yang konsisten untuk sementara; tingkatkan jika kemampuan ini selaras dengan beban kerja Anda.</li>
+<li><strong>Opsi video yang diperluas</strong> — Memperkenalkan <code>Sana-Video</code> (#12634, termasuk <code>SanaImageToVideoPipeline</code>), <code>Kandinsky 5.0 T2V Lite</code> (#12478), <code>HunyuanVideo-1.5</code>, dan <code>Wan Animate</code> untuk animasi dan penggantian karakter referensi. Hal ini memperluas kasus penggunaan pembuatan ringan dan gerakan karakter, namun tidak ada alasan menyeluruh untuk melakukan peningkatan pada alur kerja video yang ada.</li>
+<li><strong>Peningkatan kinerja inferensi</strong> — Menambahkan backend Flash Attention 3, Flash Attention 2, dan SAGE melalui perpustakaan <code>kernels</code>; instal <code>kernels</code> dan pilih backend seperti <code>&quot;_flash_3_hub&quot;</code>, <code>&quot;_flash_hub&quot;</code>, atau <code>&quot;_sage_hub&quot;</code> untuk menghindari pembuatan kernel manual jika didukung. Juga memperkenalkan cache TaylorSeer (#12648), yang mengklaim percepatan hingga 3× dengan kehilangan kualitas yang dapat diabaikan—layak diuji untuk inferensi sensitif latensi.</li>
+<li><strong>Perbaikan pelatihan dan pemeliharaan Flux.2</strong> — Mengirimkan skrip penyetelan LoRA Flux.2 yang berorientasi konsumen GPU, menambahkan dukungan Qwen LoRA yang lebih luas (#12581), dan memperbaiki masalah di seluruh Qwen, SD3, Wan, Chroma, MPS, dan pemuatan kode khusus. Perubahan ini penting jika Anda menyempurnakan model atau mengandalkan alur yang terpengaruh, namun changelog tidak mengumumkan perubahan yang dapat menyebabkan gangguan atau langkah migrasi yang diperlukan.</li>
+<li><strong>Rekomendasi peningkatan</strong> — Ini adalah rilis yang kaya fitur, bukan pembaruan yang diberi tag ulang atau hanya metadata. Tingkatkan versi untuk model baru, dukungan pelatihan, atau pengoptimalan; pengguna yang sudah ada dapat melewatinya jika tidak ada yang sesuai. <strong>Catatan Kerusakan/penghentian:</strong> <code>Stable Cascade</code> tidak digunakan lagi (#12537), jadi rencanakan migrasi jika Anda masih bergantung padanya.
+Rilis ini menampilkan sejumlah saluran gambar dan video baru, metode caching baru, skrip pelatihan baru, backend perhatian bertenaga <code>kernels</code> baru, dan banyak lagi. Ini cukup penuh dengan banyak hal baru, jadi pastikan Anda membaca release notes sepenuhnya 🚀</li>
+</ul>
+<h2>Saluran gambar baru</h2>
+<ul>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux2">Flux2</a>: Flux2 adalah generasi terbaru model pembuatan dan pengeditan gambar dari Black Forest Labs. Ia mampu mengambil banyak gambar masukan sebagai referensi, menjadikannya serbaguna untuk berbagai kasus penggunaan.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/z_image">Z-Image</a>: Z-Image adalah model pembuatan gambar terbaik di jenisnya dalam rezim param 6B. Terima kasih kepada @JerryWu-code di <a href="https://github.com/huggingface/diffusers/pull/12703">https://github.com/huggingface/diffusers/pull/12703</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/qwenimage">QwenImage Edit Plus</a>: Ini merupakan peningkatan dari QwenImage Edit dan mampu mengambil beberapa gambar masukan sebagai referensi. Ini dapat bertindak sebagai generasi dan model pengeditan. Terima kasih kepada @naykun yang telah berkontribusi di https://github.com/huggingface/diffusers/issues/12357.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/bria_fibo">Bria FIBO:</a> FIBO dilatih tentang teks JSON terstruktur hingga 1.000+ kata dan dirancang untuk memahami dan mengontrol parameter visual yang berbeda seperti pencahayaan, komposisi, warna, dan pengaturan kamera, memungkinkan keluaran yang tepat dan dapat direproduksi. Terima kasih kepada @galbria yang telah menyumbangkan ini di <a href="https://github.com/huggingface/diffusers/pull/12545">https://github.com/huggingface/diffusers/pull/12545</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky5_image">Kandinsky Image Lite</a>: Kandinsky 5.0 Image Lite adalah model pembuatan gambar yang ringan (parameter 6B). Terima kasih kepada @leffff yang telah berkontribusi dalam <a href="https://github.com/huggingface/diffusers/pull/12664">https://github.com/huggingface/diffusers/pull/12664</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/chronoedit">ChronoEdit</a>: ChronoEdit membingkai ulang pengeditan gambar sebagai tugas pembuatan video, menggunakan masukan dan gambar yang diedit sebagai bingkai awal/akhir untuk memanfaatkan model video terlatih dengan konsistensi temporal. Tahap penalaran temporal memperkenalkan token penalaran untuk memastikan pengeditan yang masuk akal secara fisik dan memvisualisasikan lintasan pengeditan. Terima kasih kepada @zhangjiewu karena telah berkontribusi dalam https://github.com/huggingface/diffusers/pull/12593.</li>
+</ul>
+<h2>Saluran video baru</h2>
+<ul>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/sana_video">Sana-Video</a>: Sana-Video adalah model pembuatan video yang cepat dan efisien, dilengkapi untuk menangani rangkaian video panjang, berkat penggabungan perhatian linier. Terima kasih kepada @lawrence-cj yang telah berkontribusi dalam <a href="https://github.com/huggingface/diffusers/pull/12634">https://github.com/huggingface/diffusers/pull/12634</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky5_video">Kandinsky 5</a>: Kandinsky 5.0 T2V Lite adalah model pembuatan video ringan (parameter 2B) yang menempati peringkat #1 di antara model sumber terbuka di kelasnya. Performanya mengungguli model yang lebih besar dan menawarkan pemahaman terbaik tentang konsep Rusia dalam ekosistem sumber terbuka. Terima kasih kepada @leffff yang telah menyumbangkan ini di <a href="https://github.com/huggingface/diffusers/pull/12478">https://github.com/huggingface/diffusers/pull/12478</a>.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/hunyuan_video15">Hunyuan 1.5</a>: HunyuanVideo-1.5 adalah model pembuatan video yang ringan namun kuat yang mencapai kualitas visual dan koherensi gerakan tercanggih hanya dengan 8.3 miliar parameter, memungkinkan inferensi efisien pada GPU tingkat konsumen.</li>
+<li><a href="https://huggingface.co/docs/diffusers/main/en/api/pipelines/wan#wan-animate-unified-character-animation-and-replacement-with-holistic-replication">Wan Animate</a>: Wan-Animate adalah animasi karakter canggih dan model video pengganti berdasarkan Wan2.1. Dengan adanya gambar karakter referensi dan video gerakan mengemudi, karakter tersebut dapat dianimasikan dengan gerakan dari video mengemudi, atau mengganti karakter yang ada dalam video tersebut dengan karakter tersebut.</li>
+</ul>
+<h2>Backend perhatian baru yang didukung <code>kernels</code></h2>
+<p>[Perpustakaan] <code>kernels</code>(https://github.com/huggingface/kernels) membantu Anda menghemat banyak waktu dengan menyediakan antarmuka kernel bawaan untuk berbagai lingkungan dan akselerator. Rilis ini menampilkan tiga backend perhatian baru yang didukung <code>kernels</code>:</p>
+<ul>
+<li>Flash Attention 3 (+ varian <code>varlen</code>-nya)</li>
+<li>Flash Attention 2 (+ varian <code>varlen</code>-nya)</li>
+<li>BIJAKSANA
+Ini berarti jika salah satu backend di atas didukung oleh lingkungan pengembangan Anda, Anda dapat melewati proses manual pembuatan kernel yang sesuai dan cukup gunakan:</li>
+</ul>
+<pre><code class="language-python"># Make sure you have `kernels` installed: `pip install kernels`.
+# You can choose `flash_hub` or `sage_hub`, too.
+pipe.transformer.set_attention_backend(&quot;_flash_3_hub&quot;)
+</code></pre>
+<p>Untuk lebih jelasnya, lihat <a href="https://huggingface.co/docs/diffusers/main/en/optimization/attention_backends">dokumentasi</a>.</p>
+<h2>Tembolok TaylorSeer</h2>
+<p>TaylorSeer kini didukung di Diffuser, memberikan kecepatan hingga 3x dengan kompromi kualitas yang dapat diabaikan. Terima kasih kepada @toilaluan yang telah berkontribusi dalam <a href="https://github.com/huggingface/diffusers/pull/12648">https://github.com/huggingface/diffusers/pull/12648</a>. Lihat dokumentasinya <a href="https://huggingface.co/docs/diffusers/main/en/optimization/cache#taylorseer-cache">di sini</a>.</p>
+<h2>Skrip pelatihan baru</h2>
+<p>Integrasi Flux.2 kami menampilkan skrip penyempurnaan LoRA yang dapat Anda lihat <a href="https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_flux2.md">di sini</a>. Kami memberikan sejumlah pengoptimalan untuk membantu menjalankannya pada GPU konsumen.</p>
+<h2>Lain-lain</h2>
+<ul>
+<li>Menggunakan kembali <code>AttentionMixin</code>: Membuat subkelas model tertentu yang kompatibel dari kelas <code>AttentionMixin</code> membantu kami menghilangkan 2K LoC. Kedepannya, pengguna dapat mengharapkan lebih banyak pemfaktoran ulang yang akan membantu menjadikan perpustakaan lebih ramping dan sederhana. Lihat https://github.com/huggingface/diffusers/pull/12463 untuk lebih jelasnya.</li>
+<li>Backend diffuser di SGLang: https://github.com/sgl-project/sglang/pull/14112.</li>
+<li>Kami memulai <a href="https://github.com/huggingface/diffusers/issues/12635">program MVP Diffusers</a> untuk bekerja dengan anggota komunitas berbakat yang akan membantu kami meningkatkan perpustakaan di berbagai bidang. Lihat tautan untuk informasi lebih lanjut.</li>
+</ul>
+<h2>Semua berkomitmen</h2>
+<ul>
+<li>hapus impor pos pemeriksaan yang tidak diperlukan.  oleh @sayakpaul di #12488</li>
+<li>[pengujian] memperbaiki clapconfig untuk tulang punggung teks di audioldm2 oleh @sayakpaul di #12490</li>
+<li>ltx0.9.8 (tanpa IC lora, autoregressive sampling) oleh @yiyixuxu di #12493</li>
+<li>[dokumen] Pemeriksaan perhatian oleh @stevhliu di #12486</li>
+<li>[CI] Periksa tautan oleh @stevhliu di #12491</li>
+<li>[ci] xgagalkan lebih banyak impor trafo yang salah.  oleh @sayakpaul di #12455</li>
+<li>[tes] perkenalkan <code>VAETesterMixin</code> untuk menggabungkan pengujian slicing dan tiling oleh @sayakpaul di #12374</li>
+<li>dokumen: pembersihan model runway oleh @EazyAl di #12503</li>
+<li>Kandinsky 5 akhirnya hadir di Diffusers!  oleh @leffff di #12478</li>
+<li>Hapus Qwen Image Redundant RoPE Cache oleh @dg845 di #12452</li>
+<li>Naikkan peringatan alih-alih kesalahan ketika impor kode khusus hilang oleh @DN6 di #12513</li>
+<li>Perbaikan: Gunakan kunci variabel sementara yang salah saat mengganti nama adaptor… oleh @FeiXie8 di #12502</li>
+<li>[dokumen] Atur toctree berdasarkan modalitas oleh @stevhliu di #12514</li>
+<li>masalah gaya.  oleh @sayakpaul di #12522</li>
+<li>Tambahkan model Photon dan dukungan pipeline oleh @DavidBert di #12456</li>
+<li>bersihkan HF_HUB_ENABLE_HF_TRANSFER; promosikan Xet oleh @Vaibhavs10 di #12497</li>
+<li>Prx oleh @DavidBert di #12525</li>
+<li>[inti] <code>AutoencoderMixin</code> untuk mengabstraksi metode umum oleh @sayakpaul di #12473</li>
+<li>Kandinsky5 Tidak ada perbaikan cfg oleh @asomoza di #12527</li>
+<li>Perbaikan: Tambahkan _skip_keys untuk AutoencoderKLWan oleh @yiyixuxu di #12523</li>
+<li>[CI] xgagal dalam tes test_wuerstchen_prior oleh @sayakpaul di #12530</li>
+<li>[tes] Uji backend perhatian oleh @sayakpaul di #12388</li>
+<li>memperbaiki bug CI untuk kasus kandinsky3_img2img oleh @kaixuanliu di #12474</li>
+<li>Perbaiki kompatibilitas MPS di get_1d_sincos_pos_embed_from_grid #12432 oleh @Aishwarya0811 di #12449</li>
+<li>Tangani kelas trafo yang tidak digunakan lagi oleh @DN6 di #12517</li>
+<li>perbaiki konstanta.py ke pengguna <code>upper()</code> oleh @sayakpaul di #12479</li>
+<li>HunyuanImage21 oleh @yiyixuxu di #12333</li>
+<li>Longgarkan toleransi kriteria dengan tepat untuk perangkat Intel XPU oleh @kaixuanliu di #12460</li>
+<li>Penghentian Kaskade Stabil oleh @DN6 di #12537</li>
+<li>[tugas] Pindahkan peringatan eksperimental pemandu oleh @sayakpaul di #12543</li>
+<li>Perbaiki urutan padding perhatian Chroma dan perbarui dokumen untuk menggunakan <code>lodestones/Chroma1-HD</code> oleh @josephrocca di #12508</li>
+<li>Tambahkan backend perhatian AITER oleh @lauri9 di #12549</li>
+<li>Perbaiki ketidakkonsistenan kecil dalam dimensi keluaran fungsi &quot;_get_t5_prompt_embeds&quot; di pipa sd3 oleh @alirezafarashah di #12531</li>
+<li>Kandinsky 5 10 detik (dukungan NABLA) oleh @leffff di #12520</li>
+<li>Tingkatkan penyematan pos untuk inferensi Flux.1 di Ascend NPU oleh @gameofdimension di #12534</li>
+<li>mendukung beberapa langkah terbaru wan LoRA.  oleh @sayakpaul di #12541</li>
+<li>[Pipelines] Aktifkan Wan VACE untuk dijalankan sejak trafo tunggal oleh @DN6 di #12428</li>
+<li>memperbaiki kerusakan jika mode ubin diaktifkan oleh @sywangyi di #12521</li>
+<li>Perbaiki kesalahan ketik pada dokumen kandinsky5 oleh @Meatfucker di #12552</li>
+<li>[ci] jangan jalankan tes casting berlapis-lapis di CI.  oleh @sayakpaul di #12551</li>
+<li>Bria fibo oleh @galbria di #12545</li>
+<li>Menghindari jeda grafik dengan mengubah cara kita menyimpulkan dtype di vae.decoder oleh @ppadjinTT di #12512</li>
+<li>[Modular] Perbaikan untuk kwarg blok khusus oleh @DN6 di #12561</li>
+<li>[Modular] Izinkan blok khusus disimpan ke <code>local_dir</code> oleh @DN6 di #12381</li>
+<li>Perbaiki penyematan prompt gabungan Difusi Stabil 3.x dengan banyak gambar oleh @friedrich di #12306</li>
+<li>Perbaiki pemuatan kode khusus di Automodel oleh @DN6 di #12571</li>
+<li>[modular] lebih baik pesan peringatan dari @yiyixuxu di #12573</li>
+<li>[tes] tambahkan tes untuk flux modular (t2i, i2i, kontext) oleh @sayakpaul di #12566</li>
+<li>[modular] teruskan hub_kwargs ke load_config oleh @yiyixuxu di #12577</li>
+<li>ulysses mengaktifkan jalur perhatian asli oleh @sywangyi di #12563</li>
+<li>Kandinsky 5.0 Docs diperbaiki oleh @leffff di #12582</li>
+<li>[dokumen] urutkan dokumen berdasarkan @sayakpaul di #12586</li>
+<li>[LoRA] tambahkan dukungan untuk LoRA Qwen lainnya oleh @linoytsaban di #12581</li>
+<li>[Modular] Izinkan ModularPipeline memuat dari revisi oleh @DN6 di #12592</li>
+<li>Tambahkan prapemrosesan pelestarian presisi opsional untuk example/unconditional_image_generasi/train_unconditional.py oleh @turian di #12596</li>
+<li>[SANA-Video] Menambahkan inferensi SANA-Video 480p yang telah dilatih sebelumnya oleh @lawrence-cj di #12584</li>
+<li>Perbaiki penanganan overflow dan dtype di rgblike_to_ depthmap (NumPy + PyTorch) oleh @MohammadSadeghSalehi di #12546</li>
+<li>[Modular] Beberapa pembersihan untuk pengujian Modular oleh @DN6 di #12579</li>
+<li>feat: aktifkan pengiriman perhatian untuk video huanyuan oleh @DefTruth di #12591</li>
+<li>memperbaiki kerusakan pada Wan-AI/Wan2.2-TI2V-5B-Diffusers jika CP diaktifkan oleh @sywangyi di #12562</li>
+<li>[CI] Lakukan perbaikan uji coba oleh @DN6 di #12617</li>
+<li>tambahkan ChronoEdit oleh @zhangjiewu di #12593</li>
+<li>[modular] lemah!  oleh @yiyixuxu di #12611</li>
+<li>[CI] Perbaiki kesalahan ketik pada uv install oleh @DN6 di #12618</li>
+<li>perbaikan: jalur impor yang benar untuk load_model_dict_into_meta dalam skrip konversi oleh @yashwantbezawada di #12616</li>
+<li>Perbaiki pemeriksaan validasi Konteks Paralel oleh @DN6 di #12446</li>
+<li>[Modular] Bersihkan dokumen dengan @DN6 di #12604</li>
+<li>Perbaikan: perbarui petunjuk jenis untuk parameter Tuple di beberapa file untuk mendukung tupel dengan panjang variabel oleh @cesaryuan di #12544</li>
+<li>[CI] Hapus ketergantungan yang paling kecil dari <code>testing_utils.py</code> dengan @DN6 di #12621</li>
+<li>Memperbaiki ketidakcocokan dimensi penyematan posisi putar pada transformator Wan dan SkyReels V2 oleh @charchit7 di #12594</li>
+<li>perbaiki salinan oleh @yiyixuxu di #12637</li>
+<li>Tambahkan Dukungan MLU.  oleh @a120092009 di #12629</li>
+<li>perbaiki cek pengiriman_attention_fn oleh @yiyixuxu di #12636</li>
+<li>[modular] tambahkan tes untuk qwen modular oleh @sayakpaul di #12585</li>
+<li>ArXiv -&gt; HF Papers oleh @qgallouedec di #12583</li>
+<li>[dokumen] Perbarui petunjuk pemasangan oleh @stevhliu di #12626</li>
+<li>[modular] tambahkan cek oleh @yiyixuxu di #12628</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_amused.py oleh @delmalih di #12623</li>
+<li>[WIP]Tambahkan Wan2.2 Animate Pipeline (Lanjutan #12442 oleh tolgacangoz) oleh @dg845 di #12526</li>
+<li>sesuaikan pengujian unit untuk <code>test_save_load_float16</code> oleh @kaixuanliu di #12500</li>
+<li>lewati autoencoderdl pengecoran memori berlapis oleh @sayakpaul di #12647</li>
+<li>[utils] Perbarui check_doc_toc oleh @stevhliu di #12642</li>
+<li>[dokumen] AutoModel oleh @stevhliu di #12644</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_ddim.py oleh @delmalih di #12622</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_ddpm.py oleh @delmalih di #12651</li>
+<li>[Modular] Tambahkan panduan Blok Kustom ke dokumen oleh @DN6 di #12339</li>
+<li>Perbaiki docstrings dan ketik petunjuk di penjadwalan_euler_discrete.py oleh @delmalih di #12654</li>
+<li>Perbarui Dokumen Wan Animate oleh @dg845 di #12658</li>
+<li>Tali di float32 untuk kompatibilitas mps atau npu oleh @DavidBert di #12665</li>
+<li>[Pipa PRX]: tambahkan bin rasio resolusi 1024 oleh @DavidBert di #12670</li>
+<li>SANA-Video Gambar ke Video pipeline dukungan <code>SanaImageToVideoPipeline</code> oleh @lawrence-cj di #12634</li>
+<li>[CI] Jadikan log CI lebih sedikit bertele-tele dengan @DN6 di #12674</li>
+<li>Kembalikan nilai default <code>dim_mult</code> <code>dim_mult</code> ke daftar oleh @dg845 di #12640</li>
+<li>[CI] Pin sementara trafo oleh @DN6 di #12677</li>
+<li>[inti] Refaktor hub attn kernel oleh @sayakpaul di #12475</li>
+<li>[CI] Perbaiki masalah lekukan dalam file alur kerja oleh @DN6 di #12685</li>
+<li>[CI] Memperbaiki kegagalan pengujian CPU Pipeline oleh @DN6 di #12681</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_pndm.py oleh @delmalih di #12676</li>
+<li>Community Pipeline: FluxFillControlNetInpaintPipeline untuk Inpainting Berbasis Isian FLUX dengan ControlNet oleh @pratim4dasude di #12649</li>
+<li>Perbaiki docstrings dan ketik petunjuk di penjadwalan_lms_discrete.py oleh @delmalih di #12678</li>
+<li>Tambahkan FluxLoraLoaderMixin ke pipeline Fibo oleh @SwayStar123 di #12688</li>
+<li>perbaikan bug: perbaiki konteks krono-edit paralel oleh @DefTruth di #12660</li>
+<li>[inti] mendukung perhatian bijak + FA2 melalui <code>kernels</code> oleh @sayakpaul di #12439</li>
+<li>[i8n-pt] Memperbaiki tata bahasa dan memperluas dokumentasi bahasa Portugis oleh @cdutr di #12598</li>
+<li>Perbaiki kesalahan ketik penamaan variabel di komunitas FluxControlNetFillInpaintPipeline oleh @sqhuang di #12701</li>
+<li>memperbaiki kesalahan ketik pada dokumen oleh @lawrence-cj di #12675</li>
+<li>Tambahkan Dukungan untuk Seri Z-Image dengan kode @JerryWu di #12703</li>
+<li>ayo Flux2 🚀 oleh @sayakpaul di #12711</li>
+<li>Perbarui nama skrip di README untuk pelatihan Flux2 oleh @anvilarth di #12713</li>
+<li>[lora]: Perbaiki tes Flux2 LoRA NaN oleh @sayakpaul di #12714</li>
+<li>[dokumen] Tautan flux2 yang benar oleh @sayakpaul di #12716</li>
+<li>[dokumen] letakkan autopipeline setelah ikhtisar dan hunyuanimage dalam gambar oleh @sayakpaul di #12548</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_dpmsolver_multistep.py oleh @delmalih di #12710</li>
+<li>Dukungan paling unit untuk Z-image ⚡️ oleh @JerryWu-code di #12715</li>
+<li>[tugas] menghapus torch.save dari kode sisa.  oleh @sayakpaul di #12717</li>
+<li>Aktifkan kompilasi regional pada model transformator z-image oleh @sayakpaul di #12736</li>
+<li>Perbaiki contoh yang tidak memuat bobot adaptor LoRA dari pos pemeriksaan oleh @SurAyush di #12690</li>
+<li>[Modular] Tambahkan dukungan file tunggal ke Modular oleh @DN6 di #12383</li>
+<li>perbaiki pemeriksaan tipe untuk z-image transformator oleh @DefTruth di #12739</li>
+<li>Hunyuanvideo15 oleh @yiyixuxu di #12696</li>
+<li>[Dokumen] Perbarui tautan makalah Video Imagen di penjadwal oleh @delmalih di #12724</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_heun_discrete.py oleh @delmalih di #12726</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_euler_ancestral_discrete.py oleh @delmalih di #12766</li>
+<li>perbaiki konteks FLUX.2 paralel dengan @DefTruth di #12737</li>
+<li>Ganti nama BriaPipeline menjadi BriaFiboPipeline dalam dokumentasi oleh @galbria di #12758</li>
+<li>Perbarui bria_fibo.md dengan perbaikan kecil oleh @sayakpaul di #12731</li>
+<li>[prestasi]: menerapkan upsampling teks &quot;lokal&quot; untuk Flux.2 oleh @sayakpaul di #12718</li>
+<li>Tambahkan dukungan ZImage LoRA dan integrasikan ke ZImagePipeline oleh @CalamitousFelicitousness di #12750</li>
+<li>Tambahkan dukungan untuk Ovis-Image oleh @DoctorKey di #12740</li>
+<li>Perbaiki Kesalahan kompatibilitas TPU (torch_xla) tentang fungsi pengulangan tensor bersama dengan redup kosong.  oleh @JerryWu-code di #12770</li>
+<li>Perbaikan #12673. <code>record_stream</code> dalam pembongkaran grup tidak berfungsi dengan benar oleh @KimbingNg di #12721</li>
+<li>[inti] memulai varian varlen untuk attn kernel backend.  oleh @sayakpaul di #12765</li>
+<li>[inti] menggunakan kembali <code>AttentionMixin</code> untuk kelas yang kompatibel oleh @sayakpaul di #12463</li>
+<li>Penghentian penggunaan <code>upcast_vae</code> dalam pipeline berbasis SDXL oleh @DN6 di #12619</li>
+<li>Kandinsky 5.0 Video Pro dan Image Lite oleh @leffff di #12664</li>
+<li>Perbaikan: pembongkaran leaf_level terhenti setelah delete_adapters oleh @adi776borate di #12639</li>
+<li>[tes] memperbaiki tes pembongkaran hunuyanvideo 1.5.  oleh @sayakpaul di #12782</li>
+<li>[Z-Image] berbagai perubahan kecil, pengujian transformator Z-Image, dll. oleh @sayakpaul di #12741</li>
+<li>Z-Image-Turbo <code>from_single_file</code> oleh @hlky di #12756</li>
+<li>Perbarui perhatian_backends.md untuk memformat kernel oleh @sayakpaul di #12757</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_unipc_multistep.py oleh @delmalih di #12767</li>
+<li>memperbaiki kesalahan rasio kompresi spasial untuk AutoEncoderKLWan yang melakukan encode ubin oleh @jerry2102 di #12753</li>
+<li>[lora] mendukung lebih banyak ZImage LoRA oleh @sayakpaul di #12790</li>
+<li>PRX Setel downscale_freq_shift ke 0 untuk konsistensi dengan implementasi internal oleh @DavidBert di #12791</li>
+<li>Perbaiki pembongkaran grup yang rusak dengan block_level untuk model dengan lapisan mandiri oleh @rycerzes di #12692</li>
+<li>[Dokumen] Tambahkan dokumen Z-Image oleh @asomoza di #12775</li>
+<li>pindahkan dokumen kandisnky. oleh @sayakpaul (komit langsung pada v0.36.0-release)</li>
+<li>[dokumen] perbaikan kecil pada dokumen kandinsky oleh @sayakpaul di #12797</li>
+<li>Perbaiki dokumen dan ketik petunjuk di penjadwalan_deis_multistep.py oleh @delmalih di #12796</li>
+<li>[Feat] TaylorSeer Cache oleh @toilaluan di #12648</li>
+<li>Perbarui TensorRT-ModelOPT ke Nvidia-ModelOPT oleh @jingyu-ml di #12793</li>
+<li>tambahkan post init untuk pemeriksa keselamatan oleh @jiqing-feng di #12794</li>
+<li>[HunyuanVideo1.5] mendukung penyulingan langkah oleh @yiyixuxu di #12802</li>
+<li>Tambahkan ZImageImg2ImgPipeline oleh @CalamitousFelicitousness di #12751</li>
+<li>Rilis: v0.36.0-release oleh @sayakpaul (komit langsung pada v0.36.0-release)</li>
+</ul>
+<h2>Kontribusi komunitas yang signifikan</h2>
+<p>Kontributor berikut telah membuat perubahan signifikan pada perpustakaan selama rilis terakhir:</p>
+<ul>
+<li>@yiyixuxu
+<ul>
+<li>ltx0.9.8 (tanpa IC lora, pengambilan sampel autoregresif) (#12493)</li>
+<li>Perbaiki: Tambahkan _skip_keys untuk AutoencoderKLWan (#12523)</li>
+<li>Gambar Hunyuan21 (#12333)</li>
+<li>[modular] pesan peringatan yang lebih baik (#12573)</li>
+<li>[modular]meneruskan hub_kwargs ke load_config (#12577)</li>
+<li>[modular] lemah! (#12611)</li>
+<li>memperbaiki salinan (#12637)</li>
+<li>perbaiki cek pengiriman_attention_fn (#12636)</li>
+<li>[modular] tambahkan tanda centang (#12628)</li>
+<li>Hunyuanvideo15 (#12696)</li>
+<li>[HunyuanVideo1.5] mendukung penyulingan langkah (#12802)</li>
+</ul>
+</li>
+<li>@leffff
+<ul>
+<li>Kandinsky 5 akhirnya hadir di Diffusers! (#12478)</li>
+<li>Kandinsky 5 10 detik (dukungan NABLA) (#12520)</li>
+<li>Perbaikan Dokumen Kandinsky 5.0 (#12582)</li>
+<li>Kandinsky 5.0 Video Pro dan Gambar Lite (#12664)
+*@dg845</li>
+<li>Hapus Cache RoPE Berlebihan Gambar Qwen (#12452)</li>
+<li>[WIP]Tambahkan Wan2.2 Animate Pipeline (Lanjutan #12442 oleh tolgacangoz) (#12526)</li>
+<li>Perbarui Dokumen Wan Animate (#12658)</li>
+<li>Kembalikan nilai default <code>AutoencoderKLWan</code> <code>dim_mult</code> kembali ke daftar (#12640)</li>
+</ul>
+</li>
+<li>@DN6
+<ul>
+<li>Naikkan peringatan alih-alih kesalahan ketika impor hilang untuk kode khusus (#12513)</li>
+<li>Menangani kelas trafo yang tidak digunakan lagi (#12517)</li>
+<li>Penghentian Kaskade Stabil (#12537)</li>
+<li>[Pipelines] Aktifkan Wan VACE untuk dijalankan sejak trafo tunggal (#12428)</li>
+<li>[Modular] Perbaikan untuk kwarg blok khusus (#12561)</li>
+<li>[Modular] Izinkan blok khusus disimpan ke <code>local_dir</code> (#12381)</li>
+<li>Perbaiki pemuatan kode khusus di Automodel (#12571)</li>
+<li>[Modular] Izinkan ModularPipeline memuat dari revisi (#12592)</li>
+<li>[Modular] Beberapa pembersihan untuk pengujian Modular (#12579)</li>
+<li>[CI] Perbaikan tes dorong (#12617)</li>
+<li>[CI] Perbaiki kesalahan ketik pada instalasi uv (#12618)</li>
+<li>Perbaiki pemeriksaan validasi Konteks Paralel (#12446)</li>
+<li>[Modular] Bersihkan dokumen (#12604)</li>
+<li>[CI] Hapus ketergantungan terkecil dari <code>testing_utils.py</code> (#12621)</li>
+<li>[Modular] Tambahkan panduan Blok Kustom ke dokumen (#12339)</li>
+<li>[CI] Membuat log CI lebih sedikit bertele-tele (#12674)</li>
+<li>[CI] Pin sementara trafo (#12677)</li>
+<li>[CI] Perbaiki masalah lekukan dalam berkas alur kerja (#12685)</li>
+<li>[CI] Perbaiki pengujian CPU Pipeline yang gagal (#12681)</li>
+<li>[Modular] Tambahkan dukungan file tunggal ke Modular (#12383)</li>
+<li>Penghentian penggunaan <code>upcast_vae</code> dalam jaringan pipa berbasis SDXL (#12619)</li>
+</ul>
+</li>
+<li>@DavidBert
+<ul>
+<li>Tambahkan model Foton dan dukungan saluran pipa (#12456)</li>
+<li>Prx (#12525)</li>
+<li>Tali di float32 untuk kompatibilitas mps atau npu (#12665)</li>
+<li>[Pipa PRX]: tambahkan nampan rasio resolusi 1024 (#12670)</li>
+<li>PRX Atur downscale_freq_shift ke 0 untuk konsistensi dengan penerapan internal (#12791)</li>
+</ul>
+</li>
+<li>@galbria
+*Bria fibo (#12545)</li>
+<li>Ubah nama BriaPipeline menjadi BriaFiboPipeline dalam dokumentasi (#12758)</li>
+<li>@ lawrence-cj
+<ul>
+<li>[SANA-Video] Menambahkan inferensi SANA-Video 480p yang telah dilatih sebelumnya (#12584)</li>
+<li>Dukungan SANA-Video Gambar ke Video <code>SanaImageToVideoPipeline</code> (#12634)</li>
+<li>memperbaiki kesalahan ketik pada dokumen (#12675)</li>
+</ul>
+</li>
+<li>@zhangjiewu
+<ul>
+<li>tambahkan ChronoEdit (#12593)</li>
+</ul>
+</li>
+<li>@delmalih
+<ul>
+<li>Perbaiki docstring dan ketikkan petunjuk dalam penjadwalan_amused.py (#12623)</li>
+<li>Perbaiki docstring dan ketikkan petunjuk dalam penjadwalan_ddim.py (#12622)</li>
+<li>Perbaiki docstring dan ketikkan petunjuk dalam penjadwalan_ddpm.py (#12651)</li>
+<li>Perbaiki docstrings dan ketikkan petunjuk dalam penjadwalan_euler_discrete.py (#12654)</li>
+<li>Tingkatkan docstrings dan ketik petunjuk di penjadwalan_pndm.py (#12676)</li>
+<li>Perbaiki docstrings dan ketikkan petunjuk dalam penjadwalan_lms_discrete.py (#12678)</li>
+<li>Perbaiki docstring dan ketikkan petunjuk dalam penjadwalan_dpmsolver_multistep.py (#12710)</li>
+<li>[Dokumen] Perbarui tautan kertas Video Imagen di penjadwal (#12724)</li>
+<li>Perbaiki docstrings dan ketikkan petunjuk dalam penjadwalan_heun_discrete.py (#12726)</li>
+<li>Perbaiki docstrings dan ketikkan petunjuk dalam penjadwalan_euler_ancestral_discrete.py (#12766)</li>
+<li>Tingkatkan docstrings dan ketik petunjuk di penjadwalan_unipc_multistep.py (#12767)</li>
+<li>Perbaiki docstring dan ketik petunjuk di penjadwalan_deis_multistep.py (#12796)
+*@pratim4dasude</li>
+<li>Saluran Pipa Komunitas: FluxFillControlNetInpaintPipeline untuk Pengecatan Berbasis Isian FLUX dengan ControlNet (#12649)</li>
+</ul>
+</li>
+<li>@JerryWu-kode
+<ul>
+<li>Tambahkan Dukungan untuk Seri Z-Image (#12703)</li>
+<li>Dukungan paling unit untuk Z-image ⚡️ (#12715)</li>
+<li>Perbaiki Kesalahan kompatibilitas TPU (torch_xla) tentang fungsi pengulangan tensor bersama dengan redup kosong. (#12770)</li>
+</ul>
+</li>
+<li>@CalamitousFelicitousness
+<ul>
+<li>Tambahkan dukungan ZImage LoRA dan integrasikan ke ZImagePipeline (#12750)</li>
+<li>Tambahkan ZImageImg2ImgPipeline (#12751)</li>
+</ul>
+</li>
+<li>@DoctorKey
+<ul>
+<li>Tambahkan dukungan untuk Ovis-Image (#12740)</li>
+</ul>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/huggingface/diffusers">huggingface/diffuser</a> · <code>v0.36.0</code> · 08-12-2025 · <a href="https://github.com/huggingface/diffusers/releases/tag/v0.36.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/diffusers/0.37.0"> <span class="k">← Berikutnya</span> <span class="t">v0.37.0</span> </a> <a href="/releases/diffusers/0.35.2"> <span class="k">Sebelumnya →</span> <span class="t">v0.35.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/diffusers/releases/tag/v0.36.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/diffusers" target="_blank" rel="noopener"> <span>huggingface/diffusers</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Saluran gambar baru</a><a href="#" class>Saluran video baru</a><a href="#" class>Backend perhatian baru yang didukung kernels</a><a href="#" class>Tembolok TaylorSeer</a><a href="#" class>Skrip pelatihan baru</a><a href="#" class>Lain-lain</a><a href="#" class>Semua berkomitmen</a><a href="#" class>Kontribusi komunitas yang signifikan</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/diffusers/0.43.0"> <span class="v">v0.43.0</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/diffusers/0.42.1"> <span class="v">v0.42.1</span> <span class="d">26-10-27</span> </a> </li><li> <a href="/releases/diffusers/0.42.0"> <span class="v">v0.42.0</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/diffusers/0.41.0"> <span class="v">v0.41.0</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/diffusers/0.40.0"> <span class="v">v0.40.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/diffusers/0.39.0"> <span class="v">v0.39.0</span> <span class="d">26-07-03</span> </a> </li><li> <a href="/releases/diffusers/0.38.0"> <span class="v">v0.38.0</span> <span class="d">26-05-01</span> </a> </li><li> <a href="/releases/diffusers/0.37.1"> <span class="v">v0.37.1</span> <span class="d">26-03-25</span> </a> </li> </ul> <a href="/id/releases/diffusers" class="mono rail-all"> Lihat semua 16 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

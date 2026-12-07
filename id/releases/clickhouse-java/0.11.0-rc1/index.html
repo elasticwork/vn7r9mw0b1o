@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>clickhouse-java v0.11.0-rc1 — STAGS NextStack</title><meta name="description" content="[client-v2, jdbc-v2] The socket buffer options socket_rcvbuf and"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/clickhouse-java/0.11.0-rc1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="clickhouse-java v0.11.0-rc1 — STAGS NextStack"><meta property="og:description" content="[client-v2, jdbc-v2] The socket buffer options socket_rcvbuf and"><meta property="og:url" content="https://www.stags.cn/id/releases/clickhouse-java/0.11.0-rc1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/clickhouse-java/0.11.0-rc1/#article","headline":"clickhouse-java v0.11.0-rc1 release notes","datePublished":"2026-10-02","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ClickHouse/clickhouse-java"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/clickhouse-java/0.11.0-rc1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/clickhouse-java/clickhouse-java_0.11.0-rc1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/clickhouse-java/0.11.0-rc1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/clickhouse-java/0.11.0-rc1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/clickhouse-java/0.11.0-rc1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/clickhouse-java/0.11.0-rc1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/clickhouse-java/0.11.0-rc1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/clickhouse-java/0.11.0-rc1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/clickhouse-java/0.11.0-rc1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/clickhouse-java/0.11.0-rc1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/clickhouse-java/0.11.0-rc1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/clickhouse-java/0.11.0-rc1/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/clickhouse-java/0.11.0-rc1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/clickhouse-java/0.11.0-rc1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/clickhouse-java/0.11.0-rc1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/clickhouse-java/0.11.0-rc1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/clickhouse-java/0.11.0-rc1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/clickhouse-java/0.11.0-rc1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/clickhouse-java/0.11.0-rc1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/clickhouse-java/0.11.0-rc1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/clickhouse-java/0.11.0-rc1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/clickhouse-java/0.11.0-rc1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/clickhouse-java/0.11.0-rc1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/clickhouse-java/0.11.0-rc1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/clickhouse-java/0.11.0-rc1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/clickhouse-java/0.11.0-rc1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/clickhouse-java/0.11.0-rc1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/clickhouse-java/0.11.0-rc1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/clickhouse-java/0.11.0-rc1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/clickhouse-java/0.11.0-rc1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/clickhouse-java/0.11.0-rc1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/clickhouse-java/0.11.0-rc1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/clickhouse-java/0.11.0-rc1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/clickhouse-java/0.11.0-rc1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/clickhouse-java/0.11.0-rc1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/clickhouse-java">clickhouse-java</a> </nav> <h1 class="detail-title"> <span class="p">clickhouse-java</span> v0.11.0-rc1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>7748 kata-kata · 36 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>2 Okt 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/ClickHouse/clickhouse-java" target="_blank" rel="noopener"> <span class="k">Sumber</span>ClickHouse/clickhouse-java </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/clickhouse-java/0.11.0-rc1/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/clickhouse-java/0.11.0-rc1/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>clickhouse-java v0.11.0-rc1</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Melanggar perilaku pengangkutan dan percobaan ulang (<code>client-v2</code>, <code>jdbc-v2</code>)</strong> — <code>socket_rcvbuf</code> dan <code>socket_sndbuf</code> kini diterapkan hanya ketika dikonfigurasi secara eksplisit, membiarkan penyetelan TCP ke OS, bukan default client sebelumnya. <code>TIMEOUT_EXCEEDED</code> (<code>159</code>) tidak lagi dicoba ulang secara default; tambahkan <code>ClientFaultCause.ServerTimeoutExceeded</code> ke <code>client_retry_on_failures</code> untuk memulihkan percobaan ulang. Kompresi blok juga menambahkan dukungan ZSTD, dengan pustaka ZSTD/asli yang diperlukan yang dipaketkan dalam artefak <code>-all</code> JDBC.</li>
+<li><strong>Migrasi JDBC, R2DBC, dan API</strong> — <code>DatabaseMetaData#getTables</code> kini mengembalikan <code>null</code> untuk <code>REMARKS</code> dan <code>TYPE_SCHEM</code> secara default pada metadata berbasis SHOW; atur <code>jdbc_metadata_use_show_statements=false</code> untuk memulihkan komentar tabel dan membuat konsumen aman dari nol. R2DBC sekarang membutuhkan API <code>1.0.0</code> yang stabil; dukungan pra-<code>1.0.0</code> dihapus. Konstruktor <code>OperationMetrics</code> tipe tanpa operasi tidak lagi mendukung <code>OperationMetrics(ClientStatisticsHolder, OperationType)</code>, terutama memengaruhi pemanggil konstruktor langsung.</li>
+<li><strong>Tipe data baru</strong> — Menambahkan <code>BFloat16</code> (ClickHouse <code>24.11+</code>, Java <code>float</code>), <code>QBit</code> eksperimental (<code>25.10+</code>, memerlukan <code>allow_experimental_qbit_type</code>, direpresentasikan sebagai array Java), dan <code>MultiPoint</code> (<code>26.8+</code>, <code>double[][]</code>; JDBC <code>ARRAY</code>), menghilangkan kegagalan tipe tidak didukung. Output asli untuk <code>QBit</code> hanya mendukung kolom <code>Float32</code>, <code>Float64</code>, atau <code>BFloat16</code> tingkat atas biasa; jika tidak gunakan <code>RowBinaryWithNamesAndTypes</code>. <code>MultiPoint</code> masih belum dapat dipilih melalui penulisan <code>Geometry</code> berbasis bentuk dan memerlukan kolom beton.</li>
+<li><strong>Perubahan pengamatan dan penamaan bawaan</strong> — SPI <code>SpanRecorder</code>/<code>MetricsRecorder</code> baru dan operasi ekspor <code>OpenTelemetrySpanRecorder</code>/<code>MicrometerMetricsRecorder</code> bawaan serta rentang permintaan, percobaan ulang, durasi, hasil, dan jumlah tanpa kode adaptor khusus; JDBC dapat mengaktifkan Mikrometer melalui <code>jdbc_metrics_recorder</code>. Nama rentang kini menggunakan <code>QUERY &lt;database&gt;</code> dan <code>INSERT &lt;database&gt;.&lt;table&gt;</code>, sedangkan rentang kueri membiarkan <code>db.operation.name</code> tidak disetel, sehingga dasbor penelusuran mungkin memerlukan pembaruan. Tidak ada pekerjaan metrik yang terjadi tanpa perekam terdaftar.</li>
+<li><strong>Siapa yang harus meningkatkan versi</strong> — Tingkatkan versi jika Anda memerlukan jenis data ini, pelacakan/metrik pihak pertama, atau dukungan R2DBC <code>1.0.0</code>; pengguna <code>client-v2</code>/<code>jdbc-v2</code> yang sudah ada harus menguji coba ulang batas waktu, penyetelan soket, dan penanganan null metadata terlebih dahulu. Pengguna yang tidak terpengaruh oleh perubahan ini—atau siapa pun yang memerlukan build non-RC—dapat melewati <code>0.11.0-rc1</code>.
+<a href="/docs/releases/0_11_0.md">Panduan Migrasi Rilis</a></li>
+</ul>
+<h2>Perubahan yang mengganggu</h2>
+<ul>
+<li><strong>[client-v2, jdbc-v2]</strong> Opsi buffer soket <code>socket_rcvbuf</code> dan
+<code>socket_sndbuf</code> tidak memiliki nilai default lagi. Sekarang opsi hanya diterapkan ketika aplikasi menyetelnya
+(<code>Client.Builder#setSocketRcvbuf</code>,
+<code>Client.Builder#setSocketSndbuf</code>, atau properti dengan nama yang sama). Hal ini dilakukan agar OS TCP Stack melakukan penyetelan otomatis
+nilai-nilai. Jangan atur sampai benar-benar diperlukan. (https://github.com/ClickHouse/clickhouse-java/issues/3121)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Kesalahan server <code>159</code> (<code>TIMEOUT_EXCEEDED</code>) tidak dicoba lagi secara default. Ia memiliki miliknya sendiri
+coba lagi penyebabnya, <code>ClientFaultCause.ServerTimeoutExceeded</code>, <code>ServerRetryable</code> mana yang tidak termasuk dan mana yang tidak ada di
+daftar <code>client_retry_on_failures</code> default. Tambahkan <code>ServerTimeoutExceeded</code> ke daftar untuk mencoba lagi kesalahan ini.
+(https://github.com/ClickHouse/clickhouse-java/issues/3072)</li>
+<li><strong>[r2dbc]</strong> Artefak Pra <code>1.0.0</code> tidak didukung lagi karena R2DBC API mencapai versi <code>1.0.0</code> yang stabil.</li>
+<li><strong>[jdbc-v2]</strong> <code>DatabaseMetaData#getTables</code> sekarang mengembalikan <code>null</code> di <code>REMARKS</code> (komentar tabel) dan <code>TYPE_SCHEM</code> oleh
+default, karena metadata dibaca dengan pernyataan <code>SHOW</code> (lihat entri <code>jdbc_metadata_use_show_statements</code> di Baru
+Fitur). Setel <code>jdbc_metadata_use_show_statements=false</code> untuk mendapatkan komentar tabel.
+(https://github.com/ClickHouse/clickhouse-java/issues/2907)</li>
+<li><strong>[client-v2,jdbc-v2]</strong> Menambahkan dukungan kompresi ZSTD untuk aliran kompresi Blok dan digunakan secara default untuk tidak
+kompres permintaan client. Sebelumnya hanya LZ4 yang didukung dalam kasus ini. Catatan: Menambahkan perpustakaan ZSTD dan asli
+perpustakaan ke paket <code>-all</code> JDBC karena sekarang diperlukan untuk bekerja dengan server.
+(https://github.com/ClickHouse/clickhouse-java/issues/3105).</li>
+</ul>
+<h2>Perubahan Penting</h2>
+<ul>
+<li><strong>[client-v2]</strong> <code>com.clickhouse.client.api.observability.SpanSupport</code> sekarang menggunakan operasi <code>QUERY</code> dan <code>INSERT</code>
+konstanta (nama rentang <code>QUERY &lt;database&gt;</code> dan <code>INSERT &lt;database&gt;.&lt;table&gt;</code>). Atribut <code>db.operation.name</code> disetel ke
+<code>INSERT</code> untuk operasi penyisipan dan tidak disetel untuk kueri karena pernyataan SQL tidak diuraikan di client.</li>
+<li><strong>[client-v2]</strong> <code>com.clickhouse.client.api.metrics.OperationMetrics</code> sekarang memiliki konstruktor tunggal,
+<code>OperationMetrics(ClientStatisticsHolder, OperationType)</code>; konstruktor tanpa tipe operasi telah dihapus.
+Metrik dibuat oleh client, yang selalu mengetahui jenis operasi yang dijalankannya, dan konstruktor mengambil
+tipe internal (<code>com.clickhouse.client.api.internal.ClientStatisticsHolder</code>), jadi kode aplikasi tidak diharapkan
+untuk menyebutnya. (https://github.com/ClickHouse/clickhouse-java/issues/2974)</li>
+</ul>
+<h2>Fitur Baru</h2>
+<h3>Tipe Data</h3>
+<ul>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan dukungan untuk tipe data geografis <code>MultiPoint</code> (ClickHouse <code>26.8+</code>). Sebelumnya tipenya
+tidak diketahui oleh client, jadi membaca atau menulis kolom <code>MultiPoint</code> gagal dengan <code>Unknown data type: MultiPoint</code>,
+dan nilai <code>MultiPoint</code> di dalam kolom <code>Geometry</code> gagal dengan diskriminator varian di luar jangkauan. <code>MultiPoint</code> adalah
+<code>Array(Point)</code> pada kabel, persis seperti <code>Ring</code> dan <code>LineString</code>, sehingga dibaca dan ditulis sebagai <code>double[][]</code> melalui
+catatan generik, pembaca biner, pengikatan POJO, dan pemformatan parameter SQL, dan dibaca dari kolom <code>Dynamic</code>. Di
+driver JDBC (<code>jdbc-v2</code>) <code>MultiPoint</code> dipetakan ke <code>java.sql.Types.ARRAY</code>, dikembalikan sebagai <code>double[][]</code> dari <code>getObject</code>
+dan sebagai <code>java.sql.Array</code> dari <code>getArray</code>, dan dilaporkan oleh <code>ResultSetMetaData</code> dan <code>DatabaseMetaData</code>. ClickRumah
+<code>26.8</code> juga menambahkan <code>MultiPoint</code> ke <code>Geometry</code>
+varian; server menambahkannya setelah enam varian yang ada alih-alih mengurutkannya berdasarkan nama jenis, jadi client sekarang
+menyimpan urutan itu dan menerjemahkan kode <code>MultiPoint</code> yang disimpan di kolom <code>Geometry</code>. Karena <code>MultiPoint</code> membagikan Java-nya
+representasi (<code>double[][]</code>) dengan <code>Ring</code> dan <code>LineString</code>, tidak dapat dipilih melalui <code>Geometry</code> berbasis bentuk
+jalur tulis — nilai 2D terus diselesaikan ke <code>Ring</code> seperti sebelumnya, dan menulis <code>MultiPoint</code> memerlukan <code>MultiPoint</code> yang konkret
+kolom. (https://github.com/ClickHouse/clickhouse-java/issues/3048)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan dukungan untuk tipe data <code>BFloat16</code> (ClickHouse <code>24.11+</code>). Kolom <code>BFloat16</code> dibaca sebagai
+Nilai Java <code>float</code> (pelebaran tidak ada ruginya) dan ditulis dari nilai <code>float</code>/<code>Float</code>, termasuk melalui catatan umum, POJO
+nilai pengikatan, <code>Nullable(BFloat16)</code>, dan <code>BFloat16</code> disimpan di kolom <code>Dynamic</code>/<code>Variant</code>. Saat menulis, client menyimpan
+16 bit tinggi <code>float</code>, cocok dengan konversi <code>Float32</code> → <code>BFloat16</code> milik server ZZPH882ZckHouse. Di driver JDBC
+(<code>jdbc-v2</code>) <code>BFloat16</code> dipetakan ke <code>java.sql.Types.FLOAT</code> / <code>java.lang.Float</code> dan dibaca serta ditulis melalui standar
+Aksesor <code>getFloat</code>/<code>setFloat</code> dan <code>getObject</code>, dan dilaporkan demikian oleh <code>ResultSetMetaData</code> dan <code>DatabaseMetaData</code>.
+Sebelumnya membaca atau menulis kolom <code>BFloat16</code> gagal dengan
+kesalahan tipe data yang tidak didukung. (https://github.com/ClickHouse/clickhouse-java/issues/2279)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan dukungan untuk tipe data vektor <code>QBit(element_type, dimension[, stride])</code> eksperimental
+(ClickHouse <code>25.10+</code>; pengaturan server <code>allow_experimental_qbit_type</code> diperlukan untuk membuat kolom). Nama tipe
+parser menerima dua atau tiga parameter (opsional ketiga adalah langkahnya) dan mengenali tipe elemen yang didokumentasikan
+<code>Int8</code>, <code>BFloat16</code>, <code>Float32</code>, dan <code>Float64</code>; tipe elemen di luar kumpulan itu diurai dengan peringatan, bukan
+ditolak, jadi tipe elemen sisi server yang lebih baru terus diurai. Nilai <code>QBit</code> dikirimkan melalui <code>RowBinary</code> persis seperti itu
+<code>Array(element_type)</code>, sehingga dibaca dan ditulis sebagai array Java dengan tipe elemen (<code>float[]</code> untuk
+<code>BFloat16</code>/<code>Float32</code>, <code>double[]</code> untuk <code>Float64</code>) melalui catatan generik, pembaca biner, dan pengikatan POJO, melalui a
+jalur baca/serialisasi <code>QBit</code> khusus. <code>QBit</code> yang disimpan di dalam kolom <code>Dynamic</code>/<code>Variant</code>/<code>JSON</code> juga diterjemahkan (nya
+pengkodean tipe biner dibaca kembali ke tipe konkret <code>QBit(...)</code>). Di
+Driver JDBC (<code>jdbc-v2</code>) <code>QBit</code> dipetakan ke <code>java.sql.Types.ARRAY</code> dan dikembalikan sebagai <code>java.sql.Array</code> dari
+<code>getObject</code>/<code>getArray</code>. Sebelumnya <code>QBit</code> adalah konstanta tipe yang tidak diterapkan dan membaca atau menulis kolom seperti itu
+gagal. Kolom <code>QBit</code> tingkat atas polos dengan tipe elemen <code>Float32</code>, <code>Float64</code>, atau <code>BFloat16</code> juga dibaca seluruhnya
+format keluaran <code>Native</code>: di sana server mentransmisikannya menggunakan bit-plane-transpose internalnya
+tata letak <code>Tuple(FixedString(...))</code>, dan client membalikkan transposisi tersebut untuk merekonstruksi tata letak yang sama
+Vektor <code>float[]</code>/<code>double[]</code> sebagai <code>RowBinary</code>. <code>QBit</code> yang melangkah (<code>QBit(element_type, dimension, stride)</code>),
+dibungkus dengan <code>Nullable</code>/<code>LowCardinality</code>, bersarang di dalam tipe lain (misalnya <code>Array</code>/<code>Tuple</code>/<code>Map(String, QBit(...))</code>),
+atau membawa jenis elemen lainnya belum diterjemahkan melalui <code>Native</code> dan gagal dengan cepat dengan kesalahan yang jelas mengarahkan Anda
+ke format <code>RowBinary</code> seperti <code>RowBinaryWithNamesAndTypes</code>.
+(https://github.com/ClickHouse/clickhouse-java/issues/2610)</li>
+</ul>
+<h3>Observabilitas</h3>
+<ul>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan implementasi Mikrometer dari metrik SPI.
+<code>Client.Builder.setMetricsRecorder(new MicrometerMetricsRecorder(meterRegistry))</code> melaporkan metrik setiap client
+operasi ke Mikrometer <code>MeterRegistry</code>: pengatur waktu <code>db.client.operation.duration</code> per operasi selesai, pengatur waktu
+<code>clickhouse.client.operation.serialization.duration</code> ketika client mengukur langkah serialisasi, sebuah penghitung
+<code>clickhouse.client.operation.count</code> per operasi selesai, dan penghitung <code>clickhouse.client.operation.retries</code> per
+percobaan ulang. Sebelumnya client hanya dapat mengikat pengukur kumpulan koneksinya ke Mikrometer, jadi mengekspornya
+metrik operasi itu sendiri diserahkan kepada aplikasi. Nama meteran, satuan, deskripsi, dan kunci tag
+yang standar dari SPI - perekam memperolehnya melalui <code>MetricsSupport</code>, jadi itu adalah nama
+<code>MetricName</code> dan kunci <code>MetricAttribute</code> dan artinya sama seperti perekam lainnya. Operasi yang sukses
+tidak membawa tag <code>error.type</code> dan yang gagal memilikinya, jadi hasilnya adalah rangkaian waktu terpisah dari meteran yang sama dan a
+kegagalan yang dilaporkan server juga membawa <code>db.response.status_code</code>; durasi yang tidak diukur oleh client tidak
+direkam, jadi tidak ada operasi yang dilaporkan dengan durasi yang dibuat-buat. Detik-detik SPI diserahkan ke register sebagai
+nanodetik, karena pengatur waktu Mikrometer menyimpan satuan waktunya sendiri, sehingga backend menerbitkan durasi dalam satuan itu
+mengharapkan. Konstruktor tanpa argumen melapor ke <code>Metrics.globalRegistry</code>, yang merupakan apa yang jdbc-v2
+Kebutuhan properti <code>jdbc_metrics_recorder</code>, sehingga koneksi JDBC mengekspor metriknya ke Mikrometer dengan memberi nama kelas -
+<code>jdbc_metrics_recorder=com.clickhouse.client.api.observability.micrometer.MicrometerMetricsRecorder</code> - tanpa
+kode aplikasi. <code>micrometer-core</code> tetap menjadi ketergantungan opsional <code>client-v2</code> dan tidak dimasukkan ke dalam <code>all</code>
+artefak, jadi client yang tidak menggunakan perekam ini tidak memerlukan Mikrometer di classpath.
+(https://github.com/ClickHouse/clickhouse-java/issues/2975)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan SPI metrik yang memungkinkan aplikasi mengekspor metrik operasi client ke mana pun
+backend metrik. <code>Client.Builder.setMetricsRecorder(MetricsRecorder)</code> mendaftarkan perekam backend-agnostik dari
+Paket <code>com.clickhouse.client.api.observability</code>, dan properti jdbc-v2 <code>jdbc_metrics_recorder</code> menamai perekamnya
+kelas koneksi mendaftar dengan client-nya sendiri. Sebelumnya client mengumpulkan metrik operasi tetapi hanya dikembalikan
+mereka ke pemanggil, jadi mengekspornya diserahkan ke aplikasi. Setiap operasi yang selesai melaporkan tepat satu operasi
+keberhasilan atau satu peristiwa kegagalan, dan setiap upaya percobaan ulang melaporkan peristiwa percobaan ulang, yang memberikan durasi operasi, yaitu
+durasi serialisasi, jumlah operasi berdasarkan hasil, dan jumlah percobaan ulang. SPI mengikuti pola
+rentang SPI: implementasi memperluas kelas dasar <code>DefaultMetricsRecorder</code> dan hanya menimpa apa yang penting
+tentangnya, sehingga tetap berfungsi ketika client mulai melaporkan peristiwa yang tidak diketahuinya, dan dapat digunakan kembali
+Kelas <code>MetricsSupport</code> memperoleh nilai standar dari struktur yang sama, sehingga logikanya dapat diikutsertakan dan dapat diganti.
+Nama metrik, unit, dan kunci atribut mengikuti konvensi semantik OpenTelemetry untuk database clients di mana a
+konvensi ada dan ditempatkan di bawah <code>clickhouse.</code> jika tidak ada; mereka ditentukan oleh <code>MetricName</code> dan
+<code>MetricAttribute</code> enum, durasi dilaporkan dalam hitungan detik, dan durasi yang tidak diukur client dilaporkan sebagai
+<code>MetricsSupport.DURATION_UNKNOWN</code> bukan nilai yang dibuat-buat. Atribut metrik sengaja dibuat dalam kumpulan yang lebih kecil
+daripada atribut span, karena atribut metrik menjadi deret waktu: teks pernyataan, id kueri, dan
+parameter pernyataan tetap dalam rentang. Tidak ada yang direkam dan tidak ada pekerjaan terkait metrik yang dilakukan jika tidak ada perekam
+terdaftar. (https://github.com/ClickHouse/clickhouse-java/issues/2975)</li>
+<li><strong>[client-v2]</strong> Menambahkan implementasi OpenTelemetry pada SPI observabilitas.
+<code>Client.Builder.setSpanRecorder(new OpenTelemetrySpanRecorder(openTelemetry))</code>
+melaporkan setiap operasi client dan setiap permintaan pengangkutan sebagai rentang OpenTelemetry <code>CLIENT</code>: rentang operasi adalah
+dimulai sebagai anak dari konteks OpenTelemetry saat ini, sehingga bergabung dengan jejak aplikasi itu sendiri, dan setiap permintaan
+span - termasuk satu per percobaan ulang - adalah turunan dari rentang operasinya. Nama rentang dan kunci atribut adalah yang standar
+dari SPI (perekam memperolehnya melalui <code>SpanSupport</code>), setiap nilai dicatat dengan atribut OpenTelemetry
+ketik yang cocok, dan kegagalan menetapkan status rentang ke <code>ERROR</code> dan dicatat sebagai pengecualian OpenTelemetry
+acara di sebelah atribut <code>error.type</code> dan <code>db.response.status_code</code>. Perekam melapor ke penyedia
+Contoh <code>OpenTelemetry</code>, ke <code>Tracer</code> yang diberikan kepada <code>new OpenTelemetrySpanRecorder(Tracer)</code>, atau ke
+<code>GlobalOpenTelemetry</code> - dibaca saat rentang dimulai - saat dibuat tanpa argumen. Sebelumnya sebuah aplikasi
+yang menginginkan rentang OpenTelemetry harus menulis pemetaan itu sendiri. OpenTelemetry API adalah ketergantungan kompilasi saja
+dari
+<code>client-v2</code>: perekam hanya digunakan oleh aplikasi yang sudah menyediakan <code>opentelemetry-api</code> saat runtime, jadi
+tidak ada yang ditambahkan ke classpath client yang tidak menggunakannya.
+(https://github.com/ClickHouse/clickhouse-java/issues/2974)</li>
+<li><strong>[client-v2]</strong> Menambahkan SPI observabilitas yang memungkinkan aplikasi mengamati operasi client sebagai span.
+<code>Client.Builder.setSpanRecorder(SpanRecorder)</code> mendaftarkan perekam backend-agnostik dari yang baru
+Paket <code>com.clickhouse.client.api.observability</code>: setiap operasi (kueri, perintah, atau penyisipan - termasuk
+Panggilan <code>ping</code> dan <code>getTableSchema</code>, yang menjalankan kueri) memulai satu rentang operasi, dan setiap permintaan transportasi dibuat untuk
+itu - termasuk setiap percobaan ulang - memulai rentang permintaan anak. <code>SpanRecorder</code> dan <code>Span</code> adalah antarmuka biasa; sebuah
+implementasi memperluas
+<code>DefaultSpanRecorder</code> kelas dasar dan hanya menimpa apa yang penting, sehingga tetap berfungsi saat client memulai
+jenis rentang yang tidak diketahuinya. Perekam terdaftar dipanggil terlebih dahulu dan menerima semua yang diketahui client
+tentang operasi (<code>QuerySettings</code>/<code>InsertSettings</code>-nya, pernyataan, tabel target, ukuran batch,
+titik akhir, metrik operasi yang diselesaikan dan kegagalan), sehingga bebas mencatat apa pun yang diperlukan dan masuk
+apapun bentuknya; kelas <code>SpanSupport</code> yang dapat digunakan kembali memperoleh nama rentang standar dan nilai atribut dari kelas tersebut
+terstruktur dan dipanggil oleh implementasi perekam yang menginginkannya, sehingga logikanya dapat diikutsertakan dan dapat diganti. Rentang
+nama dan kunci atribut mengikuti konvensi semantik OpenTelemetry untuk database dan rentang HTTP client; kuncinya
+ditentukan oleh enum <code>SpanAttribute</code> dan nilainya diturunkan oleh
+<code>SpanSupport</code>, jadi semua perekam yang menggunakannya melaporkan informasi yang sama (teks pernyataan, database target dan tabel,
+id kueri, parameter pernyataan, ukuran batch, titik akhir yang dikonfigurasi pertama pada rentang operasi dan per upaya
+alamat server dan port pada rentang permintaan, status HTTP, baris yang dikembalikan, dan jenis kesalahan serta kode kesalahan ClickHouse
+pada kegagalan). Hasil operasi yang selesai dilaporkan per jenis operasi - <code>recordQuerySuccess</code>
+untuk pembacaan dan <code>recordInsertSuccess</code> untuk penyisipan - karena metrik yang mendeskripsikan pembacaan bukanlah metrik yang menggambarkan pembacaan
+mendeskripsikan penulisan: laporan kueri <code>db.response.returned_rows</code>, <code>clickhouse.response.read_rows</code> dan
+<code>clickhouse.response.read_bytes</code>, sisipan laporan <code>clickhouse.response.written_rows</code> dan
+<code>clickhouse.response.written_bytes</code>. Perbedaan yang sama tersedia pada metrik itu sendiri melalui yang baru
+<code>OperationMetrics#getOperationType()</code>, yang mengembalikan <code>com.clickhouse.client.api.metrics.OperationType</code> baru - the
+jenis panggilan yang dibuat aplikasi, sehingga perintah yang menulis dilaporkan sebagai kueri. Rentang operasi dimulai
+pada thread pemanggil, sehingga ia bergabung dengan jejak ambien pemanggil bahkan ketika operasi dijalankan pada eksekutor client,
+dan diakhiri tepat satu kali untuk setiap operasi yang dimulai. Sebelumnya client tidak memperlihatkan kaitan untuk penelusuran, jadi an
+aplikasi tidak dapat mengatribusikan kueri atau permintaan yang dicoba ulang ke jejaknya sendiri. Ketika tidak ada perekam yang terdaftar, tidak ada apa pun
+dicatat dan tidak ada pekerjaan terkait rentang yang dilakukan, sehingga jalur default tidak berubah. Implementasi OpenTelemetry dari
+SPI tersedia sebagai <code>OpenTelemetrySpanRecorder</code>. (https://github.com/ClickHouse/clickhouse-java/issues/2974)</li>
+</ul>
+<h2>Perbaikan</h2>
+<ul>
+<li><strong>[migration-helpers]</strong> Menambahkan modul <code>migration-helpers</code> yang berisi <code>ConfigurationMigrationHelper</code> dan
+<code>ConfigPropertyCache</code> untuk mengonversi properti konfigurasi dan URL koneksi dari format v1 (0.7.1) ke v2 (0.9.8+)
+format (secara otomatis mengawali pengaturan server ClickHouse dengan <code>clickhouse_setting_</code>, header khusus dengan
+<code>http_header_</code>, dan memetakan kunci properti yang diganti namanya).</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan pilihan rangkaian sandi TLS. <code>Client.Builder.setSSLCipherSuites(String...)</code> (client-v2)
+dan properti koneksi <code>ssl_cipher_suites</code> yang dipisahkan koma (client-v2 dan jdbc-v2) membatasi rangkaian sandi
+diaktifkan pada koneksi aman; jika tidak disetel, default transport akan digunakan. Pemilihan cipher-suite tidak bergantung pada
+konfigurasi trust dan <code>ssl_mode</code>. (https://github.com/ClickHouse/clickhouse-java/issues/2882)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan dukungan untuk kolom <code>Nested(...)</code> yang tidak diratakan (tabel dibuat dengan
+<code>flatten_nested = 0</code>). Sebelumnya penulis <code>RowBinary</code> melemparkan <code>UnsupportedOperationException: Unsupported tipe data: Bersarang</code> when inserting such a column. <code>client-v2</code> now serializes a <code>Bersarang(f1 T1, ..., fN TN)</code>
+kolom dengan cara yang sama cara membacanya — identik dengan <code>Array(Tuple(T1, ..., TN))</code> (jumlah baris var-uint diikuti oleh satu
+tupel per baris bersarang) — sehingga dapat ditulis melalui jalur penyisipan / <code>RowBinaryFormatWriter</code>. Di
+<code>jdbc-v2</code> kolom <code>Nested(...)</code> yang tidak diratakan ditampilkan sebagai JDBC <code>ARRAY</code> yang tipe elemennya adalah
+<code>Tuple(f1 T1, ..., fN TN)</code>: dapat dimasukkan melalui <code>Connection#createArrayOf</code>/<code>setArray</code> atau <code>setObject</code>
+dan membaca kembali <code>getArray</code>/<code>getObject</code>, dan <code>java.sql.Array#getResultSet()</code> mengulangi baris bersarang sebagai
+Pasangan <code>(INDEX, VALUE)</code> dimana masing-masing <code>VALUE</code> adalah tupelnya. (https://github.com/ClickHouse/clickhouse-java/issues/2477)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Menambahkan logging pada jalur diagnostik dan kesalahan yang sebelumnya tidak ada (tidak ada API yang berfungsi atau publik
+perubahan). (https://github.com/ClickHouse/clickhouse-java/issues/2969)</li>
+<li><strong>[jdbc-v2]</strong> <code>DatabaseMetaData#getSchemas</code>, <code>#getTables</code> dan <code>#getColumns</code> sekarang membaca metadata dengan <code>SHOW DATABASES</code>,
+<code>SHOW TABLES</code> dan <code>DESCRIBE TABLE</code> bukan tabel <code>system.databases</code>, <code>system.tables</code> dan <code>system.columns</code>. Itu
+server tidak menampilkan beberapa tabel di tabel sistem secara default (misalnya, tabel <code>DataLakeCatalog</code>
+database), sehingga alat yang menggunakan <code>DatabaseMetaData</code> tidak menemukannya. Properti pengemudi baru
+<code>jdbc_metadata_use_show_statements</code> (<code>true</code> default) memilih implementasi; atur ke <code>false</code> untuk menggunakan sistem
+tabel. Dengan pernyataan <code>SHOW</code>, <code>getTables()</code> mengembalikan <code>null</code> di <code>REMARKS</code> (komentar tabel) dan <code>TYPE_SCHEM</code>;
+<code>getColumns()</code> mengirimkan satu kueri <code>DESCRIBE TABLE</code> untuk setiap tabel yang cocok dan melewati tabel yang dihapus
+sementara itu, yang tidak dapat dideskripsikan oleh pengguna, atau yang metadata data lakenya tidak dapat dibaca. Semua kolom dan nilai lainnya adalah
+sama. (https://github.com/ClickHouse/clickhouse-java/issues/2907)</li>
+</ul>
+<h2>Perbaikan Bug</h2>
+<ul>
+<li><strong>[jdbc-v2]</strong> Memperbaiki pernyataan <code>INSERT ... VALUES</code> yang daftar nilainya berisi ekspresi literal (misalnya <code>? + 1</code>)
+atau, dengan parser <code>JAVACC</code>, rangkaian escape JDBC atau parameter kueri, ditulis dengan penulis RowBinary
+ketika <code>beta.row_binary_for_simple_insert</code> diaktifkan. Penulis mengambil satu nilai terikat per kolom, jadi nilai terikat
+dipindahkan ke kolom lain: pernyataan gagal dengan kesalahan yang menyesatkan, atau menyimpan data yang salah tanpa kesalahan. Itu
+parser tidak melaporkan nilai seperti itu: parser <code>JAVACC</code> membuang hasil pemeriksaan daftar nilainya, dan parser
+Parser <code>ANTLR4</code> hanya melaporkan panggilan fungsi. Sekarang penulis hanya digunakan untuk daftar nilai placeholder <code>?</code>, dan
+pernyataan lain menggunakan jalur standar <code>PreparedStatement</code>.
+(https://github.com/ClickHouse/clickhouse-java/issues/3083)</li>
+<li><strong>[client-v2,jdbc-v2]</strong> - Mengganti kompresi HTTP LZ4 yang lambat dengan kompresi aliran dari
+Perpustakaan <code>lz4-java</code>. Client menggunakan Apache Compress untuk menangani kompresi HTTP (karena memiliki pabrik yang nyaman bagi banyak orang
+metode kompresi. Namun, Apache Compress menggunakan implementasi LZ4 yang lambat yang menyebabkan penyisipan sangat lambat. Sekarang
+<code>lz4-java</code> digunakan untuk memasukkan. Kueri masih lambat tetapi akan diperbaiki pada rilis mendatang (perlu pemfaktoran ulang dan penyesuaian
+implementasi untuk menyelesaikannya). Menggunakan <code>ZSTD</code> untuk kueri akan menyelesaikan masalah.
+(https://github.com/ClickHouse/clickhouse-java/issues/2273).</li>
+<li><strong>[client-v2]</strong> Memperbaiki penulisan nilai <code>String</code> ke dalam kolom <code>UUID</code> (juga sebagai elemen <code>Array</code>/<code>Tuple</code> atau <code>Map</code>
+kunci) gagal dengan <code>ClassCastException</code>. String tersebut sekarang diurai dengan <code>UUID.fromString</code>; sebuah string yang tidak dapat diurai adalah
+ditolak pada client dengan <code>IllegalArgumentException</code>. (https://github.com/ClickHouse/clickhouse-java/issues/3132)</li>
+<li><strong>[client-v2]</strong> Memperbaiki pembacaan kolom <code>Nullable</code> dalam format <code>Native</code> yang gagal dengan <code>Gagal membaca blok ... Akhir aliran tercapai sebelum membaca semua data</code>, atau mengembalikan nilai dari baris yang salah. Pembaca mengonsumsi nol
+penanda sebelum setiap nilai, yang merupakan tata letak RowBinary. <code>Native</code> berbentuk kolom: ia menyimpan peta nol satu byte per
+baris sebelum nilai seluruh kolom, dan baris nol masih memiliki nilai pengganti. Oleh karena itu, penandanya adalah
+diambil dari nilai byte dan kolom dibaca tidak sejajar. Peta nol sekarang dibaca sebagai blok.
+(https://github.com/ClickHouse/clickhouse-java/issues/3137)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kolom geo (<code>Point</code>, <code>Ring</code>, <code>LineString</code>, <code>MultiPoint</code>, <code>Polygon</code>, <code>MultiLineString</code>,
+<code>MultiPolygon</code>) salah dibaca dari format <code>Native</code>. Pembaca mendekode kolom geo baris demi baris dengan RowBinary
+decoder, sementara <code>Native</code> menuliskannya kolom-mayor: blok <code>Point</code> muncul kembali dengan koordinatnya diacak melintasi baris
+dan tidak ada kesalahan, dan setiap jenis geo lainnya membatalkan sinkronisasi blok dan gagal
+<code>Non-empty typeName is required</code>. Kolom geo sekarang diterjemahkan dari tata letak Asli - dua <code>Float64</code>
+sub-kolom suatu titik, dan offset kumulatif ditambah elemen yang diratakan untuk level array - dan mengembalikan yang sama
+nilai sebagai <code>RowBinaryWithNamesAndTypes</code>, yang tidak berubah.
+(https://github.com/ClickHouse/clickhouse-java/issues/3088)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Memperbaiki tipe kolom dengan elemen <code>JSON</code> yang diikuti dengan tipe berparameter, misalnya
+contoh <code>Tuple(JSON, FixedString(3))</code>, salah diurai. <code>JSON</code> valid dengan dan tanpa daftar parameter, dan
+parser mencari tanda kurung buka dari daftar itu di mana saja setelah kata kunci, sehingga dibutuhkan tanda kurung berikutnya
+elemen untuk parameter elemen <code>JSON</code>. Semuanya sampai tanda kurung itu dikonsumsi, yang menjatuhkan
+elemen di antara mereka, atau gagal dengan <code>Unknown data type: &lt;parameter&gt;</code> ketika tipe berikut memiliki lebih dari satu
+parameter, misalnya <code>Tuple(JSON, Decimal(10, 2))</code>. Membaca kolom seperti itu, dan <code>Client#getTableSchema</code> dari sebuah tabel
+yang memilikinya, gagal atau mengembalikan tipe yang tidak lengkap. Daftar parameter sekarang hanya dikenali jika segera
+mengikuti kata kunci <code>JSON</code>. (https://github.com/ClickHouse/clickhouse-java/issues/3098)</li>
+<li><strong>[jdbc-v1]</strong> Memperbaiki <code>WITH RECURSIVE &lt;name&gt; AS (...)</code> yang gagal diurai. Tata bahasa JavaCC tidak mengetahui hal tersebut
+Kata kunci <code>RECURSIVE</code>, jadi diambil sebagai nama ekspresi tabel umum pertama dan pernyataannya ditolak.
+Kueri itu sendiri masih berjalan, karena pengemudi kembali mengirimkan SQL asli, tetapi semuanya
+Panggilan <code>createStatement</code> / <code>prepareStatement</code> mencatat kegagalan penguraian <code>WARN</code> dan pernyataan tersebut diklasifikasikan sebagai tidak diketahui.
+<code>RECURSIVE</code> kini diterima setelah <code>WITH</code> dan tetap dapat digunakan sebagai pengenal biasa (kolom, alias, tabel, atau CTE
+nama). (https://github.com/ClickHouse/clickhouse-java/issues/3122)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>WITH RECURSIVE &lt;name&gt; AS (...)</code> yang gagal diurai. Tata bahasa SQL tidak mengetahui <code>RECURSIVE</code>
+kata kunci, jadi diambil untuk nama ekspresi tabel umum pertama dan pernyataannya ditolak. Permintaan
+sendiri masih berjalan, karena driver kembali mengirimkan SQL asli, tetapi setiap <code>createStatement</code> /
+Panggilan <code>prepareStatement</code> mencatat kegagalan parse (<code>WARN</code> dengan backend JavaCC) dan pernyataan itu diklasifikasikan sebagai
+tidak diketahui. <code>RECURSIVE</code> sekarang diterima setelah <code>WITH</code> oleh tata bahasa JavaCC dan ANTLR4, dan tetap dapat digunakan sebagai
+pengenal biasa (kolom, alias, tabel atau nama CTE). (https://github.com/ClickHouse/clickhouse-java/issues/3122)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>ArrayResultSet#next()</code> meninggalkan kursor sebelum-pertama untuk array kosong atau pada baris terakhir untuk
+array yang tidak kosong setelah habis. Kursor sekarang berpindah ke keadaan setelah terakhir ketika <code>next()</code> mengembalikan <code>false</code>.</li>
+<li><strong>[jdbc-v2]</strong> Menambahkan kata kunci non-reservasi <code>AGGREGATE</code>, <code>BOUNDED</code>, <code>EXTEND</code>, <code>HANDLER</code>, <code>IDLE</code>, <code>PROTOCOL</code>,
+<code>RECENT</code>, <code>TIMEOUT</code> dan <code>UNORDERED</code> (ClickHouse <code>26.8+</code>; <code>IDLE</code>, <code>TIMEOUT</code> dan <code>RECENT</code> berasal dari multi-kata
+kata kunci <code>IDLE TIMEOUT</code> dan <code>RECENT SAMPLES</code>) ke daftar kata kunci yang diperbolehkan di posisi pengenal. Server
+menerima semuanya sebagai alias kolom atau tabel, jadi kueri yang menggunakan salah satunya sebagai pengidentifikasi harus diurai.
+(https://github.com/ClickHouse/clickhouse-java/issues/3113)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kueri dengan parameter pernyataan yang dikirim dalam isi permintaan
+(<code>client.http.use_form_request_for_query=true</code>) gagal dengan <code>LZ4 decompression failed ... (LZ4_DECODER_FAILED)</code>
+ketika kompresi permintaan client dan kompresi HTTP keduanya diaktifkan. Badan multipart selalu dikirim
+tidak terkompresi, tetapi permintaannya masih dinyatakan <code>Content-Encoding: lz4</code>; ClickHouse <code>26.8+</code> menghormati header tersebut
+permintaan multi-bagian dan mencoba mendekompresi badan biasa. Header sekarang dihilangkan untuk permintaan multibagian, seperti
+Parameter kueri <code>decompress</code> sudah ada. Kompresi respons (<code>Accept-Encoding</code>,
+<code>enable_http_compression</code>) tidak berubah. (https://github.com/ClickHouse/clickhouse-java/issues/3075)</li>
+<li><strong>[client-v1]</strong> Memperbaiki kasus <code>DateTime64</code> dari <code>testReadWriteSimpleTypes</code> yang gagal terhadap ClickHouse 26.8. Dari 26.8
+nomor tanpa tanda kutip yang ditulis ke kolom <code>DateTime64</code> di jalur <code>Values</code>/<code>Quoted</code> dan <code>JSON</code> adalah stempel waktu Unix di
+detik, bukan nilai skala mentah - pengaturan server <code>input_format_read_datetime_number_as_raw_value</code>
+mengubah defaultnya dari <code>1</code> menjadi <code>0</code> - jadi <code>insert into ... values(1)</code> pengujian disimpan <code>1970-01-01 00:00:01</code>
+bukannya <code>1970-01-01 00:00:00.001</code> yang diharapkan. Tes sekarang menulis literal tanggal-waktu yang dikutip untuk <code>DateTime64</code>, sebagai
+sudah berlaku untuk <code>FixedString</code> dan <code>UUID</code>, jadi nilai tertulisnya berarti sama di setiap versi server dan
+perjalanan pulang pergi sub-detik tetap ditanggung. Tidak ada kode client yang terpengaruh: kedua client mengutip nilai tanggal-waktu dalam teks
+pernyataan atau kirimkan dalam <code>RowBinary</code>. (https://github.com/ClickHouse/clickhouse-java/issues/3114)</li>
+<li><strong>[jdbc-v2, client-v2]</strong> Memperbaiki masalah dengan <code>FORMAT</code> dalam kueri yang tidak dapat mengganti format yang disetel oleh client saat digunakan dengan
+ClickRumah 26.8+. Format defaultnya adalah <code>RowBinaryWithNamesAndTypes</code> yang diatur pada level client. Untuk JDBC, rekomendasikan untuk menggunakan
+<code>format=JSONEachRow</code> untuk menanyakan JSON. Pengaturan <code>format=</code> (kosong atau <code>null</code>) menghilangkan header permintaan format sehingga eksplisit
+klausa permintaan <code>FORMAT</code> berlaku; perhatikan bahwa di JDBC pernyataan apa pun tanpa klausa <code>FORMAT</code> akan gagal karena
+server kembali ke <code>default_format</code> (<code>TabSeparated</code>). <code>DatabaseMetaData</code> tidak terpengaruh: setiap pernyataan dijalankan
+secara internal menyematkan <code>RowBinaryWithNamesAndTypes</code> dalam pengaturannya sendiri, sehingga metadata tetap berfungsi apa pun
+properti <code>format</code> koneksi. (https://github.com/ClickHouse/clickhouse-java/issues/3086)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki lemparan <code>Connection#prepareStatement</code> dan <code>PreparedStatement#addBatch</code>
+<code>StringIndexOutOfBoundsException</code> untuk pernyataan <code>INSERT ... VALUES (...)</code> yang berisi urutan escape JDBC
+(<code>{d '...'}</code>, <code>{ts '...'}</code>, ...) atau parameter kueri ClickHouse yang namanya dimulai dengan <code>d</code>/<code>t</code> (mis. <code>{d:Int32}</code>).
+Parser <code>JAVACC</code> default mencatat posisi daftar nilai sebagai offset ke dalam SQL yang dibangun kembali dari token
+aliran, di mana urutan tersebut ditulis ulang atau dihapus, sementara driver mengiris SQL asli dengan urutan tersebut — jadi
+irisan diambil pada offset yang salah atau melewati akhir pernyataan. Posisi sekarang diperiksa terhadap
+SQL asli dan dibuang ketika mereka tidak mengatasi daftar nilainya, dalam hal ini driver akan kembali ke daftar nilainya
+jalur substitusi parameter generik. Pernyataan seperti itu sekarang disiapkan tanpa kesalahan; urutan pelarian itu sendiri adalah
+masih dikirim ke server tidak berubah. Backend parser <code>ANTLR4</code> tidak terpengaruh.
+(https://github.com/ClickHouse/clickhouse-java/issues/3017)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>?</code> di dalam komentar baris <code>//</code> atau di dalam heredoc (string yang dikutip dolar, misalnya <code>$$...$$</code> atau
+<code>$tag$...$tag$</code>) dihitung sebagai parameter <code>PreparedStatement</code>. Pernyataan seperti itu diharapkan mempunyai nilai penerapannya
+tidak dapat menyediakan, jadi <code>executeQuery()</code> gagal dengan <code>Parameter at position 'N' is not set</code> untuk permintaan server
+dijalankan dengan baik. Pemindaian placeholder sekarang melewati kedua jenis token, seperti yang dilakukan lexer server; <code>$</code> yang tidak terbuka a
+heredoc masih diperlakukan sebagai karakter biasa (ini adalah karakter pengenal yang valid).
+(https://github.com/ClickHouse/clickhouse-java/issues/3009)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>INSERT INTO [TABLE] FUNCTION f(...) VALUES (?)</code> yang gagal
+<code>Code: 60 ... does not exist. (UNKNOWN_TABLE)</code> ketika fitur <code>beta.row_binary_for_simple_insert</code> diaktifkan.
+Baik parser SQL tidak melaporkan target penyisipan fungsi tabel sebagai suatu fungsi, sehingga pernyataan tersebut dialihkan ke
+Penulis <code>RowBinary</code>, yang menampilkan nama fungsi (atau placeholder seperti <code>unknown</code>) sebagai tabel. Keduanya parser
+sekarang laporkan pernyataan seperti menggunakan suatu fungsi, sehingga tetap berada di jalur SQL biasa; selain itu tata bahasa JavaCC
+tidak lagi salah mengurai <code>INSERT INTO TABLE FUNCTION f(...)</code> dengan mengkonsumsi
+<code>FUNCTION</code> sebagai nama tabel. Penyisipan ke dalam tabel biasa tidak terpengaruh dan masih menggunakan <code>RowBinary</code>
+penulis. (https://github.com/ClickHouse/clickhouse-java/issues/3015)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>Connection#prepareStatement</code> yang melempar <code>NullPointerException</code> untuk sebuah
+Pernyataan <code>INSERT ... VALUES (...)</code> yang nilainya mencantumkan parser JavaCC default tidak dapat diurai — paling umum adalah satu
+berisi string heredoc (<code>$$...$$</code>), yang tata bahasanya tidak memiliki token, tetapi juga token lain yang tidak dapat diurai
+di dalam daftar. Pemulihan kesalahan parser membuat posisi awal daftar nilai dicatat tanpa akhir yang cocok
+posisi, yang kemudian dibuka kotaknya tanpa dijaga. Kedua posisi tersebut kini terjatuh bersamaan, sehingga pengemudi terjatuh kembali ke posisi semula
+jalur substitusi parameter generik dan pernyataan tersebut disiapkan dan dieksekusi dengan sukses. <code>ANTLR4</code>
+backend parser tidak terpengaruh. (https://github.com/ClickHouse/clickhouse-java/issues/3013)</li>
+<li><strong>[client-v2]</strong> Memperbaiki pembacaan nilai <code>JSON</code> atau bernama <code>Tuple</code> yang bersarang di kolom <code>Dynamic</code> saat jalur yang diketik atau
+nama elemen memerlukan tanda kutip (berisi spasi, koma, atau tanda kurung). Nama dibaca dari pengkodean tipe biner
+ditambahkan ke nama tipe yang direkonstruksi tanpa tanda kutip, jadi mis. Kolom <code>JSON(`a b` Int64)</code> inside a <code>Dynamic</code>
+menghasilkan nama tipe yang salah dan seluruh kueri gagal dengan <code>IllegalArgumentException: Unknown data type: b Int64</code>.
+Nama-nama tersebut sekarang diberi tanda kutip belakang (dengan tanda kutip belakang bagian dalam di-escape) persis seperti yang dirender oleh server, dan <code>JSON</code> lewati
+jalur dan regexp jalur dipancarkan dengan penanda <code>SKIP</code> / <code>SKIP REGEXP</code>. Nama-nama yang tidak memerlukan tanda kutip akan diberikan
+seperti sebelumnya. Kolom <code>JSON</code> tingkat atas dan <code>JSON</code> yang disarangkan di <code>Map</code>/<code>Tuple</code>/<code>Array</code> tidak terpengaruh — tipenya ada
+dari header <code>RowBinaryWithNamesAndTypes</code>, yang sudah dikutip oleh server.
+(https://github.com/ClickHouse/clickhouse-java/issues/3001)</li>
+<li><strong>[client-v2]</strong> Memperbaiki pembacaan nilai <code>Variant</code>, <code>Nested</code>, <code>Decimal</code>, atau <code>Enum</code> yang disimpan di kolom <code>Dynamic</code>. Itu
+tipe beton yang dibangun kembali dari pengkodean tipe biner tidak cocok dengan apa yang dikodekan server: <code>Variant</code> dibungkus dua kali
+(jadi diskriminator memilih elemen yang salah), <code>Nested</code> hanya membaca nama elemen dan meninggalkan jenis elemen
+pengkodean dalam aliran, dan <code>Decimal</code>/<code>Enum</code> kehilangan presisi dan skala/konstanta mereka setiap kali nilainya duduk
+di dalam tipe lain, jadi desimal dibaca kembali tanpa skala (<code>1.2500</code> sebagai <code>12500</code>) dan setiap nilai enum dibaca kembali sebagai
+<code>&lt;unknown&gt;</code>. Lebar konstan enum sekarang diambil dari tag tipe, bukan dari jumlah konstanta,
+yang juga memperbaiki pembacaan <code>Enum16</code> dengan konstanta kurang dari 128 dan konstanta <code>Enum8</code> negatif.
+(https://github.com/ClickHouse/clickhouse-java/issues/3003)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kolom <code>Nullable(T)</code> yang terikat ke bidang POJO <strong>primitif</strong> yang secara diam-diam merusak baris pada POJO
+jalur baca. Penyetel yang dikompilasi langsung menuju ke metode pembacaan primitif tanpa menggunakan <code>Nullable</code>
+byte penanda nol, yang ada di kabel untuk setiap nilai kolom yang dapat dibatalkan berapa pun nilainya, jadi alirannya
+tetap digeser satu byte per baris dan kolom yang dapat dibatalkan dan setiap kolom setelah didekodekan dari offset yang salah
+tanpa ada kesalahan yang dimunculkan. Penyetel yang dihasilkan sekarang menggunakan penanda; nilai yang sebenarnya <code>NULL</code> tidak bisa
+dipegang oleh bidang primitif dan dilaporkan dengan <code>NullValueException</code>. Bidang POJO dalam kotak tidak terpengaruh.
+(https://github.com/ClickHouse/clickhouse-java/issues/2993)</li>
+<li><strong>[client-v2]</strong> Memperbaiki pembaca format <code>Native</code> (<code>NativeFormatReader</code>) yang salah membaca kolom <code>Array</code> di multi-baris
+hasil yang barisnya memiliki panjang berbeda. Asli mengkodekan kolom array sebagai offset baris kumulatif diikuti oleh
+elemen yang diratakan, tetapi pembaca menggunakan offset baris pertama sebagai jumlah elemen untuk setiap baris — dipotong nanti
+baris dan membatalkan sinkronisasi kolom yang mengikuti array di blok yang sama. Panjang setiap baris kini diturunkan dari
+perbedaan antara offset berturut-turut, dan baris array kosong (<code>len == 0</code>) tidak lagi membaca elemen hantu. Hasil
+dengan panjang array yang seragam tidak terpengaruh. (https://github.com/ClickHouse/clickhouse-java/issues/2955)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>SQLException#getSQLState()</code> yang mengembalikan status pengecualian data umum <code>22000</code>
+ketika ClickHouse melaporkan tabel yang tidak diketahui. Pengemudi sekarang mengembalikan <code>42S02</code> (tabel dasar atau tampilan tidak ditemukan) sementara
+mempertahankan kode kesalahan ClickHouse dan pengecualian asli.
+(https://github.com/ClickHouse/clickhouse-java/issues/3104)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kesalahan aliran LZ4 terpotong yang melaporkan placeholder <code>{0}</code> dan <code>{1}</code> literal, bukan nomor
+byte dibaca dan diharapkan. (https://github.com/ClickHouse/clickhouse-java/issues/3108)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>DatabaseMetaData#getTables</code> yang melaporkan <code>TABLE_TYPE = TABLE</code> untuk tabel dengan <code>BigQuery</code>
+mesin (hadir di <code>system.table_engines</code> sejak ClickHouse <code>26.8</code>). Mesinnya hilang dari
+pemetaan tipe mesin-ke-tabel, sehingga kembali ke <code>TABLE</code> default, dan <code>getTables(..., types = {&quot;REMOTE TABLE&quot;})</code>
+tidak mengembalikan baris untuk tabel seperti itu. <code>BigQuery</code> kini dipetakan ke <code>REMOTE TABLE</code>, seperti mesin penyimpanan eksternal lainnya.
+(https://github.com/ClickHouse/clickhouse-java/issues/3049)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>PreparedStatement.getMetaData()</code> yang kehilangan skema kumpulan hasil untuk pernyataan yang berisi SQL
+sebuah komentar. Kueri <code>DESCRIBE</code> yang digunakan untuk menyelesaikan metadata dibuat dengan memindai ulang SQL dengan regex yang mengetahui
+hanya token yang dikutip, jadi komentar <code>?</code> di dalam <code>--</code> / <code>#</code> / <code>/* */</code> ditulis ulang menjadi <code>NULL</code> dan <code>'</code> yang aneh di dalam a
+comment salah memasangkan alternatif kutipan, sehingga placeholder sebenarnya tidak tergantikan — the
+<code>DESCRIBE</code> kemudian gagal dan driver secara diam-diam mengembalikan metadata yang belum diketik. Kueri metadata kini dibuat dari
+placeholder memposisikan parser pernyataan yang sudah dihitung, sehingga selalu cocok dengan SQL yang diparameterisasi
+eksekusi menghasilkan. (https://github.com/ClickHouse/clickhouse-java/issues/3011)</li>
+<li><strong>[client-v2]</strong> Memperbaiki pembacaan kolom <code>UInt64</code> ke bidang POJO <strong>primitif</strong> (misalnya <code>long</code>) yang selalu gagal dengan
+<code>ClassCastException: BinaryStreamReader cannot be cast to java.math.BigInteger</code>. Setter yang dikompilasi untuk itu
+kombinasi tidak pernah mengeluarkan panggilan baca, sehingga ia melemparkan pembaca itu sendiri alih-alih suatu nilai dan tidak mengkonsumsi apa pun darinya
+stream, yang membuat setiap bidang primitif yang terikat pada kolom <code>UInt64</code> tidak dapat digunakan. Nilainya sekarang dibaca dan dikonversi ke
+target primitif dengan pengakses <code>Number</code> yang cocok, yang mempersempit nilai yang tidak sesuai dengan cara yang sama dengan Java
+mempersempit konversi (<code>long</code> menampung setiap nilai <code>UInt64</code> bit demi bit dan dapat dibaca kembali dengan
+<code>Long.toUnsignedString(long)</code>; <code>boolean</code> adalah <code>true</code> untuk nilai apa pun yang bukan nol). Bidang kotak (<code>BigInteger</code>, <code>Long</code>) adalah
+tidak terpengaruh. (https://github.com/ClickHouse/clickhouse-java/issues/2996)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>ResultSetMetaData.getPrecision()</code> dan <code>getScale()</code> yang mengembalikan <code>0</code> untuk kolom yang dibungkus
+<code>SimpleAggregateFunction(func, T)</code>. Pembungkusnya transparan pada jalur baca (nilai dibaca sebagai <code>T</code> biasa), namun
+kedua pengakses mendeskripsikan pembungkus itu sendiri, yang tidak memiliki presisi atau skala — jadi a
+Kolom <code>SimpleAggregateFunction(sum, Decimal(18, 4))</code> tampak seperti nilai skala-0 dan
+<code>SimpleAggregateFunction(any, DateTime64(3, tz))</code> tampak seperti presisi kedua. Mereka sekarang mendeskripsikan tipe bersarang.
+Kolom <code>AggregateFunction</code> tidak berubah, karena nilainya adalah status agregasi, bukan nilai yang disarangkan
+mengetik. (https://github.com/ClickHouse/clickhouse-java/issues/3042)</li>
+<li><strong>[clickhouse-jdbc]</strong> Memperbaiki <code>Connection#prepareStatement</code> yang melempar <code>NullPointerException</code> untuk sebuah
+Pernyataan <code>INSERT ... VALUES (...)</code> yang daftar nilainya tidak dapat diurai oleh parser JavaCC — paling umum berisi a
+string heredoc (<code>$$...$$</code>), yang tata bahasanya tidak memiliki token, tetapi juga token lain yang tidak dapat diurai di dalam daftar.
+Pemulihan kesalahan parser membuat posisi awal daftar nilai dicatat tanpa posisi akhir yang cocok, yang mana
+kemudian dibuka kotaknya tanpa dijaga. Kedua posisi tersebut kini diturunkan bersamaan, sehingga pengemudi kembali ke posisi generiknya
+jalur substitusi parameter alih-alih gagal, dan pernyataan seperti
+<code>insert into t values ($$a@b$$, ?)</code> disiapkan dan dijalankan dengan sukses.
+(https://github.com/ClickHouse/clickhouse-java/issues/3033)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki lexer ANTLR4 yang tidak membuat komentar blok <code>/* */</code>. ClickHouse (dan backend parser JavaCC)
+naikkan level sarang pada <code>/*</code> bagian dalam dan tutup komentar hanya pada <code>*/</code> yang cocok, sedangkan lexer ANTLR4 berakhir
+komentar di <code>*/</code> pertama dan menjadikan sisanya sebagai SQL. Dengan backend <code>ANTLR4</code> / <code>ANTLR4_PARAMS_PARSER</code>
+ini membuat pernyataan yang diterima server (misalnya <code>SELECT 1 /* ) /* ) */ ) */, 2</code>) melaporkan kesalahan sintaksis, dan dibuat
+<code>ANTLR4_PARAMS_PARSER</code> menghitung <code>?</code> di dalam bagian komentar yang disarangkan sebagai parameter pengikatan. Komentar yang tidak bersarang
+tidak terpengaruh; komentar blok yang tidak dihentikan sekarang dilewati ke akhir pernyataan dan bukannya diubah menjadi
+token tersesat. (https://github.com/ClickHouse/clickhouse-java/issues/3021)</li>
+<li><strong>[client-v2]</strong> Memperbaiki pembacaan nilai <code>SimpleAggregateFunction(func, T)</code> yang disimpan di kolom <code>Dynamic</code>. Tipe biner
+pengkodean nilai seperti itu (<code>0x2E &lt;function_name&gt; &lt;parameters&gt; &lt;arguments&gt; &lt;argument_type_encodings&gt;</code>) tidak digunakan
+sama sekali, jadi pembacaan gagal dengan <code>IndexOutOfBoundsException</code>, dan byte pengkodean yang tidak digunakan akan menjadi
+telah ditafsirkan sebagai data baris dan tidak menyinkronkan sisa aliran <code>RowBinary</code>. Tipe betonnya sekarang
+direkonstruksi dari pengkodean dan nilainya dibaca sebagai argumennya bertipe <code>T</code>, sehingga terbaca persis seperti
+nilai di kolom <code>SimpleAggregateFunction</code> biasa. (https://github.com/ClickHouse/clickhouse-java/issues/3005)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>PreparedStatement#executeBatch</code> yang mengirimkan <code>INSERT</code> yang rusak secara sintaksis saat parser <code>ANTLR4</code>
+backend dipilih (<code>jdbc_sql_parser=ANTLR4</code> / <code>ANTLR4_PARAMS_PARSER</code>) dan daftar nilai berisi nilai
+ekspresi yang tidak dapat diurai oleh tata bahasa yang dibundel - urutan escape JDBC (<code>{d '...'}</code>), atau sintaksis ClickHouse yang valid
+tata bahasa tidak mencakup seperti string hex literal (<code>hex(x'AB')</code>). Pernyataan seperti itu masih diberikan pohon parse,
+diselesaikan dengan pemulihan kesalahan, dan posisi daftar nilai serta jumlah kelompok nilai dibaca darinya: nilai
+list dilaporkan berhenti di tanda kurung tutup dari pemanggilan fungsi bersarang, sehingga templat batch kehilangan miliknya sendiri
+tanda kurung tutup, dan daftar nilai dua grup dapat dilaporkan sebagai satu grup. Keduanya kini dibuang saat
+pernyataan tidak dapat diuraikan tanpa kesalahan, jadi driver menggunakan jalur substitusi parameter generiknya -
+dan, dengan penulis beta <code>RowBinary</code> diaktifkan, pernyataan seperti itu tidak lagi diarahkan ke sana. <code>JAVACC</code> bawaannya
+backend tidak terpengaruh oleh ini. (https://github.com/ClickHouse/clickhouse-java/issues/3019)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki lexer ANTLR4 yang menolak komentar baris <code>//</code>, yang merupakan server ClickHouse dan JavaCC driver
+tata bahasa keduanya diterima. Karena <code>/</code> juga merupakan operator divisi, <code>// comment</code> ditetapkan sebagai dua token operator, jadi a
+pernyataan yang berisi komentar <code>//</code> dilaporkan sebagai kesalahan sintaksis oleh backend parser berbasis ANTLR4 (<code>ANTLR4</code>,
+<code>ANTLR4_PARAMS_PARSER</code>), dan <code>INSERT</code> yang diawali dengan komentar tersebut salah diklasifikasikan sebagai pernyataan yang mengakibatkan
+mengatur. <code>//</code> sekarang dilewati seperti <code>--</code>, <code>#</code> dan <code>#!</code>; satu <code>/</code> dan <code>//</code> di dalam string literal atau pengidentifikasi yang dikutip
+tidak terpengaruh. Penghitungan placeholder di dalam komentar <code>//</code> untuk backend yang memindai SQL mentah secara terpisah (<code>JAVACC</code>,
+<code>ANTLR4</code>) diperbaiki oleh
+https://github.com/ClickHouse/clickhouse-java/issues/3009. (https://github.com/ClickHouse/clickhouse-java/issues/3023)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki placeholder parameter <code>?</code> yang hilang saat <code>jdbc_sql_parser=ANTLR4_PARAMS_PARSER</code> dipilih dan
+tata bahasa yang dibundel tidak dapat cocok dengan bagian pernyataan - urutan escape JDBC (<code>{d '...'}</code>), atau ClickHouse yang valid
+sintaksis yang tata bahasanya tidak tercakup seperti hex string literal (<code>hex(x'AB')</code>). Backend itu hanya membaca placeholder
+dari pohon parse, dan lompatan pemulihan kesalahan token bukan bagian darinya, jadi placeholder di dalamnya
+ekspresi dihilangkan: <code>getParameterMetaData().getParameterCount()</code> terlalu rendah, <code>setXxx</code> untuk placeholder yang dihilangkan
+gagal, dan nilai sisanya diganti pada offset yang salah. Placeholder sekarang diturunkan kembali dari
+SQL asli ketika pernyataan tidak dapat diuraikan tanpa kesalahan, seperti yang selalu dilakukan oleh dua backend lainnya.
+(https://github.com/ClickHouse/clickhouse-java/issues/3025)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Memperbaiki <code>Client.getTableSchema(...)</code>, <code>Client.getTableSchemaFromQuery(...)</code> dan <code>ping()</code>
+gagal melawan ClickHouse <code>26.8+</code>, di mana header <code>X-ClickHouse-Format</code> client mengirimkan kemenangan atas <code>FORMAT</code>
+klausa dalam kueri. Kueri internal ini sekarang mengatur formatnya di pengaturan, bukan klausa <code>FORMAT</code>.
+(https://github.com/ClickHouse/clickhouse-java/issues/3068)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki <code>INSERT</code> yang daftar nilainya berisi panggilan fungsi yang tata bahasa <code>ANTLR4</code> yang dibundel tidak dapat cocok -
+seperti <code>hex(x'AB')</code>, ClickHouse yang valid tata bahasanya tidak memiliki string hex literal untuk - dilaporkan tidak memiliki fungsi
+panggilan ketika backend parser <code>ANTLR4</code> dipilih (<code>jdbc_sql_parser=ANTLR4</code> / <code>ANTLR4_PARAMS_PARSER</code>). Panggilan fungsi
+dalam daftar nilai dilaporkan oleh panggilan balik pada pohon parse, dan pernyataan seperti itu masih diberikan pohon parse,
+diselesaikan dengan pemulihan kesalahan, yang melewatkan token tempat parser dipulihkan - pemanggilan fungsi di antaranya. Dengan
+beta
+<code>RowBinary</code> penulis diaktifkan (<code>beta.row_binary_for_simple_insert=true</code>) pernyataan itu kemudian diarahkan ke sana, di mana a
+kolom pemanggilan fungsi literal tidak dapat ditulis; sekarang ia mengambil jalur substitusi parameter generik, seperti yang sudah terjadi
+lakukan untuk pemanggilan fungsi tata bahasa yang cocok. Karena pohon penguraian seperti itu tidak dapat membedakan, sisipan apa pun yang tidak dapat diuraikan
+tanpa kesalahan sekarang diasumsikan mengadakan pemanggilan fungsi dalam daftar nilainya, sehingga tidak ada satupun yang ditulis dengan
+Penulis <code>RowBinary</code>. Backend <code>JAVACC</code> default tidak terpengaruh oleh hal ini.
+(https://github.com/ClickHouse/clickhouse-java/issues/3027)</li>
+<li><strong>[clickhouse-client]</strong> Memperbaiki pemuatan layanan JPMS/jalur modul untuk <code>ClickHouseRequestManager</code> dengan memuat client
+layanan dari modul <code>com.clickhouse.client</code>, yang mendeklarasikan arahan <code>uses</code> yang diperlukan. Hal ini menghindari
+<code>ServiceConfigurationError</code> kegagalan dari <code>com.clickhouse.data</code> saat aplikasi berjalan di jalur modul.
+(https://github.com/ClickHouse/clickhouse-java/issues/2669)</li>
+<li><strong>[client-v2]</strong> Memperbaiki <code>Client.cancelTransportRequest(queryId)</code> yang dijatuhkan secara diam-diam saat mendarat di antara dua
+upaya operasi yang dicoba ulang (kueri, penyisipan POJO, dan penyisipan aliran): operasi tetap mengeluarkan upaya berikutnya
+dan dapat diselesaikan dengan sukses. Permintaan percobaan sekarang tetap terdaftar sampai seluruh operasi selesai, dan
+pembatalan diperiksa sebelum setiap upaya, sehingga operasi yang dibatalkan berhenti alih-alih mengirimkan permintaan lain.
+(https://github.com/ClickHouse/clickhouse-java/issues/2989)</li>
+<li><strong>[client-v1]</strong> Memperbaiki <code>BlockingPipedOutputStream.close()</code> yang tidak idempoten dalam konkurensi: pemeriksaan
+Bendera <code>closed</code> dan jabat tangan penutup tidak bersifat atomik, jadi dua thread menutup aliran yang sama (misalnya thread penulis
+dan blok coba-dengan-sumber daya) dapat memasukkan penanda akhir aliran ke dalam antrian, dan yang kedua gagal dengan
+<code>Close stream timed out after &lt;n&gt; ms</code> setelah pembaca berhenti mengonsumsi. Tepat satu penelepon sekarang melakukan
+berjabat tangan dan menjalankan aksi pasca-tutup; <code>close()</code> yang bersamaan atau berulang akan segera kembali. SEBUAH
+<code>close()</code> yang gagal saat membuang data yang tersisa juga menandai aliran ditutup dan menjalankan tindakan pasca-penutupan,
+jadi alirannya tidak bisa tetap setengah tertutup. (https://github.com/ClickHouse/clickhouse-java/issues/3055)</li>
+<li><strong>[client-v1]</strong> Memperbaiki <code>NonBlockingPipedOutputStream.close()</code> yang tidak idempoten dalam konkurensi. Dua utas bisa keduanya
+siram dan mutasikan buffer tertunda yang sama sebelum pembaca menggunakannya, secara diam-diam mengganti payload dengan yang kosong
+buffer dan menjalankan tindakan pasca-penutupan dua kali. Tepat satu penelepon sekarang menghapus data yang tertunda, memasukkan data ke dalam antrean
+penanda akhir aliran, dan menjalankan tindakan pasca-penutupan; panggilan <code>close()</code> secara bersamaan atau berulang segera kembali.
+(https://github.com/ClickHouse/clickhouse-java/issues/3057)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki proses escape JDBC yang menulis ulang teks di dalam literal string dan pengidentifikasi yang dikutip. Karena
+<code>PreparedStatement</code> memasukkan parameter terikat ke dalam teks pernyataan, nilai terikat yang berisi <code>{fn </code> (atau <code>{d '...'}</code>
+/ <code>{ts '...'}</code>) dibaca ulang sebagai sintaks SQL: <code>{fn </code> telah dihapus bersama dengan <code>}</code> berikutnya yang ditemukan di mana saja di
+pernyataan — biasanya kurung kurawal penutup dari literal <code>Map</code>/<code>Tuple</code> yang tidak terkait di nilai atau baris lain — merusak
+memasukkan data atau gagal dengan <code>SYNTAX_ERROR</code> sisi server. Urutan escape kini hanya dikenali di luar kutipan
+teks, dan escape <code>{fn ...}</code> dibuka pada kurung kurawal penutup yang cocok, sehingga kurung kurawal bertumpuk (misalnya kueri <code>{name:Type}</code>
+parameter atau pelarian bersarang) tetap seimbang. (https://github.com/ClickHouse/clickhouse-java/issues/2995)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki pernyataan yang disiapkan yang kehilangan penanda parameter setelah baris komentar <code>--</code> kosong atau setelahnya
+<code>SELECT * EXCEPT (...)</code>, yang menyebabkan pengikatan parameter gagal dengan <code>ArrayIndexOutOfBoundsException</code> bagi yang terpengaruh
+Backend pengurai SQL. (https://github.com/ClickHouse/clickhouse-java/issues/3052)</li>
+<li><strong>[client-v2]</strong> Memperbaiki aliran input LZ4 yang tidak menutup aliran respons HTTP yang mendasarinya. Menutup aliran LZ4
+dikembalikan oleh <code>QueryResponse.getInputStream()</code> sekarang melepaskan aliran transport yang dibungkus, termasuk setelah sebagian
+membaca. (https://github.com/ClickHouse/clickhouse-java/issues/2985)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki parser JavaCC SQL default yang dibatalkan pada string heredoc (<code>$$body$$</code>, <code>$tag$body$tag$</code>)
+yang tubuhnya berisi karakter yang bukan merupakan token SQL yang valid, seperti <code>!</code>, <code>&amp;</code>, <code>|</code>, atau <code>~</code>. Lexer punya
+tidak ada token heredoc, jadi badan seperti itu memunculkan kesalahan lexer yang membuat pernyataan tersebut diklasifikasikan sebagai
+<code>UNKNOWN</code> - INSERT dilaporkan sebagai pernyataan hasil-set tanpa nama tabel dan tidak ada posisi daftar nilai,
+yang menonaktifkan templat nilai batch dan jalur berbasis nama tabel. Heredoc sekarang di-lexkan sebagai string tunggal
+harafiah. (https://github.com/ClickHouse/clickhouse-java/issues/3029)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Mengurangi logging yang berisik dan berpotensi sensitif; SQL yang gagal diurai tidak lagi dicatat
+di <code>WARN</code> (bisa berisi kredensial/PII). (https://github.com/ClickHouse/clickhouse-java/issues/2970)</li>
+<li><strong>[client-v2]</strong> Memperbaiki nilai <code>BigDecimal</code> yang ditulis ke dalam kolom <code>Dynamic</code> yang terpotong secara diam-diam saat nilainya
+skala melebihi skala maksimum lebar yang disimpulkan, dan menimbulkan kesalahan luapan ketika nilainya membawa bilangan bulat
+bagian (misalnya <code>19.99</code>). Inferensi tipe <code>Dynamic</code> sekarang mengukur lebar <code>Decimal</code> untuk menampung digit bilangan bulat dan
+skala nilai, menjaga skala selebar yang dimungkinkan tanpa mencuri ruang dari bagian bilangan bulat, dan menulis
+skala kolom sebenarnya ke dalam tag tipe <code>Dynamic</code>. Nilai-nilai yang sudah bolak-balik tanpa kerugian tidak akan berubah.
+(https://github.com/ClickHouse/clickhouse-java/issues/2966)</li>
+<li><strong>[client-v2]</strong> Memperbaiki lemparan penulis <code>RowBinary</code>
+<code>UnsupportedOperationException: Unsupported data type: SimpleAggregateFunction</code> saat dimasukkan ke dalam a
+Kolom <code>SimpleAggregateFunction(func, T)</code> (pembaca sudah mendukung kolom ini). Nilainya sekarang diserialkan
+identik dengan tipe dasarnya <code>T</code>, menulis byte penanda nol <code>Nullable</code> ketika tipe dasarnya adalah nullable
+(misalnya <code>SimpleAggregateFunction(anyLast, Nullable(String))</code>), mencerminkan jalur baca.
+(https://github.com/ClickHouse/clickhouse-java/issues/2477)</li>
+<li><strong>[client-v2]</strong> Memperbaiki tag tipe <code>Dynamic</code> untuk tipe <code>SimpleAggregateFunction</code> yang ditulis sebagai kosong
+<code>0x2E</code> bita. Pengkodean tipe biner juga membawa nama fungsi, parameternya, dan tipe argumennya, sehingga
+server membaca nama fungsi dari byte nilai yang diikuti dan gagal
+<code>ATTEMPT_TO_READ_AFTER_EOF</code>. Karena client tidak pernah menyimpulkan <code>SimpleAggregateFunction</code> dari nilai Java dan
+pembaca tidak dapat membaca satu pun dari kolom <code>Dynamic</code>, ini sekarang gagal dengan cepat dengan jelas
+<code>ClientException</code> alih-alih menghasilkan aliran <code>RowBinary</code> yang rusak (perlakuan yang sama sudah didapat <code>QBit</code>).
+(https://github.com/ClickHouse/clickhouse-java/issues/3007)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Memperbaiki beberapa cacat lapisan logging. Di <code>client-v2</code>, <code>HttpAPIClientHelper.shouldRetry</code>
+melemparkan <code>ClassCastException</code> ketika <code>ServerException</code> yang dapat dicoba ulang dibungkus sebagai <em>penyebab</em> pengecualian lain (
+cabang cocok dengan penyebabnya tetapi pemerannya menggunakan pengecualian luar); keputusan coba lagi sekarang diambil dari mana saja
+pengecualiannya adalah <code>ServerException</code>. Juga di <code>client-v2</code>, kegagalan untuk membuat string versi HTTP client sekarang terjadi
+dicatat di <code>WARN</code> dengan pesan yang dapat dibuang dan bukan pesan <code>INFO</code> yang membuang penyebabnya. Di <code>jdbc-v2</code>,
+kegagalan untuk menutup respons setelah kesalahan kueri sekarang mencatat kegagalan penutupan itu sendiri, bukan kegagalan tersebut
+pengecualian luar yang sudah disebarkan. (https://github.com/ClickHouse/clickhouse-java/issues/2968)</li>
+<li><strong>[client-v2]</strong> Memperbaiki parameter kueri <code>String</code> skalar yang berisi tab (<code>0x09</code>), baris baru (<code>0x0a</code>) atau garis miring terbalik menjadi
+salah ditangani melalui antarmuka <code>param_&lt;name&gt;</code> server. <code>{name:String}</code>
+nilai parameter diurai oleh server dengan <code>deserializeTextEscaped</code>, yang memperlakukan tab mentah atau baris baru sebagai bidang
+pembatas (gagal dalam kueri dengan <code>BAD_QUERY_PARAMETER: ... isn't parsed completely</code>)
+dan garis miring terbalik sebagai awal dari rangkaian escape (secara diam-diam merusak nilainya, misalnya <code>C:\temp</code>
+menjadi <code>C:&lt;tab&gt;emp</code>). <code>Client.query(sql, params, ...)</code> sekarang lolos dari garis miring terbalik, tab, dan baris baru dalam skalar <code>String</code>
+parameter jadi nilai apa pun bolak-balik; setiap karakter lain yang dibaca server kata demi kata — termasuk kutipan tunggal dan
+pengangkutan kembali — dibiarkan tidak berubah, sehingga nilai <code>Identifier</code> dan literal <code>Array</code>/<code>Map</code> yang telah diformat sebelumnya diteruskan sebagai
+<code>String</code> masih pulang pergi. Driver JDBC (<code>jdbc-v2</code>), yang memasukkan parameter sebagai literal SQL dan sudah lolos
+garis miring terbalik dan tanda kutip tunggal, tidak berubah dan tercakup dalam uji regresi baru.
+(https://github.com/ClickHouse/clickhouse-java/issues/2781)</li>
+<li><strong>[client-v2]</strong> Memperbaiki nilai parameter kueri <code>null</code> yang dikirim sebagai string literal <code>&quot;null&quot;</code>, jadi
+<code>Client.query(sql, params, ...)</code> mengikat Java <code>null</code> ke placeholder skalar seperti
+<code>{x:Nullable(Decimal128(8))}</code> ditolak oleh server dengan <code>BAD_QUERY_PARAMETER</code>
+(<code>Value null cannot be parsed as Nullable(...)</code>). Skalar tingkat atas <code>null</code> sekarang dikirim sebagai ClickHouse
+<code>\N</code> NULL sentinel sehingga mengikat SQL <code>NULL</code>; <code>null</code> yang bersarang di dalam nilai parameter <code>Array</code>/<code>Map</code> terus dirender
+sebagai kata kunci SQL <code>NULL</code>. (https://github.com/ClickHouse/clickhouse-java/issues/2977)</li>
+<li><strong>[client-v2]</strong> Memperbaiki decoding array biner untuk tipe elemen nullable jadi <code>Array(Nullable(Float64))</code> dan sejenisnya
+kolom sekarang mengembalikan array kotak seperti <code>Double[]</code>, bukan <code>Object[]</code>. Hal ini membuat array yang mendukung null tetap selaras
+dengan tipe elemennya sambil mempertahankan fallback <code>Object[]</code> yang ada untuk array Varian/Dinamis/Geometri.
+(https://github.com/ClickHouse/clickhouse-java/issues/2846)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kolom <code>Float32</code>/<code>Float64</code> yang memunculkan <code>ClassCastException</code> ketika nilai kotak yang tidak cocok
+tipe numerik disuplai melalui permukaan sisipan tipe <code>Object</code> — misalnya a
+<code>Double</code> (tipe alami Java literal seperti <code>1.5</code>) untuk kolom <code>Float32</code>, atau <code>Float</code> untuk a
+kolom <code>Float64</code>. Serializer <code>RowBinary</code> sekarang mempersempit <code>Number</code> mana pun (dan, seperti kolom <code>Int*</code>, <code>String</code>/
+<code>Boolean</code>) hingga <code>Number#floatValue()</code>/<code>Number#doubleValue()</code>, sehingga kolom float menerima tipe nilai yang sama
+kolom integer sudah melakukannya. (https://github.com/ClickHouse/clickhouse-java/issues/2930)</li>
+<li><strong>[client-v2]</strong> Memperbaiki <code>NullPointerException</code> saat membuat serial nilai <code>null</code> menjadi non-nullable
+kolom <code>Enum8</code>/<code>Enum16</code>. <code>SerializerUtils.serializeEnumData</code> tidak memiliki pelindung <code>null</code>, jadi <code>null</code> dalam enum yang tidak dapat dibatalkan
+kolom mencapai <code>value.getClass()</code> dan gagal dalam jalur penyisipan RowBinary dengan NPE yang membingungkan alih-alih kesalahan yang jelas.
+Sekarang muncul <code>IllegalArgumentException</code> yang memberi nama kolom, konsisten dengan <code>IllegalArgumentException</code> yang ada
+untuk nilai enum lain yang tidak didukung. Kolom enum yang dapat dibatalkan tidak terpengaruh.
+(https://github.com/ClickHouse/clickhouse-java/issues/2931)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kerusakan data senyap saat membuat serial Java <code>null</code> menjadi non-nullable
+Kolom <code>Array(...)</code> melalui <code>RowBinaryFormatWriter</code>. <code>RowBinaryFormatSerializer.writeValuePreamble</code>
+<code>Array</code> dengan casing khusus, memancarkan byte penanda liar di atas panjang array; server membaca byte tambahan sebagai a
+baris tambahan phantom (sisipan satu kolom) atau sebagai pergeseran kolom yang gagal dalam penyisipan dengan <code>CANNOT_READ_ALL_DATA</code>
+(sisipan multi-kolom). <code>Array</code> yang tidak dapat dibatalkan tidak dapat mewakili <code>null</code>, jadi sekarang ia menampilkan <code>IllegalArgumentException</code>
+memberi nama kolom — konsisten dengan setiap tipe non-nullable lainnya — di <code>RowBinary</code> dan
+jalur <code>RowBinaryWithDefaults</code>. Array kosong (<code>[]</code>) masih bersambung dengan benar, dan kolom <code>Dynamic</code>, yang dapat menampung
+<code>null</code> sebagai tipe <code>Nothing</code> implisit, tidak terpengaruh. (https://github.com/ClickHouse/clickhouse-java/issues/2938)</li>
+<li><strong>[client-v2]</strong> Memperbaiki klasifikasi kesalahan penyisipan POJO sehingga kegagalan penulisan transport seperti java.net.SocketException:
+Pipa rusak (Penulisan gagal) kini muncul sebagai kesalahan transfer/jaringan alih-alih dibungkus sebagai
+Pengecualian DataSerialization. Ini hanya mengubah jenis pengecualian yang dilaporkan untuk kegagalan pengangkutan badan permintaan selama
+Kegagalan refleksi/serialisasi POJO aktual <code>Client.insert (...);</code> masih dilaporkan sebagai DataSerializationException.
+(https://github.com/ClickHouse/clickhouse-java/issues/2729)</li>
+<li><strong>[client-v2]</strong> Memperbaiki decoding varian biner untuk bidang panjang dan jumlah sehingga nilai yang meluap atau terlalu panjang gagal
+sebuah <code>IOException</code> alih-alih diterjemahkan menjadi nilai <code>int</code> yang rusak atau negatif.
+(https://github.com/ClickHouse/clickhouse-java/issues/2902)</li>
+<li><strong>[client-v2]</strong> Memperbaiki parameter kueri kontainer yang dikirim tanpa tanda kutip, sehingga <code>Client.query(sql, params, settings)</code> mengikat
+<code>List&lt;LocalDate&gt;</code> (atau array/<code>Map</code>) ke placeholder seperti <code>{ids:Array(Date)}</code> ditolak oleh server dengan
+<code>CANNOT_PARSE_INPUT_ASSERTION_FAILED</code>. Nilai parameter sekarang diformat berdasarkan
+<code>DataTypeConverter#convertParameterToString(Object)</code> sebelum dikirim: teruskan nilai Java mentah dan render client
+ke dalam teks yang diharapkan antarmuka <code>param_&lt;name&gt;</code> server — <code>Collection</code>, array (objek atau primitif), atau <code>Map</code>
+menjadi teks ClickHouse <code>Array</code> (<code>['2026-05-13']</code>) / <code>Map</code> (<code>{'k':'v'}</code>) dengan <code>String</code>/daun temporal yang diberi tanda kutip tunggal
+dan angka/boolean dibiarkan tanpa tanda kutip, sedangkan skalar dilewatkan tanpa tanda kutip seperti sebelumnya. Tidak ada panduan
+diperlukan pemformatan awal parameter kontainer. (https://github.com/ClickHouse/clickhouse-java/issues/2897)</li>
+<li><strong>[client-v2]</strong> Memperbaiki kolom <code>DateTime</code>/<code>DateTime64</code> yang dinyatakan dengan nama zona waktu offset tetap sintetis
+(<code>Fixed/UTC±HH:MM:SS</code>, misalnya <code>Fixed/UTC+05:30:00</code>) dibaca secara diam-diam dalam UTC, bukan offset yang dinyatakan. Itu
+Pembaca <code>RowBinary</code> sekarang memulihkan offset dari tipe kolom yang dinyatakan.
+(https://github.com/ClickHouse/clickhouse-java/issues/2876)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki backend parser SQL ANTLR4 (<code>jdbc_sql_parser=ANTLR4</code> dan <code>ANTLR4_PARAMS_PARSER</code>) yang mengatur
+isi string heredoc (<code>$$body$$</code>, <code>$tag$body$tag$</code>) sebagai SQL biasa. Lexer tidak memiliki token heredoc, jadi setiap <code>$</code>
+dihilangkan sebagai karakter yang tidak dikenal dan isi diurai sebagai pengidentifikasi, operator, dan pemisah pernyataan: a
+isi yang masih tampak seperti SQL yang valid diam-diam salah diuraikan (nama tabel dan posisi daftar NILAI salah), dan isi
+berisi <code>;</code> — serta heredoc <code>$$$$</code> yang kosong — dilaporkan sebagai kesalahan penguraian, yang mengklasifikasikan INSERT sebagai
+pernyataan yang menghasilkan hasil tanpa posisi daftar nilai. Heredoc sekarang dilambangkan sebagai string literal tunggal dan
+diterima sebagai nilai literal (daftar <code>INSERT ... VALUES</code>, ekspresi kolom, pengaturan), dan <code>$</code> di dalam pengenal
+(<code>a$b</code>, atau tag yang tidak diakhiri seperti
+<code>$foo$bar</code>) adalah bagian dari pengidentifikasi, saat server membacanya.
+(https://github.com/ClickHouse/clickhouse-java/issues/3031)</li>
+<li><strong>[jdbc-v2]</strong> Memperbaiki pelemparan penulis RowBinary beta (<code>DriverProperties.BETA_ROW_BINARY_WRITER</code>)
+<code>NoSuchColumnException</code> untuk pernyataan <code>INSERT</code> yang nama kolomnya diberi tanda kutip balik, khususnya kanonis
+Bentuk kawat sub-kolom <code>Nested</code> <code>`direktori`.`id`</code>. The SQL parser now unescapes each backtick-quoted <code>INSERT</code>
+komponen nama kolom sebelum pencarian skema server menurut nama, cocok dengan pengidentifikasi tabel dan database
+sudah ditangani. (https://github.com/ClickHouse/clickhouse-java/issues/2896)</li>
+</ul>
+<h2>Dokumentasi</h2>
+<ul>
+<li><strong>[contoh]</strong> - <code>demo-spring-service</code> baru ditambahkan untuk mendemonstrasikan penggunaan SPI observabilitas.</li>
+</ul>
+<h2>Ketergantungan</h2>
+<ul>
+<li><strong>[client-v1,client-v2]</strong> Peningkatan <code>org.apache.httpcomponents.client5:httpclient5</code> dari <code>5.4.4</code> ke <code>5.6.4</code> di <code>client-v2</code> dan
+<code>clickhouse-http-client</code> untuk mengambil perbaikan rilis 5.x yang lebih baru, termasuk kerentanan yang diketahui.
+(https://github.com/ClickHouse/clickhouse-java/issues/3078)</li>
+<li><strong>[client-v2]</strong> <code>org.bouncycastle:bcprov-jdk18on</code> ditingkatkan dari <code>1.84</code> menjadi <code>1.85</code> di <code>client-v2</code> (https://github.com/ClickHouse/clickhouse-java/pull/3141).</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/ClickHouse/clickhouse-java">ClickHouse/clickhouse-java</a> · <code>v0.11.0-rc1</code> · 02-10-2026 · <a href="https://github.com/ClickHouse/clickhouse-java/releases/tag/v0.11.0-rc1">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/clickhouse-java/0.11.0"> <span class="k">← Berikutnya</span> <span class="t">v0.11.0</span> </a> <a href="/releases/clickhouse-java/0.9.9"> <span class="k">Sebelumnya →</span> <span class="t">v0.9.9</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/ClickHouse/clickhouse-java/releases/tag/v0.11.0-rc1" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/ClickHouse/clickhouse-java" target="_blank" rel="noopener"> <span>ClickHouse/clickhouse-java</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Perubahan yang mengganggu</a><a href="#" class>Perubahan Penting</a><a href="#" class>Fitur Baru</a><a href="#" class="lv3">Tipe Data</a><a href="#" class="lv3">Observabilitas</a><a href="#" class>Perbaikan</a><a href="#" class>Perbaikan Bug</a><a href="#" class>Dokumentasi</a><a href="#" class>Ketergantungan</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/clickhouse-java/0.11.1"> <span class="v">v0.11.1</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/clickhouse-java/0.11.0"> <span class="v">v0.11.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/clickhouse-java/0.11.0-rc1" aria-current="true"> <span class="v">v0.11.0-rc1</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/clickhouse-java/0.9.9"> <span class="v">v0.9.9</span> <span class="d">26-08-25</span> </a> </li><li> <a href="/releases/clickhouse-java/0.10.0"> <span class="v">v0.10.0</span> <span class="d">26-08-17</span> </a> </li><li> <a href="/releases/clickhouse-java/0.10.0-rc2"> <span class="v">v0.10.0-rc2</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/clickhouse-java/0.10.0-rc1"> <span class="v">v0.10.0-rc1</span> <span class="d">26-07-03</span> </a> </li><li> <a href="/releases/clickhouse-java/0.9.8"> <span class="v">v0.9.8</span> <span class="d">26-03-18</span> </a> </li> </ul> <a href="/id/releases/clickhouse-java" class="mono rail-all"> Lihat semua 22 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

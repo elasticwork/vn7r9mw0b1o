@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>airflow 3.4.0 — STAGS NextStack</title><meta name="description" content="🐳 Docker Image: &#34;docker pull apache/airflow:3.4.0&#34;"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/airflow/3.4.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="airflow 3.4.0 — STAGS NextStack"><meta property="og:description" content="🐳 Docker Image: &#34;docker pull apache/airflow:3.4.0&#34;"><meta property="og:url" content="https://www.stags.cn/id/releases/airflow/3.4.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/airflow/3.4.0/#article","headline":"airflow 3.4.0 release notes","datePublished":"2026-11-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/airflow"},"opinion":"升级前得备份并读指南，含多处破坏性变更；其余可等"}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/airflow/3.4.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/airflow/airflow_3.4.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/airflow/3.4.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/airflow/3.4.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/airflow/3.4.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/airflow/3.4.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/airflow/3.4.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/airflow/3.4.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/airflow/3.4.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/airflow/3.4.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/airflow/3.4.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/airflow/3.4.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/airflow/3.4.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/airflow/3.4.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/airflow/3.4.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/airflow/3.4.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/airflow/3.4.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/airflow/3.4.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/airflow/3.4.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/airflow/3.4.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/airflow/3.4.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/airflow/3.4.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/airflow/3.4.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/airflow/3.4.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/airflow/3.4.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/airflow/3.4.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/airflow/3.4.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/airflow/3.4.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/airflow/3.4.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/airflow/3.4.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/airflow/3.4.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/airflow/3.4.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/airflow/3.4.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/airflow/3.4.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/airflow/3.4.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/airflow">airflow</a> </nav> <h1 class="detail-title"> <span class="p">airflow</span> 3.4.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>10849 kata-kata · 50 min baca</span>  <span class="by-mode mode-analysis">Analisis STAGS</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>6 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/airflow" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/airflow </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/airflow/3.4.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/airflow/3.4.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">ANALISIS STAG</p> <div class="verdict-hd"> <h2 id="verdict-h">Tingkatkan putusan</h2> <span class="verdict-level level-upgrade">Peningkatan yang disarankan</span> </div> <p class="verdict-text">升级前得备份并读指南，含多处破坏性变更；其余可等</p> <div class="verdict-row"> <span class="verdict-k">Siapa yang harus peduli</span> <span class="verdict-tags"> <span class="tag">运行时循环</span><span class="tag">非Python DAG</span><span class="tag">资产调度</span><span class="tag">团队名</span> </span> </div> <div class="verdict-row verdict-risk"> <span class="verdict-k">Catatan risiko</span> <span>团队名/审计/psycopg3 多处破坏性变更，升级前备份并读指南</span> </div> <div class="verdict-row verdict-evidence"> <span class="verdict-k">Bukti</span> <span class="verdict-links"> <a href="https://github.com/apache/airflow/pull/63491" target="_blank" rel="noopener">Bukti 1 ↗</a> </span> </div> </section>    <section data-strength="strong" class="prose analysis-body"><h1>aliran udara 3.4.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Perulangan tugas runtime</strong> — <code>.loop()</code> mendukung iterasi <code>do…while</code> bersyarat yang dibatasi dengan dependensi data berurutan dan tugas paralel di dalam setiap iterasi; upaya percobaan ulang tetap diisolasi oleh UUID (#73005, #74222, #74275, #74345). Rencanakan rollback dengan hati-hati: XCom v2 memerlukan penyalinan data saat menurunkan versi, menolak pemetaan yang tidak aman, dan dapat membiarkan MySQL diturunkan sebagian karena DDL tidak bersifat transaksional—buat cadangan terlebih dahulu.</li>
+<li><strong>Dukungan DAG non-Python eksperimental</strong> — AIP-85 menambahkan importir pluggable untuk TypeScript, Go, Java, dan YAML DAG yang divalidasi skema, termasuk operator sebenarnya dan templating eksplisit (#72369, #73728, #73853, #74020, #74084, #74333, #74586). DAG ini muncul bersama DAG Python, namun kerangka importir dan bahasa SDK API bersifat eksperimental dan dapat berubah.</li>
+<li><strong>Pekerjaan migrasi eksekutor dan Postgres</strong> — Eksekutor di luar pohon harus mengimplementasikan <code>supported_workload_types</code> dan <code>trigger_workloads</code>; antrian lama API tetap sebagai shim tetapi mengeluarkan <code>RemovedInAirflow4Warning</code>, sementara pengujian koneksi sekarang berbagi anggaran detak jantung dan mengambil prioritas di atas tugas-tugas (#63491). Basis data metadata default ke psycopg3 untuk mesin sinkronisasi dan asinkron, dengan penulisan ulang URL dan persiapan pernyataan dinonaktifkan untuk PgBouncer mode transaksi; instal tambahan penyedia dan konfigurasikan secara eksplisit untuk mempertahankan psycopg2 atau asyncpg (#68496, #69469).</li>
+<li><strong>Pengoperasian yang dipicu aset menjadi granular peristiwa</strong> — Jadwal aset tunggal, ekspresi ATAU aset, <code>AssetOrTimeSchedule</code>, dan <code>PartitionedAssetTimetable</code> membuat satu proses per peristiwa, sehingga berpotensi meningkatkan volume proses; atur <code>batch_asset_events=True</code> atau <code>[scheduler] batch_asset_events</code> dan parse ulang DAG untuk mempertahankan pengelompokan (#68517). Kondisi multi-peristiwa masih bersifat batch, <code>airflow db clean</code> sekarang menghapus pemicu hilir yang tertunda sehingga peristiwa yang dihapus tidak dapat menjalankan proses, dan peristiwa yang dimasukkan dalam antrean sebelum penghapusan jadwal tetap memenuhi syarat untuk dipicu (#70972).</li>
+<li><strong>Pembersihan instance tugas menyetel ulang data penyimpanan negara</strong> — Menghapus tugas individual sekarang akan menghapus entri <code>task_state_store</code>-nya, sehingga alur kerja yang dilanjutkan akan dimulai ulang alih-alih menyambungkan kembali ke pos pemeriksaan atau pekerjaan eksternal; lewati <code>keep_task_state=True</code> atau aktifkan pengaturan UI untuk mempertahankannya (#72100). Percobaan ulang dan pembersihan yang dijalankan seluruh Dag mempertahankan status tugas, menjadikan perbedaan ini penting untuk otomatisasi pembersihan.</li>
+<li><strong>Otorisasi yang lebih ketat dan migrasi nama tim</strong> — Baris audit non-DAG kini memerlukan <code>AUDIT_LOGS_ALL</code>; Peran kustom FAB memerlukan <code>All Audit Logs.can_read</code> eksplisit, sementara tampilan yang tidak didukung ditolak dengan peringatan alih-alih menyebabkan kesalahan server (#70759). Nama tim dibatasi pada karakter huruf kecil dan garis bawah tunggal, migrasi menolak tabrakan nama hanya huruf besar/kecil, dan nama lawas yang mengandung <code>__</code> terus berfungsi namun membuat <code>airflow teams sync</code> gagal hingga diganti namanya (#70886).
+📦 PyPI: https://pypi.org/project/apache-airflow/3.4.0/
+📚 Dokumen: https://airflow.apache.org/docs/apache-airflow/3.4.0/
+🛠 Release Note: https://airflow.apache.org/docs/apache-airflow/3.4.0/release_notes.html
+🐳 Docker Gambar: &quot;docker tarik apache/aliran udara: 3.4.0&quot;
+🚏 Batasan: https://github.com/apache/airflow/tree/constraints-3.4.0</li>
+</ul>
+<h2>Perubahan Signifikan</h2>
+<h3>Perulangan Tugas (#73005, #74222, #74275, #74345)</h3>
+<p>Airflow 3.4.0 memperkenalkan Task Loops (AIP-111): grup tugas yang dihias dapat diulang beberapa kali
+waktu yang ditentukan saat runtime menggunakan loop <code>.loop()</code>. A conditional loop works like a <code>do ... while</code> -
+tubuh berjalan setidaknya sekali dan kondisi <code>until</code> memutuskan kapan harus berhenti, dibatasi oleh
+<code>max_iterations</code>. Setiap iterasi dapat menggunakan hasil iterasi sebelumnya dan iterasi dijalankan
+demi yang lain (tugas dalam suatu iterasi masih dapat berjalan secara paralel). Upaya percobaan ulang tetap dilakukan
+di bawah UUID per-percobaan sehingga data setiap iterasi dipertahankan dan dapat dihapus secara selektif.
+Untuk petunjuk penggunaan rinci, lihat :doc:<code>/authoring-and-scheduling/loops</code>.
+..catatan::
+Menurunkan versi ke versi apa pun yang lebih lama dari 3.4.0 bisa memakan waktu lama, bergantung pada jumlah file
+Baris XCom yang telah ditulis setelah upgrade. Peningkatan diuji pada a
+Tabel XCom baris 300m, jadi jangan khawatir tentang waktu peningkatan (kami sudah memastikannya
+bahwa <em>data</em> XCom tidak disentuh atau dibaca selama migrasi untuk menyimpannya
+cepat).
+Hal ini karena rilis ini berisi migrasi yang mulai menyimpan XCom baru
+baris dalam tabel xcom_v2, dan untuk menurunkan versi kita harus memindahkannya
+ke tabel lama, dan tidak ada cara untuk melakukan ini tanpa menyalin
+nilai xcom tertulis.
+Penurunan versi tidak dapat dilanjutkan ketika menemukan data yang tidak dapat dipetakan kembali
+dengan aman. Setiap migrasi dilakukan secara terpisah, sehingga migrasi 3.4.0 selanjutnya
+telah dibalik pada saat itu: perbaiki data dan jalankan kembali
+turunkan versi, atau jalankan <code>airflow db migrate</code> untuk kembali ke 3.4.
+Pada MySQL, kegagalan setelah pemeriksaan tersebut membuat skema diturunkan sebagian,
+karena MySQL tidak dapat memutar kembali DDL. Mengambil cadangan sebelum mencoba
+disarankan untuk menurunkan versi pada MySQL, sehingga dapat dipulihkan dalam kasus tersebut.</p>
+<h3>Dag Importir untuk Dag non-Python (#72369, #73728, #73853, #74020, #74084, #74333, #74586)</h3>
+<p>Airflow 3.4.0 dapat menulis seluruh Dag - jadwal, tugas, dan dependensi - dalam bahasa lain
+dari Python. AIP-85 menambahkan Dag Importir yang dapat dicolokkan di Tugas SDK yang mengajarkan prosesor Dag untuk
+mengenali format sumber di luar <code>.py</code>: setiap format mendaftarkan importir, prosesor menjalankannya
+runtime bahasa yang cocok, dan Dags yang dihasilkan muncul di Airflow seperti Python Dags. Formatnya
+yang ada di dalamnya adalah TypeScript, Go, dan bahasa Java SDK dan format Dag YAML asli (a
+Penanda <code>.yaml</code> file with a <code>$schema</code>, divalidasi berdasarkan skema dan dibangun ke dalam operator nyata,
+dengan templating eksplisit). Kerangka kerja Dag Importir dan bahasa SDK bersifat eksperimental di 3.4
+dan API-nya dapat berubah.
+Untuk petunjuk penggunaan rinci, lihat :doc:<code>/administration-and-deployment/dag-importers</code>.</p>
+<h3>Menyatukan antrean beban kerja eksekutor pada <code>BaseExecutor.executor_queues</code> (#63491)</h3>
+<p>Status beban kerja eksekutor kini disimpan pada kunci pemetaan <code>BaseExecutor.executor_queues</code> terpadu
+oleh <code>WorkloadType</code> and scheduled through <code>trigger_workloads</code>. Atribut per tipe sebelumnya
+dan titik masuk (<code>queued_tasks</code>, <code>queued_callbacks</code>, <code>supports_callbacks</code>, <code>trigger_tasks</code>,
+<code>order_queued_tasks_by_priority</code>) dan permukaan uji koneksi Airflow 3.3 dilipat menjadi
+pemetaan ini dan disimpan sebagai shim yang kompatibel dengan versi sebelumnya yang memancarkan <code>RemovedInAirflow4Warning</code> (menjadi
+dihapus di Airflow 4.0). Pelaksana di luar pohon harus mendeklarasikan <code>supported_workload_types</code> dan
+menerapkan <code>trigger_workloads</code>. Tes koneksi sekarang diterima dengan kecepatan yang sama per detak jantung
+anggaran sebagai tugas dan diprioritaskan di depannya. Lihat
+<code>#63491 &lt;https://github.com/apache/airflow/pull/63491&gt;</code>_ untuk panduan migrasi lengkap.</p>
+<h3>psycopg3 sekarang menjadi driver default Postgres (#68496)</h3>
+<p>psycopg3 (<code>psycopg</code>) sekarang menjadi driver default untuk database metadata, baik untuk sinkronisasi maupun
+mesin async, menggantikan psycopg2 dan asyncpg. <code>postgresql://</code> (atau warisan
+<code>postgres://</code> / <code>postgres+psycopg2://</code>) <code>sql_alchemy_conn</code> ditulis ulang menjadi
+<code>postgresql+psycopg://</code>, and the derived async URL uses <code>postgresql+psycopg_async://</code> kapan
+psycopg3 diinstal (jika tidak kembali ke asyncpg). Aliran udara juga menonaktifkan psycopg3
+persiapan pernyataan sisi server (<code>prepare_threshold = None</code>) sehingga database metadata berfungsi
+dari kotak di belakang mode transaksi PgBouncer, pengaturan produksi yang direkomendasikan. Untuk menjaga psycopg2 atau
+asyncpg, instal <code>apache-airflow-providers-postgres[psycopg2]</code> / <code>[asyncpg]</code> ekstra dan
+konfigurasikan koneksi secara eksplisit; lihat #68496 dan #69469 untuk detailnya, termasuk cara mengaktifkannya kembali
+persiapan pernyataan.</p>
+<h3>Dag yang dipicu aset membuat satu proses per kejadian secara default (#68517)</h3>
+<p>Jadwal aset tunggal dan ekspresi OR aset kini membuat satu proses Dag per peristiwa
+menghabiskan semua acara yang diantri dalam sekali proses. Ini juga berlaku untuk <code>AssetOrTimeSchedule</code> dan
+<code>PartitionedAssetTimetable</code>.
+Untuk mempertahankan pengelompokan, setel <code>batch_asset_events=True</code> on the timetable or enable <code>[penjadwal] batch_asset_events</code> dan parsing ulang Dag yang terpengaruh. Jadwal sudah berseri tanpa ini
+opsi mempertahankan perilaku pengelompokan sebelumnya hingga diurai ulang.
+Jadwal yang memerlukan beberapa peristiwa, termasuk <code>schedule=[a, b]</code>, aset DAN ekspresi, dan
+jadwal yang dipartisi menggunakan <code>RollupMapper</code>, lanjutkan ke batch secara default. Pengaturan secara eksplisit
+<code>batch_asset_events=False</code> untuk jadwal ini menimbulkan kesalahan validasi jadwal.</p>
+<h3>Warna grafik khusus dikembalikan melalui <code>ui_color</code> and <code>ui_fgcolor</code> (#68760)</h3>
+<p>Atribut <code>ui_color</code> and <code>ui_fgcolor</code> pada operator dan TaskGroup mewarnai tampilan grafik
+lagi -- node terisi dari <code>ui_color</code> and the operator label from <code>ui_fgcolor</code>, seperti yang mereka lakukan di
+Aliran Udara 2. Diabaikan secara diam-diam sejak Aliran Udara 3.0.
+Nilainya bisa berupa warna mentah (kode hex seperti <code>#e8b7e4</code> atau nama CSS) atau token tema Chakra --
+token palet seperti <code>blue.500</code> or a semantic token such as <code>brand.solid</code> yang menyesuaikan dengan
+mode terang dan gelap (termasuk token yang ditambahkan melalui tema UI khusus); token diselesaikan melalui a
+variabel CSS yang dikontrol tema. Batas node terus mencerminkan status eksekusi instance tugas; itu
+warna khusus diterapkan pada isian dan label saja.</p>
+<h3><code>validate_key</code> now raises <code>ValueError</code> instead of <code>AirflowException</code> (#68890)</h3>
+<p><code>airflow.utils.helpers.validate_key</code> utility now raises <code>ValueError</code> sebagai gantinya
+<code>AirflowException</code> ketika kunci yang diberikan tidak valid (misalnya format atau a
+pelanggaran batas panjang).</p>
+<h3>Modul <code>Dataset</code> alias has been removed from the <code>airflow</code> yang tidak digunakan lagi (#70154)</h3>
+<p>Gunakan <code>Asset</code> from <code>airflow.sdk</code> sebagai gantinya.</p>
+<h3>Baris log audit yang tidak terikat pada Dag sekarang memerlukan tampilan <code>AUDIT_LOGS_ALL</code> (#70759)</h3>
+<p>Baris dalam log audit yang <code>dag_id</code> is <code>NULL</code> mencatat operasi yang tidak terikat dengan Dag,
+seperti perubahan Koneksi, Variabel, dan Kumpulan. Mereka dikembalikan ke penelepon mana pun yang bisa membaca
+log peristiwa sama sekali, karena tidak ada kunci per-Dag untuk mengotorisasinya dan kedua jalur baca gagal
+kembali ke pemeriksaan log audit tingkat Dag.
+Mereka sekarang dipagari pada <code>AccessView.AUDIT_LOGS_ALL</code> khusus, dengan cara yang sama
+Kesalahan impor gerbang <code>AccessView.IMPORT_ERRORS_ALL</code> untuk file tanpa Dag terdaftar. Baris terikat
+ke Dag, simpan cek per-Dag yang ada.</p>
+<ul>
+<li><code>GET /eventLogs</code> no longer returns rows with a <code>NULL</code> <code>dag_id</code> ke penelepon tanpa yang baru
+lihat, dan kecualikan dari <code>total_entries</code> and pagination. <code>GET /eventLogs/{event_log_id}</code>
+mengembalikan <code>403</code> for such a row. An id matching no row still returns <code>404</code>.</li>
+<li>Dengan pengelola autentikasi sederhana, tampilan hanya diberikan pada peran <code>ADMIN</code> saja. Dengan penulis FAB
+manajer itu memetakan ke peran <code>All Audit Logs</code> resource, which ships in the <code>Admin</code> baru; adat
+peran yang perlu membaca baris ini harus diberikan <code>All Audit Logs.can_read</code> secara eksplisit.</li>
+<li>Manajer autentikasi yang tidak dapat memetakan <code>AccessView</code> yang diminta sekarang menolak tampilan tersebut dan mengeluarkan a
+<code>UserWarning</code> instead of raising <code>KeyError</code>. Hal ini memengaruhi manajer autentikasi yang lebih tua dari manajer inti
+mereka melawan, yang sebelumnya gagal dalam permintaan karena kesalahan server.</li>
+</ul>
+<h3>Nama tim sekarang harus menggunakan huruf kecil, dan tidak boleh berisi dua garis bawah berturut-turut (#70886)</h3>
+<p><code>airflow teams create</code> and <code>airflow teams sync</code> sekarang hanya menerima nama yang cocok
+<code>(?!.*__)[a-z0-9_-]{3,50}</code> -- huruf kecil, angka, tanda hubung, dan garis bawah tunggal. Atas
+surat kasus dan <code>__</code> sebelumnya diterima.
+Nama tim tertanam dalam namespace variabel lingkungan <code>AIRFLOW_CONN__&lt;TEAM&gt;___&lt;ID&gt;</code> itu
+menyimpan rahasia cakupan tim, dan backend menggunakan huruf besar pada nama saat membuat variabel tersebut.
+Oleh karena itu, <code>data_eng</code> and <code>Data_Eng</code> menyelesaikan satu namespace di antara keduanya, dan sebuah nama
+berisi <code>___</code> tidak dapat dibedakan dari pemisahnya.
+<code>airflow db migrate</code> huruf kecil setiap nama tim yang disimpan, memindahkan bundel Dag tim tersebut,
+Koneksi, Variabel, Kumpulan, dan Pemicu dengannya. Dua nama tersimpan yang berbeda hanya dalam hal mau
+runtuh ke satu baris dan secara diam-diam menggabungkan dua tim, sehingga migrasi menolak untuk memulai ketika hal tersebut terjadi
+pasangan ada -- ganti nama semua kecuali satu terlebih dahulu. Nama yang tetap tidak valid karena alasan lain, misalnya
+berisi pintu keluar <code>__</code>, are migrated as they are; they keep working, but <code>airflow teams sync</code>
+bukan nol sampai diganti namanya.</p>
+<h3>Perubahan pada bagaimana kejadian aset tertunda memicu eksekusi Dag (#70972)</h3>
+<p>Menghapus rekaman peristiwa aset dengan <code>airflow db clean</code> kini juga menghapus semua peristiwa aset yang ada
+masih menunggu Dag hilir. Hal ini terutama mempengaruhi Dags yang menunggu pada kondisi multi-aset,
+di mana acara yang tertunda dapat dihapus sebelum kondisinya terpenuhi. Menghapus peristiwa aset sekarang
+secara konsisten berarti tidak akan memicu proses; sebelumnya pemicu yang tertunda tersebut masih dapat diaktifkan
+setelah acara tersebut dibersihkan.
+Terkait dengan itu, peristiwa aset yang diantrekan untuk Dag sementara dijadwalkan pada aset tersebut masih tetap ada
+digunakan untuk memicu proses, dan muncul di antara peristiwa yang memicu proses, meskipun aset tersebut terjadi setelahnya
+dihapus dari jadwal Dag. Sebelumnya, mereka dijatuhkan secara diam-diam.</p>
+<h3>Callback sekarang menukarkan token sekali pakai sebelum dijalankan (#71192)</h3>
+<p>Seorang pekerja sekarang menukarkan token sekali pakai panggilan balik dengan server API (<code>PATCH /execution/callbacks/{callback_id}/run</code>) sebelum mengimpor dan menjalankan panggilan balik. Menebus
+token memindahkan panggilan balik dari antrean ke berjalan dan menukarnya dengan cakupan eksekusi yang berumur pendek
+tanda. Sebelum perubahan ini, panggilan balik dijalankan tanpa pekerja melakukan panggilan yang diautentikasi, jadi
+token yang dicetak untuk itu tidak pernah diperiksa.
+Karena tokennya sekali pakai, pesan yang dikirim ulang atau diputar ulang mencapai panggilan balik
+sudah berjalan atau selesai ditolak daripada dijalankan lagi. Seorang pekerja di 3.4 memerlukan server API
+yang melayani titik akhir ini; seorang pekerja yang berbicara dengan server API yang lebih lama menegosiasikan versi API dan
+berperilaku seolah-olah titik akhir tidak ada.</p>
+<h3>Menghapus tugas sekarang membuang entri penyimpanan status tugasnya secara default (#72100)</h3>
+<p>Menghapus instance tugas sekarang akan membuang entri <code>task_state_store</code>, sehingga upaya berikutnya dimulai
+dari awal alih-alih melanjutkan dari pos pemeriksaan atau menyambung kembali ke pekerjaan eksternal
+dicatat oleh upaya yang diselesaikan. Percobaan ulang tidak terpengaruh dan mempertahankan status tugas seperti sebelumnya. Ini berlaku
+untuk menghapus instance tugas individual (titik akhir/dialog yang jelas dan <code>airflowctl tasks</code>/<code>dags jelas</code>); menghapus seluruh proses Dag masih mempertahankan status tugas (dilacak
+<code>#72929 &lt;https://github.com/apache/airflow/issues/72929&gt;</code>_). Untuk mempertahankan perilaku lama, lewati
+<code>keep_task_state=True</code> (atau centang &quot;pertahankan status tugas&quot; di dialog yang jelas; default per browser adalah
+tersedia di Pengaturan &gt; Kliring). Perhatikan bahwa contoh tugas yang jelas sekarang juga dihapus
+Baris <code>task_state_store</code> untuk instance tugas tersebut.</p>
+<h3><code>[core] execute_tasks_new_python_interpreter</code> sekarang berlaku untuk proses tugas Airflow 3 (#72164)</h3>
+<p>Di Airflow 3 opsi ini tidak berpengaruh pada pelaksanaan tugas (hanya pekerja Edge yang membacanya). Saat diatur ke
+<code>True</code>, the task supervisor now <code>exec</code>\ adalah penerjemah baru segera setelah membagi tugas
+proses, yang mencegah fork mewarisi kunci yang dipegang oleh thread supervisor (arus permanen
+tunggu pada panggilan TLS tugas yang pertama). Penerapan yang mempertahankan opsi <code>True</code> dari Airflow 2 dapatkan
+perilaku ini, dan biaya awal penerjemah per tugas, pada peningkatan tanpa tindakan lebih lanjut; mengatur
+ke <code>False</code> agar garpu tetap kosong. Proses tugas membaca nilai global, sehingga Edge mencakup tim
+pengaturan saja tidak menyalakannya. Pekerja edge dengan opsi <code>True</code> sudah memulai dari awal
+juru bahasa untuk supervisor dan sekarang akan memulai tugas kedua. Prosesor Dag, itu
+pemicu dan panggilan balik tugas (yang dijalankan oleh pengawas panggilan balik dari penutupan yang tidak dapat dilakukan
+dinamai untuk anak yang dieksekusi) tidak terpengaruh dan tetap menggunakan garpu.</p>
+<h3>Jeda Dags dengan baik dengan menguras proses aktif (#72407, #73225, #73055, #73763)</h3>
+<p>Airflow sekarang mendukung status penjadwalan <code>draining</code> untuk Dags. Pengurasan menghentikan penjadwal
+membuat Dag berjalan terjadwal atau dipicu aset baru sambil mengizinkan Dag yang sudah antri dan berjalan
+berjalan untuk melanjutkan. Proses yang dipicu secara eksplisit tetap diperbolehkan.
+Setelah proses Dag yang luar biasa selesai, Dag secara otomatis bertransisi ke <code>paused</code>. Pengguna bisa
+batalkan pengurasan untuk mengembalikan Dag ke <code>active</code>.
+Pengoperasian manual, pengisian ulang, dan perwujudan aset pada Dag yang dijeda dapat menguras Dag
+membatalkan jeda: pilih <strong>Drain</strong> di UI, atau setel <code>drain_dag</code> dalam permintaan REST API. Menguras
+memungkinkan proses Dag yang belum selesai dimulai atau dilanjutkan, kecuali yang ditahan oleh pengisian ulang yang dijeda, tidak menghasilkan
+proses yang dijadwalkan, dan menjeda Dag lagi setelah semua proses yang belum selesai selesai. Pengisian ulang yang dijeda tetap ada
+dijeda dan harus dilanjutkan agar proses selesai dan pengurasan selesai.
+Penjadwalan UI, REST API, dan <code>airflowctl</code> expose the <code>active</code>, <code>draining</code>, and <code>paused</code>
+menyatakan, dan daftar Dags dapat menjeda, menguras, atau membatalkan jeda beberapa Dag yang dipilih sekaligus. Yang sudah ada
+<code>is_paused</code> API usage remains supported; use <code>scheduling_state</code> ketika kondisi pengurasan harus
+dipilih atau dilaporkan secara eksplisit.</p>
+<h3>Pembuatan ulang berkas tanpa Dag terdaftar sekarang memerlukan tampilan <code>REPARSE_ALL</code> (#72896)</h3>
+<p>File yang gagal diimpor sebelum mendefinisikan Dag apa pun tidak memiliki kunci per-Dag untuk mengotorisasi penguraian ulang
+menentang, jadi <code>PUT /parseDagFile/{file_token}</code> previously returned <code>404</code> untuk itu. Memperbaiki seperti itu
+file sekarang dilindungi pada <code>AccessView.REPARSE_ALL</code> khusus -- tindakan tulisnya sendiri, berbeda
+dari izin untuk melihat kesalahan impor -- dan modal kesalahan impor Dag mendapatkan tindakan penguraian ulang
+untuk file-file ini.</p>
+<ul>
+<li><code>PUT /parseDagFile/{file_token}</code> untuk file yang tidak diotorisasi oleh Dag terdaftar
+<code>REPARSE_ALL</code> and returns <code>403</code> when the caller lacks it, instead of <code>404</code>. Sebuah file yang memiliki
+Dag yang terdaftar menyimpan cek <code>can_edit</code> per-Dag yang ada.</li>
+<li>Dengan pengelola autentikasi sederhana, tampilan hanya diberikan pada peran <code>ADMIN</code> saja. Dengan penulis FAB
+manajer itu memetakan ke peran <code>All Reparses</code> resource, which ships in the <code>Admin</code> baru; adat
+peran yang perlu mem-parsing ulang file tersebut harus diberikan <code>All Reparses.can_read</code> secara eksplisit.</li>
+</ul>
+<h3>Menghapus perintah <code>--file-io</code> option from the <code>airflow info</code> (#73054)</h3>
+<p><code>--file-io</code> mengunggah laporan ke file.io dan mencetak tautan yang dapat dibagikan. file.io tidak lagi
+menerima unggahan anonim, sehingga opsi tersebut tidak berhasil; itu juga berakhir dengan penelusuran balik yang tidak tertangani
+daripada melaporkan kegagalannya.
+Alihkan outputnya sebagai gantinya ::
+info aliran udara --anonimkan &gt; aliran udara-info.txt
+Perhatikan bahwa <code>--file-io</code> applied <code>--anonymize</code> implicitly. Pass <code>--anonymize</code> secara eksplisit ketika
+berbagi laporan: <code>airflow info</code> biasa mencetak string koneksi, termasuk kata sandi, di
+teks yang jelas.</p>
+<h3>Detak jantung tugas tidak lagi dicoba ulang oleh <code>[workers] execution_api_retries</code> (#73244)</h3>
+<p>Detak jantung memiliki dua mekanisme percobaan ulang yang tumpang tindih: Tugas SDK API client mencoba ulang setiap permintaan,
+termasuk detak jantung, dan supervisor secara terpisah menghitung kegagalan detak jantung berturut-turut
+<code>[workers] max_failed_heartbeats</code>. Percobaan ulang client juga memiliki efek samping yang tidak diinginkan
+memblokir loop monitor supervisor saat sedang mundur, jadi selama server API mati,
+supervisor akan tertunda dalam meneruskan log tugas dan/atau menyadari bahwa subproses tugas telah melakukannya
+keluar.
+Percobaan ulang detak jantung kini hanya diatur oleh <code>max_failed_heartbeats</code>, yang defaultnya adalah <code>max_failed_heartbeats</code>
+disesuaikan dari <code>3</code> to <code>30</code> untuk menjaga toleransi yang kira-kira sama untuk server API yang tidak dapat dijangkau seperti
+gabungan dua mekanisme yang diberikan sebelumnya.
+Jika Anda telah menetapkan <code>[workers] max_failed_heartbeats</code> secara eksplisit, Anda mungkin ingin mempertimbangkan kembali nilai Anda
+telah memilih. Sekarang seluruh anggaran percobaan ulang: dengan <code>[pekerja] default min_heartbeat_interval</code> of 5 seconds, the worker tolerates roughly <code>5 * max_failed_heartbeats</code>
+detik ketidaktersediaan API sebelum menghentikan tugas yang sedang berjalan. Anda mungkin harus menyimpannya
+nilai yang dihasilkan di bawah <code>[scheduler] task_instance_heartbeat_timeout</code> yang dikonfigurasi (default 300
+detik).</p>
+<h3>Callback peringatan tenggat waktu divalidasi pada waktu parse; interval numerik tidak digunakan lagi (#73294)</h3>
+<p><code>DeadlineAlert</code> now refuses a <code>callback</code> that is not exactly <code>AsyncCallback</code> atau
+<code>SyncCallback</code>, jadi subkelas gagal saat Dag diurai, bukan saat penjadwal membaca
+itu kembali.  Penjadwal menerjemahkan panggilan balik yang disimpan dengan nama kelas yang tepat sehingga tidak ada kelas yang diberi nama oleh Dag
+penulis diimpor atau dipakai di sana, yang berarti subkelas dapat ditulis dan kemudian tidak pernah ditulis
+membaca.
+Melewati nomor sebagai <code>interval</code> is deprecated and now emits <code>RemovedInAirflow4Warning</code>. Itu
+masih diterima dan dihitung dalam hitungan detik, tetapi jenis yang didukung adalah <code>timedelta</code> dan
+<code>VariableInterval</code>.  A <code>timedelta</code> subclass such as <code>pendulum.duration(...)</code> diterima dan
+dinormalisasi menjadi <code>timedelta</code> biasa, yang sebelumnya lolos validasi dan kemudian gagal
+serialisasi.  Subkelas <code>interval=True</code> is refused, because <code>bool</code> is an <code>int</code> dan akan
+jika tidak, dianggap sebagai satu detik.</p>
+<h3>Titik akhir <code>POST /assets/{asset_id}/materialize</code> sekarang memerlukan isi permintaan JSON (#73328)</h3>
+<p>Sebelumnya permintaan tanpa badan diterima dan aset diwujudkan dengan nilai default.
+Titik akhir sekarang memerlukan isi JSON yang eksplisit, konsisten dengan titik akhir mutasi lainnya: a
+permintaan tanpa isi ditolak dengan <code>422</code>, dan formulir HTML kosong bukan masukan yang valid
+lagi. Semua bidang isi tetap opsional, jadi objek kosong (<code>{}</code>) adalah isi yang valid.</p>
+<h3>Jumlah percobaan TaskInstance sekarang meningkat sebelum percobaan berikutnya dimulai (#73554)</h3>
+<p>..catatan::
+Jika Anda memiliki sistem eksternal yang melihat log tugas atau status TI untuk TI yang siap dicoba lagi, Anda
+perlu menyadari perubahan ini dan memperbarui kode Anda.
+Misalnya, jika Anda membuat permintaan ke <code>GET    /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/taskInstances/{task_id}</code> mengharapkan mendapatkan info tentang
+percobaan yang gagal, Anda sekarang perlu melihat <code>GET    /api/v2/dags/{dag_id}/dagRuns/{dag_run_id}/taskInstances/{task_id}/tries/{try_number - 1}</code>
+Saat tugas up_for_retry, try_number sekarang mengidentifikasi percobaan berikutnya. Untuk mengambil coba itu
+gagal, minta <code>/tries/{try_number - 1}</code>. UI menunjukkan percobaan yang tertunda dan menyediakan tautan ke sana
+log percobaan sebelumnya.
+Airflow sekarang mengalokasikan UUID instance tugas dan nomor percobaan secara bersamaan sehingga konsisten
+mengidentifikasi percobaan yang sama.
+Sebelumnya ketika suatu tugas memasuki masa cooldown percobaan ulang, maka akan diberikan UUID baru, namun tetap dilanjutkan
+coba nomor N dan dapatkan status UP_FOR_RETRY hingga periode tersebut habis (pada saat itu coba
+akan ditandai GAGAL dan jumlah percobaan bertambah). Sebaliknya, percobaan yang gagal segera dilakukan
+ditandai dengan status GAGAL, dan percobaan baru dibuat di status UP_FOR_RETRY.</p>
+<h3>Menghentikan ketergantungan cyclic TaskGroup (#73746)</h3>
+<p>Dag yang TaskGroupnya bergantung satu sama lain dalam satu siklus, ketika setiap TaskGroup diperlakukan sebagai satu
+unit, sekarang mengeluarkan <code>TaskGroupCycleDeprecationWarning</code> pada waktu parse dan menampilkan peringatan Dag
+UI yang memberi nama Grup Tugas dan tugas yang terlibat. Dag ini masih diurai dan dijalankan, karena mereka
+ketergantungan tugas adalah acyclic, tetapi Airflow 3.5 direncanakan untuk menolaknya pada waktu parse.
+Ketergantungan masuk atau keluar dari tugas apa pun di Grup Tugas dianggap sebagai ketergantungan seluruh grup, jadi a
+jalur yang meninggalkan TaskGroup dan kembali ke dalamnya adalah sebuah siklus. Misalnya, <code>a &gt;&gt; bridge &gt;&gt; b</code>,
+dengan <code>a</code> and <code>b</code> in the same TaskGroup and <code>bridge</code> di luarnya, membuat grup bergantung pada
+<code>bridge</code> and <code>bridge</code> depend on the group, even if <code>a &gt;&gt; b</code> juga disetel.</p>
+<ul>
+<li>Memindahkan tugas antar Grup Tugas, atau keluar dari Grup Tugas, sehingga setiap grup bergantung pada grup lain dalam satu grup
+arah saja. Pada contoh di atas, pindahkan <code>bridge</code> into the group, or move <code>b</code> dari situ.</li>
+<li>Untuk menangkap Dag ini di CI, jalankan pengujian Dag Anda dengan <code>-W kesalahan::aliran udara.sdk.pengecualian.TaskGroupCycleDeprecationWarning</code>. Pemeriksaan berjalan ketika Dag ada
+ditambahkan ke <code>DagBag</code>, so only tests that load your Dags into a <code>DagBag</code> dan nyatakan ada
+tidak ada kesalahan impor yang menangkapnya; tes yang hanya mengimpor file Dag tidak.
+Lihat &quot;dependensi Cyclic TaskGroup&quot; di dokumentasi Dags.</li>
+</ul>
+<h3>Koordinator Bahasa SDK memuat penangan tugas dari bundel Dag (#73970)</h3>
+<p>Kwarg koordinator eksperimental <code>jars_root</code> (Java) and <code>executables_root</code> (Go) dihapus.
+Masukkan artefak ke dalam bundel Dag yang terdaftar di <code>[dag_processor] dag_bundle_config_list</code> dan atur
+<code>task_handler_bundle_name</code> in the coordinator's <code>kwargs</code>, atau biarkan tidak disetel untuk menggunakan tugas
+bundel Dag sendiri. Konfigurasi yang masih menyetel kwarg yang dihapus gagal dengan <code>Tidak dapat membuat instance koordinator '&lt;kunci&gt;'</code>.</p>
+<h3>Dukungan untuk Python 3.10 telah dihapus (#74151)</h3>
+<p>Aliran udara sekarang memerlukan Python 3.11 atau lebih baru. Python 3.10 mencapai akhir masa pakainya pada bulan Oktober 2026, dan
+Airflow menghentikan dukungan untuk versi Python di <code>main</code> segera setelah mencapai akhir masa pakainya. Itu
+<code>apache-airflow</code> distribution, the Task SDK, <code>airflowctl</code> dan semua penyedia dirilis dari
+<code>main</code> declare <code>requires-python = &quot;&gt;=3.11&quot;</code>.</p>
+<h3>Menghentikan penggunaan atribut <code>required_kwargs</code> untuk referensi tenggat waktu khusus (#70714)</h3>
+<p>Terapkan parameter <code>_evaluate_with()</code> with a <code>dagrun</code> sebagai gantinya.</p>
+<h3>CI dan gambar produksi sekarang didasarkan pada Docker Hardened Images dan Debian 13 (#73038)</h3>
+<p>CI dan gambar produksi Airflow kini didasarkan pada <code>Docker Hardened Images &lt;https://dhi.io&gt;</code>_ untuk
+Python dan Debian 13 &quot;trixie&quot;.
+Python tidak lagi dikompilasi dari sumber selama pembuatan image - Python berasal dari basis yang diperkuat
+image sebagai gantinya, yang menghapus unduhan sumber, verifikasi tanda tangannya, dan kompilasi
+sendiri dari build. Python masih ada di <code>/usr/python</code>, yang sekarang menjadi symlink ke
+Lokasi <code>/opt/python</code> yang digunakan gambar dasar, sehingga jalur di dalam gambar tidak berubah.
+Argumen build <code>BASE_IMAGE</code> sekarang menjadi default
+<code>ghcr.io/apache/airflow/base/python:&lt;version&gt;-debian13-dev</code>, cerminan publik Airflow
+image upstream <code>dhi.io/python</code>, jadi membuat image tidak memerlukan kredensial registri. Siapapun
+mengganti gambar <code>BASE_IMAGE</code> with a plain <code>debian:bookworm-slim</code> harus beralih ke gambar yang
+sudah menyediakan Python, atau membuat varian <code>legacy</code>.
+OS dasar berpindah dari Debian 12 &quot;kutu buku&quot; ke Debian 13 &quot;trixie&quot;. Paket perpustakaan diganti namanya menjadi
+trixie 64-bit <code>time_t</code> transition (for example <code>libssl3</code> is now <code>libssl3t64</code>) harus
+diperbarui dalam <code>RUNTIME_APT_DEPS</code> / <code>ADDITIONAL_RUNTIME_APT_DEPS</code> khusus, dan kompatibel dengan MySQL
+client kini hadir dari MariaDB 11.8.
+Untuk lini 3.4.x, gambar produksi dibuat dengan cara sebelumnya - Python dikompilasi dari sumber di
+Rasa <code>debian:bookworm-slim</code> - are still published as the deprecated <code>legacy</code>, dipilih dengan
+argumen build <code>AIRFLOW_IMAGE_FLAVOR=&quot;legacy&quot;</code> yang baru. Mereka akan dihapus di Airflow 3.5.0.
+<code>PYTHON_LTO</code> build argument is gone. To build a FIPS-compliant image, point <code>BASE_IMAGE</code> di a
+Varian FIPS dari gambar yang diperkeras, misalnya <code>dhi.io/python:3.13.16-debian13-fips-dev</code>.</p>
+<h3>Tugas SDK API client trusts penyimpanan sertifikat sistem alih-alih <code>certifi</code> (#73116)</h3>
+<p>Dengan <code>[api] client_use_public_certs</code> diaktifkan (default), Tugas SDK client yang berkomunikasi dengan
+Eksekusi API sekarang trust penyimpanan sertifikat sistem operasi melalui <code>truststore</code> alih-alih
+<code>certifi</code> CA bundle. CAs from <code>[api] ssl_ca_file</code> and <code>[api] ssl_cert</code> masih trusted
+selain penyimpanan sistem, dan <code>certifi</code> tidak lagi menjadi ketergantungan Tugas SDK.
+Pekerja harus menginstal CA publik yang mereka andalkan di penyimpanan sistem (misalnya,
+paket <code>ca-certificates</code> pada image berbasis Debian). Di macOS dan Windows, validasi sertifikat
+didelegasikan ke sistem operasi, yang dapat menolak sertifikat server yang diterima OpenSSL,
+seperti sertifikat CA pribadi tanpa penggunaan kunci yang diperluas <code>serverAuth</code>.</p>
+<h3>Pekerja yang lebih tua tidak dapat lagi melanjutkan tugas yang ditangguhkan yang <code>next_kwargs</code> mengadakan kelas khusus (#73577)</h3>
+<p>Ketika tugas yang ditangguhkan dilanjutkan pada pekerja dengan Tugas SDK yang lebih lama, server API tidak lagi merekonstruksi kelas arbitrer dari <code>next_kwargs</code> to convert them to the legacy format. Built-in value types, assets and asset aliases (including asset access control) are still converted, without constructing them. A deferred task whose <code>next_kwargs</code> yang disimpan, kelas lain mana pun sekarang gagal pada pekerja tersebut dengan kesalahan penamaan jenis dan meminta untuk meningkatkan Tugas SDK, alih-alih mogok pada muatan yang tidak dapat didekode.
+<strong>Apa yang harus dilakukan:</strong> jika Anda menjalankan pekerja dengan tugas <code>apache-airflow-task-sdk</code> 1.1.x or older and your deferrable operators or triggers pass instances of custom classes in <code>next_kwargs</code> (for example via <code>self.defer(..., kwargs=...)</code> or in the trigger event payload), upgrade the Task SDK on those workers to 1.2.0 or later. Newer workers receive <code>next_kwargs</code> unchanged and are not affected. Until all workers are upgraded, pass only built-in values, assets and asset aliases in <code>next_kwargs</code> yang mungkin dilanjutkan pada pekerja yang lebih tua.</p>
+<h3>Kwarg panggilan balik Peringatan Batas Waktu didekodekan di mana panggilan balik dijalankan (#74830)</h3>
+<p>Argumen kata kunci dari panggilan balik Peringatan Batas Waktu tidak lagi diterjemahkan oleh penjadwal. Mereka
+disimpan dalam bentuk serial dan didekodekan di mana panggilan balik dijalankan: oleh pemicu untuk sebuah
+<code>AsyncCallback</code>, and by the callback runner on the worker for a <code>SyncCallback</code>.
+Pekerja yang menjalankan Peringatan Batas Waktu <code>SyncCallback</code> memerlukan Tugas SDK yang menyertakan perubahan ini, jadi
+tingkatkan <code>apache-airflow</code> and <code>apache-airflow-task-sdk</code> pada pekerja bersama-sama. Seorang pekerja dengan
+<code>apache-airflow</code> yang ditingkatkan dan Tugas SDK yang lebih lama gagal dalam panggilan balik tersebut dengan kesalahan
+menjalankannya. Callback yang dibuat sebelum pemutakhiran berjalan seperti sebelumnya.</p>
+<h3>Backend XCom khusus yang mengesampingkan <code>serialize_value</code> must implement <code>store_value</code> untuk mendukung perulangan tugas (#74858)</h3>
+<p>Setiap iterasi tugas di dalam satu lingkaran adalah contoh tugasnya sendiri, tetapi <code>serialize_value</code>
+menerima <code>dag_id</code>, <code>run_id</code>, <code>task_id</code>, <code>map_index</code> and <code>key</code> untuk semua
+mereka, jadi backend yang membangun lokasi penyimpanannya dari yang membuat setiap iterasi menjadi XCom
+baca kembali sebagai nilai iterasi terakhir. Backend harus menggantikan <code>store_value</code> dan
+<code>load_value</code> instead, and build the storage location with <code>XComCoordinate.build_path</code>,
+yang unik per contoh tugas, atau per penulisan ketika penulisan tidak dapat mengetahui contoh tugas.
+Dag yang menggunakan loop gagal saat startup ketika backend XCom yang dikonfigurasi masih menyimpan nilai
+melalui <code>serialize_value</code>, meskipun sudah menulis ke lokasi unik. Ini termasuk
+<code>XComObjectStorageBackend</code> from <code>apache-airflow-providers-common-io</code> 1.10.1 dan versi sebelumnya;
+tingkatkan penyedia sebelum menggunakan loop tugas dengannya.
+Backend Custom Task State Store juga perlu disertakan
+<code>scope.region_id</code> di kunci penyimpanannya untuk mendukung tugas yang dipetakan dalam satu lingkaran
+dan iterasi loop dibuat ulang dengan membersihkan.</p>
+<h3><code>airflow.utils.email</code> tidak digunakan lagi dan digantikan oleh penyedia SMTP (#75414)</h3>
+<p>Fungsi di <code>airflow.utils.email</code> (<code>send_email</code>, <code>send_email_smtp</code>, <code>send_mime_email</code>,
+<code>build_mime_message</code> and <code>get_email_address_list</code>) kini aktif di
+<code>airflow.providers.smtp.utils.emailer</code>. The old names still work and raise a <code>DeprecatedImportWarning</code>.
+Aliran udara sekarang membutuhkan <code>apache-airflow-providers-smtp&gt;=3.2.0</code>.
+Pertahankan <code>[email] email_backend</code> set to <code>airflow.utils.email.send_email_smtp</code>. Aliran udara memperlakukan nilai itu sebagai
+&quot;kirim email tugas dengan <code>SmtpNotifier</code>&quot;, yang membaca semua pengaturan SMTP dari Koneksi. Mengubahnya menjadi
+jalur penyedia mengirimkan melalui pengaturan <code>[smtp]</code> sebagai gantinya.
+Jika Anda memanggil fungsi-fungsi ini secara langsung:</p>
+<ul>
+<li>Koneksi SMTP dicari dengan <code>BaseHook.get_connection</code>. Sebuah skrip yang berjalan di luar Airflow
+proses memerlukan Koneksi dalam variabel lingkungan atau backend rahasia, tidak hanya dalam metadata
+basis data.</li>
+<li>Pengaturan dibaca melalui konfigurasi Tugas SDK, sehingga nilai berubah saat runtime
+<code>airflow.configuration.conf.set()</code> are not seen. <code>airflow.cfg</code> dan variabel lingkungan berfungsi seperti sebelumnya.</li>
+<li>Pengujian bahwa patch <code>airflow.utils.email.send_mime_email</code> tidak lagi mencegat panggilan yang dilakukan
+<code>send_email_smtp</code>. Patch <code>airflow.providers.smtp.utils.emailer.send_mime_email</code> sebagai gantinya.</li>
+</ul>
+<ul>
+<li>Server API menggunakan kumpulan koneksi database kedua
+Pekerja server API sekarang menjalankan beberapa pekerjaan basis data pada mesin asinkron serta mesin sinkronisasi, dan masing-masing mesin memiliki kumpulan koneksi sendiri, berukuran <code>[database] sql_alchemy_pool_size</code> and <code>[database] sql_alchemy_max_overflow</code> settings. What uses the async pool depends on the <code>--apps</code> option of <code>airflow api-server</code>:
+<ul>
+<li><code>execution</code>: detak jantung tugas dan beberapa pembacaan API Eksekusi.</li>
+<li><code>core</code>: entri log audit dicatat untuk setiap permintaan penulisan melalui REST API atau UI.</li>
+<li><code>all</code> (default): keduanya di atas.
+Oleh karena itu, dalam setiap mode, pekerja dapat membuka hingga dua kali <code>sql_alchemy_pool_size + sql_alchemy_max_overflow</code> connections (30 with the defaults) and keep up to twice <code>sql_alchemy_pool_size</code> of them idle. Account for this, per <code>[api] workers</code>, when sizing PgBouncer or the database's <code>max_connections</code>.
+Kumpulan async digunakan sejak #67800, #73403, #73407 dan #76416. (#76430)</li>
+</ul>
+</li>
+</ul>
+<h2>Fitur Baru</h2>
+<ul>
+<li>UI: Tampilkan status kelompok tugas sebagai kartu bertumpuk dalam tampilan Grid (#75442)</li>
+<li>Biarkan plugin menambahkan tindakan mereka sendiri ke baris contoh Dag, jalankan dan tugas (#75427)</li>
+<li>TS SDK: Tolak label tepi kosong dan beri label tepi tugas ke dalam grup (#75190)</li>
+<li>Mengekspos lintasan loop contoh tugas dan ukuran perluasan ke pendengar (#75132)</li>
+<li>Tambahkan tindakan Duplikat ke daftar Koneksi (#75110)</li>
+<li>Biarkan kebijakan percobaan ulang menjadwalkan ulang tugas tanpa menggunakan percobaan ulang (#74993)</li>
+<li>Biarkan tampilan plugin dicakup ke Aset tertentu (#74992)</li>
+<li>Tambahkan pencarian Indeks Peta ke dag breadcrumb (#74893)</li>
+<li>UI: Tampilkan status sekunder dari tugas yang dipetakan dalam tampilan Grid (#74883)</li>
+<li>Izinkan gerbang loop untuk menambahkan keputusan yang dapat dibaca manusia (#74806)</li>
+<li>Java SDK: Biarkan Java Dag asli menetapkan satu antrian untuk semua tugasnya (#74538)</li>
+<li>Java SDK: Tambahkan label tepi ke Dags asli (#74523)</li>
+<li>Tambahkan pemfilteran ID aset ke <code>airflow db clean</code> (#74498)</li>
+<li>TS SDK: Tambahkan label tepi dengan label() (#74494)</li>
+<li>Tambahkan pencarian versi dag pada titik akhir tugas dapatkan (#74365)</li>
+<li>Tambahkan kolom Tanggal Logis ke tabel Proses (#74340)</li>
+<li>UI: Tambahkan kolom Dag Run ID ke daftar Contoh Tugas (#74316)</li>
+<li>UI: Tambahkan filter durasi ke tab Pengisian Ulang DAG (#74202)</li>
+<li>Tambahkan pengaturan pengguna untuk mode pencocokan pencarian default (#74021)</li>
+<li>Tambahkan dukungan parameter URL ke tampilan kalender (#73237) (#73762)</li>
+<li>UI: Tambahkan filter tim ke daftar contoh tugas Human-in-the-loop (#73726)</li>
+<li>tambahkan tag bundle_name pada metrik prosesor dag yang hilang (#73717)</li>
+<li>Tambahkan visibilitas log panggilan balik tenggat waktu ke tampilan Dag Run di UI (#73580)</li>
+<li>Tambahkan ekstra paket meta fab-oauth (#73565)</li>
+<li>Izinkan Pekerjaan dikaitkan dengan beberapa tim (#73561)</li>
+<li>UI: Tambahkan pemfilteran rentang waktu ke tampilan Gantt (#73555)</li>
+<li>Tambahkan <code>ChainRetryPolicy</code> untuk menyusun kebijakan percobaan ulang secara berurutan (#73508)</li>
+<li>Tambahkan penyimpanan status tugas API ke Java SDK (#73464)</li>
+<li>UI: Tambahkan preferensi default untuk kelompok tugas yang diperluas (#73429)</li>
+<li>Tambahkan dukungan penyimpanan status tugas ke tugas Go SDK client (#73420)</li>
+<li>UI: Tambahkan kolom tim dan filter ke daftar pekerjaan (#73295)</li>
+<li>Tambahkan SetVariable dan DeleteVariable ke tugas Go SDK client (#73084)</li>
+<li>Izinkan salinan bidang templat ke dalam StartTriggerArgs di operator <strong>init</strong> (#73040)</li>
+<li>Izinkan plugin untuk menambah atau mengesampingkan terjemahan UI (#72648)</li>
+<li>Mendukung pengurutan multi-kolom dalam tabel daftar Dags (#72558)</li>
+<li>Tambahkan mode uji coba ke sinkronisasi tim (#72494)</li>
+<li>Tambahkan filter Has Events ke pencarian Aset (#72460)</li>
+<li>UI: Tambahkan pilihan 'Tandai sebagai Dilewati' ke tindakan Contoh Tugas (#72425)</li>
+<li>UI: Tambahkan tombol untuk menampilkan atau menyembunyikan level log di log tugas (#72363)</li>
+<li>Tambahkan metode Variabel async (aget, aset, adelete, akeys) (#72329)</li>
+<li>UI: Tambahkan kolom tim dan filter ke daftar XComs (#72158)</li>
+<li>UI: Tambahkan kolom tim dan filter ke daftar tenggat waktu (#72060)</li>
+<li>Tambahkan metadata integritas ke bundel TypeScript (#72046)</li>
+<li>Multi-Tim: Tambahkan tim, periksa perintah CLI untuk menampilkan sumber daya tim (#72036)</li>
+<li>Parameter <code>is_scheduled</code> REST API (#72029)</li>
+<li>Izinkan Variable.get untuk menggunakan kembali sesi basis data pemanggil (#71968)</li>
+<li>UI: Tambahkan kolom tim dan filter ke log audit (#71916)</li>
+<li>Membuat ukuran cache Dag penjadwal dan TTL dapat dikonfigurasi (#71816)</li>
+<li>Mendukung regex untuk asal CORS yang diizinkan API (#71778)</li>
+<li>CLI: Tambahkan tanda --limit ke aliran udara daftar-berjalan (#71729)</li>
+<li>Tambahkan opsi daftar sandi SSL ke server api (#71645)</li>
+<li>Tambahkan ConnectionNotFoundError ke TypeScript SDK (#71375)</li>
+<li>Tambahkan filter preset ke halaman daftar Dags (#71368)</li>
+<li>Tambahkan pemfilteran ID Dag ke pencarian Aset (#70971)</li>
+<li>Izinkan pemfilteran daftar proses Dag berdasarkan tag Dag (#70861)</li>
+<li>Mendukung penerapan berbasis DagBundle untuk Koordinator (#70805)</li>
+<li>Tambahkan halaman pengaturan pengguna untuk default UI lintas halaman (#70687)</li>
+<li>Mendukung Soket Domain Unix untuk metrik clients (#70517)</li>
+<li>UI: Tambahkan cakupan jendela waktu ke filter status pengoperasian daftar Dags (#70470)</li>
+<li>UI: Tambahkan dropdown Pilih Konfigurasi Terbaru ke formulir Trigger Dag (#70413)</li>
+<li>UI: Tambahkan bagan tugas paling lambat ke Ikhtisar Dag (#70305)</li>
+<li>Tambahkan pesan log tugas ketika Eksekusi API tidak dapat dijangkau (#70290)</li>
+<li>UI: Tambahkan kolom tim dan filter ke daftar Dag Run dan Contoh Tugas (#70241)</li>
+<li>Mendukung nama tabel yang memenuhi syarat skema di db clean (#70147)</li>
+<li>UI: Tambahkan kolom tim dan filter ke halaman daftar Dag (#70028)</li>
+<li>Tambahkan dukungan plugin React ke Dag dan ikhtisar tugas (#69992)</li>
+<li>Tambahkan plugin Tab Aset (#69986)</li>
+<li>Tambahkan mesin diff versi Dag berseri (#69864)</li>
+<li>UI: Tambahkan filter tipe jadwal ke daftar Dag (#69728)</li>
+<li>Izinkan penyematan proses Dag di jejak eksternal melalui run conf (#69633)</li>
+<li>Tambahkan dukungan untuk meneruskan log tugas CeleryExecutor ke stdout (#69597)</li>
+<li>Tambahkan tenggat waktu ke Tab Kalender (#69559)</li>
+<li>Tambahkan atribut nama_tim ke plugin untuk multi-tim (#69502)</li>
+<li>Tambahkan filter uri pencocokan persis ke titik akhir GET /assets (#69489)</li>
+<li>Tambahkan pembaruan catatan DagRun runtime (#69403)</li>
+<li>Tambahkan indeks pada serialized_dag dan dag_code (#69391)</li>
+<li>Tambahkan dukungan log tugas streaming ke BaseExecutor dan FileTaskHandler (#69299)</li>
+<li>Tambahkan alat pembuatan bundel airflow-ts-pack untuk TypeScript SDK (#69295)</li>
+<li>UI: Izinkan pelingkupan tab plugin ke Dag dan tugas tertentu (#69148)</li>
+<li>Tambahkan metrik seberapa sering sebuah dag diserialkan. (#68906)</li>
+<li>Izinkan pemaksaan pengambilan sampel head jejak per DAG yang dijalankan melalui conf (#68860)</li>
+<li>Tambahkan Batas Waktu Kalender API dan Model Data (#68604)</li>
+<li>Tambahkan koordinator Node.js untuk menjalankan TypeScript Dags (#68548)</li>
+<li>Tambahkan pengakses penyimpanan tugas asinkron untuk tugas asinkron (#68232)</li>
+<li>Tambahkan metrik observabilitas penjadwal (#68068)</li>
+<li>Tambahkan pemfilteran bidang tambahan untuk kejadian aset (#64611)</li>
+<li>Tambahkan filter partisi_kunci dan partisi_kunci_regexp_pattern untuk kejadian aset (#64610)</li>
+<li>Tambahkan jadwal <code>AssetAndTimeSchedule</code> (#58543)</li>
+</ul>
+<h2>Perbaikan Bug</h2>
+<ul>
+<li>Memperbaiki waktu mesin asinkron yang digeser pada server non-UTC MySQL (#76505)</li>
+<li>Cakupan peristiwa aset <code>created_dagruns</code> ke Dags yang dapat dibaca oleh penelepon (#76234)</li>
+<li>Pertahankan tugas yang dipetakan ketika diselesaikan dengan dijalankan pada versi terbaru (#76420)</li>
+<li>Muat Java Dags dari jalur bundel yang memiliki titik dua (#76432)</li>
+<li>UI: Memperbaiki grup tugas yang tidak meluas ketika <code>localStorage</code> penuh (#76302)</li>
+<li>Jauhkan log audit dari putaran kejadian server API (#76416)</li>
+<li>Memperbaiki kebuntuan LocalExecutor ketika beban kerja menghalangi (#75086)</li>
+<li>TS SDK: Mewarisi antrean Dag ketika tugas melewati antrean yang tidak ditentukan (#76123)</li>
+<li>UI: Memperbaiki label Portugis dan Hongaria yang memperlihatkan placeholder mentah (#75964)</li>
+<li>Perbaiki 404 pada remah roti grup tugas yang dilingkarkan (#76050)</li>
+<li>Perbaiki baris aset antrian yang basi dalam pembersihan dan kesiapan penjadwal (#76002)</li>
+<li>Hentikan Konfigurasi Terbaru yang berkedip pada formulir pemicu (#75991)</li>
+<li>Hindari daftar IN tak terbatas untuk kejadian aset yang diantri (#75943)</li>
+<li>Berhenti meminta rincian id Dag kosong setelah pemilihan massal (#75862)</li>
+<li>Memperbaiki jadwal cron per jam yang berjalan satu jam libur pada perubahan DST (#75847)</li>
+<li>Pertahankan tipe nilai XCom saat mengedit di UI (#75496)</li>
+<li>Tolak berkas JSON bukan objek saat mengimpor variabel (#75384)</li>
+<li>Perbaiki pemfilteran Dags aktif dasbor (#75350)</li>
+<li>Menghentikan stat panggilan balik yang basi dari memaksa penguraian ulang berkas Dag secara konstan (#73433)</li>
+<li>UI: Memperbaiki kerusakan yang disebabkan oleh zona waktu Windows PT yang tidak dapat diatasi (#75723)</li>
+<li>UI: Hentikan pengaktifan pintasan keyboard saat mengetik di editor Monaco (#75684)</li>
+<li>UI: Perbaiki pemeriksaan Dag run yang tertunda lambat pada database besar (#75674)</li>
+<li>UI: Perbaiki label yang ditampilkan sebagai kunci terjemahan mentah (#75326)</li>
+<li>Biarkan pendengar melihat tanggal akhir dari contoh tugas yang dilewati (#75685)</li>
+<li>Menolak respons Human-in-the-Loop setelah tugas berhenti menunggu (#75645)</li>
+<li>TS SDK: Tolak antrian kosong di Dag dan spesifikasi tugas (#75573)</li>
+<li>Memperbaiki kerusakan penjadwal ketika mencoba ulang tugas yang waktunya habis atau terhenti secara eksternal (#75472)</li>
+<li>Perbaiki tautan log perulangan tugas yang mengarah ke halaman yang tidak ada (#75458)</li>
+<li>Jalankan SDK: Gagal dalam tugas yang nilai pengembaliannya XCom push gagal (#75443)</li>
+<li>UI: Perbaiki bug kesalahan visual dan konsol di daftar Dag dan halaman rincian (#75418)</li>
+<li>Tentukan aturan pemicu <code>min_one_success</code> per indeks dalam kelompok tugas yang dipetakan (#75417)</li>
+<li>Mengembalikan respons 5xx pada kebuntuan basis data ketika memperbarui status tugas (#75368)</li>
+<li>Jalankan tugas tim pada pelaksana tim ketika diberi nama berdasarkan kelas atau jalur (#75362)</li>
+<li>Perbaiki pemfilteran contoh tugas untuk tanggal mulai nol (#75321)</li>
+<li>UI: Jaga agar cincin fokus pil filter multipilih tetap terlihat (#75307)</li>
+<li>UI: Tampilkan kesalahan ketika pemeriksaan konfirmasi penyelesaian tugas gagal (#75269)</li>
+<li>Lewati tugas penjadwalan ketika Dagnya tidak dapat dideserialisasi (#75263)</li>
+<li>Baca catatan tugas tim yang berjalan melalui pelaksana tim (#75255)</li>
+<li>Pertahankan set cookie token berdasarkan rute di <code>JWTRefreshMiddleware</code> (#75217)</li>
+<li>UI: Cakupan daftar aset Dag run yang dipartisi ke aset yang dapat dibaca (#75213)</li>
+<li>UI: Menampilkan folder Dag yang dipilih ketika nama mengandung pipa (#75196)</li>
+<li>UI: Tampilkan label alih-alih tautan rusak untuk aset tersembunyi (#75178)</li>
+<li>Tampilkan baris kode sumber dalam penelusuran balik log tugas (#75100)</li>
+<li>Perbaiki <code>Trigger.clean_unused</code> yang menolak sesi yang disediakan penelepon (#75096)</li>
+<li>Cadangan lebar header grafik untuk lencana iterasi grup loop (#75095)</li>
+<li>Jaga agar pemilihan folder Dag tetap berbeda di seluruh nama bundel (#75080)</li>
+<li>Biarkan folder induk Dag diciutkan setelah satu click (#75079)</li>
+<li>Tolak <code>max_active_runs</code> non-positif saat membuat pengisian ulang (#75071)</li>
+<li>TS SDK: Perbaiki kesalahan &quot;Dinamis memerlukan&quot; untuk paket CommonJS di <code>airflow-ts-pack</code> (#75067)</li>
+<li>Perbaiki 500 ketika mengurutkan daftar Dag berdasarkan negara bagian atau tanggal_mulai (#75025)</li>
+<li>Jalankan pembaru tiket Kerberos tanpa pemeriksaan basis data metadata (#75000)</li>
+<li>Memperbaiki serialisasi waktu tanggal dengan offset UTC tetap (#74922)</li>
+<li>Reset status pendaftaran otomatis Dag ketika berkas Dag Python gagal dimuat (#74911)</li>
+<li>Tolak nama kumpulan kosong dan kunci Variabel di REST API (#74896)</li>
+<li>Selesaikan permintaan XCom pemicu sebagai contoh tugas yang ditangguhkan (#74868)</li>
+<li>Perbaiki token JWT tidak disegarkan ketika token kedaluwarsa di tengah permintaan (#74865)</li>
+<li>Jangan peringatkan tentang URL DB postgresql:// metadata (#74863)</li>
+<li>Perbaiki tugas yang dipetakan secara dinamis yang tidak pernah berjalan pada proses Dag terjadwal (#74861)</li>
+<li>Mempercepat permintaan server API dengan menjaga pemeriksaan JWT dari loop kejadian (#74856)</li>
+<li>Pertahankan aturan <code>.airflowignore</code> ketika symlink folder Dags dialihkan (#74853)</li>
+<li>Cocokkan kunci camelCase dengan nama field sensitif di masker (#74840)</li>
+<li>Cakupan penghapusan kejadian antrian seluruh aset ke Dags yang dapat diedit (#74839)</li>
+<li>Jaga pengujian koneksi yang diantri agar tidak menimpa koneksi yang lebih baru (#74837)</li>
+<li>Cakupan aset Dag dan referensi tugas ke Dag yang dapat dibaca (#74836)</li>
+<li>Tolak kunci serialisasi yang dicadangkan di Dag run conf (#74834)</li>
+<li>Perbaiki versi Dag diff max-perubahan batas, batasi kata-kata dan jumlah duplikat (#74818)</li>
+<li>Java SDK: Kirim cap waktu log dalam UTC (#74783)</li>
+<li>Perbaiki lencana menjalankan daftar Dag dan penghitung tidak menyegarkan setelah selesai (#74734)</li>
+<li>UI: Perbaiki pembersihan contoh tugas tanpa melakukan apa pun setelah Konfirmasi (#74725)</li>
+<li>Laporkan Dag yang jadwalnya gagal dimuat sebagai kesalahan impor (#74709)</li>
+<li>UI: Pertahankan teks JSON dalam parameter string HITL alih-alih menampilkan [Objek Objek] (#74702)</li>
+<li>Menolak respon HITL untuk permintaan tugas yang telah diganti (#74688)</li>
+<li>Perbaiki model ORM yang gagal untuk mengkonfigurasi dalam proses yang melewatkan pengaturan basis data (#74642)</li>
+<li>Hentikan pencarian backend rahasia dari mengimpor pelari tugas di luar tugas (#74641)</li>
+<li>Go SDK: kemas bundel yang tidak mendaftarkan Dags pada waktu pengepakan (#74637)</li>
+<li>Perbaiki penguraian bahasa SDK Dag yang gagal pada 2.14 pydantic (#74628)</li>
+<li>Perbaiki 400 dan 500 pada POST /koneksi/default dalam mode multi-tim (#74615)</li>
+<li>Perbaiki pembersihan dengan pemilihan tugas hulu dan hilir yang tidak berhubungan (#74548)</li>
+<li>Menjaga penjadwal tetap berjalan ketika Dag proses yang diantri gagal untuk melakukan deserialisasi (#74499)</li>
+<li>UI: Perbaiki daftar Dags yang menampilkan halaman kesalahan dan kurangi rendering ulang yang tidak perlu (#74426)</li>
+<li>Perbaiki plugin berlaku_untuk pelingkupan (#74425)</li>
+<li>Perbaiki /ui/dags penurunan kueri yang dijalankan terkini pada tabel dag_run yang besar dan miring (#74401)</li>
+<li>Perbaiki permintaan XCom di not_previously_skipped_dep untuk menggunakan xcom_entity (#74377)</li>
+<li>Memperbaiki hubungan arus pendek dalam grup tugas yang dipetakan tidak melewatkan tugas selanjutnya (#74283)</li>
+<li>Jadikan <code>ZIP_REGEX</code> peka huruf besar-kecil agar cocok dengan arsip .ZIP (#74269)</li>
+<li>Hapus bahasa SDK tugas XComs di koordinator ketika percobaan dimulai (#74221)</li>
+<li>Java SDK: Tolak array byte daripada membiarkan tugas terhenti (#74218)</li>
+<li>UI : Perbaiki duplikat label &quot;Dari&quot; pada filter isi ulang DAG (#74189)</li>
+<li>Meningkatkan pembukuan LocalExecutor: menambahkan tugas dengan benar ke daftar <code>running</code> (#74142)</li>
+<li>UI: Perbaiki kerusakan daftar XCom ketika permintaan nilai gagal (#74131)</li>
+<li>Memperbaiki input filter rentang tanggal yang dilakukan pada setiap penekanan tombol (#74011)</li>
+<li>Perbaiki hubungan arus pendek yang tidak melewatkan tugas yang dipetakan yang sudah diperluas (#73960)</li>
+<li>Memperbaiki arus pendek di dalam grup tugas yang dipetakan tidak melompati hilir (#73959)</li>
+<li>Perbaiki penyelesaian tugas dan kumpulan panggilan balik setelah perubahan Dag hanya kode (#73915)</li>
+<li>UI: Perbaiki tautan nav plugin eksternal yang tidak bernavigasi di click (#73913)</li>
+<li>Hapus status kebijakan percobaan ulang ketika contoh tugas dihapus (#73889)</li>
+<li>Mematikan sesi async dengan benar saat keluar. (#73838)</li>
+<li>Jalankan SDK: Hentikan atribut log dari pemindahan kolom log standar (#73820)</li>
+<li>API: Terjemahkan domain ValueError di rute Task State Store (#73753)</li>
+<li>Filter pekerjaan API <code>is_alive</code> dalam SQL sehingga penomoran halaman tetap benar (#73684)</li>
+<li>Jaga <code>register_at_fork</code> dalam statistik bersama untuk kompatibilitas Windows (#73680)</li>
+<li>Memperbaiki nilai boolean tanggal mulai yang digunakan dalam filter url start_date_gte. (#73676)</li>
+<li>Hentikan <code>executable_resumable</code> yang diberi komentar agar tidak menandai modul tahan lama (#73607)</li>
+<li>Perbaiki sudut persegi pada bilah Riwayat dasbor yang terisi penuh (#73543)</li>
+<li>Perbaiki subperintah log audit kosong <code>dag_id</code> for <code>DAG.cli()</code> (#73379)</li>
+<li>Perbaiki CLI --bundle-name tidak menemukan Dags di bundel Git (#73377)</li>
+<li>Perbaiki plugin aliran udara dan dags jeda pencetakan prosa dengan --output json (#73270)</li>
+<li>Perbaiki 500 dari POST <code>/auth/token</code> pada badan permintaan yang tidak dapat diurai (#73258)</li>
+<li>Perbaiki pengguliran log tugas yang lambat dengan mengingat indeks item terlihat useLogGroups (#73252)</li>
+<li>Perbaiki 500 dari pencatat audit pada badan permintaan yang tidak dapat diurai (#73226)</li>
+<li>Hentikan pelaporan komponen sebagai terdegradasi setelah instans dimulai ulang (#73222)</li>
+<li>Memperbaiki kartu statistik dasbor yang bernavigasi ke halaman 404 (#73178)</li>
+<li>Memperbaiki aliran udara db clean yang melewatkan tiga tabel secara diam-diam ketika dicakup ke Dags (#73173)</li>
+<li>Hentikan penjadwal yang membuat Dag berjalan untuk Dags aset yang dipartisi (#73151)</li>
+<li>Perbaiki Dag yang tetap diblokir oleh max_active_runs hingga penguraian berikutnya (#73032)</li>
+<li>Perbaiki aliran udara mandiri yang mengumumkan kesiapan sebelum server API aktif (#73025)</li>
+<li>Sembunyikan aset yang mungkin tidak dibaca oleh pemanggil dari grafik ketergantungan UI (#73008)</li>
+<li>Memperbaiki daftar tim aliran udara --menghasilkan prosa pencetakan json ketika tidak ada tim (#72945)</li>
+<li>Perbaiki pencocokan <code>tasks clear --task-regex</code> sebagai substring biasa (#72941)</li>
+<li>Hindari pemindaian tabel aset penuh per permintaan di manajer autentikasi sederhana (#72934)</li>
+<li>Memperbaiki panggilan balik Dag yang terputus ketika pembuatan versi bundel dinonaktifkan (#72930)</li>
+<li>Hentikan satu penyedia yang salah formatnya agar tidak merusak penemuan untuk semua penyedia (#72854)</li>
+<li>Perbaiki isi ulang DagRuns yang kelaparan secara permanen dari penjadwalan (#72730)</li>
+<li>Perbaiki pemeriksaan db aliran udara yang melaporkan satu percobaan ulang lebih sedikit daripada yang akan dilakukan (#72708)</li>
+<li>Perbaiki daftar kerusakan aliran udara --columns bantuan menampilkan kolom default yang salah (#72607)</li>
+<li>UI: Merender durasi bahasa Arab dengan bentuk jamak yang benar (#72604)</li>
+<li>Perbaiki titik akhir irisan XCom untuk batas yang bersilangan (#72584)</li>
+<li>Perbaiki metrik waktu <code>dag_processing.last_duration</code> yang melaporkan nilai yang salah (#72553)</li>
+<li>Berhenti memancarkan metrik first_task_scheduling_delay yang lama dua kali (#72512)</li>
+<li>Memperbaiki metrik Dag yang hilang ketika sebuah tag berisi karakter yang tidak valid (#72364)</li>
+<li>Perbaiki kesalahan yang menyesatkan untuk versi yang salah dalam penurunan versi db aliran udara (#72331)</li>
+<li>Perbaiki timedelta serde untuk menerima muatan int (#72326)</li>
+<li>Memperbaiki pendaftaran plugin yang kembali lebih awal pada nama duplikat di Tugas SDK (#72253)</li>
+<li>Redaksi rahasia yang ditulis melalui <code>RedactedIO.writelines()</code> (#72063)</li>
+<li>Perbaiki pemfilteran jalankan Dag untuk tanggal mulai nol (#71654)</li>
+<li>Perbaiki <code>map_index_template</code> failing for numeric-looking labels with <code>render_template_as_native_obj</code> (#71592)</li>
+<li>Tetap konfigurasikan MeterProvider melalui OTEL_CONFIG_FILE (#71529)</li>
+<li>Perbaiki judul tabel Peristiwa Aset yang memperlihatkan kunci terjemahan mentah (#71443)</li>
+<li>Memperbaiki kesalahan validasi pelaksana yang merujuk pada pelaksana [inti] yang tidak ada (#71336)</li>
+<li>Perbaiki database metadata MySQL yang gagal ketika hanya PyMySQL yang diinstal (#71251)</li>
+<li>Perbaiki kerusakan pencatatan jarak jauh OpenSearch jika port kosong (#71170)</li>
+<li>Perbaiki duplikat Dag yang tertunda dijalankan untuk kunci partisi aset yang sama (#71074)</li>
+<li>Perbaiki /ui/assets memilih &quot;peristiwa terakhir&quot; yang basi pada penulisan aset bersamaan (#71047)</li>
+<li>Hentikan pembaruan konfigurasi aliran udara dari penulisan cadangan selama uji coba (#70979)</li>
+<li>Memperbaiki sinkronisasi templat log yang gagal ketika skema Alkimia SQL kustom dikonfigurasikan (#70793)</li>
+<li>Kuras result_queue sebelum pengiriman di LocalExecutor untuk mencegah kebuntuan pengiriman waktu proses (#70545)</li>
+<li>Perbaiki TypeError membersihkan proses DAG ketika antrian pada interval tenggat waktu disimpan sebagai JSON (#70370)</li>
+<li>Memperbaiki proses manual yang mendapatkan interval data panjang nol di seluruh DST (#70089)</li>
+<li>Gunakan atom upsert untuk antrean pengoperasian aset di MySQL untuk menghindari kebuntuan (#69977)</li>
+<li>Jangan gagal dalam startup server API ketika sebuah plugin menggunakan tim yang tidak dikenal (#69976)</li>
+<li>Mencegah metrik penundaan antrean pemicu negatif (#69971)</li>
+<li>Perbaiki filter ekstra peristiwa aset yang cocok dengan peristiwa yang salah untuk kunci bertitik pada SQLite (#69675)</li>
+<li>Perbaiki kunci cadangan @asset dengan nilai default (#69642)</li>
+<li>Perbaiki konfigurasi <code>statsd_ipv6</code> yang tidak mengaktifkan soket IPv6 untuk StatsD client default (#69632)</li>
+<li>Pastikan pengendali berkas basi tidak merusak DagFileProcessorManager (#69324)</li>
+<li>UI: Memperbaiki tata letak proses Dag yang dipicu di kartu peristiwa aset (#69310)</li>
+<li>Perbaiki halaman detail Dag 500 untuk Dags tanpa fileloc #69035 (#69110)</li>
+<li>Perbaiki grup tugas yang dipetakan XCom yang runtuh ke nilai kosong untuk satu perluasan (#69075)</li>
+<li>Perbaiki macOS SIGSEGV di triggerer dan prosesor Dag melalui fork+exec (#69008)</li>
+<li>Perbaiki cabang yang tidak melewatkan tugas yang dipetakan dengan backend XCom kustom (#68954)</li>
+<li>Jangan membatalkan pembuatan Dag run ketika peringatan tenggat waktu gagal (#68917)</li>
+<li>Perbaiki panggilan balik tugas waktu tunggu detak jantung duplikat (#68008)</li>
+<li>Tiriskan result_queue di LocalExecutor untuk mencegah proses join kebuntuan (#67881)</li>
+<li>Memperbaiki metrik <code>task.queued_duration</code> yang hilang di Airflow 3 (#67592)</li>
+<li>Perbaiki tampilan koneksi CLI yang melaporkan bendera is_extra_encrypted yang salah (#67561)</li>
+<li>Perbaiki injeksi prosesor jarak jauh yang terjadi sebelum dictConfig berjalan di konfig_logging (#66633)</li>
+<li>Perbaiki aliran udara db clean IntegrityError ketika dag_version direferensikan oleh task_instance (#66350)</li>
+<li>Perbaiki aliran udara db clean hang di MySQL ketika penghapusan gagal (#66296)</li>
+<li>Perbaiki <code>refresh_from_task</code> tidak diterapkan pada percobaan ulang (#65932)</li>
+<li>Memperbaiki kondisi dan konsistensi balapan penjadwalan acara aset (#62501)</li>
+<li>Perbaiki <code>DecreasingPriorityStrategy</code> example by initializing <code>try_number</code> sebelum evaluasi bobot (#62148)</li>
+<li>Memperbaiki resolusi koneksi di CLI dengan mengatur konteks proses server di dekorator (#61036)</li>
+</ul>
+<h2>Lain-lain</h2>
+<ul>
+<li>Biarkan penelepon non-tugas mengatur dan menghapus Variabel pada Eksekusi API (#76375)</li>
+<li>Biarkan pengamat aset menulis status aset pada Eksekusi API (#76376)</li>
+<li>UI: Labeli tabel berkas bundel Dag sebagai Berkas Parsing (#76462)</li>
+<li>UI: Selesaikan terjemahan bahasa Italia (#76464)</li>
+<li>UI: Perbarui terjemahan bahasa Prancis ke cakupan 100% (#76461)</li>
+<li>UI: Selesaikan terjemahan bahasa Spanyol (#76087)</li>
+<li>UI: Menyelesaikan dan memperbaiki terjemahan bahasa Polandia (#76429)</li>
+<li>UI: Lengkapi terjemahan zh-TW yang hilang (#76398)</li>
+<li>UI: Membuat entri penyimpanan status aset dapat digulir (#75870)</li>
+<li>UI: Berhenti menggabungkan pekerja ELK dua kali (#75864)</li>
+<li>Simpan dan tunjukkan batas waktu percobaan ulang; memulai percobaan ulang dengan kolom jalankan yang kosong (#76027)</li>
+<li>Bekukan GC sebelum garpu pemicu untuk menjaga memori tetap datar (#76016)</li>
+<li>Hormati tingkat pencatatan Aliran Udara di TypeScript SDK (#76005)</li>
+<li>Membuat nama bundel kurang menonjol dalam modal kesalahan impor Dag (#75958)</li>
+<li>Memuat Dag berseri ketika memulai tugas hanya untuk tugas stub (#75795)</li>
+<li>UI: Sembunyikan ikon proses terjadwal di legenda grid (#75775)</li>
+<li>Hindari memuat jadwal untuk Dags di titik akhir Eksekusi API (#75765)</li>
+<li>Tambahkan metrik untuk akses penyimpanan status tugas dan aset (#75729)</li>
+<li>Tambahkan tag <code>dag_id</code> and <code>task_id</code> ke metrik resumable_job (#75721)</li>
+<li>Jalankan waktu proses bahasa SDK dalam grup prosesnya sendiri (#75707)</li>
+<li>UI: Sembunyikan grup log kosong di tampilan log tugas (#75686)</li>
+<li>Memerlukan cadwyn 8.1 untuk mengizinkan FastAPI 0.137+ (#75689)</li>
+<li>Laporkan kegagalan peluncuran waktu proses bahasa SDK di log tugas (#75561)</li>
+<li>UI: Hapus tooltip info dari perbandingan versi Dag (#75526)</li>
+<li>UI: Tampilkan jumlah tugas yang difilter dalam judul tab Tugas Dag (#75448)</li>
+<li>TS SDK: Ambil tugas penyimpanan status dalam hitungan detik (#75445)</li>
+<li>UI: Tampilkan jumlah kemunculan perbedaan versi Dag pada jalur (#75433)</li>
+<li>UI: Jadikan tombol sidebar Dags sebagai tautan dan pindahkan Dag Runs dan Task Instances di bawah Telusuri (#75422)</li>
+<li>Optimalkan pemeriksaan panti asuhan aset penjadwal dengan subkueri <code>EXISTS</code> alih-alih gabungan fan-out (#75404)</li>
+<li>UI: Bersihkan tab Versi Dag (#75244)</li>
+<li>UI: Peringatkan ketika tanggal logis berada di luar tanggal mulai dan berakhir Dag (#75223)</li>
+<li>Buka SDK: Tulis teks label tepi sebelum tugas (#75185)</li>
+<li>Buka menu Dags dari tombol nav Dags alih-alih melakukan navigasi (#75092)</li>
+<li>TS SDK: Mengisi dependensi Dag untuk TypeScript Dags (#75032)</li>
+<li>Peringatkan tentang nilai status tugas yang terlalu besar dari tugas bahasa SDK (#74945)</li>
+<li>Menyelesaikan iterasi loop melalui kolom keluarga dan jalur pada wilayah dinamis (#74892)</li>
+<li>Validasi jalur panggilan balik <code>CallbackTrigger</code> sebelum menjalankan panggilan balik (#74842)</li>
+<li>Lewati pencarian Dag penjadwal untuk eksekusi Dag tanpa panggilan balik untuk dikirim (#74835)</li>
+<li>Render nilai XCom pada server API tanpa membangun kembali objek (#74829)</li>
+<li>UI: Pramuat bundel plugin React dasar dengan halaman (#74777)</li>
+<li>UI: Jauhkan kolom tanpa nama dari menu kolom tabel (#74774)</li>
+<li>Nomor perulangan tugas dari satu bukannya nol (#74773)</li>
+<li>UI: Jatuhkan spinner pemuatan untuk plugin React dasar (#74762)</li>
+<li>Paksa delta dan bidang yang diketik lainnya saat membangun operator dari YAML Dags (#74749)</li>
+<li>Tampilkan pil tersembunyi nilai perbedaan versi Dag hanya ketika nilai disembunyikan (#74746)</li>
+<li>UI: Buka menu sidebar nav saat mengarahkan kursor dan tambahkan menu Dags (#74745)</li>
+<li>Tampilkan skema serializer dalam versi Dag yang berbeda hanya jika berbeda (#74683)</li>
+<li>Tingkatkan UX Lingkaran Tugas (#74671)</li>
+<li>UI: Lipat pengurasan ke dalam filter status Dags Dijeda (#74668)</li>
+<li>Lambat memuat tata bahasa tab Kode dari bahasa yang disimpan Dag (#74643)</li>
+<li>Sorot sumber YAML Dag di tab Kode (#74633)</li>
+<li>UI: Tambahkan tag clicked ke filter daftar Dags alih-alih menggantinya (#74622)</li>
+<li>Java SDK: Ganti nama namespace anotasi dari Builder menjadi Airflow (#74604)</li>
+<li>Perbarui tugas menunggu ke versi Dag terbaru (#74592)</li>
+<li>Nonaktifkan persiapan otomatis psycopg3 secara default di belakang penyatuan koneksi (#74581)</li>
+<li>UI: Ganti spanduk header Dag bertumpuk dengan status sebaris (#74516)</li>
+<li>TS SDK: Tolak <code>triggerDagRun</code> tasks in <code>dag.if</code> and <code>dag.switch</code> (#74492)</li>
+<li>Jadikan aliran udara mandiri menemukan berkas Dag baru dalam hitungan detik (#74479)</li>
+<li>Gunakan port API yang dikonfigurasi dalam URL API eksekusi default (#74478)</li>
+<li>Dag jalankan pengalih remah roti (#74471)</li>
+<li>Kurangi overhead probe batch bersih db (#74455)</li>
+<li>UI: Tampilkan masukan formulir penting alih-alih menyembunyikannya dalam akordeon (#74422)</li>
+<li>Mempercepat Migrasi 0136 di MySQL (#74409)</li>
+<li>Lingkup kueri lewati keputusan grup tugas yang dipetakan ke eksekusi Dagnya sendiri (#74390)</li>
+<li>Tampilkan perulangan dan hasil di seluruh UI (#74354)</li>
+<li>Tampilkan eksekusi tugas saat ini di UI (#74352)</li>
+<li>Baca pelaksanaan tugas saat ini berdasarkan wilayah yang tepat dan coba (#74350)</li>
+<li>Hapus pekerjaan loop yang dipilih dan buat ulang hanya apa yang diganti (#74349)</li>
+<li>Selesaikan produser langsung berdasarkan wilayah dan baca XCom mereka secara mencoba (#74344)</li>
+<li>Parsing Go Dags asli dan tunjukkan sumber masing-masing Dag (#74341)</li>
+<li>UI: Terapkan visibilitas default pada kolom tabel yang baru ditambahkan (#74320)</li>
+<li>UI: Mengelompokkan digit penghitung dalam string yang diterjemahkan (#74296)</li>
+<li>Ingat batas pengoperasian Dag di seluruh peralihan tab dan kunjungan (#74289)</li>
+<li>Tampilan plugin cakupan pada bidang entitas apa pun, bukan kumpulan kriteria tetap (#74278)</li>
+<li>UI: Buka bidang koneksi penyedia secara default dan beri judul berdasarkan tipe koneksi (#74273)</li>
+<li>Jauhkan permintaan basis data get_dag_details dan get_pools dari loop kejadian server API (#74247)</li>
+<li>Membutuhkan <code>httpx2</code> instead of <code>httpx</code> di inti aliran udara (#74244)</li>
+<li>Cakupan baris log audit ke Dag hanya dari jalur atau isi permintaan (#74232)</li>
+<li>Daftarkan tata bahasa TypeScript, Java dan Go untuk tab Kode Dag (#74231)</li>
+<li>Temukan bundel yang dapat dieksekusi berdasarkan footer, bukan dengan bit eksekusi (#74227)</li>
+<li>Tetapkan tanggal akhir dan durasi pada tugas yang dilewati oleh batas waktu proses Dag (#74128)</li>
+<li>Perlakukan konfigurasi Dag run yang kosong sebagai tidak ada konfigurasi di UI (#74083)</li>
+<li>Biarkan importir Dag menemukan koordinator yang menguraikan berkasnya (#74042)</li>
+<li>Validasi Dag yang diserialkan dan isi pengaturan yang tidak disetel dari konfigurasi Airflow (#74041)</li>
+<li>Pertahankan tombol pemicu Dag satu-click ketika proses tidak mempunyai konfigurasi (#74039)</li>
+<li>Parsing TypeScript Dags asli dengan koordinator Node (#74037)</li>
+<li>Parsing Java Dags asli dan tunjukkan sumbernya (#74036)</li>
+<li>Parsing Dags Lang-SDK asli dalam prosesor Dag dengan runtime-nya (#74035)</li>
+<li>Pertahankan tombol pencarian cocok di mana saja di URL (#74019)</li>
+<li>UI: Pertahankan baris tabel daftar Dags pada satu baris (#74002)</li>
+<li>UI: Membagi penyimpanan tugas menjadi XCom terpisah dan tab penyimpanan status tugas (#73989)</li>
+<li>Surface Dag menjalankan conf di header (#73987)</li>
+<li>Pertahankan rentang kerangka kerja agen ketika pelacakan pekerja dimatikan (#73903)</li>
+<li>Menerapkan batas waktu_eksekusi dari sisi pengawas tugas (#73806)</li>
+<li>Pertahankan jadwal aset Dag dalam bentuk yang sama untuk setiap penelepon (#73805)</li>
+<li>Perbarui versi Kubernetes yang didukung (#73798)</li>
+<li>Ekstra koneksi sensitif yang dinyatakan oleh penyedia mask pada setiap jenis koneksi (#73794)</li>
+<li>Menutupi rahasia yang terdaftar pada kedalaman sarang mana pun (#73793)</li>
+<li>Menyamarkan nilai-nilai XCom dalam log audit (#73791)</li>
+<li>Selalu hapus cookie sesi saat logout (#73788)</li>
+<li>DagCode yang ingin dimuat di sumber Dag API (#73752)</li>
+<li>Mempercepat penemuan zip Dag dan menyimpan nama file anggota (#73727)</li>
+<li>UI: Mengelompokkan digit penghitung menurut lokal yang dipilih (#73713)</li>
+<li>Perbaiki arti _arg_bindings dalam skema serialisasi (#73644)</li>
+<li>Sinkronkan aturan pengurutan yang diterapkan daftar Dags UI dengan parameter kueri URL (#73622)</li>
+<li>Tautkan sel kalender untuk memfilter dagrun berdasarkan tanggal_mulai dan negara bagian masing-masing. (#73611)</li>
+<li>Tambahkan acara resume ke next_kwargs yang disimpan tanpa mendekodekannya (#73576)</li>
+<li>Kelas penjadwalan plugin Scope ke tim mereka dalam mode multi-tim (#73569)</li>
+<li>Peringatkan ketika db clean hanya melewatkan beberapa baris batch (#73568)</li>
+<li>Memperluas revoked_token.jti untuk menyimpan pengidentifikasi token penerbit eksternal (#73562)</li>
+<li>Miliki perulangan kejadian BaseAsyncOperator melalui asyncio.Runner (#73560)</li>
+<li>Gunakan os.posix_spawn alih-alih fork+exec di supervisor tugas-sdk (#73503)</li>
+<li>Lewati <code>on_kill()</code> untuk pemicu yang dipindahkan ke pemicu lain (#73454)</li>
+<li>Dokumentasikan favorit_dag's 409 dan kembalikan pesan konflik yang dapat dibaca (#73411)</li>
+<li>Migrasi <code>GET /execution/variables/keys</code> ke sesi DB asinkron (#73407)</li>
+<li>Migrasikan eksekusi pembacaan API ke sesi asinkron (#73403)</li>
+<li>UI: Tampilkan setiap penjadwal, pemicu, dan prosesor Dag di dasbor kesehatan (#73355)</li>
+<li>UI: Tampilkan xcom sebelum penyimpanan status tugas di tab penyimpanan (#73313)</li>
+<li>Menunda pelaporan keadaan untuk dicoba lagi hingga penyelesaian tugas selesai (#73253)</li>
+<li>Segarkan rincian tinjauan HITL pada penyelesaian tugas (#73235)</li>
+<li>Lingkup makro plugin ke tim mereka dalam mode multi-tim (#73224)</li>
+<li>Jangkar tautan nav tingkat atas dan tinjauan kebutuhan ke jalur akar (#73202)</li>
+<li>Pertahankan posisi gulir Grid saat membuka tugas. (#73123)</li>
+<li>Penemuan DAG khusus identitas dan pengimporan byte (#73118)</li>
+<li>Pindahkan keputusan kebijakan percobaan ulang di luar blok grup log pasca eksekusi (#73023)</li>
+<li>Mempercepat log peristiwa API dengan hanya memuat nama tampilan (#73021)</li>
+<li>Cakupan peristiwa aset hulu dari Dag yang dijalankan ke aset dan Dag yang dapat dibaca oleh pemanggil (#72924)</li>
+<li>Peringatkan pada penemuan penyedia mengenai tipe koneksi yang tidak dapat diselesaikan (#72904)</li>
+<li>Tandai batang agregat kelompok tugas di Gantt dengan garis diagonal (#72894)</li>
+<li>Sembunyikan aset yang tidak dapat dibaca dalam ekspresi aset yang disajikan oleh next_run_assets (#72864)</li>
+<li>Lingkup UI titik akhir next_run_assets ke aset yang dapat dibaca oleh pemanggil (#72862)</li>
+<li>Biarkan rentang tanggal saja berakhir inklusif (#72860)</li>
+<li>Hapus peringatan tipe koneksi yang menyesatkan dan jelaskan kegagalan pencarian (#72855)</li>
+<li>Jaga agar pemicu panggilan balik tetap ditetapkan pada pemicu yang sehat (#72848)</li>
+<li>Hapus tanda --output yang diabaikan dari kumpulan aliran udara dan hapus (#72833)</li>
+<li>Tunjukkan apakah lari hari kalender merupakan pengisian ulang (#72782)</li>
+<li>Pertahankan contoh tugas dalam panggilan balik dag ketika versi Dagnya hilang (#72721)</li>
+<li>Baca XCom tanpa rekonstruksi objek selama evaluasi ketergantungan (#72718)</li>
+<li>Menyembunyikan rahasia CLI dalam log audit dengan argumen yang diuraikan, bukan posisi argv (#72650)</li>
+<li>Perjelas label opsi pemrosesan ulang pengisian ulang di CLI dan REST API (#72590)</li>
+<li>Peringatkan ketika keluaran daftar koneksi/variabel mungkin tidak lengkap (#72484)</li>
+<li>Tambahkan referensi sumber untuk mengimpor kesalahan dan bidang bahasa ke kode Dag (REST API + skema) (#72474)</li>
+<li>Membedakan folder plugin kosong dari kegagalan pemuatan plugin di log (#72432)</li>
+<li>Pratinjau bidang JSON sebagai lencana sebaris dalam tabel (#72353)</li>
+<li>String durasi yang lebih dapat dibaca manusia (#72350)</li>
+<li>Hindari mencoba kembali tindakan perluasan XCom (#72305)</li>
+<li>Tautan ekstra operator plugin cakupan ke tim mereka dalam mode multi-tim (#72231)</li>
+<li>Gunakan kunci SecretCache terstruktur alih-alih string gabungan (#72201)</li>
+<li>UI: Biarkan tooltip menjalankan Grid di dalam area pandang (#72161)</li>
+<li>UI: Hentikan lompatan halaman daftar saat filter dimuat (#72005)</li>
+<li>Sertakan task_reschedule dalam tabel yang bergantung pada task_instance untuk db clean (#71990)</li>
+<li>UI: Perombakan visual tata letak detail Dag untuk konsumsi yang lebih mudah (#71957)</li>
+<li>Mengotorisasi titik akhir API plugin cakupan tim dalam mode multi-tim (#71919)</li>
+<li>Hapus Pekerja Go Edge (#71874)</li>
+<li>UI: Membuat dialog konsisten dan memperbaiki latar belakang mode gelapnya (#71806)</li>
+<li>UI: Menyatukan filter halaman daftar dan kontrol header tabel (#71731)</li>
+<li>Meningkatkan kinerja pemfilteran otorisasi DAG (#71722)</li>
+<li>Perluas pengaturan pengguna dengan konfigurasi tambahan (#71699)</li>
+<li>Memotong biaya per berkas untuk mempertahankan hasil penguraian Dag (#71621)</li>
+<li>UI: Menggabungkan kontrol tabel ke dalam slot yang konsisten dan meningkatkan presentasi visual (#71554)</li>
+<li>Berhenti menampilkan metrik yang diberi tag multi-tim sebagai daftar lengkap (#71523)</li>
+<li>Tampilkan tim dari pengguna yang masuk dalam mode multi-tim (#71503)</li>
+<li>Mengisi ulang filter UI (#71467)</li>
+<li>Hormati proses yang dijalankan pada versi terbaru ketika membersihkan proses Dag yang sedang berjalan (#71425)</li>
+<li>API: Mengembalikan kejadian aset untuk Dag Run tanpa tanggal mulai (#71379)</li>
+<li>Gunakan sqlite3.sqlite_version_info daripada mengurai string versi secara manual (#71115)</li>
+<li>Validasi entri daftar metadata penyedia alih-alih mengabaikannya (#71104)</li>
+<li>Tolak kunci yang dicadangkan serde di HITL params_input (#71054)</li>
+<li>Perbarui penyegaran tampilan kisi (#71004)</li>
+<li>Meningkatkan kinerja daftar aset (#70997)</li>
+<li>Pemicu kumpulan penghapusan pembersihan pemicu yang tidak terpakai (#70961)</li>
+<li>Multi-Tim: Tambahkan perintah verifikasi tim untuk memvalidasi konfigurasi multi-tim (#70947)</li>
+<li>Jelaskan pencatat Aliran Udara bawaan (#70842)</li>
+<li>Ganti nama metrik serialisasi dag. (#70838)</li>
+<li>Tampilkan nama tampilan pengguna untuk proses yang dipicu dan tanggapan HITL (#70836)</li>
+<li>UI: Pertahankan tab Dag saat berpindah Dags (#70699)</li>
+<li>UI: Tombol pencarian lanjutan kawat untuk filter Pengguna Pemicu Grid (#70567)</li>
+<li>UI: Sorot kotak tugas Grid yang dipilih (#70451)</li>
+<li>Fitur memperluas pelaporan titik akhir kesehatan (#70416)</li>
+<li>Hapus dukungan sidecar airflow-metadata.yaml dari NodeCoordinator (#70273)</li>
+<li>Tampilkan pengisian ulang Dag yang dijalankan di UI (#70159)</li>
+<li>UI: Teruskan objek Dag, DagRun, TaskInstance, dan Asset ke plugin aplikasi React (#70149)</li>
+<li>Ubah nama penyimpanan Tugas dan Aset menjadi penyimpanan status Tugas dan Aset (#70097)</li>
+<li>Lewati pembuatan panggilan balik batas waktu untuk Dags tanpa on_failure_callback (#70065)</li>
+<li>Meningkatkan metrik proses Dag (#70013)</li>
+<li>Urutkan Dags berdasarkan proses terakhir setelahnya (#69995)</li>
+<li>Pengurutan+filter yang diperbarui untuk Daftar Aset (#69940)</li>
+<li>UI: Bagikan satu akar tooltip pada lencana run-state kartu Dag (#69927)</li>
+<li>Secara bertahap memuat elemen interaktif Kartu Dag (#69806)</li>
+<li>Validasi keputusan classpath pemicu yang ditangguhkan ke subkelas BaseTrigger (#69792)</li>
+<li>Multi Tim: Secara otomatis membuat dan menetapkan kumpulan default tim (#69768)</li>
+<li>Teruskan dag_id ke konstruksi bundel Dag pada pelaksanaan tugas (#69697)</li>
+<li>Mengurangi overhead pengontrol tooltip kartu DAG (#69681)</li>
+<li>Tampilkan status tugas terkini pada halaman daftar Dags (#69619)</li>
+<li>Mengatasi kerentanan NPM di Manajer autentikasi sederhana (#69488)</li>
+<li>Menampilkan status dagrun terbaru per hari di hasil pencarian. (#69414)</li>
+<li>Meningkatkan respons seluler untuk kartu aset dasbor (#69294)</li>
+<li>Thread version_data ke callback (#69185)</li>
+<li>Tandai rentang pekerja tugas sebagai gagal ketika tugas gagal (#69146)</li>
+<li>Menangani Masalah Kinerja DB dengan Menambahkan Indeks Baru untuk Pemicu (#69038)</li>
+<li>Pengawas pemanasan-shutdown pada SIGTERM alih-alih menghentikan tugas yang sedang berjalan (#69034)</li>
+<li>Memunculkan peringatan alih-alih kesalahan jika tim tambahan ditentukan di manajer autentikasi (#68935)</li>
+<li>UI: Tampilkan pratinjau partisi dalam bentuk pengisian ulang untuk Dags yang dipartisi (#68884)</li>
+<li>Tampilkan owner_display_name di Log Audit (#68833)</li>
+<li>Peringatkan di UI ketika dag_id yang sama didaftarkan dari beberapa berkas (#68791)</li>
+<li>Abaikan kesuksesan eksekutor yang basi ketika TI diantrekan setelah penangguhan (#68741)</li>
+<li>Tambahkan <code>bundle_name</code> to <code>Dag</code> (#68583)</li>
+<li>Secara opsional memancarkan tag Dag sebagai tag metrik (#68568)</li>
+<li>Kelompokkan dan filter Dags berdasarkan folder pada halaman Dags (#68544)</li>
+<li>TriggerRunner: Tambahkan metrik durasi pembuatan pemicu batch (#68521)</li>
+<li>Paginasi permintaan modal Dag run yang dipartisi (#68412)</li>
+<li>Gerbang detail kesalahan deserialisasi Dag mentah di belakang api.expose_stacktrace dan catat di sisi server (#68388)</li>
+<li>Hindari perjalanan pulang pergi supervisor sebelum mencari sensor yang dijadwalkan ulang (#68012)</li>
+<li>TriggerRunnerSupervisor: Tambahkan metrik penundaan antrean pemicu (#67927)</li>
+<li>Menjadikan kinit seumur hidup terbarukan dapat dikonfigurasi untuk dukungan Heimdal Kerberos (#67804)</li>
+<li>Gunakan sesi DB asinkron untuk detak jantung contoh tugas Eksekusi API (#67800)</li>
+<li>Ketik aset_ekspresi di REST API sehingga UI tidak mentransmisikan melalui hal yang tidak diketahui (#67725)</li>
+<li>Catat TaskInstanceHistory ketika tugas gagal dari keadaan tidak berjalan (#67372)</li>
+<li>Hapus muatan peristiwa pemicu dari log INFO di run_trigger() (#67244)</li>
+<li>Tampilkan jumlah status pengoperasian per-Dag pada halaman daftar Dags (#67242)</li>
+<li>Meningkatkan rendering doc_md di Dokumentasi Dag (#66809)</li>
+</ul>
+<h2>Hanya Dokumen yang Berubah</h2>
+<ul>
+<li>Dokumentasikan cara membuat proyek TypeScript SDK (#76374)</li>
+<li>Tambahkan tangkapan layar dan contoh putaran tinjauan ke dokumen Putaran Tugas (#76435)</li>
+<li>Perbaiki dokumen kebijakan percobaan ulang dan contoh aturan <code>ConnectionError</code> Dag (#76313)</li>
+<li>Dokumentasikan tab perbandingan Versi Dag di ikhtisar UI (#76387)</li>
+<li>Tampilkan tangkapan layar dokumen UI di tab gelap/terang yang disinkronkan (#75957)</li>
+<li>Dokumentasikan alur kerja terjemahan zh-TW (#75702)</li>
+<li>Jalankan SDK: Perbaiki perintah pemasangan terdokumentasi yang merusak pembuatan bundel pertama (#75574)</li>
+<li>Tambahkan terjemahan pemicu Dag Jerman yang hilang (#75519)</li>
+<li>Menormalkan bentuk jamak dan susunan kata zh-TW (#75504)</li>
+<li>Batasi isi halaman referensi CLI pada perintah tingkat atas (#75483)</li>
+<li>Perbaiki halaman dokumen yang mencantumkan bagiannya sebagai halaman terpisah di sidebar (#75478)</li>
+<li>Perbaiki bagian panduan pemutakhiran yang ditampilkan sebagai halaman terpisah di sidebar dokumen (#75468)</li>
+<li>Tambahkan terjemahan zh-TW yang hilang untuk tooltip jalur versi Dag (#75450)</li>
+<li>Java SDK: Tulis ulang dokumen pengguna seputar definisi Dag (#75439)</li>
+<li>Perbaiki jalur penangguhan dalam diagram siklus hidup tugas (#75428)</li>
+<li>Tambahkan terjemahan Mandarin Taiwan yang hilang untuk pesan pemicu tanggal mulai dan akhir Dag (#75371)</li>
+<li>Terjemahan UI Jerman lengkap (#75301)</li>
+<li>Tambahkan terjemahan UI Mandarin Taiwan yang hilang (#75278)</li>
+<li>Menutup kesenjangan terjemahan bahasa Jerman (#75137)</li>
+<li>Dokumentasikan bahwa badan operator HITL dirender sebagai Penurunan Harga (#75130)</li>
+<li>Terjemahan UI Hindi (hai) lengkap (#75057)</li>
+<li>Memperbaiki titik akhir yang hilang dan salah dalam referensi izin API (#74871)</li>
+<li>Menutup Kesenjangan Terjemahan Bahasa Jerman 15-10-2026 (#74802)</li>
+<li>Menutup Kesenjangan Terjemahan Bahasa Jerman 14-10-2026 (#74760)</li>
+<li>Tambahkan dokumentasi untuk format YAML Dag baru (#74748)</li>
+<li>Buka SDK: Tulis ulang dokumen pengguna seputar definisi Dag (#74698)</li>
+<li>TS SDK: Sejajarkan README dengan panduan pembuatan (#74693)</li>
+<li>Arahkan bagian percobaan ulang tutorial TaskFlow ke tugas yang dapat dilanjutkan (#74608)</li>
+<li>Tambahkan terjemahan Mandarin Taiwan yang hilang (#74545)</li>
+<li>Tambahkan terjemahan UI Polandia yang hilang (#74533)</li>
+<li>Tambahkan terjemahan Mandarin Taiwan yang hilang untuk status tugas dan pengaturan daftar Dag (#74486)</li>
+<li>Perbaiki Mulai Cepat menginstal Airflow 3.1.1 alih-alih versi yang terdokumentasi (#74474)</li>
+<li>Terjemahan UI Ibrani lengkap 16-10-2026 (#74467)</li>
+<li>Tambahkan terjemahan UI yang hilang untuk bahasa Yunani(el) (#74460)</li>
+<li>Dokumen tugas dedent digunakan sebagai doc_md (#74436)</li>
+<li>Menutup celah Katalan (#74361)</li>
+<li>Perbaiki contoh kebijakan percobaan ulang tugas yang dipetakan dalam dokumen tugas (#74343)</li>
+<li>Menutup Kesenjangan Terjemahan Bahasa Jerman 05-10-2026 (#74264)</li>
+<li>Perbarui terjemahan UI bahasa Prancis (fr) hingga cakupan 100% (#74235)</li>
+<li>Tambahkan terjemahan UI Mandarin Taiwan yang hilang (#74223)</li>
+<li>Menutup Kesenjangan Terjemahan Bahasa Jerman 02-10-2026 (#74088)</li>
+<li>Perbarui dokumen dan diagram untuk prosesor Airflow 3 Dag (#74073)</li>
+<li>Render diagram Spesifikasi Bahasa SDK sebagai Mermaid (#74065)</li>
+<li>Dokumentasikan status HTTP yang dinaikkan oleh pembantu rute (#74027)</li>
+<li>Gunakan impor airflow.sdk dalam contoh panduan peningkatan Airflow 3 (#74015)</li>
+<li>i18n(ko): Tambahkan terjemahan yang hilang (1 Okt) (#74006)</li>
+<li>Dokumentasikan plugin cakupan tim dalam mode multi-tim (#73995)</li>
+<li>Menutup Kesenjangan Terjemahan Bahasa Jerman 30-09-2026 (#73980)</li>
+<li>Memperjelas pelingkupan prosesor Dag dan konfigurasi tim dalam dokumen Multi-Tim (#73958)</li>
+<li>Perbaiki kesalahan ketik pada pesan kesalahan Apache-airflow-providers-fab (#73956)</li>
+<li>Dokumentasikan bahwa <code>use_job_schedule</code> juga menghentikan proses Dag yang dipicu aset (#73952)</li>
+<li>Perbaiki contoh variabel jadwal yang menyesatkan dalam praktik terbaik (#73945)</li>
+<li>Tambahkan terjemahan zh-CN yang hilang untuk string UI baru (#73943)</li>
+<li>Perbarui dokumen TypeScript SDK untuk Dags yang dideklarasikan di TypeScript (#73875)</li>
+<li>i18n(ko): Sejajarkan partikel setelah Dag dengan pengucapan yang disepakati (#73799)</li>
+<li>i18n(ko): Tambahkan terjemahan yang hilang (25 Sep) (#73757)</li>
+<li>Perjelas kata-kata dokumen max_db_retries untuk menghindari kebingungan satu per satu (#73722)</li>
+<li>Memperbaiki kesalahan ketik pada nama berkas tangkapan layar konfigurasi tema (#73632)</li>
+<li>Dokumentasikan bahwa pendaftaran Go SDK ditutup di Serve (#73614)</li>
+<li>Perbarui dokumen Go SDK untuk aliran udara. Permukaan pembuatan bundel (#73528)</li>
+<li>i18n(zh-CN): menyelaraskan terminologi Penyedia zh-CN dan konvensi jamak (#73369)</li>
+<li>Perbaiki jenis sesi yang salah dalam contoh dokumen backend kustom penyimpanan negara (#73361)</li>
+<li>Memperjelas cakupan opsi filter <code>--tables</code> dan DAG db clean (#73242)</li>
+<li>Tambahkan terjemahan UI Mandarin Tradisional yang hilang (#73180)</li>
+<li>Perbaiki kesalahan ketik, tata bahasa, dan referensi yang rusak di seluruh dokumen (#73146)</li>
+<li>i18n(ko): Tambahkan terjemahan yang hilang (14 Sep) (#73115)</li>
+<li>i18n(zh-CN): tambahkan terjemahan yang hilang (#73113)</li>
+<li>Perbaiki kesalahan sintaksis dan kesalahan ketik pada dokumen FAQ (#73088)</li>
+<li>Perbaiki contoh kode yang rusak dan referensi yang basi di dokumen inti aliran udara (#73077)</li>
+<li>Perbaiki dokumen BaseXCom yang mengatakan meneruskan Tidak ada yang menghapus filter (#73066)</li>
+<li>Layanan sistem dan panduan kesehatan Airflow 3 yang benar (#72872)</li>
+<li>Tambahkan terjemahan zh-TW yang hilang untuk common.json (#72766)</li>
+<li>Tambahkan spesifikasi Bahasa SDK ke dokumen Tugas SDK (#72765)</li>
+<li>Menyederhanakan Mulai Cepat untuk instalasi lokal pertama kali (#72754)</li>
+<li>Hapus 值 dari kata sandiToggle terjemahan (#72684)</li>
+<li>UI: Menyelesaikan terjemahan bahasa Polandia dan menyatukan slot/kata-kata yang ditangguhkan (#72623)</li>
+<li>Tambahkan panduan pemecahan masalah untuk ketidakcocokan status tugas (#72492)</li>
+<li>Perbaiki tautan jaringan Desktop Docker yang mati di panduan penulisan docker (#72467)</li>
+<li>Meningkatkan dokumen pengaturan mulai cepat Java SDK (#72440)</li>
+<li>Perbarui terjemahan Katalan (utama) (#72392)</li>
+<li>i18n(ko): tambahkan terjemahan yang hilang(1 Sep) (#72372)</li>
+<li>Isi terjemahan zh-TW yang hilang untuk common.json (#72154)</li>
+<li>Perbaiki dokumen TypeScript SDK basi pada metadata bundel dan pengaturan pengepakan (#72115)</li>
+<li>Menyelesaikan terjemahan UI Mandarin Taiwan (#72056)</li>
+<li>i18n(ko): tambahkan terjemahan yang hilang(25 Agustus) (#72050)</li>
+<li>Perbarui dokumen multi-tim untuk mencocokkan tim CLI dan aturan nama (#72045)</li>
+<li>DAG tutorial yang diperbarui untuk menggunakan parameter bernama (#71980)</li>
+<li>Publikasikan dokumentasi Apache Airflow Mypy mandiri (#71878)</li>
+<li>Pengikatan argumen lintas bahasa Document Go (#71871)</li>
+<li>Meningkatkan navigasi referensi TypeScript SDK API (#71833)</li>
+<li>Menutup kesenjangan terjemahan bahasa Spanyol (#71796)</li>
+<li>i18n(Ko): menambahkan terjemahan yang hilang di aset.json (18 Agustus) (#71760)</li>
+<li>Tambahkan matriks kompatibilitas SDK bahasa gabungan (#71757)</li>
+<li>Perbaiki docstring terbalik untuk opsi config write hide_sensitive (#71623)</li>
+<li>Perbaiki Kesenjangan Terjemahan untuk Mandarin Taiwan (#71482)</li>
+<li>Perbarui dokumen Referensi Batas Waktu untuk mencocokkan kode (#71469)</li>
+<li>Batas pengumpulan silsilah kait dokumen (#71450)</li>
+<li>Efek dokumen dari membersihkan contoh tugas pada penyimpanan status tugas (#71356)</li>
+<li>Perjelas bahwa DAG.access_control hanya dibaca oleh manajer autentikasi FAB (#71260)</li>
+<li>Dokumen enum Dag Params yang didukung konfigurasi (#71180)</li>
+<li>Memperbaiki tautan panduan terjemahan yang rusak di README i18n (#71179)</li>
+<li>Perjelas sinyal mana yang diterapkan pada setiap opsi konfigurasi otel_* yang diduplikasi (#71158)</li>
+<li>Selesaikan terjemahan UI Mandarin Tradisional (#71019)</li>
+<li>Klarifikasi Cara meningkatkan dokumen untuk pemasangan PyPI (#70897)</li>
+<li>Tambahkan dokumen referensi TypeScript SDK API dengan TypeDoc (#70812)</li>
+<li>i18n(Ko):Tambahkan terjemahan yang hilang di komponen.json (#70764)</li>
+<li>Menyelaraskan dokumen jadwal dengan interval data Airflow 3 dan perilaku catchup (#70658)</li>
+<li>Hapus catatan percobaan basi dari dokumen Lineage (#70400)</li>
+<li>Perbarui terjemahan UI bahasa Prancis (fr) hingga cakupan 100% (#70386)</li>
+<li>Tambahkan terjemahan zh-TW yang hilang untuk string tim (#70321)</li>
+<li>Tambahkan panduan TypeScript SDK ke dokumen bahasa SDK (#70219)</li>
+<li>perbaiki perintah ruff check docs di FAQ (#70212)</li>
+<li>Mengisi celah terjemahan Mandarin Taiwan (#70194)</li>
+<li>Sejajarkan dokumen Dag Runs dengan default jadwal pemicu Airflow 3 (#70167)</li>
+<li>Dokumentasikan bahwa tampilan Kode hanya memperlihatkan sumber Python untuk tugas rintisan (#70155)</li>
+<li>Bersihkan dokumen multi-tim untuk penandaan nama_tim (#70146)</li>
+<li>UI: Cakupan terjemahan bahasa Hindi (hi) lengkap (#70111)</li>
+<li>Meningkatkan/standarisasi dokumentasi untuk <code>AssetOrTimeSchedule</code> (#69831)</li>
+<li>Perjelas cakupan perintah dags reserialize (#69810)</li>
+<li>Dokumentasikan bahwa rahasia koneksi tanpa conn_type tetap didukung (#69780)</li>
+<li>Perbarui tautan dokumentasi SQLAlchemy dari 1.4 ke 2.0 (#69775)</li>
+<li>Mengisi celah terjemahan Mandarin Taiwan (#69708)</li>
+<li>Sebutkan versi min Java di Java SDK README (#69691)</li>
+<li>Mengisi celah terjemahan Mandarin Taiwan (#69549)</li>
+<li>Buat kembali referensi izin REST API untuk memperbaiki pemeriksaan statis (#69341)</li>
+<li>Perbaiki Kesenjangan Terjemahan untuk Mandarin Taiwan (#69199)</li>
+<li>Dokumen string koneksi host cadangan PostgreSQL (#69150)</li>
+<li>Tambahkan contoh DAG yang mendemonstrasikan Peringatan Batas Waktu (#66269)</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/apache/airflow">Apache/aliran udara</a> · <code>3.4.0</code> · 06-11-2026 · <a href="https://github.com/apache/airflow/releases/tag/3.4.0">rilis upstream</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/airflow/1.0.0"> <span class="k">← Berikutnya</span> <span class="t">v1.0.0</span> </a> <a href="/releases/airflow/3.3.2"> <span class="k">Sebelumnya →</span> <span class="t">3.3.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/airflow/releases/tag/3.4.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/airflow" target="_blank" rel="noopener"> <span>apache/airflow</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Perubahan Signifikan</a><a href="#" class="lv3">Perulangan Tugas (#73005, #74222, #74275, #74345)</a><a href="#" class="lv3">Dag Importir untuk Dag non-Python (#72369, #73728, #73853, #74020, #74084, #74333, #74586)</a><a href="#" class="lv3">Menyatukan antrean beban kerja eksekutor pada BaseExecutor.executorqueues (#63491)</a><a href="#" class="lv3">psycopg3 sekarang menjadi driver default Postgres (#68496)</a><a href="#" class="lv3">Dag yang dipicu aset membuat satu proses per kejadian secara default (#68517)</a><a href="#" class="lv3">Warna grafik khusus dikembalikan melalui uicolor and uifgcolor (#68760)</a><a href="#" class="lv3">validatekey now raises ValueError instead of AirflowException (#68890)</a><a href="#" class="lv3">Modul Dataset alias has been removed from the airflow yang tidak digunakan lagi (#70154)</a><a href="#" class="lv3">Baris log audit yang tidak terikat pada Dag sekarang memerlukan tampilan AUDITLOGSALL (#70759)</a><a href="#" class="lv3">Nama tim sekarang harus menggunakan huruf kecil, dan tidak boleh berisi dua garis bawah berturut-turut (#70886)</a><a href="#" class="lv3">Perubahan pada bagaimana kejadian aset tertunda memicu eksekusi Dag (#70972)</a><a href="#" class="lv3">Callback sekarang menukarkan token sekali pakai sebelum dijalankan (#71192)</a><a href="#" class="lv3">Menghapus tugas sekarang membuang entri penyimpanan status tugasnya secara default (#72100)</a><a href="#" class="lv3">[core] executetasksnewpythoninterpreter sekarang berlaku untuk proses tugas Airflow 3 (#72164)</a><a href="#" class="lv3">Jeda Dags dengan baik dengan menguras proses aktif (#72407, #73225, #73055, #73763)</a><a href="#" class="lv3">Pembuatan ulang berkas tanpa Dag terdaftar sekarang memerlukan tampilan REPARSEALL (#72896)</a><a href="#" class="lv3">Menghapus perintah --file-io option from the airflow info (#73054)</a><a href="#" class="lv3">Detak jantung tugas tidak lagi dicoba ulang oleh [workers] executionapiretries (#73244)</a><a href="#" class="lv3">Callback peringatan tenggat waktu divalidasi pada waktu parse; interval numerik tidak digunakan lagi (#73294)</a><a href="#" class="lv3">Titik akhir POST /assets/{assetid}/materialize sekarang memerlukan isi permintaan JSON (#73328)</a><a href="#" class="lv3">Jumlah percobaan TaskInstance sekarang meningkat sebelum percobaan berikutnya dimulai (#73554)</a><a href="#" class="lv3">Menghentikan ketergantungan cyclic TaskGroup (#73746)</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/airflow/1.0.0"> <span class="v">v1.0.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/airflow/3.4.0" aria-current="true"> <span class="v">3.4.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/airflow/3.3.2"> <span class="v">3.3.2</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/airflow/3.3.1"> <span class="v">3.3.1</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/airflow/3.3.0"> <span class="v">3.3.0</span> <span class="d">26-07-06</span> </a> </li><li> <a href="/releases/airflow/1.22.0"> <span class="v">1.22.0</span> <span class="d">26-06-13</span> </a> </li><li> <a href="/releases/airflow/0.1.5"> <span class="v">0.1.5</span> <span class="d">26-06-03</span> </a> </li><li> <a href="/releases/airflow/3.2.2"> <span class="v">3.2.2</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/id/releases/airflow" class="mono rail-all"> Lihat semua 80 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

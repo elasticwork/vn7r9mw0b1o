@@ -1,0 +1,661 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>druid 28.0.0 — STAGS NextStack</title><meta name="description" content="Apache Druid 28.0.0 contains over 420 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 57 contributors."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/druid/28.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="druid 28.0.0 — STAGS NextStack"><meta property="og:description" content="Apache Druid 28.0.0 contains over 420 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 57 contributors."><meta property="og:url" content="https://www.stags.cn/id/releases/druid/28.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/druid/28.0.0/#article","headline":"druid 28.0.0 release notes","datePublished":"2023-11-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/druid"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/druid/28.0.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/druid/druid_druid-28.0.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/druid/28.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/druid/28.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/druid/28.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/druid/28.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/druid/28.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/druid/28.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/druid/28.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/druid/28.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/druid/28.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/druid/28.0.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/druid/28.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/druid/28.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/druid/28.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/druid/28.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/druid/28.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/druid/28.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/druid/28.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/druid/28.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/druid/28.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/druid/28.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/druid/28.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/druid/28.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/druid/28.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/druid/28.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/druid/28.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/druid/28.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/druid/28.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/druid/28.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/druid/28.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/druid/28.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/druid/28.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/druid/28.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/druid/28.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/druid">druid</a> </nav> <h1 class="detail-title"> <span class="p">druid</span> 28.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>7139 kata-kata · 33 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--major">be</span> <span><span class="k">Diterbitkan</span>15 Nov 2023</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span class="k">Sumber</span>apache/druid </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/druid/28.0.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/druid/28.0.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>druid druid-28.0.0</h1>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Perubahan semantik SQL (melanggar, aktif secara default)</strong> — 28.0.0 membalik tiga tanda: <code>druid.generic.useThreeValueLogicForNativeFilters = true</code>, <code>druid.expressions.useStrictBooleans = true</code>, dan <code>druid.generic.useDefaultValueForNull = false</code> (PR #15058, #14734, #14792). Filter asli sekarang mengikuti logika tiga nilai SQL (<code>true</code>/<code>false</code>/<code>unknown</code>), boolean hanya <code>1</code>/<code>0</code> dengan ekspresi seperti <code>True &amp;&amp; NULL</code> yang mengembalikan nol, dan rekaman kosong dibedakan dari nol. Ini dapat secara diam-diam mengubah hasil kueri, jadi siapa pun yang menjalankan SQL boolean/NULL-heavy harus melakukan uji regresi sebelum peluncuran; ketiga tanda tersebut dapat diatur kembali ke perilaku lama jika Anda tidak dapat segera melakukan migrasi.</li>
+<li><strong>Calcite 1.21 → Peningkatan 1.35 (diperlukan tindakan migrasi)</strong> — Perencana/pengoptimal SQL mendapatkan sejumlah besar perbaikan bug upstream, tetapi inferensi tipe untuk parameter dinamis diubah. Secara eksplisit <code>CAST</code> setiap parameter dinamis (misalnya <code>CAST (? as DOUBLE)</code>) alih-alih mengandalkan inferensi (<code>(1 * ?)/2</code>), atau kueri mungkin gagal atau salah ketik. Ini adalah perubahan kode yang mudah namun wajib untuk aplikasi yang membuat parameter SQL.</li>
+<li><strong>Kueri penyimpanan dalam dan MSQ menjadi mainstream</strong> — Kueri dari penyimpanan dalam tidak lagi bersifat eksperimental: titik akhir <code>/druid/v2/sql/statements/</code> kini menerima <code>resultFormat</code> apa pun (sebelumnya hanya <code>object</code>), dan pengguna dengan izin <code>STATE</code> dapat mengakses status/hasil, bukan hanya pengirim saja (PR #14571, #14944) — diperlukan jika Anda ingin konsol web memantau kueri asinkron. MSQ memperoleh <code>includeSegmentSource=REALTIME</code> untuk menyertakan segmen waktu nyata (PR #15024) dan <code>UNION ALL</code> melalui <code>UnionDataSource</code> (PR #14981). <code>UNNEST</code> juga tidak lagi bersifat eksperimental, bekerja dalam penyerapan batch berbasis SQL, dan menghilangkan kebutuhan akan <code>enableUnnest: true</code>; sintaksis yang disarankan sekarang adalah <code>CROSS JOIN UNNEST(...)</code> melalui gabungan koma untuk menghindari masalah prioritas (PR #14886).</li>
+<li><strong>Kemampuan penyerapan dan konkurensi baru (dengan peringatan penurunan versi)</strong> — Supervisor Kafka kini dapat membaca beberapa topik ke dalam satu sumber data melalui regex <code>topicPattern</code> di konfigurasi IO, yang secara otomatis mengambil topik baru yang cocok (PR #14424, #14865); perhatikan bahwa supervisor yang menggunakan penyerapan multi-topik akan gagal jika Anda menurunkan versinya nanti, jadi hentikan terlebih dahulu. Penambahan dan penggantian serentak eksperimental (PR #14407, #15039) memungkinkan penambahan berjalan bersamaan dengan pekerjaan pemadatan/streaming dengan kunci <code>APPEND</code> dan <code>REPLACE</code> alih-alih diblokir — sebuah langkah yang disengaja menuju penghentian penguncian segmen. Fungsi jendela juga baru namun eksperimental (<code>enableWindowing: true</code>, PR #15184).</li>
+<li><strong>Putusan peningkatan</strong> — Ini adalah rilis substansial non-metadata yang layak untuk ditingkatkan bagi tim yang menginginkan penyelarasan ANSI SQL, penghematan biaya kueri penyimpanan dalam, dan pemadatan/penyerapan secara bersamaan. Perlakukan ini sebagai migrasi terencana, bukan patch drop-in: waktu anggaran untuk pengujian regresi kueri, <code>CAST</code> eksplisit, dan tinjauan sintaksis UNNEST. Cluster dengan analisis SQL yang berat, penyerapan multi-topik Kafka, atau pertikaian pemadatan/penyerapan harus ditingkatkan; kait pada perilaku boolean/NULL lama, SQL berparameter rapuh, atau mereka yang berencana menurunkan versi dapat tetap bertahan hingga mereka memvalidasi perubahannya.
+Apache Druid 28.0.0 berisi lebih dari 420 fitur baru, perbaikan bug, peningkatan kinerja, peningkatan dokumentasi, dan cakupan pengujian tambahan dari 57 kontributor.
+Lihat <a href="https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A28.0+sort%3Aupdated-desc+">rangkaian perubahan lengkap</a> untuk detail tambahan, termasuk perbaikan bug.
+Tinjau <a href="https://github.com/apache/druid/issues/15326#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes">catatan peningkatan</a> dan <a href="https://github.com/apache/druid/issues/15326#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes">perubahan yang tidak kompatibel</a> sebelum Anda meningkatkan ke Druid 28.0.0.</li>
+</ul>
+<h1>&lt;a name=&quot;28.0.0-important-changes-and-deprecations&quot; href=&quot;#28.0.0-important-changes-and-deprecations&quot;&gt;#&lt;/a&gt; Fitur penting, perubahan, dan penghentian</h1>
+<p>Di Druid 28.0.0, kami telah melakukan perbaikan substansial pada kueri untuk membuat sistem lebih kompatibel dengan ANSI SQL. Hal ini mencakup perubahan dalam penanganan nilai NULL dan boolean serta logika boolean. Pada saat yang sama, perpustakaan Apache Calcite telah ditingkatkan ke versi terbaru. Meskipun kami telah mendokumentasikan perubahan perilaku kueri yang diketahui, harap baca bagian [catatan pemutakhiran](#catatan pemutakhiran) dengan cermat. Uji aplikasi Anda sebelum diluncurkan ke skenario produksi yang luas sambil memantau status kueri dengan cermat.</p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility&quot;&gt;#&lt;/a&gt; Kompatibilitas SQL</h2>
+<p>Druid terus membuat eksekusi kueri SQL lebih konsisten dengan perilaku SQL standar. Namun, ada tanda fitur yang tersedia untuk memulihkan perilaku lama jika diperlukan.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot;&gt;#&lt;/a&gt; Logika tiga nilai</h3>
+<p>Filter asli Druid sekarang mengamati SQL <a href="https://en.wikipedia.org/wiki/Three-valued_logic#SQL">logika tiga nilai</a> (<code>true</code>, <code>false</code>, atau <code>unknown</code>) dan bukan logika dua keadaan klasik Druid secara default, ketika pengaturan default berikut berlaku:</p>
+<ul>
+<li><code>druid.generic.useThreeValueLogicForNativeFilters = true</code></li>
+<li><code>druid.expressions.useStrictBooleans = true</code></li>
+<li><code>druid.generic.useDefaultValueForNull = false</code>
+<a href="https://github.com/apache/druid/pull/15058">#15058</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot;&gt;#&lt;/a&gt; Boolean yang ketat</h3>
+<p><code>druid.expressions.useStrictBooleans</code> sekarang diaktifkan secara default.
+Druid sekarang menangani boolean secara ketat menggunakan <code>1</code> (benar) atau <code>0</code> (salah).
+Sebelumnya, benar dan salah masing-masing dapat direpresentasikan sebagai <code>true</code> dan <code>false</code> serta <code>1</code> dan <code>0</code>.
+Selain itu, Druid kini mengembalikan nilai null untuk perbandingan Boolean seperti <code>True &amp;&amp; NULL</code>.
+Jika Anda tidak mengonfigurasi properti ini secara eksplisit di <code>runtime.properties</code>, klaster sekarang menggunakan tipe LONG untuk nilai boolean apa pun yang diserap dan dalam output fungsi boolean untuk transformasi dan operasi waktu kueri.
+Untuk informasi lebih lanjut, lihat <a href="#sql-compatibility-1">Kompatibilitas SQL dalam catatan pemutakhiran</a>.
+<a href="https://github.com/apache/druid/pull/14734">#14734</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot;&gt;#&lt;/a&gt; Penanganan NULL</h3>
+<p><code>druid.generic.useDefaultValueForNull</code> sekarang dinonaktifkan secara default.
+Druid sekarang membedakan antara catatan kosong dan catatan nol.
+Sebelumnya, Druid mungkin memperlakukan catatan kosong sebagai kosong atau nol.
+Untuk informasi lebih lanjut, lihat <a href="#sql-compatibility-1">Kompatibilitas SQL dalam catatan pemutakhiran</a>.
+<a href="https://github.com/apache/druid/pull/14792">#14792</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot;&gt;#&lt;/a&gt; Peningkatan perencana SQL</h2>
+<p>Druid menggunakan Apache Calcite untuk perencanaan dan optimasi SQL. Dimulai di Druid 28.0.0, versi Calcite telah ditingkatkan dari 1.21 menjadi 1.35. Peningkatan ini membawa banyak perbaikan bug dalam perencanaan SQL dari Calcite.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot;&gt;#&lt;/a&gt; Parameter dinamis</h3>
+<p>Sebagai bagian dari peningkatan Kalsit, perilaku inferensi tipe untuk parameter dinamis telah berubah. Untuk menghindari masalah gangguan tipe apa pun, secara eksplisit <code>CAST</code> semua parameter dinamis sebagai tipe data tertentu dalam kueri SQL. Misalnya, gunakan:</p>
+<pre><code class="language-sql">SELECT (1 * CAST (? as DOUBLE))/2 as tmp
+</code></pre>
+<p>Jangan gunakan:</p>
+<pre><code class="language-sql">SELECT (1 * ?)/2 as tmp
+</code></pre>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot;&gt;#&lt;/a&gt; Kueri asinkron dan kueri dari penyimpanan dalam</h2>
+<p><a href="https://druid.apache.org/docs/latest/querying/query-deep-storage/">Kueri dari penyimpanan dalam</a> bukan lagi fitur eksperimental. Saat Anda melakukan kueri dari penyimpanan dalam, lebih banyak data tersedia untuk kueri tanpa harus menskalakan layanan Historis Anda untuk mengakomodasi lebih banyak data. Untuk memanfaatkan penghematan ruang kueri dari penawaran penyimpanan dalam, konfigurasikan aturan pemuatan Anda untuk mengeluarkan data dari layanan Historis Anda.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot;&gt;#&lt;/a&gt; Dukungan untuk berbagai format hasil</h3>
+<p>Kueri dari penyimpanan dalam kini mendukung berbagai format hasil.
+Sebelumnya, titik akhir <code>/druid/v2/sql/statements/</code> hanya mendukung hasil dalam format <code>object</code>. Sekarang, hasilnya dapat ditulis dalam format apa pun yang ditentukan dalam parameter <code>resultFormat</code>.
+Untuk informasi selengkapnya tentang parameter hasil yang didukung oleh Druid SQL API, lihat <a href="https://druid.apache.org/docs/latest/api-reference/sql-api#responses">Respons</a>.
+<a href="https://github.com/apache/druid/pull/14571">#14571</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot;&gt;#&lt;/a&gt; Memperluas akses untuk kueri dari penyimpanan dalam</h3>
+<p>Pengguna dengan izin <code>STATE</code> dapat berinteraksi dengan status API untuk kueri dari penyimpanan dalam. Sebelumnya, hanya pengguna yang mengirimkan kueri yang dapat menggunakan API tersebut. Hal ini memungkinkan konsol web untuk memantau status kueri yang berjalan. Pengguna dengan izin <code>STATE</code> dapat mengakses hasil kueri.
+<a href="https://github.com/apache/druid/pull/14944">#14944</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot;&gt;#&lt;/a&gt; Kueri MSQ untuk tugas waktu nyata</h2>
+<p>Mesin tugas MSQ sekarang dapat menyertakan segmen waktu nyata dalam hasil kueri. Untuk melakukannya, gunakan parameter konteks <code>includeSegmentSource</code> dan atur ke <code>REALTIME</code>.
+<a href="https://github.com/apache/druid/pull/15024">#15024</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot;&gt;#&lt;/a&gt; Dukungan MSQ untuk kueri UNION ALL</h2>
+<p>Anda sekarang dapat menggunakan mesin tugas MSQ untuk menjalankan kueri UNION ALL dengan <code>UnionDataSource</code>.
+<a href="https://github.com/apache/druid/pull/14981">#14981</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Menyerap beberapa topik Kafka ke satu sumber data</h2>
+<p>Anda kini dapat menyerap data streaming dari beberapa topik Kafka ke sumber data menggunakan satu supervisor.
+Anda mengonfigurasi topik untuk spesifikasi supervisor menggunakan pola regex sebagai nilai untuk <code>topicPattern</code> di konfigurasi IO. Jika Anda menambahkan topik baru ke Kafka yang cocok dengan regex, Druid secara otomatis mulai menyerap topik baru tersebut.
+Jika Anda mengaktifkan penyerapan multi-topik untuk sumber data, penurunan versi akan menyebabkan Supervisor gagal.
+Untuk informasi selengkapnya, lihat <a href="#stop-supervisor-that-ingest-from-multiple-kafka-topics-before-downgrade">Hentikan supervisor yang menyerap beberapa topik Kafka sebelum melakukan downgrade</a>.
+<a href="https://github.com/apache/druid/pull/14424">#14424</a>
+<a href="https://github.com/apache/druid/pull/14865">#14865</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot;&gt;#&lt;/a&gt; SQL UNNEST dan penyerapan menjadi rata</h2>
+<p>Fungsi UNNEST tidak lagi bersifat eksperimental.
+Druid sekarang mendukung UNNEST dalam penyerapan batch berbasis SQL dan kueri dari penyimpanan dalam, sehingga Anda dapat meratakan array dengan mudah. Untuk informasi lebih lanjut, lihat <a href="https://druid.apache.org/docs/latest/querying/sql/#unnest">UNNEST</a> dan <a href="https://druid.apache.org/docs/latest/tutorials/tutorial-unnest-arrays/">Array paling tidak bersarang dalam kolom</a>.
+Anda tidak perlu lagi menyertakan parameter konteks <code>enableUnnest: true</code> untuk menggunakan UNNEST.
+<a href="https://github.com/apache/druid/pull/14886">#14886</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot;&gt;#&lt;/a&gt; Sintaks yang direkomendasikan untuk SQL UNNEST</h3>
+<p>Sintaks yang direkomendasikan untuk SQL UNNEST telah berubah. Kami merekomendasikan penggunaan CROSS JOIN daripada koma untuk sebagian besar kueri guna mencegah masalah yang lebih diutamakan. Misalnya, gunakan:</p>
+<pre><code class="language-sql">SELECT column_alias_name1 FROM datasource CROSS JOIN UNNEST(source_expression1) AS table_alias_name1(column_alias_name1) CROSS JOIN UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<p>Jangan gunakan:</p>
+<pre><code class="language-sql">SELECT column_alias_name FROM datasource, UNNEST(source_expression1) AS table_alias_name1(column_alias_name1), UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot;&gt;#&lt;/a&gt; Fungsi jendela (eksperimental)</h2>
+<p>Anda dapat menggunakan <a href="https://druid.apache.org/docs/latest/querying/sql-window-functions">fungsi jendela</a> di Apache Druid untuk menghasilkan nilai berdasarkan hubungan satu baris dalam jendela baris ke baris lain dalam jendela yang sama. Jendela adalah sekelompok baris terkait dalam kumpulan hasil. Misalnya baris dengan nilai yang sama untuk dimensi tertentu.
+Aktifkan fungsi jendela dalam kueri Anda dengan parameter konteks <code>enableWindowing: true</code>.
+<a href="https://github.com/apache/druid/pull/15184">#15184</a></p>
+<h2>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Penambahan dan penggantian secara bersamaan (eksperimental)</h2>
+<p>Druid 28.0.0 menambahkan dukungan eksperimental untuk penambahan dan penggantian secara bersamaan.
+Fitur ini memungkinkan Anda mengganti data yang ada dengan aman dalam interval sumber data saat data baru ditambahkan ke interval tersebut. Salah satu penerapan paling umum dari hal ini adalah menambahkan data baru ke suatu interval saat pemadatan interval tersebut sedang berlangsung.
+Untuk informasi selengkapnya, lihat <a href="https://druid.apache.org/docs/latest/data-management/automatic-compaction#concurrent-append-and-replace">Tambahkan dan ganti secara bersamaan</a>.
+Penguncian segmen tidak akan digunakan lagi dan dihapus demi penambahan dan penggantian secara bersamaan yang desainnya jauh lebih sederhana. Dengan penambahan dan penggantian secara bersamaan, Druid tidak mengunci pekerjaan pemadatan karena penyerapan aktif secara real-time.</p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot;&gt;#&lt;/a&gt; Kunci tugas untuk menambahkan dan mengganti kumpulan pekerjaan konsumsi</h3>
+<p>Pekerjaan penambahan penyerapan batch kini dapat berbagi kunci. Hal ini memungkinkan Anda menjalankan beberapa pekerjaan penyerapan batch penambahan pada waktu internal yang sama. Pekerjaan penggantian penyerapan batch masih memerlukan kunci eksklusif. Ini berarti Anda dapat menjalankan beberapa pekerjaan penambahan penyerapan batch dan satu pekerjaan penggantian penyerapan batch untuk interval tertentu.
+<a href="https://github.com/apache/druid/pull/14407">#14407</a></p>
+<h3>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot;&gt;#&lt;/a&gt; Penyerapan streaming dengan penggantian serentak</h3>
+<p>Pembacaan pekerjaan streaming dari Kafka dan Kinesis dengan kunci <code>APPEND</code> kini dapat diserap secara bersamaan dengan pemadatan yang dijalankan dengan kunci <code>REPLACE</code>. Perincian segmen tugas streaming harus sama atau lebih baik daripada tugas penggantian serentak.
+<a href="https://github.com/apache/druid/pull/15039">#15039</a></p>
+<h1>&lt;a name=&quot;28.0.0-functional-area-and-related-changes&quot; href=&quot;#28.0.0-functional-area-and-related-changes&quot;&gt;#&lt;/a&gt; Area fungsional dan perubahan terkait</h1>
+<p>Bagian ini berisi detail release note yang dipisahkan berdasarkan area.</p>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; Konsol web</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot;&gt;#&lt;/a&gt; Menambahkan dukungan UI untuk parameter konteks kueri pemuatan segmen</h3>
+<p>Konsol web mendukung parameter konteks kueri <code>waitUntilSegmentsLoad</code>.
+&lt;img width=&quot;1505&quot; alt=&quot;UI untuk parameter konteks waitUntilSegmentsLoad&quot; src=&quot;https://github.com/apache/druid/assets/30999375/43fb8bb7-651b-4bfb-aac8-3f4e6388fc86&quot;&gt;
+<a href="https://github.com/apache/druid/pull/15110">#15110</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot;&gt;#&lt;/a&gt; Menambahkan tombol penambahan dan penggantian secara bersamaan</h3>
+<p>Konsol web menyertakan tombol penambahan dan penggantian secara bersamaan.
+Tangkapan layar berikut menunjukkan tombol penambahan dan penggantian secara bersamaan di wizard penyerapan batch klasik:
+&lt;img width=&quot;1504&quot; alt=&quot;Wizard penyerapan batch klasik&quot; src=&quot;https://github.com/apache/druid/assets/30999375/c07de29b-37fc-4673-925c-7b4904a42885&quot;&gt;
+Tangkapan layar berikut menunjukkan tombol penambahan dan penggantian secara bersamaan di UI konfigurasi pemadatan:
+&lt;img width=&quot;1504&quot; alt=&quot;UI konfigurasi pemadatan&quot; src=&quot;https://github.com/apache/druid/assets/30999375/8d0da143-ce11-42b5-bdbf-2d46816d623b&quot;&gt;
+<a href="https://github.com/apache/druid/pull/15114">#15114</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Menambahkan dukungan UI untuk menyerap beberapa topik Kafka ke satu sumber data</h3>
+<p>Konsol web mendukung penyerapan data streaming dari beberapa topik Kafka ke sumber data menggunakan satu supervisor.
+&lt;img width=&quot;307&quot; alt=&quot;UI untuk penyerapan multi-topik Kafka&quot; src=&quot;https://github.com/apache/druid/assets/30999375/26f40b39-942c-46ab-b5b7-6f58b439439a&quot;&gt;
+<a href="https://github.com/apache/druid/pull/14833">#14833</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; Peningkatan konsol web lainnya</h3>
+<ul>
+<li>Anda sekarang dapat menyalin hasil kueri dari konsol web langsung ke clipboard <a href="https://github.com/apache/druid/pull/14889">#14889</a></li>
+<li>Konsol web sekarang menampilkan dialog eksekusi untuk tugas <code>query_controller</code> di tampilan tugas, bukan dialog detail tugas mentah yang umum. Anda masih dapat mengakses rincian tugas mentah dari menu elipsis (...) <a href="https://github.com/apache/druid/pull/14930">#14930)</a></li>
+<li>Anda sekarang dapat memilih rentang horizontal di bagan waktu konsol web untuk mengubah klausa WHERE saat ini <a href="https://github.com/apache/druid/pull/14929">#14929</a></li>
+<li>Anda kini dapat menyetel parameter kueri dinamis di konsol web <a href="https://github.com/apache/druid/pull/14921">#14921</a></li>
+<li>Anda sekarang dapat mengedit konfigurasi dinamis Koordinator di konsol web <a href="https://github.com/apache/druid/pull/14791">#14791</a></li>
+<li>Anda kini dapat mempercantik kueri SQL dan menggunakan flatten dengan format masukan Kafka <a href="https://github.com/apache/druid/pull/14906">#14906</a></li>
+<li>Peringatan sekarang muncul ketika sampel CSV atau TSV berisi baris baru yang tidak diterima Druid <a href="https://github.com/apache/druid/pull/14783">#14783</a></li>
+<li>Anda sekarang dapat memilih format saat mengunduh data <a href="https://github.com/apache/druid/pull/14794">#14794</a></li>
+<li>Meningkatkan kejelasan aturan default klaster dalam dialog retensi <a href="https://github.com/apache/druid/pull/14793">#14793</a></li>
+<li>Konsol web sekarang mendeteksi kueri sebaris dalam teks kueri dan memungkinkan Anda menjalankannya satu per satu <a href="https://github.com/apache/druid/pull/14801">#14810</a></li>
+<li>Anda kini dapat menyetel ulang offset partisi tertentu untuk supervisor <a href="https://github.com/apache/druid/pull/14863">#14863</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion&quot;&gt;#&lt;/a&gt; Penyerapan</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-json-and-auto-column-indexer&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-json-and-auto-column-indexer&quot;&gt;#&lt;/a&gt; JSON dan pengindeks kolom otomatis</h3>
+<p>Tipe kolom <code>json</code> kini setara dengan menggunakan <code>auto</code> dalam spesifikasi dimensi penyerapan batch berbasis JSON. Tingkatkan spesifikasi penyerapan Anda ke <code>json</code> untuk memanfaatkan fitur dan fungsionalitas <code>auto</code>, termasuk yang berikut:</p>
+<ul>
+<li>Ketik spesialisasi termasuk kolom yang diketik ARRAY</li>
+<li>Dukungan yang lebih baik untuk array string, long, dan double yang bersarang</li>
+<li>Pemanfaatan indeks yang lebih cerdas
+Kolom tipe <code>json</code> yang dibuat dengan Druid 28.0.0 tidak kompatibel dengan versi Druid yang lebih lama dari 26.0.0.
+Jika Anda meningkatkan dari salah satu versi ini, Anda dapat terus menulis kolom bertumpuk dalam format yang kompatibel (versi 4).
+Untuk informasi selengkapnya, lihat [Format kolom bersarang di catatan peningkatan](#format kolom bersarang).
+<a href="https://github.com/apache/druid/pull/14955">#14955</a>
+<a href="https://github.com/apache/druid/pull/14456">#14456</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-ingestion-status&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-ingestion-status&quot;&gt;#&lt;/a&gt; Status penyerapan</h3>
+<p>Laporan penyerapan kini menyertakan objek <code>segmentLoadStatus</code> yang memberikan informasi terkait penyerapan, seperti durasi dan total segmen.
+<a href="https://github.com/apache/druid/pull/14322">#14322</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion&quot;&gt;#&lt;/a&gt; Penyerapan berbasis SQL</h3>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-ability-to-ingest-array-types&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-ability-to-ingest-array-types&quot;&gt;#&lt;/a&gt; Kemampuan untuk menyerap tipe ARRAY</h4>
+<p>Penyerapan berbasis SQL sekarang mendukung penyimpanan nilai yang diketik ARRAY di <a href="https://druid.apache.org/docs/latest/querying/arrays">kolom yang diketik ARRAY</a> serta penyimpanan VARCHAR dan array yang diketik numerik.
+Sebelumnya, mesin tugas MSQ menyimpan nilai yang diketik ARRAY sebagai <a href="https://druid.apache.org/docs/latest/querying/multi-value-dimensions">dimensi multinilai</a> dan bukan kolom yang diketik ARRAY.
+Mesin tugas MSQ sekarang menyertakan parameter konteks kueri <code>arrayIngestMode</code>, yang mengontrol caranya
+Tipe <code>ARRAY</code> disimpan di segmen Druid.
+Atur parameter konteks kueri <code>arrayIngestMode</code> ke <code>array</code> untuk menyerap tipe ARRAY.
+Di Druid 28.0.0, mode default untuk <code>arrayIngestMode</code> adalah <code>mvd</code> untuk kompatibilitas mundur, yang hanya mendukung array bertipe VARCHAR dan menyimpannya sebagai dimensi multi-nilai. Default ini dapat berubah pada rilis mendatang.
+Untuk informasi tentang cara bermigrasi ke perilaku baru, lihat [Opsi penyerapan untuk kolom yang diketik ARRAY di catatan peningkatan](#opsi-penyerapan-untuk-kolom yang diketik-array).
+Untuk informasi tentang menyisipkan, memfilter, dan mengelompokkan perilaku kolom yang diketik <code>ARRAY</code>, lihat <a href="https://druid.apache.org/docs/latest/querying/arrays">Kolom array</a>.
+<a href="https://github.com/apache/druid/pull/15093">#15093</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-numeric-array-type-support&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-numeric-array-type-support&quot;&gt;#&lt;/a&gt; Dukungan tipe array numerik</h4>
+<p>Bingkai berbasis baris dan, lebih jauh lagi, mesin tugas MSQ sekarang mendukung tipe array numerik. Ini berarti bahwa semua kueri yang menggunakan atau menghasilkan array berfungsi dengan mesin tugas MSQ. Array numerik juga dapat diserap menggunakan penyerapan berbasis SQL dengan MSQ. Misalnya, kueri seperti <code>SELECT [1, 2]</code> sekarang valid karena menggunakan array numerik dan bukannya gagal dengan pengecualian tipe kolom yang tidak didukung.
+<a href="https://github.com/apache/druid/pull/14900">#14900</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-azure-blob-storage-support&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-azure-blob-storage-support&quot;&gt;#&lt;/a&gt; Dukungan Azure Blob Storage</h4>
+<p>Menambahkan dukungan untuk Penyimpanan Blob Microsoft Azure.
+Anda kini dapat menggunakan toleransi kesalahan dan penyimpanan yang tahan lama dengan Microsoft Azure Blob Storage.
+Untuk informasi lebih lanjut, lihat <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference#durable-storage">Penyimpanan tahan lama</a>.
+<a href="https://github.com/apache/druid/pull/14660">#14660</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-other-sql-based-ingestion-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-sql-based-ingestion-other-sql-based-ingestion-improvements&quot;&gt;#&lt;/a&gt; Peningkatan penyerapan berbasis SQL lainnya</h4>
+<ul>
+<li>Menambahkan parameter konteks <code>rowsPerPage</code> baru untuk mesin tugas MSQ.
+Gunakan <code>rowsPerPage</code> untuk membatasi jumlah baris per halaman. Untuk informasi lebih lanjut mengenai parameter konteks untuk mesin tugas MSQ, lihat <a href="https://druid.apache.org/docs/latest/multi-stage-query/reference#context-parameters">Parameter konteks</a> <a href="https://github.com/apache/druid/pull/14994">#14994</a></li>
+<li>Druid sekarang mengabaikan <code>ServiceClosedException</code> di <code>postCounters</code> saat pengontrol sedang offline <a href="https://github.com/apache/druid/pull/14707">#14707</a></li>
+<li>Peningkatan pesan kesalahan terkait dengan kata kunci OVERWRITE <a href="https://github.com/apache/druid/pull/14870">#14870</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion&quot;&gt;#&lt;/a&gt; Penyerapan streaming</h3>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-ability-to-reset-offsets-for-a-supervisor&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-ability-to-reset-offsets-for-a-supervisor&quot;&gt;#&lt;/a&gt; Kemampuan menyetel ulang offset untuk supervisor</h4>
+<p>Menambahkan titik akhir API baru <code>/druid/indexer/v1/supervisor/:supervisorId/resetOffsets</code> untuk mengatur ulang offset partisi tertentu untuk supervisor tanpa mengatur ulang seluruh rangkaian.
+Titik akhir ini hanya menghapus offset yang ditentukan di Kafka atau nomor urut di Kinesis, sehingga mendorong supervisor untuk melanjutkan pembacaan data.
+<a href="https://github.com/apache/druid/pull/14772">#14772</a></p>
+<h4>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-other-streaming-ingestion-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-ingestion-streaming-ingestion-other-streaming-ingestion-improvements&quot;&gt;#&lt;/a&gt; Peningkatan penyerapan streaming lainnya</h4>
+<ul>
+<li>Menambahkan <code>PropertyNamingStrategies</code> dari Jackson untuk memperbaiki penyerapan Hadoop dan membuatnya kompatibel dengan Jackson yang lebih baru <a href="https://github.com/apache/druid/pull/14671">#14671</a></li>
+<li>Menambahkan nama pod ke objek <code>TaskLocation</code> untuk penjadwalan tugas Kubernetes untuk mempermudah proses debug <a href="https://github.com/apache/druid/pull/14758">#14758</a></li>
+<li>Menambahkan kait siklus hidup ke <code>KubernetesTaskRunner</code> <a href="https://github.com/apache/druid/pull/14790">#14790</a></li>
+<li>Menambahkan metode baru untuk <code>SqlStatementResource</code> dan <code>SqlTaskResource</code> untuk menyetel atribut permintaan <a href="https://github.com/apache/druid/pull/14878">#14878</a></li>
+<li>Menambahkan faktor pengambilan sampel untuk <code>DeterminePartitionsJob</code> <a href="https://github.com/apache/druid/pull/13840">#13840</a></li>
+<li>Menambahkan <code>usedClusterCapacity</code> ke respons <code>GET</code> <code>/totalWorkerCapacity</code>. Gunakan API ini untuk mendapatkan total kapasitas penyerapan pada tuan <a href="https://github.com/apache/druid/pull/14888">#14888</a></li>
+<li>Peningkatan kinerja pelari tugas Kubernetes <a href="https://github.com/apache/druid/pull/14649">#14649</a></li>
+<li>Peningkatan penanganan nama sumber data yang panjang. Sebelumnya, pelari tugas Kubernetes akan memunculkan kesalahan jika nama sumber data terlalu panjang <a href="https://github.com/apache/druid/pull/14620">#14620</a></li>
+<li>Memperbaiki pesan kesalahan batas waktu penyelesaian penyerapan streaming <a href="https://github.com/apache/druid/pull/14636">#14636</a></li>
+<li>Druid sekarang mencoba lagi mengambil log tugas S3 pada kesalahan S3 sementara <a href="https://github.com/apache/druid/pull/14714">#14714</a></li>
+<li>Druid sekarang melaporkan metrik <code>task/pending/time</code> untuk penyerapan berbasis Kubernetes <a href="https://github.com/apache/druid/pull/14698">#14698</a></li>
+<li>Druid sekarang melaporkan metrik <code>k8s/peon/startup/time</code> untuk penyerapan berbasis Kubernetes <a href="https://github.com/apache/druid/pull/14771">#14771</a></li>
+<li><code>handoffConditionTimeout</code> sekarang defaultnya adalah 15 menit—perubahan default tidak akan memengaruhi supervisor yang ada <a href="https://github.com/apache/druid/pull/14539">#14539</a></li>
+<li>Memperbaiki NPE dengan penguraian pos pemeriksaan untuk penyerapan streaming <a href="https://github.com/apache/druid/pull/14353">#14353</a></li>
+<li>Memperbaiki masalah pada array penulisan penyerapan Hadoop sebagai <code>objects.toString</code> sebagai hasil dari ekspresi transformasi <a href="https://github.com/apache/druid/pull/15127">#15127</a></li>
+<li><code>PodTemplateTaskAdapter</code> sekarang memperhitungkan tugas-tugas yang dapat dikueri <a href="https://github.com/apache/druid/pull/14789">#14789</a></li>
+<li>Supervisor bergulir sekarang memulai ulang di <code>taskDuration</code> <a href="https://github.com/apache/druid/pull/14396">#14396</a></li>
+<li>Permintaan S3 <code>deleteObjects</code> kini dicoba ulang jika keadaan kegagalan mengizinkan percobaan ulang <a href="https://github.com/apache/druid/pull/14776">#14776</a></li>
+<li>Anda kini dapat memasukkan nama topik Kafka ke sumber data <a href="https://github.com/apache/druid/pull/14857">#14857</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying&quot;&gt;#&lt;/a&gt; Membuat Kueri</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-improved-lookup-function&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-improved-lookup-function&quot;&gt;#&lt;/a&gt; Peningkatan fungsi PENCARIAN</h3>
+<p>Fungsi LOOKUP sekarang menerima string konstan opsional sebagai argumen ketiga. String ini digunakan untuk menggantikan nilai yang hilang dalam hasil. Misalnya, kueri <code>LOOKUP(store, 'store_to_country', 'NA')</code>, mengembalikan <code>NA</code> jika nilai <code>store_to_country</code> hilang untuk <code>store</code> tertentu.
+<a href="https://github.com/apache/druid/pull/14956">#14956</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-avg-function&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-avg-function&quot;&gt;#&lt;/a&gt; Fungsi AVG</h3>
+<p>Fungsi agregasi AVG kini mengembalikan <code>double</code>, bukan <code>long</code>.
+<a href="https://github.com/apache/druid/pull/15089">#15089</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-improvements-to-earliest-and-latest-operators&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-improvements-to-earliest-and-latest-operators&quot;&gt;#&lt;/a&gt; Peningkatan pada operator AWAL dan TERBARU</h3>
+<p>Peningkatan operator AWAL dan TERBARU sebagai berikut:</p>
+<ul>
+<li>Operator EARLIEST dan LATEST sekarang menulis ulang menjadi EARLIEST_BY dan LATEST_BY selama pemrosesan kueri untuk membuat referensi kolom <code>__time</code> eksplisit ke Kalsit. <a href="https://github.com/apache/druid/pull/15095">#15095</a></li>
+<li>Anda sekarang dapat menggunakan EARLIEST/EARLIEST_BY dan LATEST/LATEST_BY untuk kolom STRING tanpa menentukan parameter <code>maxBytesPerValue</code>.
+Jika Anda menghilangkan parameter <code>maxBytesPerValue</code>, agregasi defaultnya adalah 1024 byte untuk buffer. <a href="https://github.com/apache/druid/pull/14848">#14848</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-distinctness&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-distinctness&quot;&gt;#&lt;/a&gt; Fungsi untuk mengevaluasi perbedaan</h3>
+<p>Fungsi SQL dan kueri asli yang baru memungkinkan Anda mengevaluasi apakah dua ekspresi berbeda atau tidak.
+Ekspresi dikatakan berbeda jika mempunyai nilai yang berbeda atau jika salah satunya adalah NULL.
+Ekspresi tidak berbeda jika nilainya sama atau keduanya NULL.
+Karena fungsi memperlakukan NULL sebagai nilai yang diketahui ketika digunakan sebagai operator perbandingan, fungsi tersebut selalu mengembalikan nilai benar atau salah meskipun salah satu atau kedua ekspresi adalah NULL.
+Tabel berikut menunjukkan perbedaan perilaku antara tanda sama dengan (=) dan [TIDAK] BERBEDA DARI:
+| SEBUAH | B | SEBUAH=B | A TIDAK BERBEDA DARI B|
+|---|---|-----|-------------------------|
+| 0 | 0 | benar | benar |
+| 0 | 1 | salah | salah |
+| 0 | batal | tidak diketahui | salah |
+| batal | batal | tidak diketahui | benar |
+<a href="https://github.com/apache/druid/pull/14976">#14976</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-equalities&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-functions-for-evaluating-equalities&quot;&gt;#&lt;/a&gt; Fungsi untuk mengevaluasi kesetaraan</h3>
+<p>Fungsi SQL dan kueri asli yang baru memungkinkan Anda mengevaluasi apakah suatu kondisi benar atau salah. Fungsi-fungsi ini berbeda dari <code>x == true</code> dan <code>x != true</code> karena fungsi-fungsi ini tidak pernah mengembalikan null meskipun variabelnya null.
+| Fungsi SQL | Fungsi asli |
+|--------------|-----------------|
+| <code>IS_TRUE</code> | <code>istrue()</code>|
+| <code>IS_FALSE</code> | <code>isfalse()</code>|
+| <code>IS_NOT_TRUE</code>| <code>nottrue()</code>|
+| <code>IS_NOT_FALSE</code>|<code>notfalse()</code>|
+<a href="https://github.com/apache/druid/pull/14977">#14977</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-function-to-decode-base64-encoded-strings&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-function-to-decode-base64-encoded-strings&quot;&gt;#&lt;/a&gt; Berfungsi untuk mendekode string yang dikodekan Base64</h3>
+<p>Fungsi SQL dan kueri asli yang baru, <code>decode_base64_utf8</code> mendekode string berkode Base64 dan mengembalikan string berkode UTF-8. Misalnya, <code>decode_base64_utf8('aGVsbG8=')</code>.
+<a href="https://github.com/apache/druid/pull/14943">#14943</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-improved-subquery-guardrail&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-improved-subquery-guardrail&quot;&gt;#&lt;/a&gt; Pagar pembatas subkueri yang ditingkatkan</h3>
+<p>Anda sekarang dapat mengatur pagar pembatas <code>maxSubqueryBytes</code> ke salah satu dari berikut ini:</p>
+<ul>
+<li><code>disabled</code>: Pengaturan bawaan. Druid tidak menerapkan pagar pembatas di sekitar jumlah byte yang dapat dihasilkan oleh subquery.</li>
+<li><code>auto</code>: Druid menghitung jumlah memori yang digunakan untuk perwujudan hasil sebagai bagian dari memori tetap heap.<br />
+Dalam konteks kueri, Druid menggunakan rumus berikut untuk menentukan batas atas jumlah byte yang dapat dihasilkan subkueri:
+<pre><code class="language-text">((total JVM space - memory occupied by lookups) * 0.5) / maximum queries that the system can handle concurrently
+</code></pre></li>
+<li>INTEGER: Jumlah byte yang digunakan untuk mewujudkan hasil subquery. Tetapkan nilai tertentu jika Anda memahami pola kueri dan ingin mengoptimalkan penggunaan memori.<br />
+Misalnya, atur parameter <code>maxSubqueryBytes</code> ke 300000000 (<code>300 * 1000 * 1000</code>) untuk batas 300 MB.
+Atur parameter <code>maxSubqueryBytes</code> ke 314572800 (<code>300 * 1024 * 1024</code>) untuk batas 300 MiB.
+<a href="https://github.com/apache/druid/pull/14808">#14808</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-querying-other-query-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-querying-other-query-improvements&quot;&gt;#&lt;/a&gt; Peningkatan kueri lainnya</h3>
+<ul>
+<li>Menambahkan filter ke kumpulan filter yang berfungsi dengan penulisan ulang dan pushdown filter UNNEST <a href="https://github.com/apache/druid/pull/14777">#14777</a></li>
+<li>Mengaktifkan <a href="https://druid.apache.org/docs/latest/querying/caching#whole-query-caching">caching seluruh kueri</a> pada Broker untuk kueri <a href="https://druid.apache.org/docs/latest/querying/groupbyquery.html">groupBy v2</a> <a href="https://github.com/apache/druid/pull/11595">#11595</a></li>
+<li>Peningkatan kinerja agregator AWAL dengan vektorisasi <a href="https://github.com/apache/druid/pull/14408">#14408</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management&quot;&gt;#&lt;/a&gt; Pengelolaan klaster</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-stability-unused-segments&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-stability-unused-segments&quot;&gt;#&lt;/a&gt; Segmen yang tidak digunakan</h3>
+<p>Druid sekarang berhenti memuat dan memindahkan segmen segera setelah segmen tersebut ditandai sebagai tidak digunakan. Hal ini mencegah proses Historis menghabiskan waktu pada banyak segmen yang berlebihan yang akan dibongkar nanti. Anda dapat menandai segmen sebagai tidak digunakan dengan aturan pelepasan, bayangan, atau dengan memanggil <a href="https://druid.apache.org/docs/latest/api-reference/data-management-api">Manajemen Data API</a>.
+<a href="https://github.com/apache/druid/pull/14644">#14644</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management-encrypt-data-in-transit&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management-encrypt-data-in-transit&quot;&gt;#&lt;/a&gt; Enkripsi data saat transit</h3>
+<p><code>net.spy.memcached</code> client telah diganti dengan AWS ElastiCache client. Perubahan ini memungkinkan Druid mengenkripsi data saat transit menggunakan TLS.
+Konfigurasikan dengan properti berikut:
+|Properti|Deskripsi|Default|
+|--------|-----------|-------|
+| <code>druid.cache.enableTls</code> | Aktifkan koneksi berbasis TLS untuk Memcached client. Boolean | salah |
+| <code>druid.cache.clientMode</code> | Mode Client. Mode statis mengharuskan pengguna untuk menentukan node cluster individual. Mode dinamis menggunakan fitur <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.HowAutoDiscoveryWorks.html">AutoDiscovery</a> dari AWS Memcached. Rangkaian. <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.Manual.html">&quot;statis&quot;</a> atau <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/mem-ug/AutoDiscovery.Using.ModifyApp.Java.html">&quot;dinamis&quot;</a> | statis |
+| <code>druid.cache.skipTlsHostnameVerification</code> | Lewati Verifikasi Nama Host TLS. Boolean. | benar |
+<a href="https://github.com/apache/druid/pull/14827/">#14827</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management-new-metadata-in-the-druid-segments-table&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management-new-metadata-in-the-druid-segments-table&quot;&gt;#&lt;/a&gt; Metadata baru di tabel segmen Druid</h3>
+<p>Tabel segmen Druid sekarang memiliki kolom bernama <code>used_status_last_updated</code> (VARCHAR (255)). Kolom ini adalah string tanggal UTC yang sesuai dengan terakhir kali kolom yang digunakan diubah.
+Perhatikan bahwa ini adalah perubahan yang tidak kompatibel pada tabel. Untuk informasi pemutakhiran, lihat <a href="#upgrade-druid-segments-table">Tabel pemutakhiran segmen Druid</a>.
+<a href="https://github.com/apache/druid/pull/12599">#12599</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-cluster-management-other-cluster-management-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-cluster-management-other-cluster-management-improvements&quot;&gt;#&lt;/a&gt; Peningkatan pengelolaan cluster lainnya</h3>
+<ul>
+<li>Anda sekarang dapat menggunakan beberapa penambahan konsol dalam pencatatan Peon <a href="https://github.com/apache/druid/pull/14521">#14521</a></li>
+<li>Nama rangkaian pemrosesan untuk proses Pengindeks, Peon, dan Historis kini menyertakan ID kueri <a href="https://github.com/apache/druid/pull/15059">#15059</a></li>
+<li>Nilai <code>replicationThrottleLimit</code> yang digunakan untuk pemuatan segmen cerdas telah ditingkatkan dari 2% menjadi 5% dari total jumlah segmen yang digunakan. Jumlah total replika dalam antrean pemuatan pada awal pengoperasian ditambah replika yang ditetapkan dalam pengoperasian dijaga kurang dari atau sama dengan batas throttle <a href="https://github.com/apache/druid/pull/14913">#14913</a></li>
+<li>Nilai default <code>balancerComputeThreads</code> kini dihitung berdasarkan jumlah CPU dibagi 2. Sebelumnya nilainya adalah <code>1</code>. Pemuatan segmen pintar menggunakan nilai terhitung ini <a href="https://github.com/apache/druid/pull/14902">#14902</a></li>
+<li>Peningkatan kesalahan <code>InvalidNullByteFault</code>. Mereka sekarang menyertakan nama kolom keluaran dan bukan nama kolom kueri untuk kemudahan penggunaan <a href="https://github.com/apache/druid/pull/14780">#14780</a></li>
+<li>Memperbaiki pesan pengecualian ketika <code>DruidLeaderClient</code> tidak menemukan simpul pemimpin <a href="https://github.com/apache/druid/pull/14775">#14775</a></li>
+<li>Mengurangi pencatatan log Koordinator dalam operasi normal <a href="https://github.com/apache/druid/pull/14926">#14926</a></li>
+<li>Penggunaan heap kini lebih dapat diprediksi dengan biaya kinerja yang sangat kecil ketika menggunakan nilai bertumpuk <a href="https://github.com/apache/druid/pull/14919">#14919</a></li>
+<li><strong>Penyerapan tanpa Manajer Tengah</strong>:
+<ul>
+<li>Tabel metadata <code>sys.tasks</code> dan konsol web sekarang menampilkan nama pod Kubernetes dan bukan lokasi prajurit infanteri saat menggunakan penyerapan tanpa Manajer Tengah <a href="https://github.com/apache/druid/pull/14959">#14959</a></li>
+<li>Menambahkan dukungan untuk penyerapan tanpa Manajer Menengah untuk bermigrasi tanpa waktu henti ke dan dari <code>WorkerTaskRunners</code> yang menggunakan Manajer Menengah <a href="https://github.com/apache/druid/pull/14918">#14918</a></li>
+</ul>
+</li>
+<li>Ekstensi Druid tidak dapat lagi mengikat tugas Koordinator khusus ke kelompok tugas <code>IndexingServiceDuties</code> dan <code>MetadataStoreManagementDuties</code>. Ini dimaksudkan sebagai alur bawaan koordinator inti dan tidak boleh terpengaruh oleh bea masuk. Pengguna masih dapat menentukan <code>CustomCoordinatorDuty</code> dengan grup bea masuk dan periode <a href="https://github.com/apache/druid/pull/14891">#14891</a></li>
+<li>Druid sekarang menyesuaikan <code>balancerComputeThreads</code> dan <code>maxSegmentsToMove</code> secara otomatis berdasarkan kemiringan penggunaan antara proses Historis dalam suatu tingkat <a href="https://github.com/apache/druid/pull/14584">#14584</a></li>
+<li>Menghapus properti yang dapat dikonfigurasi <code>druid.coordinator.compaction.skipLockedIntervals</code> karena seharusnya selalu <code>true</code> <a href="https://github.com/apache/druid/pull/14807">#14807</a></li>
+<li>Memperbarui logika siklus hidup task runner tanpa mm agar lebih cocok dengan logika di runner tugas pekerja HTTP dan ZooKeeper <a href="https://github.com/apache/druid/pull/14895">#14895</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management&quot;&gt;#&lt;/a&gt; Pengelolaan data</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management-alert-message-for-segment-assignments&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management-alert-message-for-segment-assignments&quot;&gt;#&lt;/a&gt; Pesan peringatan untuk penetapan segmen</h3>
+<p>Pesan peringatan yang ditingkatkan untuk penetapan segmen ketika tingkat yang tidak valid ditentukan dalam aturan pemuatan atau ketika tidak ada aturan yang berlaku pada segmen.
+<a href="https://github.com/apache/druid/pull/14696">#14696</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management-coordinator-api-for-unused-segments&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management-coordinator-api-for-unused-segments&quot;&gt;#&lt;/a&gt; Koordinator API untuk segmen yang tidak digunakan</h3>
+<p>Menambahkan <code>includeUnused</code> sebagai parameter opsional ke Koordinator API.
+Anda dapat mengirim permintaan <code>GET</code> ke <code>/druid/coordinator/v1/metadata/datasources/{dataSourceName}/segments/{segmentId}?includeUnused=true</code> untuk mengambil metadata untuk segmen tertentu seperti yang disimpan di penyimpanan metadata.
+API juga mengembalikan segmen yang tidak digunakan jika parameter <code>includeUnused</code> diatur.
+<a href="https://github.com/apache/druid/pull/14846/">#14846</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-data-management-kill-task-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-data-management-kill-task-improvements&quot;&gt;#&lt;/a&gt; Menghentikan peningkatan tugas</h3>
+<ul>
+<li>Menambahkan properti konfigurasi dinamis <code>killTaskSlotRatio</code> dan <code>maxKillTaskSlots</code> untuk memungkinkan kontrol penggunaan sumber daya tugas yang dihasilkan oleh tugas koordinator <code>KillUnusedSegments</code> <a href="https://github.com/apache/druid/pull/14769">#14769</a></li>
+<li>Nilai <code>druid.coordinator.kill.period</code> kini bisa lebih besar atau sama dengan <code>druid.coordinator.period.indexingPeriod</code>. Sebelumnya harus lebih besar dari <code>druid.coordinator.period.indexingPeriod</code>. Selain itu, Koordinator pemimpin kini melacak tugas <code>kill</code> yang terakhir dikirimkan untuk sumber data guna menghindari pengiriman tugas <code>kill</code> duplikat <a href="https://github.com/apache/druid/pull/14831">#14831</a></li>
+<li>Menambahkan konfigurasi baru <code>druid.coordinator.kill.bufferPeriod</code> untuk periode buffer. Konfigurasi ini menentukan jumlah waktu suatu segmen tidak digunakan sebelum <code>KillUnusedSegment</code> dapat mematikannya. Menggunakan <code>PT24H</code> default, jika Anda menandai segmen sebagai tidak terpakai di <code>2022-06-01T00:05:00.000Z</code>, maka segmen tersebut tidak dapat dimatikan hingga pada atau setelah <code>2022-06-02T00:05:00.000Z</code> <a href="https://github.com/apache/druid/pull/12599">#12599</a></li>
+<li>Anda sekarang dapat menentukan parameter berikut untuk tugas <code>kill</code>:
+<ul>
+<li><code>batchSize</code>: Jumlah maksimum segmen yang akan dihapus dalam satu kumpulan <code>kill</code> <a href="https://github.com/apache/druid/pull/14642">#14642</a></li>
+</ul>
+</li>
+<li><code>limit</code>: Jumlah maksimum segmen untuk tugas <code>kill</code> yang akan dihapus <a href="https://github.com/apache/druid/pull/14662">#14662</a></li>
+<li>Anda sekarang dapat mempercepat tugas <code>kill</code> dengan menghapus beberapa segmen yang disimpan di S3 secara batch <a href="https://github.com/apache/druid/pull/14131">#14131</a></li>
+<li>Tugas penghentian yang menghapus segmen yang tidak digunakan kini menerbitkan laporan tugas yang berisi statistik penghentian seperti <code>numSegmentsKilled</code>, <code>numBatchesProcessed</code>, dan <code>numSegmentsMarkedAsUnused</code> <a href="https://github.com/apache/druid/pull/15023">#15023</a></li>
+<li><code>IndexerSQLMetadataStorageCoordinator</code> sekarang menggunakan JDBI <code>PreparedBatch</code> alih-alih mengeluarkan pernyataan pembaruan tunggal di dalam transaksi untuk mengurangi tantangan penskalaan <a href="https://github.com/apache/druid/pull/14639">#14639</a></li>
+</ul>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring&quot;&gt;#&lt;/a&gt; Metrik dan pemantauan</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-ingestion-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-ingestion-metrics&quot;&gt;#&lt;/a&gt; Metrik penyerapan baru</h3>
+<p>|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>ingest/input/bytes</code>|Jumlah byte yang dibaca dari sumber masukan, setelah dekompresi tetapi sebelum penguraian. Ini mencakup semua data yang dibaca, termasuk data yang tidak sepenuhnya diproses dan diserap. Misalnya, ini termasuk data yang akhirnya ditolak karena tidak dapat diuraikan atau disaring.|<code>dataSource</code>, <code>taskId</code>, <code>taskType</code>, <code>groupId</code>, <code>tags</code>|Tergantung pada jumlah data yang dibaca.|
+<a href="https://github.com/apache/druid/pull/14582">#14582</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-query-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-query-metrics&quot;&gt;#&lt;/a&gt; Metrik kueri baru</h3>
+<p>|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>mergeBuffer/pendingRequests</code>|Jumlah permintaan yang menunggu untuk memperoleh kumpulan buffer dari kumpulan buffer gabungan.|Metrik ini diekspos melalui modul <code>QueryCountStatsMonitor</code> untuk Broker.| |
+<a href="https://github.com/apache/druid/pull/15025">#15025</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-zookeeper-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-zookeeper-metrics&quot;&gt;#&lt;/a&gt; Metrik ZooKeeper baru</h3>
+<p>|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>zk/connected</code>|Indikator status koneksi. <code>1</code> untuk terhubung, <code>0</code> untuk terputus. Dipancarkan sekali per periode monitor.|Tidak ada|1|
+|<code>zk/reconnect/time</code>|Jumlah waktu, dalam milidetik, saat server terputus dari ZooKeeper sebelum tersambung kembali. Dipancarkan saat penyambungan kembali. Tidak dipancarkan jika koneksi ke ZooKeeper terputus secara permanen, karena dalam kasus ini, tidak ada koneksi ulang.|Tidak ada|Tidak ada|
+<a href="https://github.com/apache/druid/pull/14333">#14333</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-subquery-metrics-for-the-broker&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-subquery-metrics-for-the-broker&quot;&gt;#&lt;/a&gt; Metrik subkueri baru untuk Broker</h3>
+<p><code>SubqueryCountStatsMonitor</code> baru mengeluarkan metrik yang sesuai dengan subkueri dan eksekusinya.
+|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>subquery/rowLimit/count</code>|Jumlah subkueri yang hasilnya diwujudkan sebagai baris (objek Java di heap).|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+|<code>subquery/byteLimit/count</code>|Jumlah subkueri yang hasilnya diwujudkan sebagai bingkai (representasi baris byte internal Druid).|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+|<code>subquery/fallback/count</code>|Jumlah subkueri yang tidak dapat diwujudkan sebagai bingkai|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+|<code>subquery/fallback/insufficientType/count</code>|Jumlah subkueri yang tidak dapat diwujudkan sebagai bingkai karena informasi jenis yang tidak memadai di tanda tangan baris.|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+|<code>subquery/fallback/unknownReason/count</code>|Jumlah subkueri yang tidak dapat diwujudkan sebagai bingkai karena alasan lain.|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+|<code>query/rowLimit/exceeded/count</code>|Jumlah kueri yang hasil subkueri sebarisnya melebihi batas baris yang ditentukan|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+|<code>query/byteLimit/exceeded/count</code>|Jumlah kueri yang hasil subkueri sebarisnya melebihi batas byte yang diberikan|Metrik ini hanya tersedia jika modul <code>SubqueryCountStatsMonitor</code> disertakan.| |
+<a href="https://github.com/apache/druid/pull/14808">#14808</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-coordinator-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-coordinator-metrics&quot;&gt;#&lt;/a&gt; Metrik Koordinator baru</h3>
+<p>|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>killTask/availableSlot/count</code>| Jumlah slot tugas yang tersedia yang dapat digunakan untuk tugas mematikan otomatis dalam proses mematikan otomatis. Ini adalah jumlah maksimal slot tugas dikurangi tugas mematikan otomatis yang sedang berjalan.| |Bervariasi|
+|<code>killTask/maxSlot/count</code>| Jumlah maksimum slot tugas yang tersedia untuk tugas mematikan otomatis dalam proses mematikan otomatis.| |Bervariasi|
+|<code>kill/task/count</code>| Jumlah tugas yang dikeluarkan dalam proses auto kill.| |Bervariasi|
+|<code>kill/pendingSegments/count</code>|Jumlah segmen tertunda basi yang dihapus dari penyimpanan metadata.|<code>dataSource</code>|Bervariasi|
+<a href="https://github.com/apache/druid/pull/14782">#14782</a>
+<a href="https://github.com/apache/druid/pull/14951">#14951</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-compaction-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-compaction-metrics&quot;&gt;#&lt;/a&gt; Metrik pemadatan baru</h3>
+<p>|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>compact/segmentAnalyzer/fetchAndProcessMillis</code>|Waktu yang dibutuhkan untuk mengambil dan memproses segmen guna menyimpulkan skema tugas pemadatan yang akan dijalankan.|<code>dataSource</code>, <code>taskId</code>, <code>taskType</code>, <code>groupId</code>,<code>tags</code>| Bervariasi. Nilai yang tinggi menunjukkan tugas pemadatan akan dipercepat dari pengaturan skema data secara eksplisit. |
+<a href="https://github.com/apache/druid/pull/14752">#14752</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-segment-scan-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-segment-scan-metrics&quot;&gt;#&lt;/a&gt; Metrik pemindaian segmen</h3>
+<p>Menambahkan metrik baru untuk mengetahui penggunaan <code>druid.processing.numThreads</code> pada Historis/Pengindeks/Peons.
+|Metrik|Deskripsi|Dimensi|Nilai normal|
+|------|-----------|----------|------------|
+|<code>segment/scan/active</code>|Jumlah segmen yang sedang dipindai. Metrik ini juga menunjukkan berapa banyak thread dari <code>druid.processing.numThreads</code> yang sedang digunakan.||Dekat dengan <code>druid.processing.numThreads</code>|</p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-kafka-consumer-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-new-kafka-consumer-metrics&quot;&gt;#&lt;/a&gt; Metrik konsumen Kafka baru</h3>
+<p>Menambahkan metrik konsumen Kafka berikut:</p>
+<ul>
+<li><code>kafka/consumer/bytesConsumed</code>: Setara dengan metrik konsumen Kafka <code>bytes-consumed-total</code>. Hanya dikeluarkan untuk tugas Kafka.</li>
+<li><code>kafka/consumer/recordsConsumed</code>: Setara dengan metrik konsumen Kafka <code>records-consumed-total</code>. Hanya dikeluarkan untuk tugas Kafka.
+<a href="https://github.com/apache/druid/pull/14582">#14582</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-service%2Fheartbeat-metrics&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-service%2Fheartbeat-metrics&quot;&gt;#&lt;/a&gt; metrik layanan/detak jantung</h3>
+<ul>
+<li>Mengekspos metrik <code>service/heartbeat</code> ke <code>statsd-reporter</code> <a href="https://github.com/apache/druid/pull/14564">#14564</a></li>
+<li>Memodifikasi metrik <code>service/heartbeat</code> untuk mengekspos dimensi <code>leader</code> <a href="https://github.com/apache/druid/pull/14593">#14593</a></li>
+</ul>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-metrics-and-monitoring-tombstone-and-segment-counts&quot; href=&quot;#28.0.0-functional-area-and-related-changes-metrics-and-monitoring-tombstone-and-segment-counts&quot;&gt;#&lt;/a&gt; Jumlah batu nisan dan segmen</h3>
+<p>Menambahkan metrik <code>ingest/tombstones/count</code> dan <code>ingest/segments/count</code> di MSQ untuk melaporkan jumlah batu nisan dan segmen setelah Druid selesai menerbitkan segmen.
+<a href="https://github.com/apache/druid/pull/14980">#14980</a></p>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-extensions&quot; href=&quot;#28.0.0-functional-area-and-related-changes-extensions&quot;&gt;#&lt;/a&gt; Ekstensi</h2>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-extensions-ingestion-task-payloads-for-kubernetes&quot; href=&quot;#28.0.0-functional-area-and-related-changes-extensions-ingestion-task-payloads-for-kubernetes&quot;&gt;#&lt;/a&gt; Penyerapan payload tugas untuk Kubernetes</h3>
+<p>Anda kini dapat menyediakan muatan tugas terkompresi yang lebih besar dari 128 KB saat Anda menjalankan pekerjaan penyerapan tanpa MiddleManager.
+<a href="https://github.com/apache/druid/pull/14887">#14887</a></p>
+<h3>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-extensions-prometheus-emitter&quot; href=&quot;#28.0.0-functional-area-and-related-changes-extensions-prometheus-emitter&quot;&gt;#&lt;/a&gt; Pemancar Prometheus</h3>
+<p>Pemancar Prometheus sekarang mendukung parameter konfigurasi opsional baru, <code>druid.emitter.prometheus.extraLabels</code>.
+Penambahan ini menawarkan fleksibilitas untuk menambahkan label tambahan sewenang-wenang ke metrik Prometheus, memberikan kontrol yang lebih terperinci dalam mengelola dan mengidentifikasi data di beberapa cluster Druid atau dimensi lainnya.
+Untuk informasi lebih lanjut, lihat <a href="https://druid.apache.org/docs/latest/development/extensions-contrib/prometheus">ekstensi emitor Prometheus</a>.
+<a href="https://github.com/apache/druid/pull/14728">#14728</a></p>
+<h2>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-documentation-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-documentation-improvements&quot;&gt;#&lt;/a&gt; Peningkatan dokumentasi</h2>
+<p>Kami telah memindahkan notebook Jupyter yang memandu Anda melalui kueri, penyerapan, dan pengelolaan data dengan Apache Druid ke repositori <a href="https://github.com/implydata/learn-druid">Learn Druid</a> yang baru.
+Repositori ini juga berisi file Docker Compose untuk membantu Anda memulai lab pembelajaran.
+<a href="https://github.com/apache/druid/pull/15136">#15136</a></p>
+<h1>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes&quot;&gt;#&lt;/a&gt; Peningkatan catatan dan perubahan yang tidak kompatibel</h1>
+<h2>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes&quot;&gt;#&lt;/a&gt; Tingkatkan versi catatan</h2>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table&quot;&gt;#&lt;/a&gt; Tingkatkan tabel segmen Druid</h3>
+<p>Druid 28.0.0 menambahkan kolom baru ke tabel metadata Druid yang memerlukan pembaruan pada tabel.
+Jika <code>druid.metadata.storage.connector.createTables</code> diatur ke <code>true</code> dan pengguna penyimpanan metadata memiliki hak istimewa DDL, tabel segmen akan diperbarui secara otomatis saat startup untuk menyertakan kolom <code>used_status_last_updated</code> baru. Tidak diperlukan pekerjaan tambahan untuk peningkatan.
+Jika salah satu persyaratan tersebut tidak terpenuhi, diperlukan langkah pra-peningkatan. Anda harus melakukan pembaruan ini sebelum meningkatkan ke Druid 28.0.0, atau proses Koordinator dan Tuan akan gagal.
+Meskipun Anda dapat mengubah tabel secara manual untuk menambahkan kolom <code>used_status_last_updated</code> baru, Druid juga menyediakan alat CLI untuk melakukannya.
+<a href="https://github.com/apache/druid/pull/12599">#12599</a>
+Pada contoh perintah di bawah ini:</p>
+<ul>
+<li><code>lib</code> adalah direktori lib Druid</li>
+<li><code>extensions</code> adalah direktori ekstensi Druid</li>
+<li><code>base</code> sesuai dengan nilai <code>druid.metadata.storage.tables.base</code> dalam konfigurasi, <code>druid</code> secara default.</li>
+<li>Parameter <code>--connectURI</code> sesuai dengan nilai <code>druid.metadata.storage.connector.connectURI</code>.</li>
+<li>Parameter <code>--user</code> sesuai dengan nilai <code>druid.metadata.storage.connector.user</code>.</li>
+<li>Parameter <code>--password</code> sesuai dengan nilai <code>druid.metadata.storage.connector.password</code>.</li>
+<li>Parameter <code>--action</code> sesuai dengan tindakan pembaruan yang Anda jalankan. Dalam hal ini adalah <code>add-last-used-to-segments</code></li>
+</ul>
+<h4>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-mysql&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-mysql&quot;&gt;#&lt;/a&gt; Langkah peningkatan untuk MySQL</h4>
+<pre><code class="language-bash">cd ${DRUID_ROOT}
+java -classpath &quot;lib/*&quot; -Dlog4j.configurationFile=conf/druid/cluster/_common/log4j2.xml -Ddruid.extensions.directory=&quot;extensions&quot; -Ddruid.extensions.loadList=[\&quot;mysql-metadata-storage\&quot;] -Ddruid.metadata.storage.type=mysql org.apache.druid.cli.Main tools metadata-update --connectURI=&quot;&lt;mysql-uri&gt;&quot; --user USER --password PASSWORD --base druid --action add-used-flag-last-updated-to-segments
+</code></pre>
+<h4>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-postgresql&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-upgrade-step-for-postgresql&quot;&gt;#&lt;/a&gt; Langkah peningkatan untuk PostgreSQL</h4>
+<pre><code class="language-bash">cd ${DRUID_ROOT}
+java -classpath &quot;lib/*&quot; -Dlog4j.configurationFile=conf/druid/cluster/_common/log4j2.xml -Ddruid.extensions.directory=&quot;extensions&quot; -Ddruid.extensions.loadList=[\&quot;postgresql-metadata-storage\&quot;] -Ddruid.metadata.storage.type=postgresql org.apache.druid.cli.Main tools metadata-update --connectURI=&quot;&lt;postgresql-uri&gt;&quot; --user  USER --password PASSWORD --base druid --action add-used-flag-last-updated-to-segments
+</code></pre>
+<h4>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-manual-upgrade-step&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-upgrade-druid-segments-table-manual-upgrade-step&quot;&gt;#&lt;/a&gt; Langkah peningkatan manual</h4>
+<pre><code class="language-SQL">ALTER TABLE druid_segments
+ADD used_status_last_updated varchar(255);
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-recommended-syntax-for-sql-unnest&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-recommended-syntax-for-sql-unnest&quot;&gt;#&lt;/a&gt; Sintaks yang direkomendasikan untuk SQL UNNEST</h3>
+<p>Sintaks yang direkomendasikan untuk SQL UNNEST telah berubah. Kami merekomendasikan penggunaan CROSS JOIN daripada koma untuk sebagian besar kueri guna mencegah masalah yang lebih diutamakan. Misalnya, gunakan:</p>
+<pre><code class="language-sql">SELECT column_alias_name1 FROM datasource CROSS JOIN UNNEST(source_expression1) AS table_alias_name1(column_alias_name1) CROSS JOIN UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<p>Jangan gunakan:</p>
+<pre><code class="language-sql">SELECT column_alias_name FROM datasource, UNNEST(source_expression1) AS table_alias_name1(column_alias_name1), UNNEST(source_expression2) AS table_alias_name2(column_alias_name2), ...
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-dynamic-parameters&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-dynamic-parameters&quot;&gt;#&lt;/a&gt; Parameter dinamis</h3>
+<p>Versi Apache Calcite telah ditingkatkan dari 1.21 menjadi 1.35. Sebagai bagian dari peningkatan Kalsit, perilaku inferensi tipe untuk parameter dinamis telah berubah. Untuk menghindari masalah gangguan tipe apa pun, secara eksplisit <code>CAST</code> semua parameter dinamis sebagai tipe data tertentu dalam kueri SQL. Misalnya, gunakan:</p>
+<pre><code class="language-sql">SELECT (1 * CAST (? as DOUBLE))/2 as tmp
+</code></pre>
+<p>Jangan gunakan:</p>
+<pre><code class="language-sql">SELECT (1 * ?)/2 as tmp
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-nested-column-format&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-nested-column-format&quot;&gt;#&lt;/a&gt; Format kolom bertumpuk</h3>
+<p>Kolom tipe <code>json</code> yang dibuat dengan Druid 28.0.0 tidak kompatibel dengan versi Druid yang lebih lama dari 26.0.0.
+Jika Anda meningkatkan dari versi sebelum Druid 26.0.0 dan Anda menggunakan kolom <code>json</code>, tingkatkan ke Druid 26.0.0 sebelum Anda meningkatkan ke Druid 28.0.0.
+Selain itu, untuk menurunkan versi ke versi yang lebih lama dari Druid 26.0.0, setiap segmen baru yang dibuat di Druid 28.0.0 harus diserap kembali menggunakan Druid 26.0.0 atau 27.0.0 sebelum penurunan versi lebih lanjut.
+Saat memutakhirkan dari versi sebelumnya, Anda dapat terus menulis kolom bertumpuk dalam format yang kompatibel (versi 4).
+Dalam pekerjaan penyerapan batch klasik, sertakan <code>formatVersion</code> dalam daftar <code>dimensions</code> dari properti <code>dimensionsSpec</code>. Misalnya:</p>
+<pre><code class="language-json">      &quot;dimensionsSpec&quot;: {
+        &quot;dimensions&quot;: [
+          &quot;product&quot;,
+          &quot;department&quot;,
+          {
+            &quot;type&quot;: &quot;json&quot;,
+            &quot;name&quot;: &quot;shipTo&quot;,
+            &quot;formatVersion&quot;: 4
+          }
+        ]
+      },
+</code></pre>
+<p>Untuk menyetel versi kolom bertumpuk default, atur versi format yang diinginkan di properti runtime umum. Misalnya:</p>
+<pre><code class="language-java">druid.indexing.formats.nestedColumnFormatVersion=4
+</code></pre>
+<h3>&lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility&quot;&gt;#&lt;/a&gt; Kompatibilitas SQL</h3>
+<p>Dimulai dengan Druid 28.0.0, cara default Druid memperlakukan null dan boolean telah berubah.
+Untuk null, Druid sekarang membedakan antara string kosong dan record tanpa data serta antara record numerik kosong dan <code>0</code>.<br />
+Anda dapat kembali ke perilaku sebelumnya dengan mengatur <code>druid.generic.useDefaultValueForNull</code> ke <code>true</code>.
+Properti ini memengaruhi penyimpanan dan kueri, dan harus disetel pada semua jenis layanan Druid agar tersedia pada waktu penyerapan dan waktu kueri. Mengembalikan pengaturan ini ke nilai lama akan memulihkan perilaku sebelumnya tanpa penyerapan ulang.
+Untuk boolean, Druid sekarang hanya menggunakan <code>1</code> (benar) atau <code>0</code> (salah). Sebelumnya, benar dan salah masing-masing dapat direpresentasikan sebagai <code>true</code> dan <code>false</code> serta <code>1</code> dan <code>0</code>. Selain itu, Druid kini mengembalikan nilai null untuk perbandingan boolean seperti <code>True &amp;&amp; NULL</code>.
+Anda dapat kembali ke perilaku sebelumnya dengan mengatur <code>druid.expressions.useStrictBooleans</code> ke <code>false</code>.
+Properti ini memengaruhi penyimpanan dan kueri, dan harus disetel pada semua jenis layanan Druid agar tersedia pada waktu penyerapan dan waktu kueri. Mengembalikan pengaturan ini ke nilai lama akan memulihkan perilaku sebelumnya tanpa penyerapan ulang.
+Tabel berikut mengilustrasikan beberapa contoh skenario dan dampak perubahannya.</p>
+&lt;details&gt;&lt;summary&gt;Tampilkan tabel&lt;/summary&gt;
+| Kueri| Druid 27.0.0 dan versi sebelumnya| Druid 28.0.0 dan lebih baru|
+|------|------------------------|----------------------|
+| String kosong kueri| String kosong (`''`) atau null| String kosong (`''`)|
+| String nol kueri| Batal atau kosong| Batal|
+| JUMLAH(*)| Semua baris, termasuk nulls| Semua baris, termasuk nulls|
+| JUMLAH(kolom)| Semua baris kecuali string kosong| Semua baris termasuk string kosong tetapi tidak termasuk nulls|
+| Ekspresi 100 &amp;&amp; 11| 11| 1|
+| Ekspresi 100 || 11| 100| 1|
+| Kolom FLOAT/GANDA nol| 0.0| Batal|
+| Kolom PANJANG null| 0| Batal|
+| Kolom `__time` nol| 0, artinya 01-01-1970 00:00:00 UTC| 01-01-1970 00:00:00 UTC|
+| Kolom MVD nol| `''`| Batal|
+| ARRAY| Batal| Batal|
+| KOMPLEKS| tidak ada| Batal|
+&lt;/detail&gt;
+Sebelum memutakhirkan ke Druid 28.0.0, perbarui kueri Anda untuk memperhitungkan perubahan perilaku seperti yang dijelaskan di bagian berikut.
+#### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-null-filters&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-null-filters&quot;&gt;#&lt;/a&gt; filter NULL
+Jika kueri Anda menggunakan NULL dalam kondisi filter untuk mencocokkan null dan string kosong, Anda harus menambahkan klausa filter eksplisit untuk string kosong. Misalnya, perbarui `s IS NULL` ke `s IS NULL OR s = ''`.
+#### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-count-functions&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-count-functions&quot;&gt;#&lt;/a&gt; COUNT fungsi
+`COUNT(column)` sekarang menghitung string kosong. Jika Anda ingin terus mengecualikan string kosong dari penghitungan, ganti `COUNT(column)` dengan `COUNT(column) FILTER(WHERE column &lt;&gt; '')`.
+#### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-groupby-queries&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-sql-compatibility-groupby-queries&quot;&gt;#&lt;/a&gt; Kueri GrupBerdasarkan
+Kueri GroupBy pada kolom yang berisi nilai null kini dapat memiliki entri tambahan karena null dapat hidup berdampingan dengan string kosong.
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-stop-supervisors-that-ingest-from-multiple-kafka-topics-before-downgrading&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-stop-supervisors-that-ingest-from-multiple-kafka-topics-before-downgrading&quot;&gt;#&lt;/a&gt; Hentikan Supervisor yang menyerap beberapa topik Kafka sebelum menurunkan versinya
+Jika Anda telah menambahkan supervisor yang menyerap beberapa topik Kafka di Druid 28.0.0 atau lebih baru, hentikan supervisor tersebut sebelum menurunkan versi ke versi sebelum Druid 28.0.0 karena supervisor akan gagal di versi sebelum Druid 28.0.0.
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-%60lenientaggregatormerge%60-deprecated&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-%60lenientaggregatormerge%60-deprecated&quot;&gt;#&lt;/a&gt; `lenientAggregatorMerge` tidak digunakan lagi
+Properti `lenientAggregatorMerge` dalam kueri metadata segmen sudah tidak digunakan lagi. Ini akan dihapus pada rilis mendatang.
+Gunakan `aggregatorMergeStrategy` sebagai gantinya. `aggregatorMergeStrategy` juga mendukung strategi `latest` dan `earliest` selain strategi `strict` dan `lenient` dari `lenientAggregatorMerge`.
+[#14560](https://github.com/apache/druid/pull/14560)
+[#14598](https://github.com/apache/druid/pull/14598)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-broker-parallel-merge-config-options&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-broker-parallel-merge-config-options&quot;&gt;#&lt;/a&gt; Opsi konfigurasi penggabungan paralel broker
+Jalur untuk `druid.processing.merge.pool.*` dan `druid.processing.merge.task.*` telah diratakan untuk menggunakan `druid.processing.merge.*` sebagai gantinya. Jalur lama untuk konfigurasi kini tidak digunakan lagi dan akan dihapus pada rilis mendatang. Migrasikan pengaturan Anda untuk menggunakan jalur baru karena jalur lama akan diabaikan di masa mendatang.
+[#14695](https://github.com/apache/druid/pull/14695)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-ingestion-options-for-array-typed-columns&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-upgrade-notes-ingestion-options-for-array-typed-columns&quot;&gt;#&lt;/a&gt; Opsi penyerapan untuk kolom bertipe ARRAY
+Dimulai dengan Druid 28.0.0, mesin tugas MSQ dapat mendeteksi dan menyerap array sebagai kolom bertipe ARRAY ketika Anda mengatur parameter konteks kueri `arrayIngestMode` ke `array`.
+Parameter konteks `arrayIngestMode` mengontrol bagaimana nilai tipe ARRAY disimpan di segmen Druid.
+Saat Anda mengatur `arrayIngestMode` ke `array` (direkomendasikan untuk kepatuhan SQL), mesin tugas MSQ menyimpan semua nilai yang diketik ARRAY di [kolom yang diketik ARRAY](https://druid.apache.org/docs/latest/querying/arrays) dan mendukung penyimpanan array yang diketik VARCHAR dan numerik.
+Untuk kompatibilitas mundur, `arrayIngestMode` defaultnya adalah `mvd`. Ketika `&quot;arrayIngestMode&quot;:&quot;mvd&quot;`, Druid hanya mendukung array bertipe VARCHAR dan menyimpannya sebagai [kolom string multi-nilai](https://druid.apache.org/docs/latest/querying/multi-value-dimensions).
+Saat Anda menyetel `arrayIngestMode` ke `none`, Druid memunculkan pengecualian saat mencoba menyimpan semua jenis array.
+Untuk informasi selengkapnya tentang cara menyerap kolom yang diketik `ARRAY` dengan penyerapan berbasis SQL, lihat [Tipe data SQL](https://druid.apache.org/docs/latest/querying/sql-data-types#arrays) dan [Kolom array](https://druid.apache.org/docs/latest/querying/arrays).
+## &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes&quot;&gt;#&lt;/a&gt; Perubahan yang tidak kompatibel
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-hadoop-2&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-hadoop-2&quot;&gt;#&lt;/a&gt; Menghapus Hadoop 2
+Dukungan untuk Hadoop 2 telah dihapus.
+Bermigrasi ke penyerapan berbasis SQL atau penyerapan batch berbasis JSON jika Anda menggunakan Hadoop 2.x untuk penyerapan hari ini.
+Jika migrasi ke penyerapan bawaan Druid tidak memungkinkan, Anda harus meningkatkan infrastruktur Hadoop Anda ke 3.x+ sebelum meningkatkan ke Druid 28.0.0.
+[#14763](https://github.com/apache/druid/pull/14763)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-groupby-v1-&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-groupby-v1-&quot;&gt;#&lt;/a&gt; Menghapus GroupBy v1 
+Mesin GroupBy v1 telah dihapus. Gunakan mesin GroupBy v2 sebagai gantinya, yang telah menjadi mesin GroupBy default untuk beberapa rilis.
+Seharusnya tidak ada dampak pada pertanyaan Anda.
+Selain itu, `AggregatorFactory.getRequiredColumns` sudah tidak digunakan lagi dan akan dihapus pada rilis mendatang. Jika Anda memiliki ekstensi yang mengimplementasikan `AggregatorFactory`, maka metode ini harus dihapus dari penerapan Anda.
+[#14866](https://github.com/apache/druid/pull/14866)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-coordinator-dynamic-configs&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-coordinator-dynamic-configs&quot;&gt;#&lt;/a&gt; Konfigurasi dinamis Koordinator dihapus
+Konfigurasi `decommissioningMaxPercentOfMaxSegmentsToMove` telah dihapus.
+Kasus penggunaan untuk konfigurasi ini sekarang ditangani oleh pemuatan segmen cerdas, yang diaktifkan secara default.
+[#14923](https://github.com/apache/druid/pull/14923)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60cachingcost%60-strategy&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60cachingcost%60-strategy&quot;&gt;#&lt;/a&gt; Strategi `cachingCost` dihapus
+Strategi `cachingCost` untuk pemuatan segmen telah dihapus.
+Gunakan `cost`, yang memiliki manfaat yang sama seperti `cachingCost`.
+Jika Anda telah menyetel `cachingCost`, sistem akan mengabaikan pengaturan ini dan secara otomatis menggunakan `cost`.
+[#14798](https://github.com/apache/druid/pull/14798)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60insertcannotorderbydescending%60&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-%60insertcannotorderbydescending%60&quot;&gt;#&lt;/a&gt; `InsertCannotOrderByDescending` dihapus
+Kesalahan MSQ `InsertCannotOrderByDescending` yang tidak digunakan lagi telah dihapus.
+[#14588](https://github.com/apache/druid/pull/14588)
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-the-backward-compatibility-code-for-the-handoff-api&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-incompatible-changes-removed-the-backward-compatibility-code-for-the-handoff-api&quot;&gt;#&lt;/a&gt; Menghapus kode kompatibilitas mundur untuk Handoff API
+Kode kompatibilitas mundur untuk Handoff API di `CoordinatorBasedSegmentHandoffNotifier` telah dihapus.
+Jika Anda meningkatkan dari versi Druid yang lebih lama dari 0.14.0, tingkatkan ke versi Druid yang lebih baru sebelum meningkatkan ke Druid 28.0.0.
+[#14652](https://github.com/apache/druid/pull/14652)
+## &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-developer-notes&quot;&gt;#&lt;/a&gt; Catatan pengembang
+### &lt;a name=&quot;28.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot; href=&quot;#28.0.0-upgrade-notes-and-incompatible-changes-developer-notes-dependency-updates&quot;&gt;#&lt;/a&gt; Pembaruan ketergantungan
+Dependensi berikut mengalami perubahan versi:
+* Jambu biji hingga `31.1-jre`. Jika Anda menggunakan ekstensi yang memiliki ketergantungan Transitif Guava dari Druid, ekstensi tersebut mungkin terpengaruh [#14767](https://github.com/apache/druid/pull/14767)
+* Google Client API telah ditingkatkan dari 1.26.0 menjadi 2.0.0 [#14414](https://github.com/apache/druid/pull/14414)
+* Apache Kafka telah ditingkatkan menjadi 3.5.1 [#14721](https://github.com/apache/druid/pull/14721)
+* Kalsit telah ditingkatkan menjadi 1.35 [#14510](https://github.com/apache/druid/pull/14510)
+* `RoaringBitmap` telah ditingkatkan dari 0.9.0 menjadi 0.9.49 [#15006](https://github.com/apache/druid/pull/15006)
+* `snappy-java` telah ditingkatkan menjadi 1.1.10.3 [#14641](https://github.com/apache/druid/pull/14641)
+* `decode-uri-component` telah ditingkatkan menjadi 0.2.2 [#13481](https://github.com/apache/druid/pull/13481)
+* `word-wrap` telah ditingkatkan menjadi 1.2.4 [#14613](https://github.com/apache/druid/pull/14613)
+* `tough-cookie` telah ditingkatkan menjadi 4.1.3 [#14557](https://github.com/apache/druid/pull/14557)
+* `qs` telah ditingkatkan menjadi 6.5.3 [#13510](https://github.com/apache/druid/pull/13510)
+* `api-util` telah ditingkatkan menjadi 2.1.3 [#14852](https://github.com/apache/druid/pull/14852)
+* `commons-cli` telah ditingkatkan dari 1.3.1 menjadi 1.5.0 [#14837](https://github.com/apache/druid/pull/14837)
+* `tukaani:xz` telah ditingkatkan dari 1.8 menjadi 1.9 [#14839](https://github.com/apache/druid/pull/14839)
+* `commons-compress` telah ditingkatkan dari 1.21 menjadi 1.23.0 [#14820](https://github.com/apache/druid/pull/14820)
+* `protobuf.version` telah ditingkatkan dari 3.21.7 menjadi 3.24.0 [#14823](https://github.com/apache/druid/pull/14823)
+* `dropwizard.metrics.version` telah ditingkatkan dari 4.0.0 menjadi 4.2.19 [#14824](https://github.com/apache/druid/pull/14824)
+* `assertj-core` telah ditingkatkan dari 3.19.0 menjadi 3.24.2 [#14815](https://github.com/apache/druid/pull/14815)
+* `maven-source-plugin` telah ditingkatkan dari 2.2.1 menjadi 3.3.0 [#14812](https://github.com/apache/druid/pull/14812)
+* `scala-library` telah ditingkatkan dari 2.13.9 menjadi 2.13.11 [#14826](https://github.com/apache/druid/pull/14826)
+* `oshi-core` telah ditingkatkan dari 6.4.2 menjadi 6.4.4 [#14814](https://github.com/apache/druid/pull/14814)
+* `maven-surefire-plugin` telah ditingkatkan dari 3.0.0-M7 menjadi 3.1.2 [#14813](https://github.com/apache/druid/pull/14813)
+* `apache-rat-plugin` telah ditingkatkan dari 0.12 menjadi 0.15 [#14817](https://github.com/apache/druid/pull/14817)
+* `jclouds.version` telah ditingkatkan dari 1.9.1 menjadi 2.0.3 [#14746](https://github.com/apache/druid/pull/14746)
+* `dropwizard.metrics:metrics-graphite` telah ditingkatkan dari 3.1.2 menjadi 4.2.19 [#14842](https://github.com/apache/druid/pull/14842)
+* `postgresql` telah ditingkatkan dari 42.4.1 menjadi 42.6.0 [#13959](https://github.com/apache/druid/pull/13959)
+* `org.mozilla:rhino` telah ditingkatkan [#14765](https://github.com/apache/druid/pull/14765)
+* `apache.curator.version` telah ditingkatkan dari 5.4.0 menjadi 5.5.0 [#14843](https://github.com/apache/druid/pull/14843)
+* `jackson-databind` telah ditingkatkan menjadi 2.12.7 [#14770](https://github.com/apache/druid/pull/14770)
+* `icu4j` dari 55.1 ke 73.2 telah ditingkatkan dari 55.1 ke 73.2 [#14853](https://github.com/apache/druid/pull/14853)
+* `joda-time` telah ditingkatkan dari 2.12.4 menjadi 2.12.5 [#14855](https://github.com/apache/druid/pull/14855)
+* `tough-cookie` telah ditingkatkan dari 4.0.0 menjadi 4.1.3 [#14557](https://github.com/apache/druid/pull/14557)
+* `word-wrap` telah ditingkatkan dari 1.2.3 menjadi 1.2.4 [#14613](https://github.com/apache/druid/pull/14613)
+* `decode-uri-component` telah ditingkatkan dari 0.2.0 menjadi 0.2.2 [#13481](https://github.com/apache/druid/pull/13481)
+* `snappy-java` telah ditingkatkan dari 1.1.10.1 menjadi 1.1.10.3 [#14641](https://github.com/apache/druid/pull/14641)
+* Versi validator hibernasi telah ditingkatkan [#14757](https://github.com/apache/druid/pull/14757)
+* Batas PR Dependabot untuk dependensi Java telah ditingkatkan [#14804](https://github.com/apache/druid/pull/14804)
+* `jetty` telah ditingkatkan dari 9.4.51.v20230217 menjadi 9.4.53.v20231009 [#15129](https://github.com/apache/druid/pull/15129)
+* `netty4` telah ditingkatkan dari 4.1.94.Final menjadi 4.1.100.Final [#15129](https://github.com/apache/druid/pull/15129)
+# &lt;a name=&quot;28.0.0-credits&quot; href=&quot;#28.0.0-credits&quot;&gt;#&lt;/a&gt; Kredit
+@ 2 di sana
+@317brian
+@a2l007
+@abhishekagarwal8
+@ abhishekrb19 adalah yang terbaik
+@adarshsanjeev
+@aho135
+@AlexanderSaydakov
+@AmatyaAvadhanula
+@asdf2014
+@benkrug
+@capistrant
+@clithropopolis
+@ langkah kristen
+@cryptoe
+@demo-kratia
+@dependabot[bot]
+@ektravel
+@findingrish
+@gargvishesh
+@ georgew5656
+@gianm
+@giuliotal
+@hardikbajaj
+@hqx871
+@ menyiratkan-cheddar
+@Jaehui-Lee
+@jasonk000
+@ jon-wei
+@kaisun2000
+@kfaraz
+@kgyrtkirk
+@LakshSingla
+@lorem--ipsum
+@maytasm
+@pagrawal10 tidak mengikuti siapa pun. Autodesk_baru
+@panhongan
+@petermarshallio
+@pranavbhole
+@ ruam67
+@rohangarg
+@SamWheating
+@sergioferragut
+@slfan1989
+@ baca-menyiratkan
+@ suneet-s
+@techdocsmith
+@tejaswini-menyiratkan
+@TSFenwick
+@vogievetsky
+@vtlim
+@ penulis-jill
+@xvrl
+@yianni
+@YongGang
+jawaban @yuanlihan
+@zachjsh
+---
+&gt; **Sumber** [Apache/Druid](https://github.com/apache/druid) · `druid-28.0.0` · 15-11-2023 · [rilis upstream](https://github.com/apache/druid/releases/tag/druid-28.0.0)
+*Dicerminkan kata demi kata untuk pengindeksan. Semua hak dilindungi undang-undang.*</section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/druid/28.0.1"> <span class="k">← Berikutnya</span> <span class="t">28.0.1</span> </a> <a href="/releases/druid/27.0.0"> <span class="k">Sebelumnya →</span> <span class="t">27.0.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/druid/releases/tag/28.0.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/apache/druid" target="_blank" rel="noopener"> <span>apache/druid</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility&quot;&gt;#&lt;/a&gt; Kompatibilitas SQL</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-three-valued-logic&quot;&gt;#&lt;/a&gt; Logika tiga nilai</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-strict-booleans&quot;&gt;#&lt;/a&gt; Boolean yang ketat</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-compatibility-null-handling&quot;&gt;#&lt;/a&gt; Penanganan NULL</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements&quot;&gt;#&lt;/a&gt; Peningkatan perencana SQL</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-planner-improvements-dynamic-parameters&quot;&gt;#&lt;/a&gt; Parameter dinamis</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage&quot;&gt;#&lt;/a&gt; Kueri asinkron dan kueri dari penyimpanan dalam</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-support-for-multiple-result-formats&quot;&gt;#&lt;/a&gt; Dukungan untuk berbagai format hasil</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot; href=&quot;#28.0.0-important-changes-and-deprecations-async-query-and-query-from-deep-storage-broadened-access-for-queries-from-deep-storage&quot;&gt;#&lt;/a&gt; Memperluas akses untuk kueri dari penyimpanan dalam</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-queries-for-realtime-tasks&quot;&gt;#&lt;/a&gt; Kueri MSQ untuk tugas waktu nyata</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot; href=&quot;#28.0.0-important-changes-and-deprecations-msq-support-for-union-all-queries&quot;&gt;#&lt;/a&gt; Dukungan MSQ untuk kueri UNION ALL</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-important-changes-and-deprecations-ingest-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Menyerap beberapa topik Kafka ke satu sumber data</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening&quot;&gt;#&lt;/a&gt; SQL UNNEST dan penyerapan menjadi rata</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot; href=&quot;#28.0.0-important-changes-and-deprecations-sql-unnest-and-ingestion-flattening-recommended-syntax-for-sql-unnest&quot;&gt;#&lt;/a&gt; Sintaks yang direkomendasikan untuk SQL UNNEST</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-window-functions-%28experimental%29&quot;&gt;#&lt;/a&gt; Fungsi jendela (eksperimental)</a><a href="#" class>&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29&quot;&gt;#&lt;/a&gt; Penambahan dan penggantian secara bersamaan (eksperimental)</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-task-locks-for-append-and-replace-batch-ingestion-jobs&quot;&gt;#&lt;/a&gt; Kunci tugas untuk menambahkan dan mengganti kumpulan pekerjaan konsumsi</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot; href=&quot;#28.0.0-important-changes-and-deprecations-concurrent-append-and-replace-%28experimental%29-streaming-ingestion-with-concurrent-replace&quot;&gt;#&lt;/a&gt; Penyerapan streaming dengan penggantian serentak</a><a href="#" class>&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console&quot;&gt;#&lt;/a&gt; Konsol web</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-segment-loading-query-context-parameter&quot;&gt;#&lt;/a&gt; Menambahkan dukungan UI untuk parameter konteks kueri pemuatan segmen</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-concurrent-append-and-replace-switches&quot;&gt;#&lt;/a&gt; Menambahkan tombol penambahan dan penggantian secara bersamaan</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-added-ui-support-for-ingesting-from-multiple-kafka-topics-to-a-single-datasource&quot;&gt;#&lt;/a&gt; Menambahkan dukungan UI untuk menyerap beberapa topik Kafka ke satu sumber data</a><a href="#" class="lv3">&lt;a name=&quot;28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot; href=&quot;#28.0.0-functional-area-and-related-changes-web-console-other-web-console-improvements&quot;&gt;#&lt;/a&gt; Peningkatan konsol web lainnya</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/druid/39.0.0"> <span class="v">39.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/druid/38.0.0"> <span class="v">38.0.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/druid/37.0.0"> <span class="v">37.0.0</span> <span class="d">26-05-08</span> </a> </li><li> <a href="/releases/druid/36.0.0"> <span class="v">36.0.0</span> <span class="d">26-02-09</span> </a> </li><li> <a href="/releases/druid/35.0.1"> <span class="v">35.0.1</span> <span class="d">25-12-15</span> </a> </li><li> <a href="/releases/druid/35.0.0"> <span class="v">35.0.0</span> <span class="d">25-11-18</span> </a> </li><li> <a href="/releases/druid/34.0.0"> <span class="v">34.0.0</span> <span class="d">25-08-11</span> </a> </li><li> <a href="/releases/druid/33.0.0"> <span class="v">33.0.0</span> <span class="d">25-04-29</span> </a> </li> </ul> <a href="/id/releases/druid" class="mono rail-all"> Lihat semua 71 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

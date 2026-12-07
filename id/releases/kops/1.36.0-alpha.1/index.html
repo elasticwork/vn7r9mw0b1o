@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kops v1.36.0-alpha.1 — STAGS NextStack</title><meta name="description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/kops/1.36.0-alpha.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="kops v1.36.0-alpha.1 — STAGS NextStack"><meta property="og:description" content="Remove support for Amazon Linux 2 · Update distribution matrix for Amazon Linux 2 · metal: Unpin K8s version · Create iproute2 symlink for kuberouter on older distros"><meta property="og:url" content="https://www.stags.cn/id/releases/kops/1.36.0-alpha.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/kops/1.36.0-alpha.1/#article","headline":"kops v1.36.0-alpha.1 release notes","datePublished":"2026-05-27","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/kubernetes/kops"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/kops/1.36.0-alpha.1/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/kops/kops_1.36.0-alpha.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/kops/1.36.0-alpha.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/kops/1.36.0-alpha.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/kops/1.36.0-alpha.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/kops/1.36.0-alpha.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/kops/1.36.0-alpha.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/kops/1.36.0-alpha.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/kops/1.36.0-alpha.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/kops/1.36.0-alpha.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/kops/1.36.0-alpha.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/kops/1.36.0-alpha.1/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/kops/1.36.0-alpha.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/kops/1.36.0-alpha.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/kops/1.36.0-alpha.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/kops/1.36.0-alpha.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/kops/1.36.0-alpha.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/kops/1.36.0-alpha.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/kops/1.36.0-alpha.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/kops/1.36.0-alpha.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/kops/1.36.0-alpha.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/kops/1.36.0-alpha.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/kops/1.36.0-alpha.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/kops/1.36.0-alpha.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/kops/1.36.0-alpha.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/kops/1.36.0-alpha.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/kops/1.36.0-alpha.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/kops/1.36.0-alpha.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/kops/1.36.0-alpha.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/kops/1.36.0-alpha.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/kops/1.36.0-alpha.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/kops/1.36.0-alpha.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/kops/1.36.0-alpha.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/kops/1.36.0-alpha.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/kops/1.36.0-alpha.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/kops">kops</a> </nav> <h1 class="detail-title"> <span class="p">kops</span> v1.36.0-alpha.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>3580 kata-kata · 17 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--pre">pra-rilis</span> <span><span class="k">Diterbitkan</span>27 Mei 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span class="k">Sumber</span>kubernetes/kops </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/kops/1.36.0-alpha.1/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/kops/1.36.0-alpha.1/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><p>#kops v1.36.0-alpha.1</p>
+<h2>Sorotan</h2>
+<ul>
+<li><strong>Dukungan Amazon Linux 2 dihapus (rusak)</strong> — PR #17898 menghapus Amazon Linux 2 seluruhnya dan #17943 menulis ulang matriks distribusi agar sesuai. Setiap node InstanceGroup yang masih menyematkan gambar AL2 harus dimigrasikan ke distro yang didukung sebelum mengadopsi v1.36; tidak ada tanda kompatibilitas atau fallback. Istirahat yang sulit bagi pengguna AL2, bukan peristiwa bagi orang lain.</li>
+<li><strong>Cermin penyimpanan penemuan dan artefak diubah (migrasi untuk beberapa)</strong> — Penanganan <code>DISCOVERY_STORE</code> telah dihapus (#17969), <code>cdn.dl.k8s.io</code> dan <code>storage.googleapis.com/k8s-artifacts-cni</code> dihapus sebagai cermin (#17976, #17987), sedangkan pembuatan bucket penyimpanan negara telah diperbaiki (#17961) dan pengalihan S3 <code>DeleteBucket</code> 301 pada pembongkaran telah diperbaiki (#18109). Siapa pun yang memiliki konfigurasi penyimpanan penemuan khusus atau jalan keluar yang sangat dibatasi harus melakukan audit sebelum melakukan peningkatan; sebagian besar pengguna hanya mendapatkan pembongkaran yang lebih bersih.</li>
+<li><strong>Penyedia baru dan permukaan API</strong> — dukungan VFS penyimpanan objek Linode (Akamai) (#18138), driver Azure Disk CSI (#18141) dan dukungan Terraform eksperimental (#18149), GCE <code>role=apiserver</code> (#18147); bidang baru <code>EnableOutOfServiceTaint</code> pada NodeTerminationHandler (#18140), <code>EnableHostFirewall</code> pada CiliumNetworkingSpec (#18152), <code>NodeLeaseDurationSeconds</code>/<code>EventRecordQPS</code> (#18153), ditambah <code>--node-volume-type</code> pada pembuatan cluster (#18145), <code>--use-kubeconfig</code> pada <code>kops reconcile cluster</code> (#18126), dan <code>excludedInstanceTypes</code> di <code>instanceRequirements</code> (#18113). Peningkatan ketergantungan: Cluster Autoscaler 1.35.0 (#18110), kube-router 2.7.1 (#17966), etcd-manager v3.0.20260227 (#18026), Go 1.25.8 (#18058). Layak ditingkatkan hanya jika fitur spesifik ini penting.</li>
+<li><strong>Perilaku jaringan dan etcd untuk memvalidasi pada canary</strong> — etcd dipindahkan ke port terkenal dengan port cilium etcd baru (#18035) dan dukungan CNI berbasis ENI dikonsolidasikan (#17940); <code>nf_conntrack</code> sekarang diaktifkan pada Rocky 9 (#17968) dan symlink <code>iproute2</code> dibuat untuk kube-router pada distro lama (#17945). Risiko penyeimbangan: perbaikan untuk VPC/subnet IPv6 yang ada (#18089), hashing tantangan-respons node bootstrap (#18043), dan beberapa penjaga nihil-panik (#18010, #18072). Perubahan port/CNI masih layak untuk diuji cluster.</li>
+<li><strong>Rilis alfa dan sebagian besar merupakan uji/CI</strong> — ini adalah v1.36.0-alpha.1, pra-rilis: sebagian besar changelog merupakan rangkaian kesesuaian AI/GPU baru yang besar, skalabilitas dan fungsi harness e2e, serta peningkatan ketergantungan daripada perilaku yang dihadapi pengguna. Pengguna produksi harus melewati tahap alfa ini dan menunggu stabil; pengguna awal yang membutuhkan fitur penyedia/API baru atau memvalidasi beban kerja AI/GPU harus mencobanya pada cluster yang tidak kritis. Ini bukan larangan operasi atau penandaan ulang — ada fungsi nyata.</li>
+</ul>
+<h2>Apa yang Berubah</h2>
+<ul>
+<li>Hapus dukungan untuk Amazon Linux 2 oleh @rifelpet di https://github.com/kubernetes/kops/pull/17898</li>
+<li>Perbarui matriks distribusi untuk Amazon Linux 2 oleh @rifelpet di https://github.com/kubernetes/kops/pull/17943</li>
+<li>metal: Lepas pin versi K8s oleh @hakman di https://github.com/kubernetes/kops/pull/17944</li>
+<li>Buat symlink iproute2 untuk kuberouter di distro lama oleh @rifelpet di https://github.com/kubernetes/kops/pull/17945</li>
+<li>tugas (saluran): perbarui versi alpha k8s dengan rilis Februari oleh @moshevayner di https://github.com/kubernetes/kops/pull/17948</li>
+<li>versionbump: buka 1.25.7 oleh @justinsb di https://github.com/kubernetes/kops/pull/17956</li>
+<li>Fitur: menarik gambar yang ditentukan pengguna untuk instance kolam hangat oleh @dezmodue di https://github.com/kubernetes/kops/pull/17861</li>
+<li>Perbaiki pembuatan bucket penemuan dan penyimpanan status oleh @rifelpet di https://github.com/kubernetes/kops/pull/17961</li>
+<li>Migrasikan lebih banyak skrip skenario ke --test=exec oleh @rifelpet di https://github.com/kubernetes/kops/pull/17962</li>
+<li>Migrasikan AMI template e2e ke parameter SSM oleh @rifelpet di https://github.com/kubernetes/kops/pull/17964</li>
+<li>Skenario LBC - Meneruskan wilayah ke AWS CLI oleh @rifelpet di https://github.com/kubernetes/kops/pull/17965</li>
+<li>Atur kubeconfig untuk test suite LBC oleh @rifelpet di https://github.com/kubernetes/kops/pull/17967</li>
+<li>Aktifkan modul kernel nf_conntrack di Rocky 9 oleh @rifelpet di https://github.com/kubernetes/kops/pull/17968</li>
+<li>Hapus penanganan DISCOVERY_STORE oleh @rifelpet di https://github.com/kubernetes/kops/pull/17969</li>
+<li>kube-router: versi tambahan v2.5.0 -&gt; 2.7.1 oleh @aauren di https://github.com/kubernetes/kops/pull/17966</li>
+<li>tugas: Tambahkan hash aset untuk rilis Februari 2026 oleh @hakman di https://github.com/kubernetes/kops/pull/17980</li>
+<li>Hapus referensi ke variabel tidak terikat oleh @rifelpet di https://github.com/kubernetes/kops/pull/17985</li>
+<li>Gunakan alat berbasis golang untuk ketersediaan instans AWS oleh @ameukam di https://github.com/kubernetes/kops/pull/17953</li>
+<li>letakkan cdn.dl.k8s.io sebagai mirror oleh @upodroid di https://github.com/kubernetes/kops/pull/17976</li>
+<li>letakkan storage.googleapis.com/k8s-artifacts-cni sebagai mirror oleh @hakman di https://github.com/kubernetes/kops/pull/17987</li>
+<li>tes/ai-conformance: jangan panik jika tidak ada zona untuk AWS oleh @justinsb di https://github.com/kubernetes/kops/pull/17994</li>
+<li>Perbaikan Skenario oleh @rifelpet di https://github.com/kubernetes/kops/pull/17997</li>
+<li>Gunakan nama bucket deterministik dalam pekerjaan haluan oleh @rifelpet di https://github.com/kubernetes/kops/pull/17998</li>
+<li>Jadikan pemilihan wilayah bersifat deterministik dari BUILD_ID oleh @rifelpet di https://github.com/kubernetes/kops/pull/18000</li>
+<li>Skenario Addon - Hapus tanda fitur lama oleh @rifelpet di https://github.com/kubernetes/kops/pull/17963</li>
+<li>aws: Lewati webhook LBC untuk cert-manager oleh @hakman di https://github.com/kubernetes/kops/pull/17999</li>
+<li>Tindakan tambahan/tindakan peninjauan ketergantungan dari 4.8.2 ke 4.8.3 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18002</li>
+<li>tes/ai-conformance: memperbaiki sintaks untuk mengaktifkan gatewayAPI dengan cilium oleh @justinsb di https://github.com/kubernetes/kops/pull/17992</li>
+<li>tes/ai-conformance: memperbaiki sintaksis untuk mengaktifkan GPU nvidia di containerd oleh @justinsb di https://github.com/kubernetes/kops/pull/18001</li>
+<li>Konsolidasikan dukungan untuk CNI berbasis ENI oleh @rifelpet di https://github.com/kubernetes/kops/pull/17940</li>
+<li>tes/ai-conformance: gunakan operator GPU nvidia oleh @justinsb di https://github.com/kubernetes/kops/pull/18005</li>
+<li>tes/ai-conformance: buat cluster dengan beberapa node non-GPU oleh @justinsb di https://github.com/kubernetes/kops/pull/18006</li>
+<li>tes/ai-conformance: perbarui tugas pengujian untuk DRA v1 oleh @justinsb di https://github.com/kubernetes/kops/pull/18008</li>
+<li>tes/ai-conformance: gunakan penerapan sisi server untuk Operator KubeRay oleh @justinsb di https://github.com/kubernetes/kops/pull/18007</li>
+<li>fix: hindari panik jika ID subnet nihil oleh @justinsb di https://github.com/kubernetes/kops/pull/18010</li>
+<li>tes/ai-conformance: buat tes pertama untuk AI Conformance oleh @justinsb di https://github.com/kubernetes/kops/pull/18009</li>
+<li>gce: jangan meminta migrasi pada tipe instance yang tidak mendukungnya oleh @justinsb di https://github.com/kubernetes/kops/pull/18004</li>
+<li>gce: Tunggu untuk menghapus InstanceManagers dan InstanceTemplates oleh @Camila-B di https://github.com/kubernetes/kops/pull/18013</li>
+<li>Alat pelepas benjolan untuk tes E2E oleh @ameukam di https://github.com/kubernetes/kops/pull/18017</li>
+<li>Tambahkan peringatan untuk penggunaan non-produksi di README oleh @ritazh di https://github.com/kubernetes/kops/pull/17952</li>
+<li>Terus lewati tes tertentu pada versi cilium yang lebih lama oleh @rifelpet di https://github.com/kubernetes/kops/pull/18019</li>
+<li>tugas: Tambahkan hash untuk rilis tambahan bulan Februari oleh @hakman di https://github.com/kubernetes/kops/pull/18021</li>
+<li>tugas: Bump saluran alpha dengan tambahan rilis bulan Februari oleh @hakman di https://github.com/kubernetes/kops/pull/18020</li>
+<li>tugas: Bump etcd-manager ke v3.0.20260227 oleh @hakman di https://github.com/kubernetes/kops/pull/18026</li>
+<li>build(deps): tindakan tambahan/unggah artefak dari 6 menjadi 7 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18029</li>
+<li>build(deps): tindakan tambahan/penyiapan-pergi dari 6.2.0 ke 6.3.0 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18030</li>
+<li>tugas(saluran): promosikan alfa ke stabil oleh @moshebayner di https://github.com/kubernetes/kops/pull/18033</li>
+<li>feat: Gunakan port terkenal untuk etcd dan tambahkan port cilium etcd oleh @apeabody di https://github.com/kubernetes/kops/pull/18035</li>
+<li>tes/ai-conformance: Instal prometheus untuk metrik oleh @ameukam di https://github.com/kubernetes/kops/pull/18018</li>
+<li>build(deps): tindakan tambahan/tindakan tinjauan ketergantungan dari 4.8.3 ke 4.9.0 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18042</li>
+<li>Perbaiki hashing respons tantangan bootstrap node oleh @rifelpet di https://github.com/kubernetes/kops/pull/18043</li>
+<li>Tambahkan node tambahan ke pengujian skalabilitas oleh @serathius di https://github.com/kubernetes/kops/pull/18036</li>
+<li>tes: Lewati dumping node yang tidak ditemukan untuk GCE oleh @hakman di https://github.com/kubernetes/kops/pull/18049</li>
+<li>mengizinkan pod untuk mencapai port metrik yang berjalan pada node bidang kontrol saat menggunakan gce alias ip oleh @upodroid di https://github.com/kubernetes/kops/pull/18052</li>
+<li>[aiconformance] Tambahkan tes untuk penjadwalan geng dengan kueue oleh @justinsb di https://github.com/kubernetes/kops/pull/18053</li>
+<li>tugas: Bump Go to v1.25.8 oleh @hakman di https://github.com/kubernetes/kops/pull/18058</li>
+<li>[aiconformance] Tambahkan tes untuk keamanan / isolasi oleh @justinsb di https://github.com/kubernetes/kops/pull/18055</li>
+<li>scaletest: Pindahkan Prometheus ke node addon oleh @serathius di https://github.com/kubernetes/kops/pull/18048</li>
+<li>[aiconformance]: Tambahkan pengujian strong_controller menggunakan KubeRay oleh @justinsb di https://github.com/kubernetes/kops/pull/18056</li>
+<li>scaletest: Gunakan sleep daripada menunggu cluster besar oleh @serathius di https://github.com/kubernetes/kops/pull/18065</li>
+<li>[aiconformance]: Aktifkan Cluster Autoscaler untuk Node GPU oleh @ameukam di https://github.com/kubernetes/kops/pull/18066</li>
+<li>scaletest: Tingkatkan tes skalabilitas log verbositas menjadi 3 oleh @serathius di https://github.com/kubernetes/kops/pull/18069</li>
+<li>[aiconformance]: Aktifkan Server Metrik oleh @ameukam di https://github.com/kubernetes/kops/pull/18067</li>
+<li>fix: jangan panik saat membuang node jika kami tidak menangkap sumber daya cloud dengan @justinsb di https://github.com/kubernetes/kops/pull/18072</li>
+<li>[aiconformance]: Validasi persyaratan jaringan/ai_inference oleh @justinsb di https://github.com/kubernetes/kops/pull/18063</li>
+<li>[aiconformance]: Tambahkan pengujian validator metrik akselerator oleh @justinsb di https://github.com/kubernetes/kops/pull/18064</li>
+<li>[aiconformance]: observability/ai_service_metrics oleh @justinsb di https://github.com/kubernetes/kops/pull/18071</li>
+<li>[aiconformance]: Tambahkan pembungkus K8 untuk objek DaemonSet oleh @ameukam di https://github.com/kubernetes/kops/pull/18073</li>
+<li>[aiconformance]: Tambahkan validator driver_runtime_management oleh @ameukam di https://github.com/kubernetes/kops/pull/18074</li>
+<li>[aiconformance]: menyatukan keluaran dalam direktori tes/ oleh @justinsb di https://github.com/kubernetes/kops/pull/18076</li>
+<li>[aiconformance]: render penurunan harga ke HTML oleh @justinsb di https://github.com/kubernetes/kops/pull/18077</li>
+<li>scaletest: Menyelaraskan konfigurasi skalabilitas kops dengan kube-up untuk kube-apiserver <code>deleteCollectionsWorkers</code> dan <code>MaxRequestInflight</code> oleh @ronaldngounou di https://github.com/kubernetes/kops/pull/18081</li>
+<li>[aiconformance]: Tulis laporan kesesuaian ke file oleh @justinsb di https://github.com/kubernetes/kops/pull/18084</li>
+<li>[aiconformance]: Menyatukan cara kami menulis artefak pengujian oleh @justinsb di https://github.com/kubernetes/kops/pull/18087</li>
+<li>scaletest: Menyelaraskan konfigurasi skalabilitas kops dengan kube-up untuk kubeapisever <code>CompactionInterval</code> oleh @ronaldngounou di https://github.com/kubernetes/kops/pull/18086</li>
+<li>Periksa ulang jenis antarmuka ke sintaks yang lebih idiomatis dengan @rramkumar1 di https://github.com/kubernetes/kops/pull/17951</li>
+<li>scaletest: Menyelaraskan konfigurasi skalabilitas kops dengan kube-up untuk kubelet kubeAPIQPS oleh @ronaldngounou di https://github.com/kubernetes/kops/pull/18085</li>
+<li>Pindahkan kerangka VFS acls lebih dekat ke kode implementasi VFS oleh @rramkumar1 di https://github.com/kubernetes/kops/pull/17949</li>
+<li>Perbaiki VPC/Subnet yang ada dengan IPv6 oleh @rlees85 di https://github.com/kubernetes/kops/pull/18089</li>
+<li>[aiconformance]: pengujian penskalaan otomatis pod penjadwalanOrchestration oleh @justinsb di https://github.com/kubernetes/kops/pull/18075</li>
+<li>Aktifkan pengujian CSI eksternal E2E di GCP oleh @rifelpet di https://github.com/kubernetes/kops/pull/18098</li>
+<li>[aiconformance] tambahkan tes untuk penjadwalanOrchestration clusterAutoscaling oleh @justinsb di https://github.com/kubernetes/kops/pull/18100</li>
+<li>Ganti cwd dengan go:embed untuk manifes penyimpanan.testdriver dengan @rifelpet di https://github.com/kubernetes/kops/pull/18102</li>
+<li>tugas (saluran): bump alpha channel k8s dan versi AMI ubuntu oleh @moshevayner di https://github.com/kubernetes/kops/pull/18103</li>
+<li>[aiconformance]: atur namespace secara eksplisit untuk testdata oleh @ameukam di https://github.com/kubernetes/kops/pull/18101</li>
+<li>tugas: Temukan deps Google Cloud di kubetest oleh @hakman di https://github.com/kubernetes/kops/pull/18107</li>
+<li>[aiconformance] Kejelasan menyetel namespace untuk perintah kubectl oleh @ameukam di https://github.com/kubernetes/kops/pull/18108</li>
+<li>Perbaiki pengalihan S3 DeleteBucket 301 selama pembongkaran oleh @ameukam di https://github.com/kubernetes/kops/pull/18109</li>
+<li>Perbarui Cluster Autoscaler ke 1.35.0 oleh @ameukam di https://github.com/kubernetes/kops/pull/18110</li>
+<li>[aiconformance] tambahkan tes untuk penjadwalanOrchestration clusterAutoscaling oleh @hakman di https://github.com/kubernetes/kops/pull/18112</li>
+<li>Sematkan unggahan-artefak GHA untuk melakukan sha oleh @rifelpet di https://github.com/kubernetes/kops/pull/18114</li>
+<li>Tambahkan info pemecahan masalah untuk pekerjaan E2E oleh @rifelpet di https://github.com/kubernetes/kops/pull/18116</li>
+<li>Perbaiki HasHighlyAvailableControlPlane untuk menggunakan AllInstanceGroups oleh @pkubicsek-sb di https://github.com/kubernetes/kops/pull/17740</li>
+<li>Hormati stderrthreshold ketika logtostderr diaktifkan oleh @pierluigilenoci di https://github.com/kubernetes/kops/pull/18115</li>
+<li>Tambahkan pengecualianInstanceTypes ke instanceRequirements oleh @jim-barber-he di https://github.com/kubernetes/kops/pull/18113</li>
+<li>tugas(saluran): promosikan alfa ke stabil oleh @moshebayner di https://github.com/kubernetes/kops/pull/18122</li>
+<li>Perbaiki bug penugasan memori instanceRequirements oleh @jim-barber-he di https://github.com/kubernetes/kops/pull/18123</li>
+<li>Tambahkan --use-kubeconfig ke kops rekonsiliasi cluster oleh @rifelpet di https://github.com/kubernetes/kops/pull/18126</li>
+<li>vfs: Senyapkan peringatan ketika penyedia S3 tidak memiliki checksum yang didukung oleh @hakman di https://github.com/kubernetes/kops/pull/18128</li>
+<li>vfs: Teruskan skema VFS ke S3 client oleh @hakman di https://github.com/kubernetes/kops/pull/18129</li>
+<li>lakukan: Tingkatkan CSI dan aktifkan E2E oleh @rifelpet di https://github.com/kubernetes/kops/pull/18131</li>
+<li>feat(vfs): tambahkan dukungan skema penyimpanan objek Linode (Akamai) oleh @moshevayner di https://github.com/kubernetes/kops/pull/18138</li>
+<li>aws: Tambahkan bidang EnableOutOfServiceTaint ke NodeTerminationHandler oleh @rifelpet di https://github.com/kubernetes/kops/pull/18140</li>
+<li>tes: Buang log untuk skenario peningkatan-ab ketika gagal selama validasi oleh @hakman di https://github.com/kubernetes/kops/pull/18143</li>
+<li>biru: Tambahkan dukungan untuk Azure Disk CSI Driver oleh @hakman di https://github.com/kubernetes/kops/pull/18141</li>
+<li>gce: dukungan untuk peran=apiserver oleh @rifelpet di https://github.com/kubernetes/kops/pull/18147</li>
+<li>Perbaiki cilium-etcd di GCE oleh @rifelpet di https://github.com/kubernetes/kops/pull/18146</li>
+<li>gce: Memperbaiki penghapusan grup instance oleh @rifelpet di https://github.com/kubernetes/kops/pull/18148</li>
+<li>Pindahkan johngmyers ke emeritus oleh @johngmyers di https://github.com/kubernetes/kops/pull/18144</li>
+<li>tes: Perbarui verifikasi-terraform untuk menggunakan v1.14.8 dan dukung filter opsional oleh @hakman di https://github.com/kubernetes/kops/pull/18150</li>
+<li>Tambahkan tanda tipe volume simpul untuk membuat perintah cluster dengan @rifelpet di https://github.com/kubernetes/kops/pull/18145</li>
+<li>Tambahkan bidang NodeLeaseDurationSeconds dan EventRecordQPS API oleh @rifelpet di https://github.com/kubernetes/kops/pull/18153</li>
+<li>Tambahkan beberapa klarifikasi ke KubeSchedulerConfiguration oleh @rifelpet di https://github.com/kubernetes/kops/pull/18151</li>
+<li>Tambahkan bidang EnableHostFirewall ke CiliumNetworkingSpec oleh @rifelpet di https://github.com/kubernetes/kops/pull/18152</li>
+<li>biru langit: Gunakan SKU VM yang lebih besar secara default dalam pengujian dan perbarui lompatan oleh @hakman di https://github.com/kubernetes/kops/pull/18154</li>
+<li>feat: Ganti shipbot dengan skrip berbasis gh untuk mempromosikan binari oleh @hakman di https://github.com/kubernetes/kops/pull/18095</li>
+<li>biru langit: Tambahkan dukungan Terraform eksperimental oleh @hakman di https://github.com/kubernetes/kops/pull/18149</li>
+<li>biru langit: Tetapkan ID penyedia saat memulai kubelet dengan @hakman di https://github.com/kubernetes/kops/pull/18155</li>
+<li>biru langit: Memperbaiki ketergantungan tugas selama pembaruan cluster oleh @hakman di https://github.com/kubernetes/kops/pull/18156</li>
+<li>biru: Memperbaiki ketergantungan tugas Terraform LoadBalancer di PublicIP oleh @hakman di https://github.com/kubernetes/kops/pull/18157</li>
+<li>gce: Perbaiki template apiserver e2e oleh @rifelpet di https://github.com/kubernetes/kops/pull/18158</li>
+<li>gce: Memperbaiki tag instance dengan role=apiserver oleh @rifelpet di https://github.com/kubernetes/kops/pull/18159</li>
+<li>build(deps): tindakan tambahan/penyiapan-pergi dari 6.3.0 ke 6.4.0 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18161</li>
+<li>gce: Izinkan peran=apiserver dengan dns=none oleh @rifelpet di https://github.com/kubernetes/kops/pull/18162</li>
+<li>gce: Tambahkan kops-controller ke penyeimbang beban internal oleh @rifelpet di https://github.com/kubernetes/kops/pull/18169</li>
+<li>biru langit: Mengurangi kelemahan pengujian CSI e2e oleh @hakman di https://github.com/kubernetes/kops/pull/18168</li>
+<li>gce: Gunakan pemeriksaan kesehatan SSL untuk kops-controller oleh @rifelpet di https://github.com/kubernetes/kops/pull/18171</li>
+<li>prestasi: Tambahkan pecahan <code>leases</code> dll opsional oleh @apeabody di https://github.com/kubernetes/kops/pull/18054</li>
+<li>Tambahkan tanda --control-plane-volume-type ke kops buat cluster oleh @ Camila-B di https://github.com/kubernetes/kops/pull/17955</li>
+<li>Kembalikan &quot;gce: Gunakan pemeriksaan kesehatan SSL untuk kops-controller&quot; oleh @hakman di https://github.com/kubernetes/kops/pull/18172</li>
+<li>Perbarui Golang ke 1.25.9 oleh @ameukam di https://github.com/kubernetes/kops/pull/18173</li>
+<li>Terapkan kembali &quot;gce: Gunakan pemeriksaan kesehatan SSL untuk kops-controller&quot; oleh @rifelpet di https://github.com/kubernetes/kops/pull/18174</li>
+<li>tes: Jalankan cluster pembaruan tanpa --yes terlebih dahulu untuk templat E2E oleh @rifelpet di https://github.com/kubernetes/kops/pull/18175</li>
+<li>linode: tambahkan konfigurasi dan identitas node Linode (Akamai) oleh @moshevayner di https://github.com/kubernetes/kops/pull/18166</li>
+<li>Muat modul nf_tables dan instal iptables-nft di RHEL10+ oleh @rifelpet di https://github.com/kubernetes/kops/pull/18179</li>
+<li>aws: Gunakan HTTPS untuk pemeriksaan kesehatan TG pengontrol kops oleh @rifelpet di https://github.com/kubernetes/kops/pull/18178</li>
+<li>build(deps): tindakan tambahan/unggah artefak dari 7.0.0 ke 7.0.1 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18180</li>
+<li>tugas: Jadikan AssetBuilder aman untuk konkurensi oleh @hakman di https://github.com/kubernetes/kops/pull/18181</li>
+<li>feat (cloud): tambahkan pendaftaran API penyedia cloud Linode (Akamai) oleh @moshevayner di https://github.com/kubernetes/kops/pull/18177</li>
+<li>biru langit: Gunakan pemeriksaan kesehatan HTTPS untuk kops-controller oleh @hakman di https://github.com/kubernetes/kops/pull/18182</li>
+<li>biru langit: Perbaiki kemungkinan dereferensi penunjuk nil oleh @hakman di https://github.com/kubernetes/kops/pull/18184</li>
+<li>biru: Memperbaiki masalah pemesanan penghapusan oleh @hakman di https://github.com/kubernetes/kops/pull/18185</li>
+<li>biru: Hapus RoleAssignment setelah VMscaleSet selama penghapusan cluster oleh @hakman di https://github.com/kubernetes/kops/pull/18186</li>
+<li>biru langit: Dapatkan info simpul dari label simpul untuk driver CSI oleh @hakman di https://github.com/kubernetes/kops/pull/18170</li>
+<li>biru langit: Pindahkan pemeriksaan penyeimbang beban dan konfigurasi aturan ke model oleh @hakman di https://github.com/kubernetes/kops/pull/18183</li>
+<li>tes: Setel E2E --node-os-arch=arm64 untuk Rocky10 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18192</li>
+<li>Lanjutkan melewati tes jaringan di k8s 1.37 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18193</li>
+<li>biru: Memperbaiki loop penghapusan disk selama pembongkaran cluster oleh @hakman di https://github.com/kubernetes/kops/pull/18191</li>
+<li>tes: perbaiki KOPS_BASE_URL untuk build-kubernetes yang dijalankan oleh @hakman di https://github.com/kubernetes/kops/pull/18189</li>
+<li>Perbaiki nihil kepanikan saat penghapusan GCE oleh @rifelpet di https://github.com/kubernetes/kops/pull/18195</li>
+<li>biru: Menangani grup sumber daya yang hilang dalam daftar disk oleh @hakman di https://github.com/kubernetes/kops/pull/18194</li>
+<li>biru langit: Pindahkan konfigurasi tugas hardcode ke model menggunakan tipe SDK oleh @hakman di https://github.com/kubernetes/kops/pull/18190</li>
+<li>biru langit: Memperbaiki penghapusan disk dengan memblokir VMSS induk, bukan instance VM oleh @hakman di https://github.com/kubernetes/kops/pull/18196</li>
+<li>vfs: Berikan opsi khusus penyedia S3 ke clients oleh @hakman di https://github.com/kubernetes/kops/pull/18132</li>
+<li>biru langit: Menerapkan cloud-controller-manager untuk siklus hidup node dan dukungan LB oleh @hakman di https://github.com/kubernetes/kops/pull/18197</li>
+<li>perbaikan: gunakan versi gambar KOPS_BASE_URL saat memuat samping oleh @hakman di https://github.com/kubernetes/kops/pull/18200</li>
+<li>tugas: Hapus dukungan untuk Kubernetes 1.30 di kOps 1.36 oleh @hakman di https://github.com/kubernetes/kops/pull/18202</li>
+<li>e2e: Berhenti menjalankan pengujian volume dalam pohon untuk driver yang dimigrasikan CSI oleh @hakman di https://github.com/kubernetes/kops/pull/18201</li>
+<li>tugas (saluran): perbarui versi k8s dan ubuntu jammy ami di saluran alfa oleh @moshevayner di https://github.com/kubernetes/kops/pull/18203</li>
+<li>gce: Larang role=apiserver dengan dns=none oleh @rifelpet di https://github.com/kubernetes/kops/pull/18214</li>
+<li>hetzner: tambahkan addon cluster-autoscaler untuk penyedia cloud Hetzner oleh @bjornharrtell di https://github.com/kubernetes/kops/pull/18135</li>
+<li>upgrade-ab: file env sumber untuk mendapatkan CLUSTER_NAME oleh @hakman di https://github.com/kubernetes/kops/pull/18219</li>
+<li>aws: Perbarui driver EBS CSI ke 1.58.0 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18220</li>
+<li>aws: perbarui LBC ke v3.2.2 melalui helm+kustomize oleh @hakman di https://github.com/kubernetes/kops/pull/18221</li>
+<li>aws: Pangkas penerapan LBC oleh @rifelpet di https://github.com/kubernetes/kops/pull/18222</li>
+<li>aws: Jalankan tes LBC E2E secara paralel oleh @rifelpet di https://github.com/kubernetes/kops/pull/18223</li>
+<li>biru: tambahkan regenerate.sh untuk tambahan oleh @hakman di https://github.com/kubernetes/kops/pull/18225</li>
+<li>lakukan: migrasi ke NodeReconciler dan letakkan kode lama oleh @hakman di https://github.com/kubernetes/kops/pull/18227</li>
+<li>perbaikan: hormati klog -stderrthreshold meskipun -logtostderr benar oleh @pierluigilenoci di https://github.com/kubernetes/kops/pull/18231</li>
+<li>Dukungan awal untuk Ubuntu 26.04 oleh @upodroid di https://github.com/kubernetes/kops/pull/18232</li>
+<li>aws: Hapus ALBTargetControlConfig CRD dari manifes LBC oleh @rifelpet di https://github.com/kubernetes/kops/pull/18233</li>
+<li>Hapus Debian 10 dan Ubuntu 20.04 di kops 1.35 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18234</li>
+<li>Hapus dukungan untuk Ubuntu 20.04 dan Debian 10 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18235</li>
+<li>aws: Gunakan pemeriksaan kesehatan HTTPS dengan /healthz untuk kops-controller oleh @hakman di https://github.com/kubernetes/kops/pull/18236</li>
+<li>Mendukung NLBSecurityGroupMode untuk AWS Cloud Controller Manager oleh @mfbonfigli di https://github.com/kubernetes/kops/pull/18211</li>
+<li>cilium: memerlukan konektivitas k8s dalam pemeriksaan keaktifan oleh @hakman di https://github.com/kubernetes/kops/pull/18237</li>
+<li>feat: verifikasi IP server konfigurasi dengan nama DNS oleh @hakman di https://github.com/kubernetes/kops/pull/18241</li>
+<li>gce: Sertakan kesalahan penskalaan MIG ketika instance tidak ditemukan oleh @rifelpet di https://github.com/kubernetes/kops/pull/18247</li>
+<li>biru langit: hapus klausa UsesPrivateDNS yang tidak digunakan dari API LB oleh @hakman di https://github.com/kubernetes/kops/pull/18252</li>
+<li>aws: lewati izin node S3 ketika kops-controller menyajikan konfigurasi node oleh @hakman di https://github.com/kubernetes/kops/pull/18251</li>
+<li>tes: tambahkan tes integrasi pembuatan/perbarui gosip minimal oleh @hakman di https://github.com/kubernetes/kops/pull/18256</li>
+<li>validasi: menerapkan topologi DNS yang didukung per penyedia cloud oleh @hakman di https://github.com/kubernetes/kops/pull/18255</li>
+<li>Release note untuk 1.35 oleh @hakman di https://github.com/kubernetes/kops/pull/18250</li>
+<li>tambahan: jatuhkan shim versi 9.99.0 lawas oleh @hakman di https://github.com/kubernetes/kops/pull/18257</li>
+<li>e2e: Berikan nama pekerjaan prow ke kops cloud labels oleh @rifelpet di https://github.com/kubernetes/kops/pull/18258</li>
+<li>Hapus pengaturan sysctl fs.inotify.max_user_watches eksplisit oleh @ajoga di https://github.com/kubernetes/kops/pull/17556</li>
+<li>tugas(saluran): promosikan alfa ke stabil oleh @moshebayner di https://github.com/kubernetes/kops/pull/18259</li>
+<li>biru langit: aktifkan rute cloud CCM untuk kubenet dan kindnet oleh @hakman di https://github.com/kubernetes/kops/pull/18262</li>
+<li>build: menghapus biner rilis secara default oleh @hakman di https://github.com/kubernetes/kops/pull/18263</li>
+<li>Perbaiki dukungan untuk VPC CNI + Debian 11 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18261</li>
+<li>Perbarui dependensi k8s.io dan Buka v1.26.2 oleh @hakman di https://github.com/kubernetes/kops/pull/18267</li>
+<li>Memperbaiki dukungan untuk VPC CNI + RHEL9 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18264</li>
+<li>protobuf: Bermigrasi ke google.golang.org/protobuf oleh @hakman di https://github.com/kubernetes/kops/pull/18230</li>
+<li>tugas: hilangkan ketergantungan helm dan strvals fork oleh @hakman di https://github.com/kubernetes/kops/pull/18272</li>
+<li>tugas: beralih terstruktur-merge-diff dari v4 ke v6 oleh @hakman di https://github.com/kubernetes/kops/pull/18273</li>
+<li>tugas: hilangkan ketergantungan cloud-provider-gcp dan fork NewAltTokenSource oleh @hakman di https://github.com/kubernetes/kops/pull/18274</li>
+<li>Tingkatkan pengontrol penyeimbang beban AWS ke 3.3.0 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18276</li>
+<li>azure: menyandikan akun penyimpanan di azureblob:// URL oleh @hakman di https://github.com/kubernetes/kops/pull/18260</li>
+<li>nodeup: mengalirkan byte gambar terverifikasi ke ctr yang diimpor oleh @hakman di https://github.com/kubernetes/kops/pull/18278</li>
+<li>nodeup: letakkan mounter dalam container dan tugas Arsip oleh @hakman di https://github.com/kubernetes/kops/pull/18277</li>
+<li>hetzner: Tingkatkan hcloud-cloud-controller-manager ke v1.30.1 oleh @bjornharrtell di https://github.com/kubernetes/kops/pull/18281</li>
+<li>Migrasikan flag kubelet yang tidak digunakan lagi ke file konfigurasi dengan @rifelpet di https://github.com/kubernetes/kops/pull/18280</li>
+<li>cilium: izinkan pengaturan entri cilium-config sewenang-wenang oleh @hakman di https://github.com/kubernetes/kops/pull/18285
+*etcd-manager: Bump patch etcd dan hilangkan dukungan 3.4 oleh @hakman di https://github.com/kubernetes/kops/pull/18290</li>
+<li>gce: mengecilkan label disk cluster-etcd agar sesuai dengan batas 63 karakter oleh @hakman di https://github.com/kubernetes/kops/pull/18292</li>
+<li>protokube: hapus flag, field, dan metode yang tidak digunakan dan bersihkan oleh @hakman di https://github.com/kubernetes/kops/pull/18293</li>
+<li>dns-controller: jadikan priorotasClassName dapat dikonfigurasi oleh @hakman di https://github.com/kubernetes/kops/pull/18298</li>
+<li>dns-controller: Penyedia default ketika ExternalDNS sebagian disetel oleh @hakman di https://github.com/kubernetes/kops/pull/18302</li>
+<li>e2e: tambahkan tes peningkatan untuk gosip oleh @hakman di https://github.com/kubernetes/kops/pull/18296</li>
+<li>aws: Hanya setel nodeAllocatableUpdatePeriodSeconds di K8s 1.35+ oleh @rifelpet di https://github.com/kubernetes/kops/pull/18305</li>
+<li>build(deps): tindakan tambahan/tindakan tinjauan ketergantungan dari 4.9.0 ke 5.0.0 oleh @dependabot[bot] di https://github.com/kubernetes/kops/pull/18297</li>
+<li>gce: mengekspos kops-controller di LB internal untuk cluster gosip oleh @hakman di https://github.com/kubernetes/kops/pull/18307
+*e2e: Sewa Boskos detak jantung saat uji upgrade oleh @hakman di https://github.com/kubernetes/kops/pull/18310</li>
+<li>e2e: Tingkatkan keandalan pembuangan sumber daya dengan @rifelpet di https://github.com/kubernetes/kops/pull/18311</li>
+<li>Alamat komentar TODO lain-lain oleh @rifelpet di https://github.com/kubernetes/kops/pull/18314</li>
+<li>biru langit: cocokkan ID VMSS VM/NIC ARM tanpa membedakan huruf besar/kecil di dumper oleh @hakman di https://github.com/kubernetes/kops/pull/18315</li>
+<li>Buang file konfigurasi containerd oleh @rifelpet di https://github.com/kubernetes/kops/pull/18313</li>
+<li>biru langit: daftarkan VMSS NIC dalam penemuan benih gosip protokube oleh @hakman di https://github.com/kubernetes/kops/pull/18319
+*etcd-manager: tingkatkan ke v3.0.20260512 oleh @hakman di https://github.com/kubernetes/kops/pull/18323</li>
+<li>Gunakan mesin tipe N4A di GCE oleh @rifelpet di https://github.com/kubernetes/kops/pull/18330</li>
+<li>hetzner: tingkatkan CCM ke v1.31.0 oleh @hakman di https://github.com/kubernetes/kops/pull/18317</li>
+<li>hetzner: tingkatkan driver CSI ke v2.20.2 oleh @hakman di https://github.com/kubernetes/kops/pull/18318</li>
+<li>perbaikan dump kotak peralatan kops oleh @rifelpet di https://github.com/kubernetes/kops/pull/18326</li>
+<li>Nonaktifkan kube-proxy saat Calico berjalan dalam mode eBPF oleh @rifelpet di https://github.com/kubernetes/kops/pull/18334</li>
+<li>vfs: Gunakan HeadBucket untuk menyelesaikan wilayah bucket S3 dengan @hakman di https://github.com/kubernetes/kops/pull/18335</li>
+<li>aws: hilangkan ketergantungan cloud-provider-aws oleh @hakman di https://github.com/kubernetes/kops/pull/18336</li>
+<li>Batalkan pembaruan bergulir pada kegagalan pembatalan pendaftaran penyeimbang beban oleh @hakman di https://github.com/kubernetes/kops/pull/18338</li>
+<li>aws: izinkan menonaktifkan NTH aktifkanScheduledEventDraining dalam mode Prosesor Antrean oleh @hakman di https://github.com/kubernetes/kops/pull/18339</li>
+<li>Tolak URL non-http(s) untuk assets.fileRepository oleh @hakman di https://github.com/kubernetes/kops/pull/18340</li>
+<li>Sejajarkan label node instancegroup di seluruh cluster/instancegroup yang dibuat oleh @hakman di https://github.com/kubernetes/kops/pull/18341</li>
+<li>aws: terapkan onDemandAllocationStrategy ke kebijakan instans campuran ASG oleh @hakman di https://github.com/kubernetes/kops/pull/18342</li>
+<li>aws: menyebarkan noda tanpa nilai ke tag ASG oleh @hakman di https://github.com/kubernetes/kops/pull/18343</li>
+<li>kube-proxy: bind-mount direktori kubeconfig alih-alih file oleh @hakman di https://github.com/kubernetes/kops/pull/18344</li>
+<li>e2e: potong nama pekerjaan oleh @hakman di https://github.com/kubernetes/kops/pull/18346</li>
+<li>Hapus konfigurasi cloud in-tree yang tidak digunakan oleh @hakman di https://github.com/kubernetes/kops/pull/18347</li>
+<li>azure: memuat konfigurasi cloud dari Rahasia, bukan azure.json oleh @hakman di https://github.com/kubernetes/kops/pull/18345</li>
+<li>dump: waktu habis pembuangan log per node setelah satu menit oleh @hakman di https://github.com/kubernetes/kops/pull/18349</li>
+<li>e2e: hapus cluster yang ditingkatkan dengan biner kops baru oleh @hakman di https://github.com/kubernetes/kops/pull/18350</li>
+<li>gosip: perkenalkan bootstrap pekerja hybrid untuk cluster gosip oleh @hakman di https://github.com/kubernetes/kops/pull/18245</li>
+<li>gce: izinkan BGP dari node untuk mengontrol bidang Calico oleh @hakman di https://github.com/kubernetes/kops/pull/18351</li>
+<li>gosip: batasi penemuan benih pada node bidang kontrol oleh @hakman di https://github.com/kubernetes/kops/pull/18352</li>
+<li>biru langit: memperbaiki ejaan tag peran bidang kontrol oleh @hakman di https://github.com/kubernetes/kops/pull/18353</li>
+<li>gosip: berhenti mengekspor kredensial cloud yang tidak digunakan ke node pekerja oleh @hakman di https://github.com/kubernetes/kops/pull/18354</li>
+<li>biru langit: membatasi penetapan peran VMSS ke bidang kontrol oleh @hakman di https://github.com/kubernetes/kops/pull/18357</li>
+<li>gce: berhenti memberikan compute.viewer ke node pekerja oleh @hakman di https://github.com/kubernetes/kops/pull/18356</li>
+<li>aws: hapus izin sertifikat server IAM yang tidak digunakan oleh @hakman di https://github.com/kubernetes/kops/pull/18355</li>
+<li>nodeup: lewati aset protokube/saluran pada pekerja oleh @hakman di https://github.com/kubernetes/kops/pull/18358</li>
+<li>aws: hapus seeding RNG berbasis KMS di nodeup oleh @hakman di https://github.com/kubernetes/kops/pull/18359</li>
+<li>Bump memori CoreDNS pada cluster besar dalam skenario skalabilitas oleh @Jefftree di https://github.com/kubernetes/kops/pull/18361</li>
+<li>vfs: tolak jalur GCS tanpa bucket oleh @immanuwell di https://github.com/kubernetes/kops/pull/18360</li>
+<li>aws: cakupan ec2:DescribeInstances/DescribeRegions ke peran yang menggunakannya oleh @hakman di https://github.com/kubernetes/kops/pull/18362</li>
+<li>Mendukung skema konfigurasi containerd v3 oleh @rifelpet di https://github.com/kubernetes/kops/pull/18291</li>
+<li>aws: Gunakan kondisi kms:ViaService pada tindakan data KMS oleh @rifelpet di https://github.com/kubernetes/kops/pull/18363</li>
+<li>tugas (saluran): versi bump k8s di saluran alfa oleh @moshevayner di https://github.com/kubernetes/kops/pull/18367</li>
+<li>linode: Tambahkan tugas cloudup VPC oleh @moshevayner di https://github.com/kubernetes/kops/pull/18316</li>
+<li>nodeup: isi DefaultMachineType untuk cluster Cilium-ENI oleh @hakman di https://github.com/kubernetes/kops/pull/18365</li>
+<li>Perbarui coredn ke v1.14.3 oleh @Jefftree di https://github.com/kubernetes/kops/pull/18368</li>
+<li>Turunkan versi cored ke v1.14.2 oleh @hakman di https://github.com/kubernetes/kops/pull/18369</li>
+<li>Tingkatkan containerd ke v2.3.0 oleh @hakman di https://github.com/kubernetes/kops/pull/18364</li>
+<li>aws: Gunakan akhiran amazonaws.com untuk kms:ViaService di semua partisi oleh @rifelpet di https://github.com/kubernetes/kops/pull/18372</li>
+<li>saluran: berpindah dari protokube ke pod statis oleh @hakman di https://github.com/kubernetes/kops/pull/18328</li>
+<li>memisahkan lalu lintas HTTP client dalam uji skalabilitas kops oleh @Jefftree di https://github.com/kubernetes/kops/pull/18370</li>
+<li>cilium: tambahkan flag untuk bpf-lb-sock dan bpf-lb-sock-hostns-only oleh @hakman di https://github.com/kubernetes/kops/pull/18375</li>
+<li>perbaikan bug kops-controller dan nodeup oleh @rifelpet di https://github.com/kubernetes/kops/pull/18379</li>
+<li>nodeup: memperbaiki lompatan protokube pada pekerja hybrid-bootstrap oleh @hakman di https://github.com/kubernetes/kops/pull/18378</li>
+<li>saluran: berhenti mendistribusikan biner mandiri oleh @hakman di https://github.com/kubernetes/kops/pull/18374</li>
+<li>kubetest2-kops: memperbaiki pemotongan DNS GCE oleh @Jefftree di https://github.com/kubernetes/kops/pull/18382</li>
+<li>saluran: buat manifes pod statis di cloudup oleh @hakman di https://github.com/kubernetes/kops/pull/18373</li>
+<li>Perbaiki kops dapatkan aset ketika spec.dnsZone adalah nama DNS oleh @hakman di https://github.com/kubernetes/kops/pull/18384</li>
+<li>saluran: memperbaiki deteksi wilayah dan gangguan izin cache penemuan oleh @hakman di https://github.com/kubernetes/kops/pull/18390</li>
+<li>Validasi nama grup instance di kops-controller oleh @rifelpet di https://github.com/kubernetes/kops/pull/18391</li>
+<li>Tingkatkan Ke 1.26.3 oleh @hakman di https://github.com/kubernetes/kops/pull/18395</li>
+<li>Perbarui dependensi oleh @hakman di https://github.com/kubernetes/kops/pull/18398</li>
+<li>gomod: rapikan dan verifikasi semua modul oleh @hakman di https://github.com/kubernetes/kops/pull/18401</li>
+<li>e2e: atur jalur kelas runtime v3 di templat apiserver oleh @hakman di https://github.com/kubernetes/kops/pull/18402</li>
+<li>build: gunakan gcr.io/distroless/static sebagai gambar dasar oleh @hakman di https://github.com/kubernetes/kops/pull/18403</li>
+<li>addons: render addons sebagai tugas oleh @hakman di https://github.com/kubernetes/kops/pull/18215</li>
+<li>tugas(saluran): promosikan alfa ke stabil oleh @moshebayner di https://github.com/kubernetes/kops/pull/18409</li>
+<li>hetzner: aktifkan Cluster Autoscaler oleh @hakman di https://github.com/kubernetes/kops/pull/18226</li>
+<li>tugas (jaringan): bump aws cni ke versi 1.21.2 oleh @moshevayner di https://github.com/kubernetes/kops/pull/18410</li>
+<li>Gunakan protobuf oleh @serathius di https://github.com/kubernetes/kops/pull/18068</li>
+<li>Rilis 1.36.0-alpha.1 oleh @hakman di https://github.com/kubernetes/kops/pull/18413</li>
+</ul>
+<h2>Kontributor Baru</h2>
+<ul>
+<li>@ritazh memberikan kontribusi pertama mereka di https://github.com/kubernetes/kops/pull/17952</li>
+<li>@serathius memberikan kontribusi pertama mereka di https://github.com/kubernetes/kops/pull/18036</li>
+<li>@ pkubicsek-sb memberikan kontribusi pertamanya di https://github.com/kubernetes/kops/pull/17740</li>
+<li>@pierluigilenoci memberikan kontribusi pertama mereka di https://github.com/kubernetes/kops/pull/18115</li>
+<li>@mfbonfigli memberikan kontribusi pertama mereka di https://github.com/kubernetes/kops/pull/18211</li>
+<li>@ajoga memberikan kontribusi pertamanya di https://github.com/kubernetes/kops/pull/17556</li>
+<li>@Jefftree memberikan kontribusi pertama mereka di https://github.com/kubernetes/kops/pull/18361</li>
+<li>@immanuwell memberikan kontribusi pertama mereka di https://github.com/kubernetes/kops/pull/18360
+<strong>Changelog Penuh</strong>: https://github.com/kubernetes/kops/compare/v1.35.0-beta.1...v1.36.0-alpha.1</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/kubernetes/kops">kubernetes/kops</a> · <code>v1.36.0-alpha.1</code> · 27-05-2026 · <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/kops/1.35.1"> <span class="k">← Berikutnya</span> <span class="t">v1.35.1</span> </a> <a href="/releases/kops/1.34.3"> <span class="k">Sebelumnya →</span> <span class="t">v1.34.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/kubernetes/kops/releases/tag/v1.36.0-alpha.1" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/kubernetes/kops" target="_blank" rel="noopener"> <span>kubernetes/kops</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class>Sorotan</a><a href="#" class>Apa yang Berubah</a><a href="#" class>Kontributor Baru</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/kops/1.37.0"> <span class="v">v1.37.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.36.3"> <span class="v">v1.36.3</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/kops/1.37.0-beta.1"> <span class="v">v1.37.0-beta.1</span> <span class="d">26-08-29</span> </a> </li><li> <a href="/releases/kops/1.36.2"> <span class="v">v1.36.2</span> <span class="d">26-08-08</span> </a> </li><li> <a href="/releases/kops/1.36.1"> <span class="v">v1.36.1</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/kops/1.37.0-alpha.1"> <span class="v">v1.37.0-alpha.1</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.36.0"> <span class="v">v1.36.0</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/kops/1.35.2"> <span class="v">v1.35.2</span> <span class="d">26-07-15</span> </a> </li> </ul> <a href="/id/releases/kops" class="mono rail-all"> Lihat semua 18 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

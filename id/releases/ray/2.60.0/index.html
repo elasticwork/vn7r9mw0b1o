@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="id" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ray 2.60.0 — STAGS NextStack</title><meta name="description" content="Ray Data shuffle and Parquet reads: In this Ray release, shuffle v2 is the default shuffle strategy for joins, aggregations (\\#66260)."><meta name="keywords" content="release note sumber terbuka, pelacak rilis, agregator changelog, perubahan yang dapat menyebabkan gangguan, pelacak penghentian, rilis Kafka, rilis Spring Boot, rilis Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/id/releases/ray/2.60.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/id/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="ray 2.60.0 — STAGS NextStack"><meta property="og:description" content="Ray Data shuffle and Parquet reads: In this Ray release, shuffle v2 is the default shuffle strategy for joins, aggregations (\\#66260)."><meta property="og:url" content="https://www.stags.cn/id/releases/ray/2.60.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="id_ID"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"id","description":"STAGS mengindeks release note dari proyek infrastruktur dan AI — perubahan yang dapat diatasi, penghentian penggunaan, dan migrasi — dalam satu feed berbahasa Inggris.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/id/releases/ray/2.60.0/#article","headline":"ray 2.60.0 release notes","datePublished":"2026-11-04","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ray-project/ray"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Lewati ke konten</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/id/" class="brand" aria-label="STAGS NextStack — Kecerdasan rilis sumber terbuka"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/id/releases">Rilis</a><a href="/id/projects">Proyek</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/id/releases" class="navmenu-item">Rilis</a><a href="/id/projects" class="navmenu-item">Proyek</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Rilis pencarian"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Mencari</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Bahasa"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">ID</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Bahasa"> <p class="langmenu-head">Bahasa</p> <a class="langmenu-item" href="/releases/ray/2.60.0/" hreflang="en" lang="en" data-on="false"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/ray/ray_2.60.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/ray/2.60.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/ray/2.60.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/ray/2.60.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/ray/2.60.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/ray/2.60.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/ray/2.60.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/ray/2.60.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/ray/2.60.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/ray/2.60.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/ray/2.60.0/" hreflang="id" lang="id" aria-current="true" data-on="true"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/ray/2.60.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/ray/2.60.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/ray/2.60.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/ray/2.60.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/ray/2.60.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/ray/2.60.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/ray/2.60.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/ray/2.60.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/ray/2.60.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/ray/2.60.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/ray/2.60.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/ray/2.60.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/ray/2.60.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/ray/2.60.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/ray/2.60.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/ray/2.60.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/ray/2.60.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/ray/2.60.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/ray/2.60.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/ray/2.60.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/ray/2.60.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/ray/2.60.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/ray/2.60.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/id/">Re</a> <span class="sep">/</span> <a href="/id/releases">Rilis</a> <span class="sep">/</span> <a href="/id/releases/ray">ray</a> </nav> <h1 class="detail-title"> <span class="p">ray</span> 2.60.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Tajuk rencana</span>  <span class="sep" aria-hidden="true"></span> <span>3389 kata-kata · 16 min baca</span>  <span class="by-mode mode-mirror">Cermin kata demi kata</span> </div> <div class="detail-meta"> <span class="chip chip--minor">ke</span> <span><span class="k">Diterbitkan</span>4 Nov 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/ray-project/ray" target="_blank" rel="noopener"> <span class="k">Sumber</span>ray-project/ray </a>   <span class="sep" aria-hidden="true"></span> <a href="/releases/ray/2.60.0/"> asli bahasa inggris </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/id/releases/ray/2.60.0/">Salin tautan</button> </div> </header> <div class="article-body"> <p class="mt-notice" role="note">Halaman ini diterjemahkan secara otomatis. Teks asli bahasa Inggris adalah acuan.</p>      <section data-strength="weak" class="prose analysis-body"><h1>sinar sinar-2.60.0</h1>
+<h1>Sorotan</h1>
+<ul>
+<li><strong>Pengacakan Data Ray dan Parket berbunyi:</strong> Dalam rilis Ray ini, pengacakan v2 adalah strategi pengacakan default untuk gabungan, agregasi (#66260). Parket sekarang membaca tugas membaca ukuran dari metadata grup baris di setiap footer file alih-alih memperkirakan dari ukuran file, jadi tugas baca dikemas ke anggaran byte yang akurat (#65596, #65806, #65821).</li>
+<li><strong>Pembaruan berkelanjutan Ray Serve:</strong> Kami telah menambahkan <code>max_surge_percent</code>, yang memulai replika pengganti sebelum menghentikan replika lama sehingga pembaruan berkelanjutan tidak mengurangi kapasitas penayangan (#66267). Pembaruan berkelanjutan yang replika barunya terus gagal kini berhenti di <code>DEPLOY_FAILED</code> dan membiarkan replika lama yang tersisa dapat dirutekan, alih-alih mengganti setiap replika yang sehat (#66252, #66290).</li>
+<li><strong>Keamanan:</strong> Ray Data kini menolak kolom objek acar di setiap pembaca yang membatalkan serialisasi data Arrow dari input eksternal, menutup jalur eksekusi kode jarak jauh di pembaca LeRobot, Databricks, Iceberg, Hugging Face, ClickHouse, BigQuery, dan Delta Sharing (#66042, #65769). Gambar ray dan pin pembuatan roda <code>certifi</code> 2026.10.19 dan pip 26.2.2 setelah kompromi eMudhra CA, dan <code>aiohttp</code> berpindah ke 3.14.4 untuk CVE-2026-111064 dan CVE-2026-111066 (#67295, #67298, #67301, #67304, #67305, #67350).
+#Data Sinar</li>
+</ul>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li>Tambahkan <code>Dataset.write_orc()</code> untuk menulis file ORC (#65453)</li>
+<li>Tambahkan ekspresi <code>unnest()</code> yang memperluas ekspresi atau kolom bernilai struct menjadi satu kolom per bidang (#65241)</li>
+<li>Tambahkan <code>min_bytes_per_file</code> ke <code>write_parquet</code> untuk menggabungkan blok kecil menuju ukuran file keluaran target (#65636)</li>
+<li>Mendukung evolusi skema bersarang di <code>write_delta</code> hingga <code>schema_mode</code> (#65858)</li>
+<li>Mendukung penambahan subkumpulan kolom ke kumpulan data Lance yang ada (#64474)</li>
+<li>Tambahkan autoscaler klaster berbasis tarif yang menskalakan dari throughput operator yang diukur, sekarang menjadi default (#65954)</li>
+<li>Tambahkan penskala otomatis kumpulan aktor yang sadar simpanan, sekarang menjadi default; <code>RAY_DATA_ACTOR_AUTOSCALER=DEFAULT</code> memulihkan yang lama (#66035)</li>
+<li>Jadikan pemulihan pos pemeriksaan dapat dicolokkan melalui <code>CheckpointConfig.checkpoint_manager_cls</code> dan <code>checkpoint_filter_cls</code> (#65676)</li>
+<li>Tambahkan pengembang <code>ray.data.list_stats_summaries()</code> API untuk statistik eksekusi kumpulan data yang telah selesai (#66294)</li>
+<li>Tambahkan bagan penggunaan memori logis ke dasbor Ray Data (#66044)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Simpan metadata panda di blok Panah yang dapat diurai oleh panda (#67576)<br />
+Jadikan shuffle v2 sebagai default, tambahkan shuffle v2 berbasis tugas untuk <code>sort</code>, dan ganti nama shuffle eksternal menjadi disk shuffle (#66260, #64875, #66367)</li>
+<li>Baca footer Parket untuk mengemas tugas baca berdasarkan grup baris, dan gunakan satu thread pembaca per fragmen (#65596, #65806, #65821, #65169)</li>
+<li>Gunakan gabungan streaming Polars untuk gabungan dalam partisi dengan satu thread Polars per peredam, dan Polars di <code>hash_partitions</code> (#66075, #66341, #66269)</li>
+<li>Jadikan kumpulan aktor sadar simpul: lewati aktor saat menguras simpul dan segarkan lokasi aktor setelah dimulai ulang (#66109)</li>
+<li>Hitung tugas rekonstruksi garis keturunan dalam penggunaan sumber daya kumpulan tugas sehingga Data tidak dikirimkan secara berlebihan karena kehilangan objek (#66217)</li>
+<li>Operator peta GPU default ke <code>num_cpus=1</code> ketika <code>num_cpus</code> tidak ditentukan; atur <code>num_cpus=0</code> untuk menyisih (#66202)</li>
+<li>Mempercepat agregasi, pengurutan, akses baris, dan konversi tensor-ke-panda dengan memotong pekerjaan per baris dan salinan (#66194, #66120, #66246, #66254, #66116, #66219, #64961, #66122, #65796)</li>
+<li>Bagi waktu UDF <code>ds.stats()</code> menjadi persiapan masukan, isi fungsi, dan pembuatan keluaran, opsional per tahap fusi (#65807, #65810)</li>
+<li>Peringatkan ketika <code>memory</code> yang dikonfigurasi operator berada di bawah 1,25x USS maks yang diamati (#65512)</li>
+<li>Tambahkan interval rilis keikutsertaan per operator untuk <code>OutputBackpressureGuard</code> (#65202)</li>
+<li>Lacak reservasi koordinator penskalaan otomatis per node (#66001, #66370)</li>
+<li>Tunda pemuatan <code>pyarrow.dataset</code> pada <code>import ray.data</code> (#66463)</li>
+<li>Ambil hanya bundel root setiap tugas baca di <code>read_lerobot</code> (#65284)</li>
+<li>Kesalahan yang lebih jelas untuk penulisan S3 <code>ACCESS_DENIED</code>, nilai partisi dilemparkan, dan pembacaan V1 yang tidak menemukan file (#66033, #66078, #65256)</li>
+<li>Menghentikan penggunaan <code>RandomAccessDataset</code> (#61287)</li>
+<li>Dasar untuk toleransi kesalahan data: pelacakan silsilah untuk tugas fan-out dan fan-in (#65642, #66136)</li>
+<li>Atur ulang DataSourceV2 sehingga sumber yang tidak didukung Parket dan katalog seperti Iceberg dapat mengembangkannya (#65908, #66244, #66066, #66312, #66357, #66390, #66398, #66450, #66478, #66497)</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li>Memperbaiki kehilangan data diam-diam ketika file dibaca ulang di tengah-tengah file (#66011)</li>
+<li>Memperbaiki tekanan balik <code>ResourceBudget</code> yang menghentikan pipa tanpa batas waktu (#64601)</li>
+<li>Berhenti mendorong filter melewati <code>limit()</code>, yang mengubah baris yang dikembalikan <code>limit().filter()</code> (#66143)</li>
+<li>Memperbaiki pemangkasan partisi: menjaga batas yang ditekan tetap benar, meningkatkan filter yang tidak dapat dinilai, menangani manifes yang dipangkas sepenuhnya (#66010, #65990, #65955)</li>
+<li>Mengembalikan hasil agregasi global pada kumpulan data kosong, dan memperbaiki nama kolom agregasi duplikat (#66218)</li>
+<li>Pertahankan baris anti-gabung ketika sisi lainnya kosong dan skemanya tidak diketahui (#66126)</li>
+<li>Perbaiki hash shuffle setelah pekerja menskalakan ke nol (#66043)</li>
+<li>Jangan gabungkan <code>MapOperator</code> dengan konkurensi bukan nol ke dalam <code>AllToAllOperator</code> berikut (#66350)</li>
+<li>Hormati <code>target_max_block_size=None</code> dalam pengurangan acak (#66451)</li>
+<li>Perbaiki waktu UDF yang dihitung ganda pada operator peta yang digabungkan (#65776)</li>
+<li>Perbaiki praprosesor yang rusak karena nilai yang hilang dalam kumpulan panda yang didukung panah (#65272)</li>
+<li>Pertahankan keluaran <code>TorchInference</code> yang disarangkan pada transfer perangkat ke host (#65997)</li>
+<li>Tolak kunci LeRobot <code>delta_timestamps</code> yang tidak diketahui dan tinggi atau lebar nol di <code>read_images</code> (#65857, #65967)</li>
+</ul>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li>Dokumen pengacakan berbasis disk di panduan internal Ray Data (#66488)</li>
+<li>Perbaiki dokumen <code>write_webdataset</code> dan pengetikan encoder, serta tautan PyArrow yang rusak di <code>write_parquet</code> (#65278, #66154)</li>
+<li>Tambahkan konektor komunitas untuk Apache Doris dan Kinetica (#65844)</li>
+<li>Konversikan dokumen Ray Data ke MyST Markdown dengan gaya dan tata bahasa (#66352, #66375, #66381, #66412, #66413)</li>
+</ul>
+<h1>Ray Melayani</h1>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li><strong>Metrik penskalaan otomatis kolom.</strong> Router kini mengirimkan laporan metrik pegangan sebagai larik numerik datar, bukan objek Python yang diasamkan secara default, dan pengontrol menggabungkannya dalam satu lintasan vektor, mengurangi biaya loop pengontrol sebesar 2,8x–13,5x dengan 64–4.096 replika per pegangan; atur <code>RAY_SERVE_COLUMNAR_AUTOSCALING_METRICS=0</code> untuk mengembalikan (<a href="https://github.com/ray-project/ray/pull/64281">#64281</a>, <a href="https://github.com/ray-project/ray/pull/66104">#66104</a>, <a href="https://github.com/ray-project/ray/pull/66105">#66105</a>, <a href="https://github.com/ray-project/ray/pull/66070">#66070</a>, <a href="https://github.com/ray-project/ray/pull/66240">#66240</a>). Skema kesehatan pengontrol juga melaporkan berapa banyak setiap loop kontrol yang digunakan untuk menyerap metrik (<a href="https://github.com/ray-project/ray/pull/66106">#66106</a>).</li>
+<li><strong>Lonjakan pembaruan berkelanjutan.</strong> Opsi penerapan <code>max_surge_percent</code> yang baru memulai replika baru sebelum menghentikan replika lama, menjaga kapasitas pada target selama pembaruan berkelanjutan; default <code>0</code> mempertahankan perilaku stop-then-start yang ada (<a href="https://github.com/ray-project/ray/pull/66267">#66267</a>).</li>
+<li><strong>Pemadatan node untuk penjadwalan paket.</strong> Dengan <code>RAY_SERVE_USE_PACK_SCHEDULING_STRATEGY=1</code>, setelah semua penerapan stabil, pengontrol akan memigrasikan replika dari node yang digunakan sebagian sehingga autoscaler dapat melepaskannya, memulai penggantian sebelum menghentikan yang asli sehingga kapasitas tidak pernah turun; sesuaikan dengan <code>RAY_SERVE_NODE_COMPACTION_DELAY_S</code> dan pengaturan terkait (<a href="https://github.com/ray-project/ray/pull/66108">#66108</a>).</li>
+<li><strong>Refleksi server gRPC.</strong> Alat seperti <code>grpcurl</code>, <code>grpcui</code>, dan Tukang Pos kini dapat menemukan dan memanggil layanan Serve gRPC melalui proksi gRPC tanpa file proto lokal; refleksi diaktifkan secara default dan dapat dinonaktifkan dengan <code>gRPCOptions(enable_reflection=False)</code> atau <code>--grpc-disable-reflection</code> (<a href="https://github.com/ray-project/ray/pull/65854">#65854</a>).</li>
+<li><strong>Model multiplexing untuk ingress langsung dan <code>RoundRobinRouter</code>.</strong> Penerapan direct-ingress menerima ID model multipleks melalui HTTP dan gRPC (<a href="https://github.com/ray-project/ray/pull/65678">#65678</a>), dan <code>RoundRobinRouter</code> lebih memilih replika yang sudah menghosting model yang diminta (<a href="https://github.com/ray-project/ray/pull/65679">#65679</a>).</li>
+<li><strong>Kebijakan penskalaan otomatis kustom mencapai versi beta.</strong> Fitur ini merupakan lulusan dari eksperimental (<a href="https://github.com/ray-project/ray/pull/66058">#66058</a>), dan <code>PrometheusQueryMixin</code> alfa baru memungkinkan kebijakan menskalakan metrik Prometheus dengan menjaga hasil kueri PromQL tetap segar di thread latar belakang, sehingga pembacaan tidak pernah memblokir panggilan jaringan (<a href="https://github.com/ray-project/ray/pull/65884">#65884</a>).</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li><strong>Metode sinkronisasi dijalankan di kumpulan thread secara default.</strong> Memblokir I/O sinkron dalam metode penerapan sinkronisasi tidak lagi menghentikan loop peristiwa replika; penerapan yang status bersama-nya tidak aman untuk thread dapat memulihkan perilaku lama dengan <code>RAY_SERVE_RUN_SYNC_IN_THREADPOOL=0</code> (<a href="https://github.com/ray-project/ray/pull/66436">#66436</a>).</li>
+<li><strong><code>_to_object_ref()</code> yang tidak memblokir.</strong> <code>DeploymentResponse._to_object_ref()</code> kini kembali segera setelah permintaan ditetapkan ke replika alih-alih menunggu hasil replika (<a href="https://github.com/ray-project/ray/pull/65243">#65243</a>).</li>
+<li><strong>Pembaruan berkelanjutan yang gagal dan lebih aman.</strong> Saat pembaruan berkelanjutan gagal, replika lama yang bertahan tetap melayani lalu lintas (<a href="https://github.com/ray-project/ray/pull/66252">#66252</a>), dan pembaruan berhenti pada ambang kegagalan startup dan tetap <code>DEPLOY_FAILED</code> (termasuk saat pengontrol dimulai ulang) alih-alih mengganti setiap replika lama yang sehat; memilih tidak ikut serta dengan <code>RAY_SERVE_STOP_FAILED_ROLLING_UPDATES=0</code> (<a href="https://github.com/ray-project/ray/pull/66290">#66290</a>).</li>
+<li><strong>Produksi HAProxy default.</strong> Upaya koneksi kini dibatasi pada 5 detik dan lalu lintas langsung menandai replika mati tanpa menunggu pemeriksaan kondisi, sehingga percobaan ulang akan mencapai replika yang sehat lebih cepat (<a href="https://github.com/ray-project/ray/pull/65729">#65729</a>). Buffer ingress bertambah dari 256 KiB menjadi 8 MiB sehingga perutean LLM yang sadar tubuh menerima permintaan jutaan token penuh, dengan <code>maxconn</code> diturunkan dari 20.000 menjadi 4.096 untuk membatasi memori buffer (<a href="https://github.com/ray-project/ray/pull/66360">#66360</a>).</li>
+<li><strong>Pengurangan replika HAProxy yang anggun.</strong> Setelah jendela deregistrasi berakhir, replika ingress langsung yang terkuras di belakang HAProxy akan menutup pemroses HTTP-nya, sehingga permintaan yang terlambat dari pekerja HAProxy yang sudah basi akan ditolak dan dicoba lagi pada replika lain, bukannya gagal di tengah penerbangan; ini menghapus ~40 kesalahan client per peristiwa interupsi tempat dalam armada pementasan (<a href="https://github.com/ray-project/ray/pull/65698">#65698</a>).</li>
+<li><strong>Pengurasan yang lancar pada preemption node.</strong> Pengontrol kini melihat node yang telah ditandai Ray sebagai draining (misalnya, saat <code>ray start --block</code> menerima SIGTERM), sehingga logika Serve yang ada akan memigrasikan replika dan proksi dari node tersebut alih-alih menggagalkan permintaan dalam penerbangan (<a href="https://github.com/ray-project/ray/pull/65502">#65502</a>).</li>
+<li><strong>Agregasi metrik khusus pengontrol.</strong> Metrik penskalaan otomatis kini selalu dikumpulkan di pengontrol, yang berlaku di seluruh sumber dan untuk agregasi <code>max</code>/<code>min</code>; bendera <code>RAY_SERVE_AGGREGATE_METRICS_AT_CONTROLLER</code> dihapus, dan karena defaultnya nonaktif, ini mengubah perilaku default (<a href="https://github.com/ray-project/ray/pull/65714">#65714</a>). Pengontrol juga tidak lagi menggabungkan ulang permintaan hanya untuk menulis baris log penskalaan (<a href="https://github.com/ray-project/ray/pull/64654">#64654</a>).</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li><strong><code>root_path</code> yang sesuai dengan ASGI (melanggar).</strong> <code>root_path</code> kini mengikuti spesifikasi ASGI di setiap mode ingress, memperbaiki ingress langsung yang mengembalikan 404 untuk setiap permintaan (termasuk <code>/-/healthz</code>) dan HAProxy menghapus awalan dua kali; uvicorn diupgrade ke 0.53 (minimal 0.26). Permintaan yang masih menyertakan awalan <code>root_path</code> kini menghasilkan 404, jadi hapus saat masuk atau hapus <code>root_path</code> (<a href="https://github.com/ray-project/ray/pull/66446">#66446</a>).</li>
+<li><strong>Regresi impor <code>jinja2</code>.</strong> <code>from ray import serve</code> tidak lagi gagal pada gambar ramping tanpa <code>jinja2</code> (regresi 2.57); jinja2 sekarang diimpor dengan lambat dan dideklarasikan dalam tambahan <code>serve</code> (<a href="https://github.com/ray-project/ray/pull/65542">#65542</a>).</li>
+<li><strong>Permintaan terdampar dalam perutean.</strong> Tugas perutean kini tetap aktif hingga tugas tersebut menetapkan permintaan yang dimilikinya; sebelumnya keluar lebih awal dapat membuat permintaan menunggu selamanya dengan router yang sama persis seperti <code>KVAwareRouter</code> (<a href="https://github.com/ray-project/ray/pull/66325">#66325</a>).</li>
+<li><strong>Perbaikan perutean multipleks.</strong> Perutean melalui router permintaan ingress kini mencoba ulang alih-alih mengembalikan HTTP 503 saat metadata lokasi model disebarkan (<a href="https://github.com/ray-project/ray/pull/66170">#66170</a>), dan replika mati dihapus dari peta model multipleks, mencegah <code>KeyError</code> yang secara diam-diam menghentikan permintaan (<a href="https://github.com/ray-project/ray/pull/66358">#66358</a>).</li>
+<li><strong>Perbaikan penjadwalan geng.</strong> Grup penempatan bersama geng kini dihapus hanya ketika anggota terakhirnya berhenti, alih-alih membunuh saudara kandung yang masih bertugas (<a href="https://github.com/ray-project/ray/pull/66221">#66221</a>), dan pengontrol tidak lagi mogok saat pemulihan ketika status Ray API tidak dapat dijangkau selama deteksi kebocoran grup penempatan (<a href="https://github.com/ray-project/ray/pull/66149">#66149</a>).</li>
+<li><strong>Pelepasan node proxy untuk skala-ke-nol.</strong> Replika router permintaan Ingress tidak lagi mempertahankan node proxy-nya tetap hidup setelah replika aplikasi berhenti, sehingga aplikasi skala-ke-nol dapat melepaskan node tersebut (<a href="https://github.com/ray-project/ray/pull/65824">#65824</a>).</li>
+<li><strong>Perbaikan penerapan ulang dan penghapusan penerapan.</strong> Penerapan ulang penerapan saat versi sebelumnya masih dirobohkan tidak lagi memicu penolakan <code>DeploymentUnavailableError</code> palsu (<a href="https://github.com/ray-project/ray/pull/66323">#66323</a>), dan menghapus penerapan dari aplikasi dengan penskalaan otomatis tingkat aplikasi tidak lagi memunculkan <code>KeyError</code> yang menghentikan loop kontrol aplikasi (<a href="https://github.com/ray-project/ray/pull/66438">#66438</a>).</li>
+<li><strong>Penghapusan pengesampingan konfigurasi.</strong> Menghapus opsi dari konfigurasi penerapan kini akan memulihkan nilai yang ditentukan dalam kode alih-alih mempertahankan pengesampingan lama (<a href="https://github.com/ray-project/ray/pull/66266">#66266</a>).</li>
+<li><strong>Metrik pegangan yang aman untuk kemiringan jam.</strong> Kebocoran metrik pegangan kini diukur sejak pengontrol menerima laporan, sehingga kemiringan jam antar node tidak lagi menurunkan metrik baru lebih awal atau membuat pegangan yang lama tetap hidup (<a href="https://github.com/ray-project/ray/pull/66307">#66307</a>).</li>
+<li><strong>Metrik penonaktifan proksi.</strong> Metrik durasi penonaktifan proksi kini dicatat untuk setiap proksi yang dihentikan dan mengukur keseluruhan penonaktifan, bukan satu iterasi loop kontrol (<a href="https://github.com/ray-project/ray/pull/66151">#66151</a>).</li>
+<li><strong>grpcio penangan metode terdaftar.</strong> Proksi gRPC sekarang merutekan layanan yang didaftarkan melalui penangan metode terdaftar grpcio yang lebih baru, API, yang sebelumnya melewati perutean permintaan Serve (<a href="https://github.com/ray-project/ray/pull/66502">#66502</a>).</li>
+</ul>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li><strong>Halaman CLI Penyajian Mandiri.</strong> Referensi <code>serve</code> CLI dipindahkan ke halamannya sendiri, sesuai dengan cara referensi API perpustakaan lain disusun (<a href="https://github.com/ray-project/ray/pull/65943">#65943</a>).</li>
+<li><strong>Peringatan <code>metrics_interval_s</code>.</strong> Panduan penskalaan otomatis kini memperingatkan bahwa nilai yang sangat rendah dapat membebani pengontrol secara berlebihan, dan contohnya menggunakan default (<a href="https://github.com/ray-project/ray/pull/65972">#65972</a>).</li>
+<li><strong>Contoh KubeRay di <code>ray.io/v1</code>.</strong> Contoh, termasuk panduan toleransi kesalahan Serve, dipindahkan dari <code>ray.io/v1alpha1</code>, dan contoh RayService yang menggunakan kolom <code>serveConfig</code> yang tidak didukung (sehingga tidak ada aplikasi yang diterapkan) telah diperbaiki (<a href="https://github.com/ray-project/ray/pull/65336">#65336</a>).</li>
+</ul>
+<h3>🏗 Pemfaktoran ulang arsitektur:</h3>
+<ul>
+<li><strong>Menghapus monitor antrean inferensi asinkron.</strong> Ini akan menghapus <code>QueueMonitorActor</code> yang tidak digunakan, metrik sisi pengontrolnya, dan <code>AutoscalingContext.total_pending_async_requests</code> (yang selalu 0); <code>AsyncInferenceAutoscalingPolicy</code> sudah melakukan polling langsung ke broker (<a href="https://github.com/ray-project/ray/pull/66405">#66405</a>).</li>
+<li><strong>Pemeriksaan tipe <code>serve/_private</code> lengkap.</strong> mypy dan pyrefly sekarang memindai seluruh pohon <code>serve/_private</code> alih-alih daftar file yang dikelola sendiri, sehingga modul baru tercakup secara default (<a href="https://github.com/ray-project/ray/pull/65653">#65653</a>).</li>
+<li><strong>Uji deflaking.</strong> Memperbaiki perutean rentang, metrik, penjadwalan geng, masuknya langsung, dan uji penerapan (<a href="https://github.com/ray-project/ray/pull/65654">#65654</a>, <a href="https://github.com/ray-project/ray/pull/65725">#65725</a>, <a href="https://github.com/ray-project/ray/pull/65995">#65995</a>, <a href="https://github.com/ray-project/ray/pull/65811">#65811</a>, <a href="https://github.com/ray-project/ray/pull/65836">#65836</a>, <a href="https://github.com/ray-project/ray/pull/66000">#66000</a>, <a href="https://github.com/ray-project/ray/pull/66037">#66037</a>, <a href="https://github.com/ray-project/ray/pull/65664">#65664</a>, <a href="https://github.com/ray-project/ray/pull/65822">#65822</a>, <a href="https://github.com/ray-project/ray/pull/66059">#66059</a>, <a href="https://github.com/ray-project/ray/pull/66101">#66101</a>, <a href="https://github.com/ray-project/ray/pull/66150">#66150</a>, <a href="https://github.com/ray-project/ray/pull/66195">#66195</a>, <a href="https://github.com/ray-project/ray/pull/66317">#66317</a>, <a href="https://github.com/ray-project/ray/pull/66296">#66296</a>, <a href="https://github.com/ray-project/ray/pull/66346">#66346</a>, <a href="https://github.com/ray-project/ray/pull/66071">#66071</a>, <a href="https://github.com/ray-project/ray/pull/66395">#66395</a>, <a href="https://github.com/ray-project/ray/pull/66206">#66206</a>, <a href="https://github.com/ray-project/ray/pull/66455">#66455</a>, <a href="https://github.com/ray-project/ray/pull/66482">#66482</a>, <a href="https://github.com/ray-project/ray/pull/66495">#66495</a>, <a href="https://github.com/ray-project/ray/pull/66492">#66492</a>, <a href="https://github.com/ray-project/ray/pull/67165">#67165</a>); benchmark pengontrol juga sekarang mencadangkan memori per replika sehingga pos pemeriksaan 8.192 replika tidak lagi mengenai OOM kill (<a href="https://github.com/ray-project/ray/pull/65847">#65847</a>).</li>
+</ul>
+<h1>Kereta Ray</h1>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li>Tambahkan panggilan balik kesehatan NCCL RAS keikutsertaan yang mendeteksi kolektif yang digantung, dengan riwayat RAS dalam diagnostik hang (#64928, #66228)</li>
+<li>Mendukung pelatihan terdistribusi multi-slice TorchTPU di <code>TorchTrainer</code> (#66055)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Tenang saja Ray Train melakukan preemption sehingga barisan yang selamat dapat melakukan pos pemeriksaan tepat waktu (#66225)</li>
+<li>Menghentikan penggunaan kelas pos pemeriksaan kerangka kerja V1 <code>TorchCheckpoint</code>, <code>TensorflowCheckpoint</code>, dan <code>XGBoostCheckpoint</code> (#66179)</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li>Panggil <code>record_stream</code> pada tensor bersarang di <code>_WrappedDataLoader</code> (#66344)</li>
+<li>Perbaiki unggahan file tunggal di <code>_upload_to_fs_path</code> (#65959)</li>
+<li>Berhenti menggunakan kelas <code>RunDisabled</code> dari Wandb yang telah dihapus sehingga integrasi dapat berfungsi dengan rilis Wandb yang akan datang (#65736)</li>
+</ul>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li>Dokumen menemukan hambatan pemuatan data dengan panel penyerapan data Grafana (#66034)</li>
+<li>Simpan pos pemeriksaan Lightning khusus di semua peringkat, dan instal <code>evaluate</code> dan <code>scikit-learn</code> pada contoh yang menggunakannya (#65838, #65849)
+#ray lagu</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li>Contoh <code>qrandint</code> dan <code>qlograndint</code> secara seragam, dan kuantisasi ketika <code>q</code> adalah 1 (#65864, #65535)</li>
+<li>PBT: membulatkan alih-alih memotong bilangan bulat yang terganggu, dan memilih tanpa uji coba ketika <code>quantile_fraction</code> bernilai 0 (#65747, #65790)</li>
+<li>Memperbaiki kerusakan <code>Repeater</code> saat pencarian selesai (#65960)</li>
+<li>Jangan menghitung percobaan tanpa rata-rata berjalan yang dapat digunakan sebagai sampel <code>MedianStoppingRule</code> (#65957)</li>
+<li>Berikan setiap varian grid <code>resolved_vars</code>-nya sendiri (#65991)</li>
+<li>Hapus karakter yang dicadangkan Windows dari nama direktori percobaan (#65286)</li>
+<li>Perbaiki fallback <code>set_search_properties</code> untuk penjadwal khusus di Python 3.10+ (#65250)</li>
+<li>Perbaiki <code>flatten_dict</code> yang menaikkan <code>UnboundLocalError</code> untuk daftar dengan <code>prevent_delimiter=True</code> (#65621)
+#Ray LLM</li>
+</ul>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li>Aktifkan LoRA untuk penerapan gabungan streaming langsung dan penerapan terpilah pra-pengisian/dekode (#65680)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Tingkatkan ke vLLM 0.29.0 (#65756)</li>
+</ul>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li>Perbarui tautan dokumentasi vLLM ke URL saat ini (#65726)</li>
+</ul>
+<h1>Ray RLlib</h1>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Hapus mesin <code>mujoco-py</code> yang tidak digunakan lagi dan pindahkan lingkungan MuJoCo ke v4 dan v5 (#65616)</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li>Memperbaiki ketidakcocokan perangkat dalam eksplorasi DQN (#66198)</li>
+<li>Berikan argumen yang tepat ke <code>_update_add_metrics</code> di buffer replay (#66102)</li>
+</ul>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li>Konversikan dokumen RLlib ke MyST Markdown, hapus awalan file <code>rllib-</code>, terapkan style pass, dan perbaiki tautan yang rusak (#66062, #66060, #66214, #66239, #66338, #66234)
+#Ray Inti</li>
+</ul>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li>Ray Sandbox (eksperimental): menambahkan layanan HTTP API dan fasad gRPC yang diautentikasi token untuk clients eksternal (#65633, #65839, #66675)</li>
+<li>Tambahkan runtime <code>local://</code>_env URI yang menggunakan kode yang sudah ada di node tanpa mengunggahnya (#65245, #66302)</li>
+<li>Tambahkan opsi eksperimental per pekerjaan untuk menonaktifkan rekonstruksi garis keturunan Ray Core (#65487)</li>
+<li>Mendukung arsip runtime_env <code>.tar.xz</code>, dengan validasi arsip terpadu di seluruh jalur unggah dan unduh (#65742)</li>
+<li>Perluas <code>$VAR</code> dan <code>${VAR}</code> dalam input paket uv dan <code>uv_pip_install_options</code> (#65767)</li>
+<li>Ekspor metrik byte muatan Redis dengan perintah dan tabel GCS (#65554)</li>
+<li>TPU: terjemahkan masker chip fisik pada chip multi-perangkat, pertahankan batas eksplisit, ganti nama <code>dispatch</code> menjadi <code>run_on_slice</code> (#65723, #66400, #65442)</li>
+<li>Autoscaler: tambahkan penyedia node Spark untuk V2, dan ID node sebagai target proksi SSH melalui <code>auth.ssh_proxy_use_node_id</code> (#65579, #65797)</li>
+<li>KubeRay: dukung <code>idleTerminationOptions</code>, dan tambahkan <code>--gcs-address</code> ke <code>ray kuberay-autoscaler</code> (#65763, #65894)</li>
+<li>Autoscaler V2 dapat memperkecil skala node yang tertunda tanpa memerlukan permintaan sumber daya; dinonaktifkan secara default (#67102)</li>
+<li>Pertahankan ID pekerja sebelumnya di <code>ActorTableData</code> saat restart sehingga log sebelumnya tetap dapat dijangkau (#64497)</li>
+<li>GCS aktif-pasif (tidak aktif secara default): gerbang RPC pemilihan pemimpin dan siklus hidup head pasif (#65711, #66222)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Ray Sandbox: cache gambar EROFS, cache gambar LRU yang dibatasi, cermin Hub Docker, namespace jaringan per kotak pasir (#65992, #66407, #66468, #65748, #65745, #65820, #66004)</li>
+<li>Ray Sandbox: pengguna per-exec, penambahan penulisan, dan penanganan Docker paritas <code>/etc/hosts</code> dan <code>/tmp</code> (#65942, #65744)</li>
+<li>RDT: menambahkan kumpulan memori NIXL sisi pengirim yang hanya menyalin tampilan yang diminta dan menutup deskriptor transfer (#65205, #66772)</li>
+<li>Acak alokasi port pekerja sehingga raylet yang berbagi namespace jaringan tidak bertabrakan (#65448)</li>
+<li>Mempercepat putaran penjadwalan autoscaler V2 untuk klaster besar (#65282, #65171)</li>
+<li>Berhenti menulis sumber daya berformat grup penempatan ke tampilan sumber daya kluster GCS (#66061)</li>
+<li>Lewati penerbitan lokasi objek untuk objek yang tidak pernah memiliki pelanggan (#66112)</li>
+<li>Siram metrik OpenTelemetry sebelum proses keluar (#66180)</li>
+<li>Peringatkan tentang thread pekerja gRPC pada node dengan lebih dari 16 CPU, dan pada variabel lingkungan numerik yang tidak valid (#65637, #65889)</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li>Memperbaiki perlombaan penerapan grup penempatan yang meninggalkan bundel pada simpul mati (#66769)</li>
+<li>Objek gratis yang laporan lokasinya tiba setelah referensi dihilangkan (#66383)</li>
+<li>Memperbaiki rekonstruksi silsilah yang tidak terpicu untuk objek yang tumpah setelah pemberitahuan tumpahan basi (#65660)</li>
+<li>Jangan menghentikan inisialisasi GCS ketika aktor kehilangan spesifikasi tugasnya (#66073)</li>
+<li>Lepaskan pegangan file log per tugas agen env runtime, yang telah menghabiskan deskriptor file (#65452)</li>
+<li>Aktifkan autentikasi token di driver C++ dan Java yang memulai klaster lokalnya sendiri (#66778)</li>
+<li>Ray Client: lewati potongan permintaan yang telah selesai diputar ulang setelah sambungan ulang (#66476)</li>
+<li>Memperbaiki tabrakan skema keranjang histogram yang menjatuhkan metrik (#65893)</li>
+<li>Gunakan GCS client pekerja-lokal di <code>JobSupervisor</code> (#65686)</li>
+<li>Memperbaiki node pekerja Phantom KubeRay ketika batas <code>maxReplicas</code> tercapai (#65705)</li>
+<li>Perbaiki <code>file://</code> runtime_env URI pada Windows (#66365)</li>
+</ul>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li>Tambahkan ikhtisar penjadwalan dengan default, dan dokumentasikan ukuran memori penyimpanan objek default (#65264, #66022)</li>
+<li>Dokumentasikan bahwa node pekerja memerlukan <code>RAY_AUTH_MODE=token</code> untuk bergabung dengan kepala token-auth (#67096)</li>
+<li>Perjelas pilihan generator API, dan dokumentasikan konflik sinyal JVM dengan PyArrow HDFS (#65127, #65445)</li>
+<li>Dokumen Konfigurasi cluster penyedia lokal (#65980)</li>
+<li>Merekomendasikan <code>network=&quot;none&quot;</code> untuk kode sandbox yang belum di-rust, dan menambahkan contoh penangguhan agen-sandbox (#65876, #65863, #65779)
+#dasbor</li>
+</ul>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li>Gunakan hitungan dan stempel waktu Kubernetes EventSeries di acara platform (#66076)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Menjaga health check tetap responsif selama ekspor metrik OTLP (#65915)</li>
+<li>Kembali ke kueri API untuk pemeriksaan kesehatan Prometheus pada layanan terkelola (#63428)</li>
+<li>Tampilkan rentang waktu pekerjaan di panel jumlah simpul Detail Pekerjaan (#65926)</li>
+<li>Klarifikasi petunjuk tugas yang belum terhitung (#65761)</li>
+</ul>
+<h3>🔨 Perbaikan</h3>
+<ul>
+<li>Memperbaiki kerusakan layar putih ketika metrik GPU bernilai nol (#65591)</li>
+<li>Lewati proses pemanfaatan GPU API pada pustaka yang kompatibel dengan NVML yang mogok di dalamnya (#65417)</li>
+</ul>
+<h1>Roda Ray dan Gambar</h1>
+<h3>🎉 Fitur Baru</h3>
+<ul>
+<li>Membangun image <code>ray-torch</code> untuk Python 3.11 (#65774)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Pin <code>certifi</code> 2026.10.19, pip 26.2.2, uv 0.13.4, dan virtualenv 21.14.12 untuk kompromi eMudhra CA (#67295, #67298, #67301, #67305, #67350, #67256)</li>
+<li>Tingkatkan <code>aiohttp</code> ke 3.14.4 untuk CVE-2026-111064, CVE-2026-111066, dan GHSA-2g87-pp6c-29x5 (#67304)</li>
+<li>Naikkan gambar Anyscale CLI di Ray ke 0.26.110 (#67011)</li>
+<li>Sumber <code>torch-scatter</code> dari indeks GPU Astral, dan perbaiki indeks DeepSpeed cu128 untuk obor 2.9 (#65899, #66713, #65936)</li>
+<li>Jadikan gerbang versi Bazel sebagai lantai, bukan pin persis, dan pindahkan <code>rules_python</code> 0.9.0 (#66160, #66207)</li>
+<li>Lulus <code>--skip-existing</code> saat mengunggah roda ke PyPI dan TestPyPI (#67254)</li>
+</ul>
+<h1>Dokumentasi</h1>
+<h3>📖 Dokumentasi</h3>
+<ul>
+<li>Tambahkan roda malam Python 3.13 dan 3.14 untuk Linux, macOS, dan Windows ke halaman instalasi (#66099, #66100)</li>
+<li>Hapus petunjuk pemasangan silikon Apple (#65813)</li>
+<li>KubeRay: menambahkan panduan untuk toleransi kesalahan mTLS dan GCS dengan peningkatan tanpa waktu henti (#65107, #66057)</li>
+<li>KubeRay: mendokumentasikan <code>rayStartParams</code> yang dikelola operator, memindahkan contoh ke <code>ray.io/v1</code>, dan menyinkronkan referensi CRD (#65710, #65336, #65932, #66347, #65708)</li>
+<li>Akses klaster langsung Server Riwayat Dokumen (#65845)</li>
+<li>Tambahkan committer baru ke halaman tata kelola (#66163)</li>
+</ul>
+<h3>💫 Peningkatan</h3>
+<ul>
+<li>Konversikan panduan pengguna Ray Core dan halaman berkabel doctest ke MyST Markdown (#66430, #66461)</li>
+<li>Render spesifikasi Jobs API dengan <code>sphinxcontrib-openapi</code> dan bukan ReDoc (#65460, #65456)</li>
+<li>Terapkan pengalihan docs.ray.io secara otomatis, dan alihkan URL templat yang 404 (#66024, #66427, #66459)</li>
+<li>Panduan gaya dan perbaikan judul, peringatan tautan rusak, dan pembaruan ketergantungan pembuatan dokumen (#65526, #65568, #65468, #65869, #65728, #65758, #65944, #65947)</li>
+</ul>
+<h1>Bangun dan Ketergantungan</h1>
+<ul>
+<li>Ray 2.60.0 adalah rilis terakhir yang akan menerbitkan gambar Python 3.10 (-py310).</li>
+</ul>
+<h1>Terima kasih</h1>
+<h2>Terima kasih banyak kepada semua pihak yang berkontribusi pada rilis ini!
+@1fanwang, @NightWing1998, @abhishekverma-ray, @chipspeak, @klueska, @XuQianJin-Stars, @zhjwpku, @justinyeh1995, @bveeramani, @richabanker, @eicherseiji, @catamartins, @tttboy123, @johntaylor-cell, @jackylee-ch, @lonexreb, @lindicaphxag-tech, @GNITOAHC, @ankushbbbr, @HuyTran28, @vineethsaivs, @viiccwen, @ps2181, @CrossManger, @celinaky, @Sanskarzz, @ShockYoungCHN, @dancingactor, @wufeiye, @dundysm, @XFDG, @machero, @machichima, @yuhuan130, @qadeptrai123, @sampan-s-nayak, @xuxiaoqiang666, @ryanaoleary, @dmitryduev, @Arnavsharma2, @JasonLi1909, @hungle123-dev, @rayhhome, @rueian, @pseudo-rnd-pikiran, @ayushk7102, @wingkitlee0, @nataliekung, @YashwanthRanjanSingaravel, @michaelloewenstein, @xyuzh, @owenowenisme, @nikitagrover19, @ArturNiederfahrenhorst, @win5923, @makop-atos, @400Ping, @goutamvenkat-anyscale, @pcmoritz, @roshaninfordham, @abligail, @elliot-barn, @justinvyu, @mguida22, @marwan116, @martinlhw, @iamjustinhsu, @AarryaSaraf, @Jade07-1, @mottopanikeiku, @mitanshu7, @vicentefb, @onlinerj, @laysfire, @harshit-anyscale, @dstrodtman, @qishengxhe, @manhld0206, @TingXuanChen, @OneSizeFitsQuorum, @Sparks0219, @moiz-naeem, @spencer-p, @MortalHappiness, @richardliaw, @stantheman0128, @Duy-Tuyen, @dragongu, @YoyinZyc, @limarkdcunha, @prasad-anyscale, @Whning0513, @Kunchd, @Hyunoh-Yeo, @zupengwang, @Yicheng-Lu-llll, @kevin85421, @sai-miduthuri, @maithilijoshi20, @abrarsheikh, @ai-yang, @zzchun, @liulehui, @ramannanda9, @jeffreywang88</h2>
+<blockquote>
+<p><strong>Sumber</strong> <a href="https://github.com/ray-project/ray">proyek sinar/ray</a> · <code>ray-2.60.0</code> · 04-11-2026 · <a href="https://github.com/ray-project/ray/releases/tag/ray-2.60.0">rilis hulu</a>
+<em>Dicerminkan kata demi kata untuk pengindeksan. Semua hak milik proyek hulu.</em></p>
+</blockquote></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release note berasal dari proyek hulu dan disimpan sepenuhnya di bawah. Putusan peningkatan, diagram dan analisis pada halaman ini ditulis oleh STAGS. Hak cipta tetap berada pada penulis hulu. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/ray/2.59.1"> <span class="k">Sebelumnya →</span> <span class="t">2.59.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/ray-project/ray/releases/tag/2.60.0" target="_blank" rel="noopener"> <span>Asli di GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/ray-project/ray" target="_blank" rel="noopener"> <span>ray-project/ray</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">Di halaman ini</summary> <nav> <a href="#" class="lv3">🎉 Fitur Baru</a><a href="#" class="lv3">💫 Peningkatan</a><a href="#" class="lv3">🔨 Perbaikan</a><a href="#" class="lv3">📖 Dokumentasi</a><a href="#" class="lv3">🎉 Fitur Baru</a><a href="#" class="lv3">💫 Peningkatan</a><a href="#" class="lv3">🔨 Perbaikan</a><a href="#" class="lv3">📖 Dokumentasi</a><a href="#" class="lv3">🏗 Pemfaktoran ulang arsitektur:</a><a href="#" class="lv3">🎉 Fitur Baru</a><a href="#" class="lv3">💫 Peningkatan</a><a href="#" class="lv3">🔨 Perbaikan</a><a href="#" class="lv3">📖 Dokumentasi</a><a href="#" class="lv3">🔨 Perbaikan</a><a href="#" class="lv3">🎉 Fitur Baru</a><a href="#" class="lv3">💫 Peningkatan</a><a href="#" class="lv3">📖 Dokumentasi</a><a href="#" class="lv3">💫 Peningkatan</a><a href="#" class="lv3">🔨 Perbaikan</a><a href="#" class="lv3">📖 Dokumentasi</a><a href="#" class="lv3">🎉 Fitur Baru</a><a href="#" class="lv3">💫 Peningkatan</a><a href="#" class="lv3">🔨 Perbaikan</a><a href="#" class="lv3">📖 Dokumentasi</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Riwayat versi</summary> <ul class="rail-list"> <li> <a href="/releases/ray/2.60.0" aria-current="true"> <span class="v">2.60.0</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/ray/2.59.1"> <span class="v">2.59.1</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/ray/2.58.1"> <span class="v">2.58.1</span> <span class="d">26-10-21</span> </a> </li> </ul> <a href="/id/releases/ray" class="mono rail-all"> Lihat semua 3 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/id/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Intelijen rilis sumber terbuka, diterbitkan setiap hari.</p> </div> <div class="footer-col"> <h3>Me</h3> <ul> <li><a href="/id/releases">Rilis</a></li> <li><a href="/id/projects">Proyek</a></li> <li><a href="/id/releases.xml">Umpan RSS</a></li> </ul> </div> <div class="footer-col"> <h3>Arsip</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Arsip Tiongkok</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Catatan teknis</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Kebijakan privasi</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release note milik proyek hulu mereka.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Rilis pencarian"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Cari rilis, proyek, versi…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
